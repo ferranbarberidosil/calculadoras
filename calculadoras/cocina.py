@@ -4842,4 +4842,98 @@ return r;
         ],
         "relacionadas": ["cantidad-legumbres-por-persona", "desalar-bacalao-tiempo", "coccion-legumbres", "escalar-receta"],
     },
+    {
+        "slug": "mazapan-casero-cantidades",
+        "titulo": "Mazapán casero: cantidades de almendra, azúcar y huevo",
+        "titulo_seo": "Cuánta almendra y azúcar para hacer mazapán casero",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la almendra molida, el azúcar y la clara de huevo para hacer el mazapán casero que quieras y cuántas figuritas salen.",
+        "palabras": ["mazapan casero cantidades", "receta mazapan casero", "cuanta almendra para mazapan", "figuritas de mazapan receta", "mazapan almendra azucar proporcion", "mazapan de toledo casero"],
+        "intro": "Pon cuánto mazapán quieres hacer, la proporción de almendra que prefieres y el peso de cada figurita. Sale la almendra molida, el azúcar glas, la clara y el huevo para pintarlas.",
+        "campos": [
+            {"id": "g", "etiqueta": "Mazapán que quieres hacer", "valor": 500, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "pr", "etiqueta": "Proporción de almendra", "tipo": "opciones", "valor": "50",
+             "opciones": [("50", "Clásica: la misma almendra que azúcar"), ("60", "Más almendra y menos dulce: 60 % de almendra y 40 % de azúcar")]},
+            {"id": "pz", "etiqueta": "Peso de cada figurita", "valor": 15, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+var g = Number(v.g), fa = Number(v.pr) / 100;
+if (!(g > 0)) return "Pon cuántos gramos de mazapán quieres hacer.";
+if (!(fa > 0 && fa < 1)) return "Elige la proporción de almendra.";
+var seco = g / 1.06, alm = seco * fa, az = seco * (1 - fa), cl = seco * 0.06;
+var r = [["Almendra cruda pelada y molida muy fina (g)", alm, "int"], ["Azúcar glas (g)", az, "int"], ["Clara de huevo (g)", cl, "int"],
+         ["Claras de huevo (unos 30 g cada una)", Math.max(0.5, Math.round(cl / 30 * 2) / 2), "num"],
+         ["Almendra sobre el total", alm / g * 100, "pct"]];
+if (v.pz > 0) { var n = Math.floor(g / v.pz); r.push(["Figuritas que salen", n, "int"]); r.push(["Yemas para pintarlas", Math.max(1, Math.ceil(n / 40)), "int"]); }
+r.push(["Horno", "Solo para dorar: gratinar a 220-250 °C de 2 a 4 minutos, vigilando que no se quemen", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>La receta base</h2>
+<p>El mazapán es una pasta de almendra y azúcar. La receta casera clásica usa la <strong>misma cantidad de almendra cruda molida que de azúcar glas</strong>, y un poco de clara de huevo para ligar la pasta: unos 30 g de clara (una clara) por cada 500 g de almendra y azúcar, un 6 %. Si te gusta menos dulce, puedes subir la almendra al 60 %.</p>
+<code class="formula">almendra + azúcar = mazapán ÷ 1,06<br>clara = (almendra + azúcar) × 0,06</code>
+<p>Se mezclan la almendra y el azúcar, se añade la clara poco a poco hasta tener una pasta que no se pegue, se deja reposar unas horas en la nevera envuelta en film, se forman las figuritas, se pintan con yema batida y se gratinan solo un momento para que se doren.</p>
+<h2>Ejemplo</h2>
+<p>Para 500 g de mazapán clásico: 500 ÷ 1,06 = 472 g de almendra y azúcar, es decir, <strong>236 g de almendra molida, 236 g de azúcar glas y unos 28 g de clara</strong> (una clara). Con figuritas de 15 g salen 33.</p>
+<h2>Consejos</h2>
+<p>Muele la almendra muy fina pero sin que suelte el aceite: hazlo a golpes cortos y con parte del azúcar. Si la pasta queda seca, añade unas gotas más de clara; si queda pegajosa, un poco más de almendra. Guardado en un recipiente cerrado, el mazapán casero aguanta un par de semanas en un sitio fresco.</p>
+""",
+        "faq": [
+            ("¿Qué proporción de almendra y azúcar lleva el mazapán?", "La clásica casera es mitad y mitad: la misma cantidad de almendra molida que de azúcar glas, con una clara de huevo por cada 500 g."),
+            ("¿Se puede hacer mazapán sin huevo?", "Sí: en lugar de clara se liga con un almíbar de azúcar y agua o con un poco de agua y unas gotas de zumo de limón."),
+            ("¿Cuántas figuritas salen de medio kilo de mazapán?", "Unas 33 de 15 g o unas 50 de 10 g, el tamaño de las figuritas de Navidad."),
+        ],
+        "relacionadas": ["turron-casero-proporciones", "polvorones-mantecados-cantidades", "cantidad-turron-navidad-personas", "galletas-caseras-cantidades"],
+    },
+    {
+        "slug": "cantidad-fondue-raclette-personas",
+        "titulo": "Cantidades para una fondue de queso o una raclette por personas",
+        "titulo_seo": "Cuánto queso por persona para una fondue o una raclette",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el queso, el vino, el pan, las patatas y el embutido que hacen falta para una fondue de queso o una raclette según las personas.",
+        "palabras": ["cuanto queso por persona fondue", "cantidad queso raclette por persona", "fondue de queso para 4", "raclette cantidades", "cuanto pan para fondue", "cena fondue cantidades"],
+        "intro": "Elige si haces una fondue de queso o una raclette, cuántas personas sois y si es la cena principal o un picoteo con más cosas. Las cantidades son orientativas para adultos con buen apetito.",
+        "campos": [
+            {"id": "t", "etiqueta": "Qué vas a preparar", "tipo": "opciones", "valor": "fon",
+             "opciones": [("fon", "Fondue de queso"), ("rac", "Raclette")]},
+            {"id": "n", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "c", "etiqueta": "Tipo de comida", "tipo": "opciones", "valor": "pri",
+             "opciones": [("pri", "Plato principal"), ("pic", "Picoteo o entrante, con más platos")]},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon cuántas personas sois.";
+var f = v.c === "pic" ? 0.6 : 1, n = v.n * f;
+var r = [];
+if (v.t === "fon") {
+  var q = 200 * n;
+  r.push(["Queso en total (g)", q, "int"], ["Gruyère (g)", q / 2, "int"], ["Vacherin, emmental u otro queso suave (g)", q / 2, "int"],
+         ["Vino blanco seco (ml)", 75 * n, "int"], ["Pan del día anterior, en dados (g)", 150 * n, "int"],
+         ["Maicena (g)", Math.max(5, Math.round(2.5 * n)), "int"], ["Dientes de ajo para frotar la olla", Math.max(1, Math.ceil(v.n / 4)), "int"],
+         ["Kirsch (opcional, ml)", 10 * n, "int"]);
+} else if (v.t === "rac") {
+  r.push(["Queso de raclette (g)", 200 * n, "int"], ["Patatas pequeñas con piel (g)", 250 * n, "int"],
+         ["Embutido y jamón variados (g)", 100 * n, "int"], ["Pepinillos y cebollitas en vinagre (g)", 50 * n, "int"]);
+} else return "Elige si es fondue o raclette.";
+r.push(["Queso por persona", Math.round(200 * f) + " g", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Las cantidades por persona</h2>
+<p>Para una cena en la que la fondue o la raclette es el plato principal se suelen calcular <strong>unos 200 g de queso por persona</strong>. Si es un picoteo con otros platos, se calcula un 60 % (unos 120 g).</p>
+<ul>
+<li><strong>Fondue de queso</strong>, por persona: 200 g de queso (la mitad gruyère y la mitad vacherin o emmental, la mezcla clásica «moitié-moitié»), 75 ml de vino blanco seco, 150 g de pan del día anterior en dados con corteza, una cucharadita de maicena para que no se corte y, si quieres, 1 cl de kirsch. Un diente de ajo por cada 4 personas para frotar la olla.</li>
+<li><strong>Raclette</strong>, por persona: 200 g de queso de raclette en lonchas, 250 g de patatas pequeñas cocidas con piel, 100 g de embutido y jamón y 50 g de pepinillos y cebollitas en vinagre.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Una fondue de queso para 4 personas como plato principal: <strong>800 g de queso</strong> (400 g de gruyère y 400 g de vacherin), 300 ml de vino blanco, 600 g de pan y 10 g de maicena.</p>
+<h2>Consejos</h2>
+<p>El queso de la fondue tiene que fundirse a fuego suave y sin dejar de remover, sin que llegue a hervir, para que no se separe la grasa. El pan del día anterior aguanta mejor en el tenedor. Si hay niños o gente de poco comer, cuenta cada dos como un adulto.</p>
+""",
+        "faq": [
+            ("¿Cuánto queso por persona para una fondue?", "Unos 200 g por persona si es la cena principal, y unos 120 g si hay más platos."),
+            ("¿Cuánto queso de raclette por persona?", "También unos 200 g como plato principal, con unos 250 g de patatas por persona."),
+            ("¿Qué vino se usa en la fondue de queso?", "Un vino blanco seco y ácido, porque la acidez ayuda a que el queso se funda sin hacer hebras. Se suele tomar el mismo vino en la cena."),
+        ],
+        "relacionadas": ["escalar-receta", "cantidad-cava-uvas-nochevieja", "cantidad-marisco-personas", "cuajada-queso-rendimiento"],
+    },
 ]

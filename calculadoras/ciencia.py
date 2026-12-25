@@ -4826,4 +4826,162 @@ return r;
         ],
         "relacionadas": ["velocidad-sonido-temperatura", "distancia-rayo-trueno", "nivel-sonoro-distancia", "efecto-doppler"],
     },
+    {
+        "slug": "intensidad-sonido-distancia",
+        "titulo": "Calculadora de decibelios según la distancia",
+        "titulo_seo": "Cuántos decibelios llegan a otra distancia de la fuente de ruido",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuántos decibelios llegan a otra distancia de una fuente de ruido y a qué distancia baja el ruido hasta el nivel que quieras.",
+        "palabras": ["decibelios distancia", "atenuacion sonido distancia", "ley inversa del cuadrado sonido", "cuantos db bajan al doble de distancia", "nivel sonoro a distancia", "ruido a x metros"],
+        "intro": "Pon el nivel de ruido medido a una distancia conocida de la fuente y la distancia a la que quieres saber cuánto llega. Si pones también un nivel objetivo, se calcula a qué distancia se alcanza.",
+        "campos": [
+            {"id": "l1", "etiqueta": "Nivel de ruido medido", "valor": 90, "paso": "any", "unidad": "dB"},
+            {"id": "r1", "etiqueta": "Distancia a la que se midió", "valor": 1, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "r2", "etiqueta": "Distancia a la que quieres saber el ruido", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "lo", "etiqueta": "Nivel objetivo (opcional)", "valor": 55, "paso": "any", "unidad": "dB"},
+        ],
+        "calculo": r"""
+if (!(v.r1 > 0) || !(v.r2 > 0)) return "Pon las dos distancias (mayores que cero).";
+if (!(isFinite(v.l1))) return "Pon el nivel de ruido medido.";
+var dl = 20 * Math.log10(v.r2 / v.r1), l2 = v.l1 - dl;
+var r = [["Nivel a esa distancia (dB)", l2, "num"], ["Diferencia (dB)", -dl, "num"], ["La intensidad se divide entre", Math.pow(v.r2 / v.r1, 2), "num"]];
+if (isFinite(v.lo)) {
+  var ro = v.r1 * Math.pow(10, (v.l1 - v.lo) / 20);
+  r.push(["Distancia a la que baja a " + String(v.lo).replace(".", ",") + " dB (m)", ro, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una fuente de sonido pequeña al aire libre reparte su energía en una esfera cada vez mayor. La intensidad baja con el cuadrado de la distancia (ley de la inversa del cuadrado), y en decibelios eso es:</p>
+<code class="formula">L₂ = L₁ − 20 × log₁₀(r₂ ÷ r₁)</code>
+<p>Cada vez que doblas la distancia, el nivel baja unos 6 dB; cada vez que la multiplicas por 10, baja 20 dB. Despejando, la distancia a la que se llega a un nivel objetivo es r = r₁ × 10^((L₁ − L objetivo) ÷ 20).</p>
+<h2>Ejemplo</h2>
+<p>Una máquina que da 90 dB a 1 metro llega a 10 metros con 90 − 20 × log₁₀(10) = <strong>70 dB</strong>. Para bajar a 55 dB hay que alejarse 1 × 10^(35 ÷ 20) = unos 56 metros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es el caso ideal de una fuente puntual en campo libre, sin paredes ni obstáculos. Dentro de una habitación los rebotes hacen que el ruido baje menos con la distancia; una carretera con mucho tráfico se comporta como una fuente en línea y baja unos 3 dB al doblar la distancia; y a cientos de metros el aire, el suelo, el viento y las barreras lo atenúan algo más. Úsalo como estimación, no como medición oficial de ruido.</p>
+""",
+        "faq": [
+            ("¿Cuántos decibelios baja el ruido al doble de distancia?", "Unos 6 dB para una fuente puntual al aire libre. Si te alejas 10 veces más, baja 20 dB."),
+            ("¿Por qué el ruido baja menos dentro de casa?", "Porque las paredes, el suelo y el techo reflejan el sonido, y los rebotes se suman al sonido directo. Lejos de la fuente, el nivel casi deja de bajar."),
+            ("¿Sirve para el ruido de una carretera?", "Solo de forma aproximada: una carretera con mucho tráfico actúa como una línea de fuentes y el ruido baja unos 3 dB al doblar la distancia, no 6."),
+        ],
+        "relacionadas": ["decibelios-sumar", "velocidad-sonido-temperatura", "distancia-eco-sonido", "frecuencia-longitud-onda"],
+    },
+    {
+        "slug": "longitud-onda-de-broglie",
+        "titulo": "Calculadora de la longitud de onda de De Broglie",
+        "titulo_seo": "Longitud de onda de De Broglie de un electrón, protón o neutrón",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la longitud de onda de De Broglie de un electrón, un protón, un neutrón o una partícula alfa a partir de su velocidad o de la tensión que lo acelera.",
+        "palabras": ["longitud de onda de de broglie", "de broglie electron", "lambda = h/p", "longitud de onda electron acelerado", "dualidad onda particula calculadora", "longitud de onda neutron"],
+        "intro": "Elige la partícula y cómo conoces su movimiento: por su velocidad o por la tensión eléctrica (voltios) con la que se acelera desde el reposo. Se tiene en cuenta la relatividad, así que sirve también para electrones muy rápidos.",
+        "campos": [
+            {"id": "pa", "etiqueta": "Partícula", "tipo": "opciones", "valor": "e",
+             "opciones": [("e", "Electrón"), ("p", "Protón"), ("n", "Neutrón"), ("a", "Partícula alfa"), ("o", "Otra (pon la masa)")]},
+            {"id": "m", "etiqueta": "Masa de la partícula", "valor": 1, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"pa": {"e": None, "p": None, "n": None, "a": None}}},
+            {"id": "modo", "etiqueta": "Dato que conoces", "tipo": "opciones", "valor": "vol",
+             "opciones": [("vol", "Tensión de aceleración (voltios)"), ("vel", "Velocidad")]},
+            {"id": "volt", "etiqueta": "Tensión de aceleración", "valor": 100, "paso": "any", "min": 0, "unidad": "V",
+             "segun": {"modo": {"vel": None}}},
+            {"id": "vel", "etiqueta": "Velocidad", "valor": 1000, "paso": "any", "min": 0, "unidad": "m/s",
+             "segun": {"modo": {"vol": None}}},
+        ],
+        "calculo": r"""
+var h = 6.62607015e-34, e = 1.602176634e-19, c = 299792458;
+var d = {e: [9.1093837015e-31, 1], p: [1.67262192369e-27, 1], n: [1.67492749804e-27, 0], a: [6.6446573357e-27, 2]}[v.pa];
+var m, q;
+if (v.pa === "o") { if (!(v.m > 0)) return "Pon la masa de la partícula en kg."; m = v.m; q = 1; } else if (d) { m = d[0]; q = d[1]; } else return "Elige la partícula.";
+var p, ek;
+if (v.modo === "vel") {
+  if (!(v.vel > 0)) return "Pon la velocidad de la partícula.";
+  if (v.vel >= c) return "La velocidad tiene que ser menor que la de la luz (299.792.458 m/s).";
+  var gm = 1 / Math.sqrt(1 - Math.pow(v.vel / c, 2));
+  p = gm * m * v.vel; ek = (gm - 1) * m * c * c;
+} else {
+  if (q === 0) return "El neutrón no tiene carga: no se puede acelerar con una tensión. Elige «Velocidad».";
+  if (v.pa === "o") return "Para otra partícula, usa la velocidad.";
+  if (!(v.volt > 0)) return "Pon la tensión de aceleración en voltios.";
+  ek = q * e * v.volt; p = Math.sqrt(2 * m * ek * (1 + ek / (2 * m * c * c)));
+}
+var lam = h / p;
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var vel = p / Math.sqrt(m * m + p * p / (c * c));
+return [["Longitud de onda (nm)", g(lam * 1e9), "texto"], ["Longitud de onda (m)", g(lam), "texto"], ["Longitud de onda (pm)", g(lam * 1e12), "texto"],
+        ["Cantidad de movimiento (kg·m/s)", g(p), "texto"], ["Energía cinética (eV)", g(ek / e), "texto"], ["Velocidad (m/s)", g(vel), "texto"], ["Velocidad respecto a la luz", vel / c * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Louis de Broglie propuso en 1924 que toda partícula en movimiento se comporta también como una onda, con una longitud de onda que depende de su cantidad de movimiento p:</p>
+<code class="formula">λ = h ÷ p</code>
+<p>h es la constante de Planck (6,62607015 × 10⁻³⁴ J·s). Si conoces la velocidad, p = γ·m·v, donde γ = 1 ÷ √(1 − v²/c²) es el factor relativista (casi 1 a velocidades pequeñas). Si la partícula se acelera desde el reposo con una tensión V, gana una energía cinética E = q·V y su cantidad de movimiento es p = √(2·m·E·(1 + E ÷ (2·m·c²))). Las masas son los valores recomendados por CODATA 2018.</p>
+<h2>Ejemplo</h2>
+<p>Un electrón acelerado con 100 V gana 100 eV de energía. Su cantidad de movimiento es √(2 × 9,109 × 10⁻³¹ × 1,602 × 10⁻¹⁷) ≈ 5,40 × 10⁻²⁴ kg·m/s, y su longitud de onda es 6,626 × 10⁻³⁴ ÷ 5,40 × 10⁻²⁴ ≈ <strong>0,1226 nm</strong>, parecida a la distancia entre átomos de un cristal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La longitud de onda de los electrones de unas decenas o cientos de voltios es del tamaño de los átomos, por eso se difractan en los cristales (experimento de Davisson y Germer) y por eso los microscopios electrónicos ven mucho más detalle que los ópticos. Para objetos cotidianos la longitud de onda es tan diminuta que su comportamiento ondulatorio no se nota.</p>
+""",
+        "faq": [
+            ("¿Qué es la longitud de onda de De Broglie?", "La longitud de onda asociada a una partícula en movimiento: λ = h ÷ p. Es la base de la dualidad onda-partícula de la mecánica cuántica."),
+            ("¿Cuál es la longitud de onda de un electrón acelerado con 100 V?", "Unos 0,123 nm. Una fórmula rápida para electrones no relativistas es λ ≈ 1,226 ÷ √V nanómetros."),
+            ("¿Por qué no notamos que una pelota es una onda?", "Porque su cantidad de movimiento es enorme comparada con h: una pelota de 0,1 kg a 10 m/s tiene una longitud de onda de unos 6,6 × 10⁻³⁴ m, imposible de detectar."),
+        ],
+        "relacionadas": ["energia-foton", "frecuencia-longitud-onda", "energia-cinetica-potencial", "dilatacion-tiempo-relatividad"],
+    },
+    {
+        "slug": "fuerza-lorentz-carga",
+        "titulo": "Calculadora de la fuerza de Lorentz sobre una carga",
+        "titulo_seo": "Fuerza magnética sobre una carga en movimiento y radio de giro",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza magnética (de Lorentz) sobre un electrón, un protón u otra carga en un campo magnético, el radio de su órbita y su periodo de giro.",
+        "palabras": ["fuerza de lorentz", "fuerza magnetica sobre una carga", "f = q v b sen", "radio de giro carga campo magnetico", "frecuencia ciclotron", "movimiento carga campo magnetico"],
+        "intro": "Elige la partícula (o pon su carga y su masa), su velocidad, la intensidad del campo magnético y el ángulo entre la velocidad y el campo. Se calcula la fuerza, el radio de la circunferencia que describe y lo que tarda en dar una vuelta.",
+        "campos": [
+            {"id": "pa", "etiqueta": "Partícula", "tipo": "opciones", "valor": "p",
+             "opciones": [("p", "Protón"), ("e", "Electrón"), ("a", "Partícula alfa"), ("o", "Otra (pon la carga y la masa)")]},
+            {"id": "q", "etiqueta": "Carga", "valor": 1e-6, "paso": "any", "unidad": "C",
+             "segun": {"pa": {"p": None, "e": None, "a": None}}},
+            {"id": "m", "etiqueta": "Masa", "valor": 0.001, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"pa": {"p": None, "e": None, "a": None}}},
+            {"id": "v", "etiqueta": "Velocidad", "valor": 1000000, "paso": "any", "min": 0, "unidad": "m/s"},
+            {"id": "b", "etiqueta": "Campo magnético", "valor": 0.5, "paso": "any", "min": 0, "unidad": "T"},
+            {"id": "ang", "etiqueta": "Ángulo entre la velocidad y el campo", "valor": 90, "paso": "any", "min": 0, "max": 180, "unidad": "°"},
+        ],
+        "calculo": r"""
+var e = 1.602176634e-19;
+var d = {p: [e, 1.67262192369e-27], e: [-e, 9.1093837015e-31], a: [2 * e, 6.6446573357e-27]}[v.pa];
+var q, m;
+if (v.pa === "o") { q = Number(v.q); m = Number(v.m); if (!q) return "Pon la carga de la partícula en culombios."; if (!(m > 0)) return "Pon la masa de la partícula en kg."; }
+else if (d) { q = d[0]; m = d[1]; } else return "Elige la partícula.";
+if (!(v.v > 0)) return "Pon la velocidad de la partícula.";
+if (!(v.b > 0)) return "Pon la intensidad del campo magnético en teslas.";
+if (!(v.ang >= 0 && v.ang <= 180)) return "El ángulo tiene que estar entre 0 y 180 grados.";
+var s = Math.sin(v.ang * Math.PI / 180); if (Math.abs(s) < 1e-12) s = 0;
+var aq = Math.abs(q), f = aq * v.v * v.b * s;
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var t = y.toExponential(3).split("e"); return t[0].replace(".", ",") + " × 10^" + Number(t[1]); };
+var T = 2 * Math.PI * m / (aq * v.b);
+var r = [["Fuerza magnética (N)", g(f), "texto"]];
+if (s === 0) { r.push(["Movimiento", "La velocidad es paralela al campo: no hay fuerza y la partícula sigue recta", "texto"]); return r; }
+var rad = m * v.v * s / (aq * v.b);
+r.push(["Radio de giro (m)", g(rad), "texto"], ["Radio de giro (cm)", g(rad * 100), "texto"], ["Periodo de una vuelta (s)", g(T), "texto"], ["Frecuencia de giro (Hz)", g(1 / T), "texto"], ["Aceleración (m/s²)", g(f / m), "texto"]);
+if (s < 0.9999) r.push(["Paso de la hélice (m)", g(v.v * Math.cos(v.ang * Math.PI / 180) * T), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un campo magnético empuja a una carga en movimiento con una fuerza perpendicular a su velocidad y al campo (la parte magnética de la fuerza de Lorentz):</p>
+<code class="formula">F = |q| × v × B × sen θ</code>
+<p>Como la fuerza siempre es perpendicular a la velocidad, no cambia la rapidez de la partícula, solo su dirección: la hace girar en una circunferencia de radio r = m·v·sen θ ÷ (|q|·B). El tiempo de una vuelta, T = 2π·m ÷ (|q|·B), no depende de la velocidad (es la frecuencia de ciclotrón). Si la velocidad no es perpendicular al campo, la partícula avanza además a lo largo del campo y describe una hélice. Las cargas y masas son los valores de CODATA 2018; no se tiene en cuenta la relatividad, así que vale para velocidades bastante menores que la de la luz.</p>
+<h2>Ejemplo</h2>
+<p>Un protón a 1.000.000 m/s, perpendicular a un campo de 0,5 T: F = 1,602 × 10⁻¹⁹ × 10⁶ × 0,5 = <strong>8,01 × 10⁻¹⁴ N</strong>. Su radio de giro es 1,673 × 10⁻²⁷ × 10⁶ ÷ (1,602 × 10⁻¹⁹ × 0,5) ≈ 0,0209 m, unos 2,1 cm, y da una vuelta cada 1,31 × 10⁻⁷ s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El sentido de la fuerza se obtiene con la regla de la mano derecha para cargas positivas y es el contrario para cargas negativas, como el electrón. Este principio es el de los ciclotrones, los espectrómetros de masas y las auroras polares, donde las partículas del viento solar giran en espiral alrededor de las líneas del campo magnético de la Tierra.</p>
+""",
+        "faq": [
+            ("¿Cuál es la fórmula de la fuerza magnética sobre una carga?", "F = q·v·B·sen θ, donde θ es el ángulo entre la velocidad y el campo. Es máxima cuando son perpendiculares y nula cuando son paralelos."),
+            ("¿Por qué el campo magnético no cambia la velocidad de la carga?", "Porque la fuerza es siempre perpendicular al movimiento: no hace trabajo, solo cambia la dirección. Por eso la carga gira en círculos."),
+            ("¿Qué es la frecuencia de ciclotrón?", "Las vueltas por segundo que da una carga en un campo magnético: f = |q|·B ÷ (2π·m). No depende de la velocidad, mientras no sea cercana a la de la luz."),
+        ],
+        "relacionadas": ["campo-magnetico-solenoide", "fuerza-centripeta", "ley-coulomb", "campo-electrico-carga-puntual"],
+    },
 ]

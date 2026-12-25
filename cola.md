@@ -23,19 +23,28 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] intensidad-sonido-distancia — nivel de ruido en decibelios a otra distancia de la fuente (ciencia)
-- [ ] longitud-onda-de-broglie — longitud de onda de De Broglie de un electrón, un protón o cualquier partícula (ciencia)
-- [ ] fuerza-lorentz-carga — fuerza magnética sobre una carga en movimiento y radio de su giro (ciencia)
-- [ ] mazapan-casero-cantidades — cantidades de almendra, azúcar y huevo para hacer mazapán casero (cocina-y-recetas)
-- [ ] cantidad-fondue-raclette-personas — queso, pan y patatas para una fondue o una raclette según las personas (cocina-y-recetas)
-- [ ] cantidad-galletas-navidad — masa de galletas de mantequilla según cuántas galletas quieres hacer (cocina-y-recetas)
 - [ ] porcentaje-tiro-real-baloncesto — porcentaje de tiro real (TS%) y de tiro efectivo (eFG%) en baloncesto (deporte-y-entrenamiento)
 - [ ] expectativa-pitagorica-victorias — victorias esperadas según los puntos o goles a favor y en contra (deporte-y-entrenamiento)
 - [ ] tiempo-cortar-cesped — cuánto se tarda en segar el césped según la superficie, el ancho de corte y el paso (jardin-y-campo)
 - [ ] horas-tractor-labrar-hectarea — horas de tractor para labrar o trabajar una finca según el ancho del apero y la velocidad (jardin-y-campo)
+- [ ] cantidad-cordero-guisado-caldereta — cordero, patatas y verduras para una caldereta o un guiso según las personas (cocina-y-recetas)
+- [ ] cantidad-crema-catalana-natillas — leche, yemas, azúcar y maicena para crema catalana o natillas según las raciones (cocina-y-recetas)
+- [ ] coste-luz-por-ciclo-lavavajillas — cuánto cuesta cada lavado del lavavajillas según el programa y los kWh de la etiqueta (tecnologia-e-informatica)
+- [ ] consumo-calefactor-electrico-anual — cuánta luz gasta un calefactor, un radiador de aceite o un convector según la potencia y las horas (tecnologia-e-informatica)
+- [ ] periodo-orbital-satelite-altura — periodo y velocidad de un satélite según la altura de su órbita (ciencia)
+- [ ] presion-vapor-agua-temperatura — presión de vapor del agua según la temperatura (ecuación de Antoine) (ciencia)
+- [ ] porcentaje-paradas-portero — porcentaje de paradas y goles encajados por partido de un portero (deporte-y-entrenamiento)
+- [ ] ritmo-necesario-remontar-carrera — a qué ritmo tengo que ir para alcanzar a otro corredor antes de la meta (deporte-y-entrenamiento)
+- [ ] arboles-por-hectarea-setos — plantas necesarias para un seto o una cortina cortavientos según la longitud y la separación (jardin-y-campo)
+- [ ] agua-bebida-ganado — litros de agua al día que beben vacas, ovejas, cabras y caballos según el calor (necesita fuente) (jardin-y-campo)
 
 ## Hechas
 
+- [x] intensidad-sonido-distancia — publicada el 2026-12-25
+- [x] longitud-onda-de-broglie — publicada el 2026-12-25
+- [x] fuerza-lorentz-carga — publicada el 2026-12-25
+- [x] mazapan-casero-cantidades — publicada el 2026-12-25
+- [x] cantidad-fondue-raclette-personas — publicada el 2026-12-25
 - [x] consumo-deshumidificador-anual — publicada el 2026-12-25
 - [x] consumo-purificador-aire-anual — publicada el 2026-12-25
 - [x] consumo-ventilador-anual — publicada el 2026-12-25

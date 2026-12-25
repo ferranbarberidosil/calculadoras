@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuerza magnética sobre una carga en movimiento y radio de giro | TodoCalcula</title>
+<meta name="description" content="Calcula la fuerza magnética (de Lorentz) sobre un electrón, un protón u otra carga en un campo magnético, el radio de su órbita y su periodo de giro.">
+<link rel="canonical" href="https://todocalcula.es/fuerza-lorentz-carga/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fuerza magnética sobre una carga en movimiento y radio de giro | TodoCalcula">
+<meta property="og:description" content="Calcula la fuerza magnética (de Lorentz) sobre un electrón, un protón u otra carga en un campo magnético, el radio de su órbita y su periodo de giro.">
+<meta property="og:url" content="https://todocalcula.es/fuerza-lorentz-carga/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la fuerza de Lorentz sobre una carga", "url": "https://todocalcula.es/fuerza-lorentz-carga/", "description": "Calcula la fuerza magnética (de Lorentz) sobre un electrón, un protón u otra carga en un campo magnético, el radio de su órbita y su periodo de giro.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la fórmula de la fuerza magnética sobre una carga?", "acceptedAnswer": {"@type": "Answer", "text": "F = q·v·B·sen θ, donde θ es el ángulo entre la velocidad y el campo. Es máxima cuando son perpendiculares y nula cuando son paralelos."}}, {"@type": "Question", "name": "¿Por qué el campo magnético no cambia la velocidad de la carga?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la fuerza es siempre perpendicular al movimiento: no hace trabajo, solo cambia la dirección. Por eso la carga gira en círculos."}}, {"@type": "Question", "name": "¿Qué es la frecuencia de ciclotrón?", "acceptedAnswer": {"@type": "Answer", "text": "Las vueltas por segundo que da una carga en un campo magnético: f = |q|·B ÷ (2π·m). No depende de la velocidad, mientras no sea cercana a la de la luz."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la fuerza de Lorentz sobre una carga", "item": "https://todocalcula.es/fuerza-lorentz-carga/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la fuerza de Lorentz sobre una carga</span></nav>
+  <h1>Calculadora de la fuerza de Lorentz sobre una carga</h1>
+  <p class="intro">Elige la partícula (o pon su carga y su masa), su velocidad, la intensidad del campo magnético y el ángulo entre la velocidad y el campo. Se calcula la fuerza, el radio de la circunferencia que describe y lo que tarda en dar una vuelta.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="pa"><span class="et">Partícula</span><select id="pa" name="pa"><option value="p" selected>Protón</option><option value="e">Electrón</option><option value="a">Partícula alfa</option><option value="o">Otra (pon la carga y la masa)</option></select></label><label class="campo" for="q" data-segun="{&quot;pa&quot;: {&quot;p&quot;: null, &quot;e&quot;: null, &quot;a&quot;: null}}"><span class="et">Carga</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="q" name="q" value="1e-06"><span>C</span></div></label><label class="campo" for="m" data-segun="{&quot;pa&quot;: {&quot;p&quot;: null, &quot;e&quot;: null, &quot;a&quot;: null}}"><span class="et">Masa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="0.001"><span>kg</span></div></label><label class="campo" for="v"><span class="et">Velocidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="v" name="v" value="1000000"><span>m/s</span></div></label><label class="campo" for="b"><span class="et">Campo magnético</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="b" name="b" value="0.5"><span>T</span></div></label><label class="campo" for="ang"><span class="et">Ángulo entre la velocidad y el campo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="180" id="ang" name="ang" value="90"><span>°</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Un campo magnético empuja a una carga en movimiento con una fuerza perpendicular a su velocidad y al campo (la parte magnética de la fuerza de Lorentz):</p>
+<code class="formula">F = |q| × v × B × sen θ</code>
+<p>Como la fuerza siempre es perpendicular a la velocidad, no cambia la rapidez de la partícula, solo su dirección: la hace girar en una circunferencia de radio r = m·v·sen θ ÷ (|q|·B). El tiempo de una vuelta, T = 2π·m ÷ (|q|·B), no depende de la velocidad (es la frecuencia de ciclotrón). Si la velocidad no es perpendicular al campo, la partícula avanza además a lo largo del campo y describe una hélice. Las cargas y masas son los valores de CODATA 2018; no se tiene en cuenta la relatividad, así que vale para velocidades bastante menores que la de la luz.</p>
+<h2>Ejemplo</h2>
+<p>Un protón a 1.000.000 m/s, perpendicular a un campo de 0,5 T: F = 1,602 × 10⁻¹⁹ × 10⁶ × 0,5 = <strong>8,01 × 10⁻¹⁴ N</strong>. Su radio de giro es 1,673 × 10⁻²⁷ × 10⁶ ÷ (1,602 × 10⁻¹⁹ × 0,5) ≈ 0,0209 m, unos 2,1 cm, y da una vuelta cada 1,31 × 10⁻⁷ s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El sentido de la fuerza se obtiene con la regla de la mano derecha para cargas positivas y es el contrario para cargas negativas, como el electrón. Este principio es el de los ciclotrones, los espectrómetros de masas y las auroras polares, donde las partículas del viento solar giran en espiral alrededor de las líneas del campo magnético de la Tierra.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuál es la fórmula de la fuerza magnética sobre una carga?</summary><p>F = q·v·B·sen θ, donde θ es el ángulo entre la velocidad y el campo. Es máxima cuando son perpendiculares y nula cuando son paralelos.</p></details><details><summary>¿Por qué el campo magnético no cambia la velocidad de la carga?</summary><p>Porque la fuerza es siempre perpendicular al movimiento: no hace trabajo, solo cambia la dirección. Por eso la carga gira en círculos.</p></details><details><summary>¿Qué es la frecuencia de ciclotrón?</summary><p>Las vueltas por segundo que da una carga en un campo magnético: f = |q|·B ÷ (2π·m). No depende de la velocidad, mientras no sea cercana a la de la luz.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../campo-magnetico-solenoide/"><strong>Calculadora del campo magnético de un solenoide o bobina</strong><span>Calcula el campo magnético dentro de un solenoide o bobina según las espiras, la corriente, la longitud y el núcleo, y su inductancia aproximada.</span></a><a class="tarjeta" href="../fuerza-centripeta/"><strong>Calculadora de fuerza y aceleración centrípeta</strong><span>Calcula la fuerza y la aceleración centrípeta de un objeto que gira, a partir de la masa, el radio y la velocidad, el periodo o las revoluciones por minuto.</span></a><a class="tarjeta" href="../ley-coulomb/"><strong>Calculadora de la ley de Coulomb: fuerza entre cargas</strong><span>Calcula la fuerza eléctrica entre dos cargas puntuales con la ley de Coulomb (F = k · q₁ · q₂ / r²), si se atraen o se repelen y el campo eléctrico.</span></a><a class="tarjeta" href="../campo-electrico-carga-puntual/"><strong>Calculadora de campo eléctrico y potencial de una carga puntual</strong><span>Calcula la intensidad del campo eléctrico (N/C) y el potencial (V) que crea una carga puntual a una distancia, en el vacío o en otro medio.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "pa", "tipo": "opciones"}, {"id": "q", "tipo": "numero"}, {"id": "m", "tipo": "numero"}, {"id": "v", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "ang", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var e = 1.602176634e-19;
+var d = {p: [e, 1.67262192369e-27], e: [-e, 9.1093837015e-31], a: [2 * e, 6.6446573357e-27]}[v.pa];
+var q, m;
+if (v.pa === "o") { q = Number(v.q); m = Number(v.m); if (!q) return "Pon la carga de la partícula en culombios."; if (!(m > 0)) return "Pon la masa de la partícula en kg."; }
+else if (d) { q = d[0]; m = d[1]; } else return "Elige la partícula.";
+if (!(v.v > 0)) return "Pon la velocidad de la partícula.";
+if (!(v.b > 0)) return "Pon la intensidad del campo magnético en teslas.";
+if (!(v.ang >= 0 && v.ang <= 180)) return "El ángulo tiene que estar entre 0 y 180 grados.";
+var s = Math.sin(v.ang * Math.PI / 180); if (Math.abs(s) < 1e-12) s = 0;
+var aq = Math.abs(q), f = aq * v.v * v.b * s;
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var t = y.toExponential(3).split("e"); return t[0].replace(".", ",") + " × 10^" + Number(t[1]); };
+var T = 2 * Math.PI * m / (aq * v.b);
+var r = [["Fuerza magnética (N)", g(f), "texto"]];
+if (s === 0) { r.push(["Movimiento", "La velocidad es paralela al campo: no hay fuerza y la partícula sigue recta", "texto"]); return r; }
+var rad = m * v.v * s / (aq * v.b);
+r.push(["Radio de giro (m)", g(rad), "texto"], ["Radio de giro (cm)", g(rad * 100), "texto"], ["Periodo de una vuelta (s)", g(T), "texto"], ["Frecuencia de giro (Hz)", g(1 / T), "texto"], ["Aceleración (m/s²)", g(f / m), "texto"]);
+if (s < 0.9999) r.push(["Paso de la hélice (m)", g(v.v * Math.cos(v.ang * Math.PI / 180) * T), "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
