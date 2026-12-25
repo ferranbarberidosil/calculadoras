@@ -6595,4 +6595,158 @@ return [["Harina de centeno (g)", H * c, "int"], ["Harina de trigo (g)", H * (1 
         ],
         "relacionadas": ["hidratacion-masa-pan", "masa-madre-proporciones", "masa-pan-de-molde-cantidades", "levadura-fresca-seca"],
     },
+    {
+        "slug": "masa-tortas-de-aceite",
+        "titulo": "Calculadora de tortas de aceite caseras",
+        "titulo_seo": "Ingredientes para tortas de aceite caseras según cuántas quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el aceite de oliva, el agua, el azúcar, el anís, el ajonjolí y la levadura para hacer tortas de aceite caseras según las unidades.",
+        "palabras": ["tortas de aceite receta", "tortas de aceite caseras", "tortas de aceite cantidades", "torta de aceite sevillana", "como hacer tortas de aceite", "tortas de anis caseras"],
+        "intro": "Pon cuántas tortas quieres. Son las tortas finas y crujientes de Andalucía, hechas con aceite de oliva, anís en grano y ajonjolí, con azúcar por encima. Cada torta lleva unos 40 g de masa.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de tortas", "valor": 12, "paso": 1, "min": 1},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántas tortas quieres.";
+var M = n * 40, H = M / 1.85, lv = v.lev === "fresca" ? 0.03 : 0.01;
+return [["Harina de trigo (g)", H, "int"], ["Aceite de oliva virgen extra (ml)", H * 0.3, "int"], ["Agua tibia (ml)", H * 0.4, "int"],
+        ["Azúcar para la masa (g)", H * 0.1, "int"], ["Anís en grano o matalahúva (g)", H * 0.01, "num"], ["Ajonjolí o sésamo (g)", H * 0.02, "num"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", H * lv, "num"], ["Sal (g)", H * 0.01, "num"],
+        ["Azúcar para espolvorear (g)", n * 3, "int"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada torta lleva unos 40 g de masa. La receta va en porcentaje sobre la harina: por cada 100 g de harina, <strong>30 ml de aceite de oliva, 40 ml de agua y 10 g de azúcar</strong>, con 1 g de anís en grano, 2 g de ajonjolí, 1 g de sal y 1 g de levadura seca (o 3 g de fresca). Cada 100 g de harina dan 185 g de masa. Por encima, unos 3 g de azúcar por torta.</p>
+<code class="formula">masa = tortas × 40 g<br>harina = masa ÷ 1,85<br>cada ingrediente = harina × su porcentaje</code>
+<h2>Ejemplo</h2>
+<p>Para 12 tortas hacen falta 480 g de masa: <strong>259 g de harina, 78 ml de aceite, 104 ml de agua y 26 g de azúcar</strong>, con 2,6 g de anís, 5 g de ajonjolí y 2,6 g de levadura seca. Para espolvorear, 36 g de azúcar.</p>
+<h2>Consejos</h2>
+<p>Calienta el aceite con el anís en grano y una tira de piel de limón, déjalo enfriar y úsalo para la masa: así da mucho más aroma. Amasa, deja reposar la masa una hora y haz bolitas de 40 g. Estíralas muy finas, casi transparentes, sobre papel de horno con las manos untadas en aceite. Espolvorea con azúcar y hornea a 200 °C unos 10-12 minutos, hasta que estén doradas por los bordes. Se endurecen y quedan crujientes al enfriarse.</p>
+""",
+        "faq": [
+            ("¿Qué aceite se usa para las tortas de aceite?", "Aceite de oliva virgen extra, que es el que les da el sabor. Si es muy intenso, puedes mezclarlo con un aceite de oliva suave."),
+            ("¿Por qué mis tortas de aceite no quedan crujientes?", "Suele ser porque están demasiado gruesas o les falta horno. Tienen que quedar muy finas y doradas, y se terminan de endurecer al enfriarse."),
+            ("¿Cuánto duran las tortas de aceite caseras?", "Guardadas en una lata o un tarro hermético, se mantienen crujientes una o dos semanas."),
+        ],
+        "relacionadas": ["galletas-caseras-cantidades", "levadura-fresca-seca", "masa-focaccia-bandeja", "polvorones-mantecados-cantidades"],
+    },
+    {
+        "slug": "masa-coca-de-llardons",
+        "titulo": "Calculadora de coca de llardons (chicharrones) según la bandeja",
+        "titulo_seo": "Ingredientes para una coca de llardons o de chicharrones según el tamaño de la bandeja",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, los chicharrones, el azúcar, el huevo, la levadura y los piñones para una coca de llardons casera según el tamaño de la bandeja.",
+        "palabras": ["coca de llardons receta", "coca de chicharrones", "coca de llardons casera", "coca sant joan llardons", "coca de llardons cantidades", "coca de chicharrones receta"],
+        "intro": "Pon el largo y el ancho de la bandeja. La coca de llardons es la coca dulce con chicharrones, piñones y azúcar típica de Cataluña, sobre todo por Sant Joan y en Carnaval.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo de la bandeja", "valor": 35, "paso": "any", "min": 5, "unidad": "cm"},
+            {"id": "a", "etiqueta": "Ancho de la bandeja", "valor": 25, "paso": "any", "min": 5, "unidad": "cm"},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "fresca",
+             "opciones": [("fresca", "Levadura fresca de panadería"), ("seca", "Levadura seca de panadería")]},
+        ],
+        "calculo": r"""
+var l = +v.l, a = +v.a;
+if (!(l > 0 && a > 0)) return "Pon el largo y el ancho de la bandeja.";
+var S = l * a, M = S * 0.6, lv = v.lev === "seca" ? 0.016 : 0.05;
+var H = M / (1.966 + lv);
+return [["Harina de fuerza (g)", H, "int"], ["Chicharrones (llardons) picados (g)", H * 0.35, "int"], ["Azúcar para la masa (g)", H * 0.15, "int"],
+        ["Huevos (unidades)", H * 0.1 / 50, "num"], ["Leche o agua tibia (ml)", H * 0.3, "int"], ["Anís dulce (ml)", H * 0.06, "int"],
+        [v.lev === "seca" ? "Levadura seca (g)" : "Levadura fresca (g)", H * lv, "num"], ["Sal (g)", H * 0.006, "num"],
+        ["Piñones para cubrir (g)", S * 0.057, "int"], ["Azúcar para cubrir (g)", S * 0.06, "int"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para una coca de un centímetro escaso de grosor se calculan unos <strong>0,6 g de masa por cada cm² de bandeja</strong>. La masa va en porcentaje sobre la harina: por cada 100 g de harina, 35 g de chicharrones, 15 g de azúcar, 10 g de huevo, 30 ml de leche o agua, 6 ml de anís, 0,6 g de sal y 5 g de levadura fresca (o 1,6 g de seca). Por encima, unos 5,7 g de piñones y 6 g de azúcar por cada 100 cm².</p>
+<code class="formula">superficie = largo × ancho<br>masa = superficie × 0,6<br>harina = masa ÷ (1,966 + levadura)</code>
+<h2>Ejemplo</h2>
+<p>Una bandeja de 35 × 25 cm tiene 875 cm² y lleva 525 g de masa: <strong>260 g de harina, 91 g de chicharrones, 39 g de azúcar y medio huevo</strong>, con 78 ml de leche, 16 ml de anís y 13 g de levadura fresca. Para cubrir, 50 g de piñones y 53 g de azúcar.</p>
+<h2>Consejos</h2>
+<p>Pica los chicharrones finos y mézclalos con la masa al final del amasado. Deja subir la masa, estírala en la bandeja con las manos untadas de aceite y hunde los dedos para hacer hoyos. Pinta con huevo batido, cubre con los piñones y el azúcar, rocía con un poco de anís y deja que vuelva a subir media hora. Hornea a 190 °C unos 20-25 minutos, hasta que esté dorada.</p>
+""",
+        "faq": [
+            ("¿Qué son los llardons?", "Son chicharrones: los trocitos crujientes que quedan al derretir la grasa del cerdo. Para la coca se usan picados finos."),
+            ("¿Cuándo se come la coca de llardons?", "En Cataluña es típica del Jueves Lardero, al empezar el Carnaval, y también de la verbena de Sant Joan."),
+            ("¿Se puede hacer la coca con hojaldre?", "Sí, hay una versión rápida con una lámina de hojaldre, chicharrones, piñones y azúcar, pero la tradicional es de masa con levadura."),
+        ],
+        "relacionadas": ["roscon-de-reyes-masa", "masa-focaccia-bandeja", "levadura-fresca-seca", "masa-ensaimada"],
+    },
+    {
+        "slug": "masa-rosquillas-fritas",
+        "titulo": "Calculadora de rosquillas fritas caseras",
+        "titulo_seo": "Ingredientes para rosquillas fritas de anís según cuántas quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, los huevos, el azúcar, la leche, el aceite, el anís y la levadura química para hacer rosquillas fritas caseras según las unidades.",
+        "palabras": ["rosquillas fritas receta", "rosquillas de anis", "rosquillas caseras cantidades", "rosquillas de la abuela", "rosquillas de semana santa", "como hacer rosquillas fritas"],
+        "intro": "Pon cuántas rosquillas quieres. Son las rosquillas de toda la vida, de anís y limón, fritas en aceite y rebozadas en azúcar. Cada rosquilla lleva unos 30 g de masa.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de rosquillas", "valor": 30, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántas rosquillas quieres.";
+var M = n * 30, H = M / 1.812, hv = H * 0.2 / 50;
+return [["Harina de trigo (g)", H, "int"], ["Huevos (unidades)", hv, "num"], ["Azúcar (g)", H * 0.2, "int"],
+        ["Leche (ml)", H * 0.2, "int"], ["Aceite de oliva suave o girasol para la masa (ml)", H * 0.15, "int"],
+        ["Anís dulce (ml)", H * 0.03, "int"], ["Levadura química (g)", H * 0.032, "num"], ["Sobres de levadura química de 16 g", H * 0.032 / 16, "num"],
+        ["Limones para rallar", Math.max(1, Math.round(hv / 2)), "int"], ["Azúcar para rebozar (g)", n * 4, "int"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada rosquilla lleva unos 30 g de masa. La receta va en porcentaje sobre la harina: por cada 100 g de harina, <strong>20 g de huevo, 20 g de azúcar, 20 ml de leche, 15 ml de aceite</strong>, 3 ml de anís y 3,2 g de levadura química. Es la proporción de la receta clásica de 500 g de harina, 2 huevos, 100 g de azúcar, 100 ml de leche, 75 ml de aceite y un sobre de levadura.</p>
+<code class="formula">masa = rosquillas × 30 g<br>harina = masa ÷ 1,812<br>cada ingrediente = harina × su porcentaje</code>
+<h2>Ejemplo</h2>
+<p>Para 30 rosquillas hacen falta 900 g de masa: <strong>497 g de harina, 2 huevos, 99 g de azúcar, 99 ml de leche y 75 ml de aceite</strong>, con 15 ml de anís y un sobre de levadura química. Para rebozar, 120 g de azúcar.</p>
+<h2>Consejos</h2>
+<p>Bate los huevos con el azúcar, añade la leche, el aceite, el anís y la ralladura de limón, y después la harina tamizada con la levadura, poco a poco, hasta que la masa no se pegue a las manos. Déjala reposar media hora, haz bolitas, aplánalas y abre el agujero con el dedo. Fríelas en abundante aceite a fuego medio (unos 170 °C), dándoles la vuelta cuando suban, y rebózalas en azúcar todavía calientes, después de escurrirlas en papel absorbente. Con el aceite demasiado caliente se doran por fuera y quedan crudas por dentro.</p>
+""",
+        "faq": [
+            ("¿Por qué mis rosquillas absorben mucho aceite?", "Porque el aceite está demasiado frío. Tiene que estar a unos 170 °C: cuando eches una rosquilla, debe subir a la superficie en pocos segundos."),
+            ("¿Se pueden hacer rosquillas al horno?", "Sí, a 180 °C unos 15-20 minutos. Quedan más secas, parecidas a un bizcocho, y conviene pintarlas con huevo."),
+            ("¿Cuánto duran las rosquillas caseras?", "Guardadas en una lata o un recipiente cerrado, unos 4 o 5 días."),
+        ],
+        "relacionadas": ["masa-donuts-caseros", "masa-bunuelos-cantidades", "cantidad-torrijas-personas", "masa-pestinos"],
+    },
+    {
+        "slug": "masa-pestinos",
+        "titulo": "Calculadora de pestiños caseros",
+        "titulo_seo": "Ingredientes para pestiños caseros con miel o azúcar según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el aceite, el vino blanco, el anís en grano y la miel para hacer pestiños caseros según las unidades.",
+        "palabras": ["pestiños receta", "pestiños caseros", "pestiños cantidades", "pestiños con miel", "pestiños de semana santa", "como hacer pestiños"],
+        "intro": "Pon cuántos pestiños quieres y cómo los terminas. Son el dulce frito andaluz de Semana Santa y Navidad: masa de aceite y vino aromatizada con anís, frita y bañada en miel o rebozada en azúcar. Cada pestiño lleva unos 20 g de masa.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de pestiños", "valor": 40, "paso": 1, "min": 1},
+            {"id": "fin", "etiqueta": "Cómo los terminas", "tipo": "opciones", "valor": "miel",
+             "opciones": [("miel", "Bañados en miel"), ("azucar", "Rebozados en azúcar")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos pestiños quieres.";
+var M = n * 20, H = M / 1.625;
+var r = [["Harina de trigo (g)", H, "int"], ["Aceite de oliva para la masa (ml)", H * 0.3, "int"], ["Vino blanco (ml)", H * 0.3, "int"],
+         ["Anís en grano o matalahúva (g)", H * 0.01, "num"], ["Ajonjolí o sésamo (g)", H * 0.01, "num"], ["Sal (g)", H * 0.005, "num"]];
+if (v.fin === "azucar") r.push(["Azúcar para rebozar (g)", n * 4, "int"]);
+else { r.push(["Miel para el baño (g)", n * 8, "int"]); r.push(["Agua para aligerar la miel (ml)", n * 2, "int"]); }
+r.push(["Masa total (g)", M, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada pestiño lleva unos 20 g de masa. La masa va en porcentaje sobre la harina: por cada 100 g de harina, <strong>30 ml de aceite de oliva y 30 ml de vino blanco</strong>, 1 g de anís en grano, 1 g de ajonjolí y una pizca de sal. Para terminarlos, unos 8 g de miel (aligerada con 2 ml de agua) o 4 g de azúcar por pestiño.</p>
+<code class="formula">masa = pestiños × 20 g<br>harina = masa ÷ 1,625<br>cada ingrediente = harina × su porcentaje</code>
+<h2>Ejemplo</h2>
+<p>Para 40 pestiños hacen falta 800 g de masa: <strong>492 g de harina, 148 ml de aceite y 148 ml de vino blanco</strong>, con 5 g de anís y 5 g de ajonjolí. Para bañarlos, 320 g de miel con 80 ml de agua.</p>
+<h2>Consejos</h2>
+<p>Fríe en el aceite de la masa una cáscara de naranja o limón y el anís en grano, retira la cáscara y deja templar el aceite antes de mezclarlo con la harina, el vino y la sal. Amasa hasta que quede una masa lisa, déjala reposar una hora y estírala muy fina. Corta cuadrados de unos 8 cm y une dos puntas opuestas en el centro. Fríelos en abundante aceite de oliva a fuego medio hasta que estén dorados, escúrrelos y báñalos en la miel caliente aligerada con agua, o rebózalos en azúcar.</p>
+""",
+        "faq": [
+            ("¿Qué vino se usa para los pestiños?", "Vino blanco, mejor seco o un fino. Algunas recetas usan mitad vino y mitad zumo de naranja."),
+            ("¿Por qué mis pestiños salen duros?", "Suele ser por estirar la masa demasiado gruesa o por freírlos con el aceite poco caliente, que tarda en dorarlos y los seca."),
+            ("¿Cuánto duran los pestiños caseros?", "Los de azúcar aguantan una o dos semanas en una lata; los de miel, unos días, porque se van reblandeciendo."),
+        ],
+        "relacionadas": ["masa-rosquillas-fritas", "masa-bunuelos-cantidades", "masa-tortas-de-aceite", "cantidad-torrijas-personas"],
+    },
 ]

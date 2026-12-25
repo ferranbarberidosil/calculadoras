@@ -5985,4 +5985,47 @@ return [["Cuota mensual por web (sin IVA)", cuota, "eur"], ["Cuota mensual con I
         ],
         "relacionadas": ["tarifa-freelance", "presupuesto-proyecto-freelance", "tarifa-community-manager", "clientes-necesarios-freelance"],
     },
+    {
+        "slug": "ganancias-limpieza-domicilio",
+        "titulo": "Cuánto gana una persona que limpia casas por su cuenta",
+        "titulo_seo": "Calculadora de ganancias limpiando casas por horas: al mes, al año y por hora real",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto ganas al mes limpiando casas u oficinas por tu cuenta según los servicios, las horas, la tarifa, los desplazamientos y los gastos.",
+        "palabras": ["cuanto gana una limpiadora por horas", "limpiar casas ganancias", "precio hora limpieza domicilio", "cuanto cobrar por limpiar una casa", "trabajar limpiando casas autonomo", "tarifa limpieza por horas"],
+        "intro": "Pon cuántos servicios haces a la semana, cuántas horas dura cada uno, lo que cobras por hora, el tiempo de desplazamiento y tus gastos. Es para quien trabaja por su cuenta; si te contrata una familia como empleada de hogar, el sueldo y la cotización son otra cosa.",
+        "campos": [
+            {"id": "s", "etiqueta": "Servicios a la semana", "valor": 10, "paso": 1, "min": 1},
+            {"id": "h", "etiqueta": "Horas de cada servicio", "valor": 3, "paso": "any", "min": 0.5, "unidad": "horas"},
+            {"id": "t", "etiqueta": "Tarifa por hora", "valor": 14, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "d", "etiqueta": "Desplazamiento por servicio (ida y vuelta)", "valor": 30, "paso": "any", "min": 0, "unidad": "minutos"},
+            {"id": "g", "etiqueta": "Gastos al mes (productos, transporte, seguro…)", "valor": 90, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "sem", "etiqueta": "Semanas que trabajas al año", "valor": 46, "paso": 1, "min": 1, "max": 52},
+        ],
+        "calculo": r"""
+var s = +v.s, h = +v.h, t = +v.t, d = +v.d, g = +v.g, sem = +v.sem;
+if (!(s > 0 && h > 0 && sem > 0 && sem <= 52)) return "Pon los servicios, las horas y las semanas que trabajas (hasta 52).";
+if (!(t >= 0 && d >= 0 && g >= 0)) return "La tarifa, el desplazamiento y los gastos no pueden ser negativos.";
+var anual = s * h * t * sem, netoA = anual - g * 12;
+var horasA = s * (h + d / 60) * sem;
+return [["Ingresos al mes (media del año)", anual / 12, "eur"], ["Te queda al mes tras los gastos", netoA / 12, "eur"],
+        ["Ingresos al año", anual, "eur"], ["Te queda al año", netoA, "eur"],
+        ["Horas a la semana con desplazamientos", s * (h + d / 60), "num"], ["Ganancia por hora real", netoA / horasA, "eur"],
+        ["Ingresos por servicio", h * t, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calculan los ingresos del año con las semanas que de verdad trabajas (descontando vacaciones, festivos y semanas flojas) y se reparten en 12 meses. La ganancia por hora real divide lo que te queda tras los gastos entre todas las horas, también las de desplazamiento, que no cobras pero sí trabajas.</p>
+<code class="formula">ingresos al año = servicios a la semana × horas × tarifa × semanas<br>horas reales = servicios × (horas + desplazamiento) × semanas<br>ganancia por hora real = (ingresos − gastos × 12) ÷ horas reales</code>
+<h2>Ejemplo</h2>
+<p>Con 10 servicios a la semana de 3 horas a 14 € durante 46 semanas: 10 × 3 × 14 × 46 = 19.320 € al año, <strong>1.610 € al mes</strong> de media, y 1.520 € tras 90 € de gastos. Con media hora de desplazamiento por servicio trabajas 35 horas a la semana y ganas unos <strong>11,33 € por hora real</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado es antes de impuestos. Si limpias por tu cuenta de forma habitual, tienes que darte de alta como autónomo y declarar los ingresos en el IRPF: resta la cuota y los impuestos para saber lo que te queda. Agrupar clientes cerca y hacer servicios más largos sube mucho la ganancia por hora real. Si una familia te contrata directamente para su casa, lo normal es que sea una relación laboral de empleo del hogar, con su contrato, su salario y su cotización a la Seguridad Social a cargo de la familia.</p>
+""",
+        "faq": [
+            ("¿Cuánto se cobra por hora de limpieza a domicilio?", "Depende mucho de la ciudad. Mira lo que piden en tu zona y ten en cuenta los desplazamientos y los productos si los pones tú."),
+            ("¿Conviene cobrar por horas o por servicio?", "Por horas es más sencillo al empezar. Cuando conoces bien una casa, un precio cerrado por servicio te premia si trabajas rápido."),
+            ("¿Hace falta ser autónomo para limpiar casas?", "Si trabajas por tu cuenta para varios clientes de forma habitual, sí. Si te contrata una familia, normalmente es empleo del hogar y debe darte de alta ella."),
+        ],
+        "relacionadas": ["ganancias-paseador-perros", "ganancias-cuidador-mascotas-domicilio", "tarifa-freelance", "sueldo-por-hora"],
+    },
 ]

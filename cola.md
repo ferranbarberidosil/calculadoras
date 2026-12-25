@@ -27,9 +27,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
+- [ ] masa-carquinyolis — carquiñoles caseros con almendra según las unidades (cocina-y-recetas)
+- [ ] masa-filloas — masa de filloas gallegas según las personas (cocina-y-recetas)
+- [ ] leche-frita-cantidades — ingredientes para leche frita según las raciones (cocina-y-recetas)
+- [ ] masa-alfajores — masa y relleno para alfajores de maicena según las unidades (cocina-y-recetas)
+- [ ] masa-panellets — panellets de piñones caseros: almendra, azúcar, patata y piñones según las unidades (cocina-y-recetas)
+- [ ] masa-mona-de-pascua — ingredientes para una mona de Pascua según el tamaño (cocina-y-recetas)
+- [ ] masa-coca-de-sant-joan — coca de Sant Joan con fruta confitada según la bandeja (cocina-y-recetas)
+- [ ] masa-pan-de-maiz-broa — pan de maíz o broa casero según el peso y el porcentaje de maíz (cocina-y-recetas)
+- [ ] masa-sobaos — sobaos pasiegos caseros según las unidades (cocina-y-recetas)
+- [ ] masa-bizcochos-soletilla — bizcochos de soletilla según las unidades (cocina-y-recetas)
+- [ ] tarifa-diseno-logo — cuánto cobrar por diseñar un logotipo según las horas, las propuestas y los cambios (trabajo-y-sueldo)
+- [ ] tarifa-fotografo-boda — precio de un reportaje de boda según las horas, la edición y el álbum (trabajo-y-sueldo)
+- [ ] ganancias-profesor-yoga — cuánto gana un profesor de yoga o pilates según las clases, los alumnos y el alquiler de sala (trabajo-y-sueldo)
+- [ ] tarifa-planchado-ropa — cuánto cobrar por planchar ropa a domicilio o por prendas (trabajo-y-sueldo)
+- [ ] ganancias-canguro-noches — cuánto gana una canguro de noche o fines de semana según las horas y los niños (trabajo-y-sueldo)
 
 ## Hechas
 
+- [x] masa-tortas-de-aceite — publicada el 2026-12-26
+- [x] masa-coca-de-llardons — publicada el 2026-12-26
+- [x] masa-rosquillas-fritas — publicada el 2026-12-26
+- [x] masa-pestinos — publicada el 2026-12-26
+- [x] ganancias-limpieza-domicilio — publicada el 2026-12-26
 - [x] masa-ensaimada — publicada el 2026-12-26
 - [x] masa-panettone — publicada el 2026-12-26
 - [x] masa-pan-centeno — publicada el 2026-12-26
