@@ -5022,4 +5022,155 @@ return r;
         ],
         "relacionadas": ["ahorro-bombillas-led", "consumo-electrodomesticos", "precio-hora-luz", "consumo-aparatos-en-espera"],
     },
+    {
+        "slug": "consumo-secador-pelo-anual",
+        "titulo": "Calculadora de consumo del secador de pelo y la plancha del pelo",
+        "titulo_seo": "Cuánta luz gasta un secador de pelo o una plancha del pelo al año",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta al año el secador de pelo, la plancha o el rizador según los vatios, la potencia que usas y los minutos al día.",
+        "palabras": ["cuanto gasta un secador de pelo", "consumo secador de pelo al año", "cuanta luz gasta un secador", "consumo plancha del pelo", "secador 2000 w consumo", "cuanto cuesta secarse el pelo"],
+        "intro": "Elige el aparato o pon los vatios de su etiqueta, a qué potencia lo usas y cuántos minutos al día. Si en casa lo usan varias personas, suma los minutos de todas.",
+        "campos": [
+            {"id": "t", "etiqueta": "Aparato", "tipo": "opciones", "valor": "2000",
+             "opciones": [("1200", "Secador de viaje o pequeño (unos 1.200 W)"), ("2000", "Secador normal (unos 2.000 W)"), ("2400", "Secador profesional (unos 2.400 W)"),
+                          ("50", "Plancha del pelo (unos 50 W)"), ("40", "Rizador o tenacillas (unos 40 W)"), ("1000", "Cepillo secador o moldeador de aire (unos 1.000 W)"), ("propio", "Mis propios vatios")]},
+            {"id": "w", "etiqueta": "Vatios del aparato", "valor": 2000, "paso": "any", "min": 0, "unidad": "W",
+             "segun": {"t": {"1200": None, "2000": None, "2400": None, "50": None, "40": None, "1000": None, "propio": "Vatios del aparato (etiqueta)"}}},
+            {"id": "n", "etiqueta": "Potencia a la que lo usas", "tipo": "opciones", "valor": "0.75",
+             "opciones": [("1", "Máxima: calor y aire al máximo"), ("0.75", "Normal: mezcla de máxima y media"), ("0.5", "Baja o media")]},
+            {"id": "m", "etiqueta": "Minutos al día", "valor": 10, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "d", "etiqueta": "Días de uso a la semana", "valor": 7, "paso": 1, "min": 0, "max": 7},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w0 = v.t === "propio" ? v.w : Number(v.t);
+if (!(w0 > 0)) return "Pon los vatios del aparato.";
+if (!(v.m > 0)) return "Pon los minutos al día que lo usas.";
+var placa = v.t === "50" || v.t === "40";
+var f = placa ? 1 : Number(v.n);
+var dias = Math.min(7, Math.max(0, v.d || 0)) * 365 / 7;
+if (!(dias > 0)) return "Pon cuántos días a la semana lo usas.";
+var kUso = w0 * f * v.m / 60 / 1000, k = kUso * dias;
+var r = [["Consumo al año (kWh)", k, "num"], ["Consumo cada vez que lo usas (kWh)", kUso, "num"],
+         ["Potencia media que gasta (W)", w0 * f, "int"], ["Horas de uso al año", v.m * dias / 60, "num"]];
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste al mes", k * v.p / 12, "eur"]); r.push(["Coste cada vez", kUso * v.p, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un secador gasta casi toda la energía en la resistencia que calienta el aire, así que su consumo depende de los vatios y de la posición en la que lo pones. A la máxima gasta los vatios de la etiqueta; en una posición media, más o menos la mitad. Las planchas y los rizadores tienen una resistencia pequeña: gastan unas decenas de vatios mientras están enchufados.</p>
+<code class="formula">kWh cada vez = vatios × factor de potencia × minutos ÷ 60 ÷ 1.000<br>kWh al año = kWh cada vez × días de uso al año</code>
+<p>El factor es 1 a la máxima potencia, 0,75 si alternas máxima y media y 0,5 a potencia baja o media. En la plancha y el rizador se usa siempre 1, porque mantienen la temperatura. Los vatios de cada opción son valores habituales de los aparatos que se venden ahora.</p>
+<h2>Ejemplo</h2>
+<p>Un secador de 2.000 W usado 10 minutos al día con potencia normal: 2.000 × 0,75 × 10 ÷ 60 ÷ 1.000 = 0,25 kWh cada vez. Todos los días del año son <strong>unos 91 kWh</strong>, unos 13,70 € a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El secador es de los aparatos que más potencia piden, pero como se usa pocos minutos su gasto al año es moderado: menos que una nevera. Secarte primero el pelo con la toalla, usar la posición media y no alargar el secado con el pelo ya seco es lo que más ahorra. Ojo: si enchufas el secador a la vez que el horno o la vitrocerámica, puede saltar el limitador de potencia.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un secador de pelo de 2.000 W?", "Unos 0,33 kWh por cada 10 minutos a la máxima potencia, unos 5 céntimos a 0,15 €/kWh. Usado a diario, de 60 a 120 kWh al año."),
+            ("¿Gasta mucho la plancha del pelo?", "No: unos 50 W, así que 15 minutos al día son unos 4,5 kWh al año, menos de 1 €."),
+            ("¿Qué gasta más, secador o plancha del pelo?", "El secador, con mucha diferencia: unas 40 veces más potencia que una plancha."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "potencia-contratada-luz", "consumo-aparatos-en-espera", "precio-hora-luz"],
+    },
+    {
+        "slug": "consumo-robot-aspirador-anual",
+        "titulo": "Calculadora de consumo de un robot aspirador o friegasuelos",
+        "titulo_seo": "Cuánta luz gasta un robot aspirador o friegasuelos al año",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta al año un robot aspirador o friegasuelos con sus cargas, la base en espera, el vaciado y el secado de las mopas.",
+        "palabras": ["cuanto gasta un robot aspirador", "consumo robot aspirador al año", "cuanta luz gasta una roomba", "consumo base robot aspirador", "robot friegasuelos consumo", "consumo secado mopas robot"],
+        "intro": "Pon los vatios-hora de la batería (o los voltios y los amperios-hora que trae la ficha técnica), cuántas pasadas hace a la semana y cuánta batería gasta en cada una. Si tu base seca las mopas con aire caliente, pon también los vatios y las horas de secado.",
+        "campos": [
+            {"id": "b", "etiqueta": "Batería del robot", "valor": 75, "paso": "any", "min": 0, "unidad": "Wh"},
+            {"id": "u", "etiqueta": "Batería que gasta en cada pasada", "valor": 70, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "n", "etiqueta": "Pasadas a la semana", "valor": 5, "paso": "any", "min": 0},
+            {"id": "e", "etiqueta": "Consumo de la base en espera", "valor": 2.5, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "sw", "etiqueta": "Potencia del secado de mopas (0 si no tiene)", "valor": 0, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "sh", "etiqueta": "Horas de secado por pasada", "valor": 2, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.b > 0)) return "Pon los vatios-hora de la batería.";
+if (!(v.u > 0) || v.u > 100) return "Pon la batería que gasta en cada pasada, entre 1 y 100 %.";
+if (!(v.n >= 0)) return "Pon las pasadas a la semana.";
+var pas = v.n * 365 / 7;
+var kCarga = v.b * v.u / 100 / 0.85 / 1000 * pas;
+var hSec = (v.sw > 0 ? v.sh || 0 : 0) * pas;
+var kSec = (v.sw || 0) * hSec / 1000;
+var kEsp = (v.e || 0) * Math.max(0, 8760 - hSec) / 1000;
+var k = kCarga + kSec + kEsp;
+if (!(k > 0)) return "Pon las pasadas o el consumo de la base.";
+var r = [["Consumo al año (kWh)", k, "num"], ["Cargas de la batería (kWh al año)", kCarga, "num"],
+         ["Base en espera (kWh al año)", kEsp, "num"], ["Secado de mopas (kWh al año)", kSec, "num"],
+         ["Pasadas al año", pas, "int"]];
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste al mes", k * v.p / 12, "eur"]); if (pas > 0) r.push(["Coste por pasada (sin la espera)", (kCarga + kSec) / pas * v.p, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El robot gasta electricidad en tres cosas: recargar la batería después de cada pasada, mantener la base enchufada todo el año y, en los friegasuelos con base completa, secar las mopas con aire caliente. Al cargar se pierde algo de energía en forma de calor; se toma un rendimiento del cargador del 85 %. El vaciado automático del depósito dura unos segundos y gasta muy poco, así que no se cuenta aparte.</p>
+<code class="formula">carga por pasada (kWh) = Wh de la batería × % gastado ÷ 0,85 ÷ 1.000<br>espera (kWh) = vatios de la base × horas sin secar ÷ 1.000<br>secado (kWh) = vatios del secado × horas × pasadas ÷ 1.000</code>
+<p>Si la ficha da la batería en voltios y miliamperios-hora, multiplica: 14,4 V × 5.200 mAh ÷ 1.000 = 75 Wh. Las pasadas a la semana se pasan a pasadas al año (5 a la semana son unas 261).</p>
+<h2>Ejemplo</h2>
+<p>Un robot con batería de 75 Wh que gasta el 70 % en cada pasada, 5 veces a la semana: 75 × 0,7 ÷ 0,85 = 62 Wh por carga, unos 16 kWh al año. La base en espera a 2,5 W suma 21,9 kWh. En total, <strong>unos 38 kWh al año</strong>, unos 5,70 € a 0,15 €/kWh. Si además seca las mopas a 40 W durante 2 horas cada vez, son otros 21 kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un robot aspirador gasta muy poco: casi siempre más en la base enchufada todo el año que en las propias limpiezas. Lo que más dispara el gasto en los friegasuelos es el secado de mopas con aire caliente y, en algunos modelos, el agua caliente para lavarlas. Para saber tu consumo exacto, mide la base con un medidor de enchufe durante una semana.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta un robot aspirador?", "Muy poca: unos 15 a 40 kWh al año con la base incluida, de 2 a 6 € a 0,15 €/kWh."),
+            ("¿Gasta mucho la base del robot enchufada?", "De 1 a 3 W en espera, que son de 9 a 26 kWh al año: a menudo más que las cargas del robot."),
+            ("¿Cuánto gasta el secado de mopas?", "Con un secado de 40 W durante 2 horas, unos 0,08 kWh por pasada: unos 20 kWh al año si friega 5 días a la semana."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "consumo-aparatos-en-espera", "consumo-standby", "precio-hora-luz"],
+    },
+    {
+        "slug": "consumo-cafetera-anual",
+        "titulo": "Calculadora de consumo de una cafetera",
+        "titulo_seo": "Cuánta luz gasta una cafetera de cápsulas, de goteo o superautomática al año",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta al año tu cafetera de cápsulas, de goteo, superautomática o espresso según los cafés al día y el modo de espera.",
+        "palabras": ["cuanto gasta una cafetera", "consumo cafetera capsulas", "cuanta luz gasta una nespresso", "consumo cafetera superautomatica", "consumo cafetera goteo placa", "cafetera en espera consumo"],
+        "intro": "Elige el tipo de cafetera, cuántos cafés haces al día y cuántos minutos se queda encendida en caliente después. Si la dejas siempre enchufada, pon lo que gasta en espera (la etiqueta o el manual lo dicen; las nuevas gastan 0,5 W o menos).",
+        "campos": [
+            {"id": "t", "etiqueta": "Cafetera", "tipo": "opciones", "valor": "cap",
+             "opciones": [("cap", "De cápsulas"), ("got", "De goteo con placa calentadora"), ("sup", "Superautomática de grano"), ("esp", "Espresso manual de brazo")]},
+            {"id": "c", "etiqueta": "Cafés al día", "valor": 2, "paso": "any", "min": 0},
+            {"id": "m", "etiqueta": "Minutos al día encendida en caliente sin usarla", "valor": 5, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "e", "etiqueta": "Consumo en espera", "valor": 0.5, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.c >= 0)) return "Pon los cafés al día.";
+var d = {cap: [0.015, 0.02, 20], got: [0.025, 0.05, 50], sup: [0.02, 0.04, 30], esp: [0.02, 0.08, 60]}[v.t];
+if (!d) return "Elige el tipo de cafetera.";
+var enc = v.c > 0 ? 1 : 0;
+var kDia = v.c * d[0] + enc * d[1] + (v.m || 0) * d[2] / 60 / 1000;
+var hOn = (v.m || 0) / 60 + v.c * 2 / 60 + enc * 3 / 60;
+var kEsp = (v.e || 0) * Math.max(0, 24 - hOn) / 1000;
+var k = (kDia + kEsp) * 365;
+if (!(k > 0)) return "Pon los cafés al día o el consumo en espera.";
+var r = [["Consumo al año (kWh)", k, "num"], ["Haciendo café (kWh al año)", (v.c * d[0] + enc * d[1]) * 365, "num"],
+         ["Manteniéndose caliente (kWh al año)", (v.m || 0) * d[2] / 60 / 1000 * 365, "num"], ["En espera (kWh al año)", kEsp * 365, "num"]];
+if (v.c > 0) r.push(["Energía por café (kWh)", kDia / v.c, "num"]);
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste al mes", k * v.p / 12, "eur"]); if (v.c > 0) r.push(["Luz por café", (kDia + kEsp) / v.c * v.p, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una cafetera gasta en tres momentos: al calentarse cuando la enciendes, al preparar cada café y mientras se mantiene caliente esperando el siguiente. El resto del día, si queda enchufada, gasta lo que diga su modo de espera. Desde 2015, las cafeteras domésticas que se venden en la Unión Europea tienen que apagarse solas o pasar a espera al cabo de un rato sin usarlas (Reglamento (UE) 801/2013 de diseño ecológico).</p>
+<code class="formula">kWh al día = cafés × kWh por café + calentamiento inicial + minutos en caliente × vatios en caliente ÷ 60.000 + espera</code>
+<p>Se usan valores medios orientativos de cada tipo: cápsulas, 0,015 kWh por café, 0,02 kWh al calentarse y 20 W en caliente; goteo, 0,025 kWh por taza, 0,05 kWh de arranque y unos 50 W de la placa calentadora; superautomática, 0,02 kWh por café, 0,04 kWh de calentamiento y aclarado y 30 W en caliente; espresso de brazo, 0,02 kWh por café, 0,08 kWh hasta que calienta la caldera y 60 W en caliente.</p>
+<h2>Ejemplo</h2>
+<p>Una cafetera de cápsulas con 2 cafés al día y 5 minutos en caliente: 2 × 0,015 + 0,02 + 5 × 20 ÷ 60.000 = 0,052 kWh al día, y unos 0,012 kWh más en espera a 0,5 W. Al año, <strong>unos 23 kWh</strong>, unos 3,50 € a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La luz es lo de menos en el coste del café: cada cápsula cuesta mucho más que la electricidad que gasta. Lo que sí sube la factura es dejar la placa de una cafetera de goteo o la caldera de una espresso encendidas durante horas: una hora diaria de placa son unos 18 kWh al año. Para saber el consumo exacto de la tuya, mídela con un medidor de enchufe.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta una cafetera de cápsulas?", "Muy poca: de 15 a 30 kWh al año con 2 o 3 cafés al día, de 2 a 5 €."),
+            ("¿Cuánto gasta una cafetera superautomática?", "Algo más que una de cápsulas por los aclarados y el tiempo en caliente: de 25 a 60 kWh al año según el uso."),
+            ("¿Gasta mucho la cafetera enchufada?", "Las modernas gastan 0,5 W o menos en espera, unos 4 kWh al año, menos de 1 €. Las antiguas sin apagado automático pueden gastar bastante más."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "consumo-aparatos-en-espera", "consumo-standby", "precio-hora-luz"],
+    },
 ]

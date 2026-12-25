@@ -4548,4 +4548,61 @@ return [["Frecuencia (Hz)", f, "num"], ["Nota", nom + o, "texto"], ["Número MID
         ],
         "relacionadas": ["frecuencia-longitud-onda", "velocidad-sonido-temperatura", "ondas-estacionarias-cuerda", "nivel-sonoro-distancia"],
     },
+    {
+        "slug": "tiempo-luz-llegar-planetas",
+        "titulo": "Cuánto tarda la luz en llegar a la Luna, al Sol y a los planetas",
+        "titulo_seo": "Cuánto tarda la luz o una señal de radio en llegar a la Luna, al Sol o a Marte",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto tarda la luz o una señal de radio desde la Tierra hasta la Luna, el Sol o cada planeta, a la distancia mínima, media y máxima.",
+        "palabras": ["cuanto tarda la luz del sol en llegar a la tierra", "cuanto tarda la luz en llegar a la luna", "tiempo señal marte tierra", "minutos luz marte", "cuanto tarda la luz en llegar a jupiter", "retraso comunicacion marte"],
+        "intro": "Elige el destino. Como la Tierra y los planetas giran alrededor del Sol, la distancia cambia mucho: verás el tiempo cuando están más cerca, a la distancia media y cuando están más lejos. También puedes poner una distancia propia.",
+        "campos": [
+            {"id": "d", "etiqueta": "Destino", "tipo": "opciones", "valor": "ma",
+             "opciones": [("lu", "Luna"), ("so", "Sol"), ("me", "Mercurio"), ("ve", "Venus"), ("ma", "Marte"), ("ju", "Júpiter"), ("sa", "Saturno"), ("ur", "Urano"), ("ne", "Neptuno"), ("propio", "Otra distancia")]},
+            {"id": "km", "etiqueta": "Distancia", "valor": 1000000, "paso": "any", "min": 0, "unidad": "km",
+             "segun": {"d": {"lu": None, "so": None, "me": None, "ve": None, "ma": None, "ju": None, "sa": None, "ur": None, "ne": None, "propio": "Distancia"}}},
+        ],
+        "calculo": r"""
+var c = 299792.458, ua = 149597870.7;
+function t(s) {
+  if (s < 60) return (Math.round(s * 100) / 100).toString().replace(".", ",") + " segundos";
+  var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = Math.round(s % 60);
+  if (x === 60) { x = 0; m++; } if (m === 60) { m = 0; h++; }
+  return (h ? h + " h " : "") + m + " min " + x + " s";
+}
+if (v.d === "propio") {
+  if (!(v.km > 0)) return "Pon la distancia en kilómetros.";
+  var s = v.km / c;
+  return [["Tiempo de la luz", t(s), "texto"], ["Segundos", s, "num"], ["Ida y vuelta de una señal", t(2 * s), "texto"], ["Distancia en unidades astronómicas", v.km / ua, "num"]];
+}
+if (v.d === "lu") {
+  var d = [363300, 384400, 405500];
+} else if (v.d === "so") {
+  var d = [0.98329 * ua, ua, 1.01671 * ua];
+} else {
+  var a = {me: 0.387, ve: 0.723, ma: 1.524, ju: 5.203, sa: 9.537, ur: 19.19, ne: 30.07}[v.d];
+  if (!a) return "Elige un destino.";
+  var d = [Math.abs(a - 1) * ua, Math.sqrt(a * a + 1) * ua, (a + 1) * ua];
+}
+return [["Tiempo a la distancia media", t(d[1] / c), "texto"], ["Cuando está más cerca", t(d[0] / c), "texto"], ["Cuando está más lejos", t(d[2] / c), "texto"],
+        ["Ida y vuelta a la distancia media", t(2 * d[1] / c), "texto"], ["Distancia media (millones de km)", d[1] / 1e6, "num"],
+        ["Distancia mínima (millones de km)", d[0] / 1e6, "num"], ["Distancia máxima (millones de km)", d[2] / 1e6, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La luz y las ondas de radio viajan en el vacío a 299.792,458 km por segundo, un valor exacto por definición del metro. El tiempo es la distancia dividida por esa velocidad.</p>
+<code class="formula">tiempo (s) = distancia (km) ÷ 299.792,458</code>
+<p>Las distancias salen de los datos de la NASA: la Luna está a 384.400 km de media (de 363.300 a 405.500 km); el Sol, a 1 unidad astronómica (149.597.870,7 km), un 1,7 % más cerca en enero y más lejos en julio. Para los planetas se usa el radio medio de su órbita en unidades astronómicas (Mercurio 0,387; Venus 0,723; Marte 1,524; Júpiter 5,203; Saturno 9,537; Urano 19,19; Neptuno 30,07) y se toman las órbitas como círculos: la distancia mínima es cuando el planeta está del mismo lado del Sol que la Tierra, la máxima cuando está al otro lado, y la «media» la de cuando forman un ángulo recto con el Sol.</p>
+<h2>Ejemplo</h2>
+<p>La luz del Sol recorre 149.597.870,7 km en 149.597.870,7 ÷ 299.792,458 = 499 segundos: <strong>8 minutos y 19 segundos</strong>. A la Luna tarda 1,28 segundos, y a Marte, con las órbitas circulares, entre unos 4 minutos y 21 minutos (al otro lado del Sol); en las oposiciones más favorables, cuando Marte se acerca a 55 millones de km, baja a unos 3 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por eso no se puede manejar un rover de Marte en directo: una orden y su respuesta tardan de 6 a 42 minutos en ir y volver. Cuando ves el Sol, lo ves como era hace 8 minutos; Júpiter, como era hace más de media hora. Las órbitas reales son elípticas y algo inclinadas, así que las distancias mínima y máxima de cada año pueden variar unos pocos por ciento.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda la luz del Sol en llegar a la Tierra?", "Unos 8 minutos y 19 segundos de media: entre 8 min 11 s en enero y 8 min 27 s en julio."),
+            ("¿Cuánto tarda una señal en llegar a Marte?", "Entre unos 3 y 22 minutos según dónde estén la Tierra y Marte en sus órbitas."),
+            ("¿Cuánto tarda la luz en llegar a la Luna?", "Unos 1,3 segundos; una señal de ida y vuelta, unos 2,6 segundos."),
+        ],
+        "relacionadas": ["anos-luz-a-km", "peso-en-otros-planetas", "edad-en-otros-planetas", "velocidad-media"],
+    },
 ]

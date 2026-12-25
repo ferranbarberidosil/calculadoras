@@ -4445,4 +4445,52 @@ return [["Calorías en total (kcal)", kcal, "int"], ["Calorías por encima del r
         ],
         "relacionadas": ["reparto-tareas-casa", "calorias-pasear-perro", "calorias-jardineria-huerto", "calorias-diarias"],
     },
+    {
+        "slug": "calorias-mudanza-cargar-cajas",
+        "titulo": "Calorías haciendo una mudanza",
+        "titulo_seo": "Calorías que se queman en una mudanza: cargar cajas, subir escaleras y montar muebles",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Suma las calorías que quemas en una mudanza: embalar, cargar cajas y muebles, subirlos por las escaleras y montar los muebles en la casa nueva.",
+        "palabras": ["calorias mudanza", "cuantas calorias se queman en una mudanza", "calorias cargar cajas", "calorias subir escaleras con peso", "calorias montar muebles", "mudanza ejercicio"],
+        "intro": "Pon tu peso y los minutos que dedicas a cada tarea. Deja a 0 las que no hagas.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "em", "etiqueta": "Embalar o desembalar cajas", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "ca", "etiqueta": "Cargar y mover cajas o muebles", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "ll", "etiqueta": "Llevar cajas andando despacio en llano", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "es", "etiqueta": "Subir cajas o muebles por las escaleras", "valor": 20, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "mo", "etiqueta": "Montar muebles", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "co", "etiqueta": "Colocar cosas en armarios y estanterías", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+var t = [["em", 3.8, "Embalar o desembalar"], ["ca", 5.8, "Cargar y mover cajas o muebles"], ["ll", 4.5, "Llevar cajas en llano"],
+         ["es", 9.0, "Subir cosas por las escaleras"], ["mo", 4.5, "Montar muebles"], ["co", 3.0, "Colocar cosas"]];
+var kcal = 0, min = 0, top = "", topK = 0;
+for (var i = 0; i < t.length; i++) {
+  var m = v[t[i][0]] > 0 ? v[t[i][0]] : 0, k = t[i][1] * v.peso * m / 60;
+  kcal += k; min += m;
+  if (k > topK) { topK = k; top = t[i][2]; }
+}
+if (!(min > 0)) return "Pon los minutos de al menos una tarea.";
+return [["Calorías en total (kcal)", kcal, "int"], ["Calorías por encima del reposo (kcal)", kcal - v.peso * min / 60, "int"],
+        ["Tiempo total (minutos)", min, "int"], ["Calorías por hora de media (kcal)", kcal / min * 60, "int"],
+        ["Intensidad media (METs)", kcal / (v.peso * min / 60), "num"], ["Tarea que más gasta", top, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada tarea tiene su intensidad en METs según el Compendio de Actividades Físicas para adultos, en su actualización de 2024 (pacompendium.com): embalar y desembalar cajas levantando cosas ligeras, 3,8; mover muebles y cargar cajas, 5,8; llevar cajas o muebles andando despacio en llano, 4,5; subir cajas o muebles por las escaleras, 9,0; colocar cosas en su sitio andando, 3,0. El compendio no tiene una actividad para montar muebles; se usa la de reparaciones de casa con esfuerzo moderado, 4,5. Los valores de subir por las escaleras y de las reparaciones son estimados en el propio compendio. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = Σ METs de la tarea × peso (kg) × minutos ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que embala una hora, carga cajas otra hora, sube cosas por la escalera 20 minutos, monta muebles una hora y coloca cosas media hora: 266 + 406 + 210 + 315 + 105 = <strong>unas 1.302 kcal</strong> en 3 horas y 50 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un día de mudanza puede gastar tanto como una caminata de montaña. Subir cosas por las escaleras es lo más duro: con cajas de más de 20 kg el esfuerzo es aún mayor. Para cuidar la espalda, levanta el peso doblando las rodillas, no cargues cajas de más de 15 a 20 kg, usa una carretilla o un carro y haz pausas para beber agua.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una mudanza?", "Una persona de 70 kg quema unas 400 kcal por hora cargando cajas y muebles, y unas 630 subiéndolos por las escaleras."),
+            ("¿Cuántas calorías se queman subiendo escaleras con peso?", "Con cajas o muebles, unos 9 METs: unas 630 kcal por hora para una persona de 70 kg."),
+            ("¿Montar muebles quema calorías?", "Algo: unas 315 kcal por hora para 70 kg, como una actividad moderada."),
+        ],
+        "relacionadas": ["metros-cubicos-mudanza", "calorias-limpiar-casa", "calorias-entrenamiento-pesas", "calorias-diarias"],
+    },
 ]
