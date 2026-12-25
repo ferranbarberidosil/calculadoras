@@ -4261,4 +4261,188 @@ return [["Calorías por paseo (kcal)", kcal, "int"], ["Calorías al día (kcal)"
         ],
         "relacionadas": ["calorias-caminar-pendiente", "pasos-a-calorias", "edad-perro", "calorias-senderismo-mochila"],
     },
+    {
+        "slug": "calorias-snorkel-buceo",
+        "titulo": "Calorías haciendo snorkel o buceo",
+        "titulo_seo": "Calorías que se queman haciendo snorkel, apnea o buceo con botella",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas haciendo snorkel, apnea o buceo con botella según tu peso, los minutos en el agua y el esfuerzo de la inmersión.",
+        "palabras": ["calorias snorkel", "cuantas calorias se queman buceando", "calorias buceo con botella", "snorkel adelgaza", "calorias apnea", "gasto calorico inmersion"],
+        "intro": "Pon tu peso, los minutos en el agua y el tipo de actividad. Cuenta solo el tiempo nadando o buceando, no el que pasas en la barca o en la orilla.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos en el agua", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "a", "etiqueta": "Actividad", "tipo": "opciones", "valor": "5.0",
+             "opciones": [("5.0", "Snorkel (gafas, tubo y aletas)"), ("5.3", "Buceo con botella tranquilo, sin corriente"), ("5.8", "Buceo con botella con esfuerzo moderado"), ("6.8", "Buceo recreativo con corriente o mucho aleteo"), ("11.8", "Apnea o pesca submarina a pulmón, ritmo moderado")]},
+            {"id": "s", "etiqueta": "Sesiones a la semana", "valor": 1, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos en el agua.";
+var met = Number(v.a);
+if (!(met > 0)) return "Elige la actividad.";
+var kcal = met * v.peso * v.min / 60, s = v.s >= 1 ? Math.round(v.s) : 1;
+return [["Calorías por sesión (kcal)", kcal, "int"], ["Calorías por encima del reposo (kcal)", (met - 1) * v.peso * v.min / 60, "int"],
+        ["Calorías a la semana (kcal)", kcal * s, "int"], ["Calorías por hora (kcal)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos, en su actualización de 2024: <strong>snorkel</strong>, 5,0 METs; buceo con botella con esfuerzo ligero, 5,3; con esfuerzo moderado, 5,8; buceo recreativo, 6,8, y buceo a pulmón a ritmo moderado, 11,8. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<p>Las calorías por encima del reposo restan 1 MET: son las que gastas de más respecto a estar sentado sin hacer nada.</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que hace una hora de snorkel: 5 × 70 × 1 = <strong>350 kcal</strong>, 280 de ellas por encima del reposo. Una inmersión de 45 minutos con botella y esfuerzo moderado: 5,8 × 70 × 0,75 ≈ 305 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el agua fría el cuerpo gasta algo más para mantener la temperatura, y con corriente o mucho aleteo el gasto sube. Con botella, el buen buceador gasta poco porque se mueve despacio y bien lastrado: así también consume menos aire. La apnea es muy intensa: no la practiques nunca solo y respeta los tiempos de recuperación en superficie.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman haciendo snorkel?", "Una persona de 70 kg quema unas 350 kcal por hora de snorkel."),
+            ("¿Se queman muchas calorías buceando con botella?", "Unas 370 a 480 kcal por hora para una persona de 70 kg, según el esfuerzo y la corriente."),
+            ("¿Por qué la apnea quema tantas calorías?", "Porque bajar y subir a pulmón aleteando es un esfuerzo intenso, de unos 12 METs, parecido a nadar crol rápido."),
+        ],
+        "relacionadas": ["calorias-natacion", "lastre-plomos-buceo", "calorias-surf", "calorias-remo-kayak"],
+    },
+    {
+        "slug": "calorias-pesca-caza",
+        "titulo": "Calorías pescando o cazando",
+        "titulo_seo": "Calorías que se queman pescando desde la orilla, en barca o cazando",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas pescando en la orilla, en barca o en el río, o cazando en puesto o andando, según tu peso y las horas.",
+        "palabras": ["calorias pescando", "cuantas calorias se queman pescando", "calorias cazando", "pesca deporte calorias", "calorias caza mayor", "gasto calorico jornada de caza"],
+        "intro": "Pon tu peso, las horas de la jornada y el tipo de pesca o caza. Si la jornada mezcla ratos andando y ratos parado, elige lo que más hagas.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "h", "etiqueta": "Horas de la jornada", "valor": 4, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "a", "etiqueta": "Actividad", "tipo": "opciones", "valor": "3.5",
+             "opciones": [("2.0", "Pesca sentado en barca"), ("3.5", "Pesca de pie desde la orilla o el espigón"), ("4.0", "Pesca caminando por la orilla del río"), ("6.0", "Pesca en el río con vadeadores, metido en el agua"), ("2.5", "Caza en puesto o en espera"), ("5.0", "Caza menor andando (perdiz, conejo)"), ("6.0", "Caza mayor andando por el monte (jabalí, ciervo)")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.h > 0)) return "Pon las horas de la jornada.";
+var met = Number(v.a);
+if (!(met > 0)) return "Elige la actividad.";
+var kcal = met * v.peso * v.h;
+return [["Calorías de la jornada (kcal)", kcal, "int"], ["Calorías por encima del reposo (kcal)", (met - 1) * v.peso * v.h, "int"],
+        ["Calorías por hora (kcal)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos, en su actualización de 2024: pescar sentado en una barca, 2,0 METs; de pie en la orilla, 3,5; caminando por la orilla, 4,0; metido en el río con vadeadores, 6,0; cazar en puesto, 2,5; caza menor, 5,0, y caza mayor andando, 6,0. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<p>Las calorías por encima del reposo restan 1 MET: son las que gastas de más respecto a estar sentado sin hacer nada.</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que pesca 4 horas de pie en la orilla: 3,5 × 70 × 4 = <strong>980 kcal</strong> en la jornada, 700 por encima del reposo. Una mañana de 5 horas de caza menor andando: 5 × 70 × 5 = 1.750 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las jornadas de pesca y caza son largas, así que aunque la intensidad sea baja o moderada las calorías se acumulan. Cuenta solo el tiempo de actividad: los ratos sentado para comer o esperando en el coche bajan mucho el gasto. Cargar con la pieza o subir cuestas con el equipo lo sube: arrastrar una pieza grande llega a casi 10 METs.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman pescando?", "Una persona de 70 kg quema unas 245 kcal por hora pescando de pie en la orilla y unas 140 sentada en una barca."),
+            ("¿Cuántas calorías se queman en una jornada de caza?", "Andando por el monte, de 350 a 420 kcal por hora para una persona de 70 kg: de 1.500 a 2.500 kcal en una jornada."),
+            ("¿La pesca cuenta como ejercicio?", "Pescar de pie o caminando por la orilla es actividad física ligera o moderada; metido en el río con vadeadores ya es moderada."),
+        ],
+        "relacionadas": ["calorias-senderismo-mochila", "calorias-tiro-con-arco-tiro", "calorias-remo-kayak", "calorias-caminar-pendiente"],
+    },
+    {
+        "slug": "calorias-jardineria-huerto",
+        "titulo": "Calorías trabajando en el jardín o el huerto",
+        "titulo_seo": "Calorías que se queman cavando, quitando hierbas o segando el césped",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Suma las calorías que quemas en el jardín o el huerto: cavar, quitar malas hierbas, plantar, segar el césped, rastrillar, regar o podar.",
+        "palabras": ["calorias jardineria", "cuantas calorias se queman cavando", "calorias trabajar en el huerto", "calorias cortar el cesped", "jardineria adelgaza", "calorias quitar malas hierbas"],
+        "intro": "Pon tu peso y los minutos que dedicas a cada tarea. Deja a 0 las que no hagas.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "c", "etiqueta": "Cavar con pala o azada", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "q", "etiqueta": "Quitar malas hierbas", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "pl", "etiqueta": "Plantar o trasplantar agachado", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "s", "etiqueta": "Segar el césped con cortacésped a motor, andando", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "ra", "etiqueta": "Rastrillar hojas o césped", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "re", "etiqueta": "Regar con manguera o regadera", "valor": 15, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "po", "etiqueta": "Podar setos o arbustos con tijera", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "ca", "etiqueta": "Llevar la carretilla", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "rf", "etiqueta": "Recoger fruta o verdura", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+var t = [["c", 5.0], ["q", 4.5], ["pl", 4.3], ["s", 5.0], ["ra", 4.0], ["re", 4.0], ["po", 3.8], ["ca", 4.8], ["rf", 3.5]];
+var kcal = 0, min = 0, top = "", topK = 0;
+var nombres = {c: "Cavar", q: "Quitar malas hierbas", pl: "Plantar", s: "Segar el césped", ra: "Rastrillar", re: "Regar", po: "Podar", ca: "Carretilla", rf: "Recoger fruta o verdura"};
+for (var i = 0; i < t.length; i++) {
+  var m = v[t[i][0]] > 0 ? v[t[i][0]] : 0, k = t[i][1] * v.peso * m / 60;
+  kcal += k; min += m;
+  if (k > topK) { topK = k; top = nombres[t[i][0]]; }
+}
+if (!(min > 0)) return "Pon los minutos de al menos una tarea.";
+return [["Calorías en total (kcal)", kcal, "int"], ["Calorías por encima del reposo (kcal)", kcal - v.peso * min / 60, "int"],
+        ["Tiempo total (minutos)", min, "int"], ["Calorías por hora de media (kcal)", kcal / min * 60, "int"],
+        ["Intensidad media (METs)", kcal / (v.peso * min / 60), "num"], ["Tarea que más gasta", top, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada tarea tiene su intensidad en METs según el Compendio de Actividades Físicas para adultos, en su actualización de 2024: cavar, 5,0; quitar malas hierbas con esfuerzo moderado, 4,5; plantar agachado, 4,3; segar con cortacésped a motor andando, 5,0; rastrillar, 4,0; regar, 4,0; podar con tijera manual, 3,8; llevar la carretilla, 4,8, y recoger fruta, 3,5. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = Σ METs de la tarea × peso (kg) × minutos ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que cava 30 minutos, quita hierbas otros 30 y riega 15: 5 × 70 × 0,5 + 4,5 × 70 × 0,5 + 4 × 70 × 0,25 = 175 + 157,5 + 70 = <strong>unas 403 kcal</strong> en 75 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Trabajar en el huerto es ejercicio moderado de verdad: una hora a buen ritmo cuenta para los 150 a 300 minutos semanales que recomiendan las guías de salud. Cavar con azada a ritmo fuerte llega a más de 7 METs. Para cuidar la espalda, alterna tareas, dobla las rodillas al levantar peso y haz pausas.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman cavando?", "Una persona de 70 kg quema unas 350 kcal por hora cavando a ritmo normal, y más de 500 a ritmo fuerte."),
+            ("¿Cortar el césped quema calorías?", "Sí: con un cortacésped a motor andando, unas 350 kcal por hora para 70 kg; con uno manual de empujar, unas 420."),
+            ("¿La jardinería cuenta como ejercicio?", "Sí: casi todas las tareas del huerto son actividad física moderada, de 3,5 a 5 METs."),
+        ],
+        "relacionadas": ["calorias-pasear-perro", "calorias-entrenamiento-pesas", "produccion-huerto", "riego-jardin-litros"],
+    },
+    {
+        "slug": "calorias-limpiar-casa",
+        "titulo": "Calorías limpiando la casa",
+        "titulo_seo": "Calorías que se queman limpiando la casa: barrer, fregar, aspirar o planchar",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Suma las calorías que quemas con las tareas de casa: barrer, fregar el suelo, aspirar, limpiar el baño o los cristales, planchar o hacer las camas.",
+        "palabras": ["calorias limpiar la casa", "cuantas calorias se queman limpiando", "calorias fregar el suelo", "calorias aspirar", "calorias planchar", "limpiar la casa adelgaza"],
+        "intro": "Pon tu peso y los minutos que dedicas a cada tarea. Deja a 0 las que no hagas.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "b", "etiqueta": "Barrer", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "f", "etiqueta": "Fregar el suelo con fregona", "valor": 20, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "a", "etiqueta": "Pasar la aspiradora", "valor": 20, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "po", "etiqueta": "Quitar el polvo", "valor": 15, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "cr", "etiqueta": "Limpiar cristales", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "ba", "etiqueta": "Limpiar el baño o frotar el suelo de rodillas", "valor": 15, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "pl", "etiqueta": "Fregar los platos", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "pn", "etiqueta": "Planchar", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "te", "etiqueta": "Tender o doblar la ropa", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "ca", "etiqueta": "Hacer las camas o cambiar las sábanas", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+var t = [["b", 3.3, "Barrer"], ["f", 3.5, "Fregar el suelo"], ["a", 3.0, "Aspirar"], ["po", 2.5, "Quitar el polvo"], ["cr", 3.3, "Limpiar cristales"],
+         ["ba", 3.5, "Limpiar el baño"], ["pl", 2.0, "Fregar los platos"], ["pn", 1.8, "Planchar"], ["te", 2.3, "Tender o doblar la ropa"], ["ca", 3.0, "Hacer las camas"]];
+var kcal = 0, min = 0, top = "", topK = 0;
+for (var i = 0; i < t.length; i++) {
+  var m = v[t[i][0]] > 0 ? v[t[i][0]] : 0, k = t[i][1] * v.peso * m / 60;
+  kcal += k; min += m;
+  if (k > topK) { topK = k; top = t[i][2]; }
+}
+if (!(min > 0)) return "Pon los minutos de al menos una tarea.";
+return [["Calorías en total (kcal)", kcal, "int"], ["Calorías por encima del reposo (kcal)", kcal - v.peso * min / 60, "int"],
+        ["Tiempo total (minutos)", min, "int"], ["Calorías por hora de media (kcal)", kcal / min * 60, "int"],
+        ["Intensidad media (METs)", kcal / (v.peso * min / 60), "num"], ["Tarea que más gasta", top, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada tarea tiene su intensidad en METs según el Compendio de Actividades Físicas para adultos, en su actualización de 2024: barrer, 3,3; fregar el suelo con esfuerzo moderado, 3,5; aspirar, 3,0; quitar el polvo, 2,5; limpiar cristales, 3,3; frotar de rodillas con esfuerzo moderado, 3,5; fregar los platos, 2,0; planchar, 1,8; tender o doblar la ropa, 2,3, y hacer las camas, 3,0. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = Σ METs de la tarea × peso (kg) × minutos ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que friega el suelo 20 minutos, aspira 20, quita el polvo 15, limpia el baño 15 y plancha 30: 81,7 + 70 + 43,8 + 61,3 + 63 = <strong>unas 320 kcal</strong> en 100 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Limpiar la casa es actividad física ligera o moderada: no sustituye al ejercicio, pero una limpieza a fondo de un par de horas gasta lo mismo que una caminata de una hora a buen ritmo. Si lo haces deprisa el gasto sube (barrer rápido llega a 3,8 METs y frotar con fuerza, a 6,5).</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman limpiando la casa?", "Una persona de 70 kg quema de 175 a 245 kcal por hora con las tareas de limpieza normales."),
+            ("¿Cuántas calorías se queman fregando el suelo?", "Unas 245 kcal por hora para una persona de 70 kg con la fregona a ritmo moderado."),
+            ("¿Planchar quema calorías?", "Pocas: 1,8 METs, unas 125 kcal por hora para 70 kg, poco más que estar sentado."),
+        ],
+        "relacionadas": ["reparto-tareas-casa", "calorias-pasear-perro", "calorias-jardineria-huerto", "calorias-diarias"],
+    },
 ]

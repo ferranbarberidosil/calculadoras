@@ -4748,4 +4748,52 @@ return [["Pan del día anterior (g)", f * 150, "int"], ["Barras de pan de unos 2
         ],
         "relacionadas": ["cantidad-tapas-por-persona", "cantidad-cocido-madrileno-personas", "cantidad-carne-barbacoa-personas"],
     },
+    {
+        "slug": "cantidad-pizzas-personas",
+        "titulo": "Calculadora de pizzas por personas",
+        "titulo_seo": "Cuántas pizzas pedir o hacer según las personas y el tamaño",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántas pizzas pedir o hacer para una cena o una fiesta según los adultos, los niños, el hambre y el tamaño de la pizza, y lo que cuesta.",
+        "palabras": ["cuantas pizzas para 10 personas", "cuantas pizzas pedir", "pizzas por persona", "cuantas porciones de pizza por persona", "pizza familiar para cuantas personas", "pizzas para una fiesta"],
+        "intro": "Pon cuántos adultos y niños sois, el hambre que hay, el tamaño de las pizzas y si hay más comida. El resultado se redondea hacia arriba.",
+        "campos": [
+            {"id": "a", "etiqueta": "Adultos", "valor": 6, "paso": 1, "min": 0},
+            {"id": "n", "etiqueta": "Niños", "valor": 2, "paso": 1, "min": 0},
+            {"id": "ap", "etiqueta": "Hambre", "tipo": "opciones", "valor": "3", "opciones": [("2", "Poca: 2 porciones de pizza mediana por adulto"), ("3", "Normal: 3 porciones"), ("4", "Mucha: 4 porciones")]},
+            {"id": "t", "etiqueta": "Tamaño de la pizza", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.64", "Pequeña o individual (unos 24 cm)"), ("1", "Mediana (unos 30 cm, 8 porciones)"), ("1.36", "Grande (unos 35 cm)"), ("1.78", "Familiar (unos 40 cm)")]},
+            {"id": "e", "etiqueta": "Otra comida", "tipo": "opciones", "valor": "1", "opciones": [("1", "Solo pizza"), ("0.75", "Con entrantes, ensalada o picoteo")]},
+            {"id": "pr", "etiqueta": "Precio por pizza (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var a = v.a > 0 ? v.a : 0, n = v.n > 0 ? v.n : 0;
+if (!(a + n > 0)) return "Pon cuántas personas sois.";
+var ap = Number(v.ap), t = Number(v.t), e = Number(v.e);
+var porc = (a * ap + n * ap / 2) * e;
+var pizzas = Math.ceil(porc / 8 / t - 0.05);
+if (pizzas < 1) pizzas = 1;
+var r = [["Pizzas", pizzas, "int"], ["Porciones de pizza mediana que hacen falta", porc, "num"],
+         ["Superficie de pizza por adulto (cm²)", ap * e * 706.9 / 8, "int"],
+         ["Pizza que sobra (en pizzas)", Math.max(0, pizzas - porc / 8 / t), "num"],
+         ["Harina si las haces en casa (g)", Math.round(pizzas * 150 * t / 10) * 10, "int"]];
+if (v.pr > 0) { r.push(["Coste total", pizzas * v.pr, "eur"]); r.push(["Coste por persona", pizzas * v.pr / (a + n), "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuenta en porciones de pizza mediana (30 cm cortada en 8): un adulto come unas 2 si hay poca hambre, 3 normalmente y 4 si hay mucha; un niño, la mitad. Si hay entrantes o ensalada, se come una cuarta parte menos. Luego se pasa al tamaño de pizza elegido según su superficie, que crece con el cuadrado del diámetro:</p>
+<code class="formula">porciones = (adultos × porciones por adulto + niños × porciones por adulto ÷ 2) × otra comida<br>pizzas = porciones ÷ 8 ÷ (diámetro ÷ 30)², redondeado hacia arriba</code>
+<p>Una pizza familiar de 40 cm tiene 1,78 veces la superficie de una mediana; una individual de 24 cm, solo 0,64. Para la masa se cuentan unos 150 g de harina por pizza mediana, en proporción para los otros tamaños.</p>
+<h2>Ejemplo</h2>
+<p>6 adultos con hambre normal y 2 niños, solo pizza: 6 × 3 + 2 × 1,5 = 21 porciones de mediana, que son 21 ÷ 8 = 2,6 pizzas: <strong>3 pizzas medianas</strong>. Si las pedís familiares, 21 ÷ 8 ÷ 1,78 = 1,5: 2 familiares.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las familiares suelen salir más baratas por bocado, pero con varias medianas hay más variedad de sabores. Si hay adolescentes o es la cena después de hacer deporte, elige "mucha hambre". Para una fiesta larga en la que se picotea, cuenta 2 o 3 porciones por persona y algo de entrantes.</p>
+""",
+        "faq": [
+            ("¿Cuántas pizzas hacen falta para 10 personas?", "Con hambre normal y solo pizza, unas 4 medianas o 3 familiares para 10 adultos (30 porciones de mediana)."),
+            ("¿Para cuántas personas es una pizza familiar?", "Una familiar de 40 cm da para 4 o 5 personas con hambre normal, o para 3 o 4 con mucha hambre."),
+            ("¿Cuántas porciones de pizza come una persona?", "Un adulto suele comer 3 porciones de una pizza mediana de 8; un niño, 1 o 2."),
+        ],
+        "relacionadas": ["masa-pizza-bolas", "cantidad-comida-fiesta", "dividir-cuenta", "cantidad-tapas-por-persona"],
+    },
 ]
