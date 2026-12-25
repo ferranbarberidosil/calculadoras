@@ -5000,4 +5000,65 @@ return r;
         ],
         "relacionadas": ["litros-vino-kilos-uva", "marco-plantacion", "produccion-olivo-kilos-arbol", "produccion-almendro-kilos"],
     },
+    {
+        "slug": "produccion-tomatera-kilos",
+        "titulo": "Calculadora de producción de tomates por planta y metro cuadrado",
+        "titulo_seo": "Cuántos kilos de tomates da una tomatera y un metro cuadrado de huerto",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de tomates por planta, por metro cuadrado y en total según el tipo de tomate, si va al aire libre, en invernadero o en maceta.",
+        "palabras": ["cuantos kilos de tomates da una planta", "produccion tomatera", "kilos de tomate por metro cuadrado", "cuantas tomateras por persona", "produccion tomate invernadero", "tomates cherry por planta"],
+        "intro": "Elige el tipo de tomate y dónde lo cultivas, cuántas plantas pones y el marco de plantación. Si sabes lo que dan tus tomateras, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de tomate", "tipo": "opciones", "valor": "gr",
+             "opciones": [("gr", "Grande de ensalada o de colgar con tutor"), ("pe", "Pera o de salsa"), ("ch", "Cherry"), ("ra", "Rastrero o de mata baja, sin tutor"), ("propio", "Mis propios kilos por planta")]},
+            {"id": "kp", "etiqueta": "Kilos por planta", "valor": 4, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"t": {"gr": None, "pe": None, "ch": None, "ra": None, "propio": "Kilos por planta"}}},
+            {"id": "c", "etiqueta": "Dónde se cultiva", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Huerto al aire libre"), ("2", "Invernadero, ciclo largo"), ("0.5", "Maceta o jardinera en el balcón")],
+             "segun": {"t": {"propio": None}}},
+            {"id": "n", "etiqueta": "Número de plantas", "valor": 10, "paso": 1, "min": 0},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 1, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre plantas de la fila", "valor": 0.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio del tomate en la tienda (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de plantas.";
+var base = {gr: 4, pe: 3.5, ch: 2.5, ra: 2}[v.t];
+var kg = v.t === "propio" ? v.kp : base * Number(v.c);
+if (!(kg > 0)) return "Pon los kilos por planta.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "num"], ["Kilos por planta", kg, "num"], ["Tomates medianos de 150 g aproximados", tot / 0.15, "int"],
+         ["Kilos a la semana en las 10 semanas de cosecha", tot / 10, "num"]];
+if (v.mf > 0 && v.ma > 0) {
+  var m2 = v.n * v.mf * v.ma;
+  r.push(["Superficie que ocupan (m²)", m2, "num"]);
+  r.push(["Plantas por metro cuadrado", 1 / (v.mf * v.ma), "num"]);
+  r.push(["Producción por metro cuadrado (kg/m²)", tot / m2, "num"]);
+}
+if (v.pr > 0) r.push(["Lo que te ahorras en la tienda", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de plantas por los kilos que da cada una. Como referencia, una tomatera sana en un huerto al aire libre, con riego y bien abonada, da en una temporada:</p>
+<ul>
+<li>Tomate grande de ensalada o de colgar, entutorado: unos 4 kg.</li>
+<li>Tomate pera o de salsa: unos 3,5 kg.</li>
+<li>Tomate cherry: unos 2,5 kg (en muchos tomates pequeños).</li>
+<li>Variedades rastreras o de mata baja, sin tutor: unos 2 kg.</li>
+</ul>
+<p>En invernadero, con ciclo largo de varios meses y más plantas por metro cuadrado, cada planta puede dar el doble; en maceta, más o menos la mitad, según el tamaño del tiesto (mejor de 20 litros o más).</p>
+<code class="formula">cosecha = plantas × kg por planta × factor de cultivo<br>kg/m² = cosecha ÷ (plantas × distancia entre filas × distancia entre plantas)</code>
+<h2>Ejemplo</h2>
+<p>10 tomateras grandes en el huerto, a 1 × 0,5 m: 10 × 4 = <strong>40 kg de tomates</strong> en 5 m², 8 kg por metro cuadrado: unos 4 kg por semana durante las 10 semanas de cosecha.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La cosecha real depende mucho del sol, el riego regular, el abonado y las plagas y enfermedades, como el mildiu o la tuta. Regar a menudo y poco a poco evita que los tomates se agrieten, y quitar los chupones en las variedades de tutor da tomates más grandes. Para una familia de cuatro que come tomate fresco a diario en verano suelen bastar de 8 a 12 plantas; si quieres hacer conserva o salsa, pon más de pera.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de tomates da una tomatera?", "De 3 a 5 kg por temporada una planta de tomate grande en el huerto, y el doble o más en invernadero con ciclo largo."),
+            ("¿Cuántas tomateras se ponen por metro cuadrado?", "En el huerto, de 2 a 3 plantas por metro cuadrado, a unos 40 a 60 cm entre plantas y 1 m entre filas."),
+            ("¿Cuántas tomateras hacen falta por persona?", "Para consumo en fresco, de 2 a 3 plantas por persona; para hacer conserva, de 4 a 6."),
+        ],
+        "relacionadas": ["produccion-huerto", "marco-plantacion", "riego-jardin-litros", "calorias-jardineria-huerto"],
+    },
 ]

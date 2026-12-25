@@ -4493,4 +4493,145 @@ return [["Calorías en total (kcal)", kcal, "int"], ["Calorías por encima del r
         ],
         "relacionadas": ["metros-cubicos-mudanza", "calorias-limpiar-casa", "calorias-entrenamiento-pesas", "calorias-diarias"],
     },
+    {
+        "slug": "calorias-pintar-casa",
+        "titulo": "Calorías pintando la casa o haciendo bricolaje",
+        "titulo_seo": "Calorías que se queman pintando paredes, lijando o haciendo bricolaje en casa",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Suma las calorías que quemas pintando paredes o la fachada, lijando, poniendo azulejos, montando pladur, clavando o haciendo carpintería en casa.",
+        "palabras": ["calorias pintar paredes", "cuantas calorias se queman pintando", "calorias bricolaje", "calorias lijar", "pintar la casa quema calorias", "calorias reformas casa"],
+        "intro": "Pon tu peso y los minutos que dedicas a cada tarea. Deja a 0 las que no hagas.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "pi", "etiqueta": "Pintar paredes por dentro, empapelar o rascar pintura", "valor": 120, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "pe", "etiqueta": "Pintar la fachada o por fuera", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "li", "etiqueta": "Lijar el suelo con lijadora", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "ba", "etiqueta": "Restaurar o barnizar muebles", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "az", "etiqueta": "Poner azulejos, baldosas o suelo vinílico", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "pl", "etiqueta": "Montar pladur o placas de yeso", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "ca", "etiqueta": "Carpintería en el taller", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "si", "etiqueta": "Serrar, cepillar o taladrar madera con esfuerzo", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "cl", "etiqueta": "Clavar clavos o colgar cuadros", "valor": 0, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "fo", "etiqueta": "Fontanería o electricidad", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+var t = [["pi", 3.3, "Pintar por dentro"], ["pe", 5.0, "Pintar por fuera"], ["li", 4.5, "Lijar el suelo"], ["ba", 3.3, "Restaurar muebles"],
+         ["az", 3.8, "Poner azulejos o suelo"], ["pl", 5.0, "Montar pladur"], ["ca", 3.0, "Carpintería"], ["si", 6.0, "Serrar o taladrar madera"],
+         ["cl", 3.0, "Clavar"], ["fo", 3.0, "Fontanería o electricidad"]];
+var kcal = 0, min = 0, top = "", topK = 0;
+for (var i = 0; i < t.length; i++) {
+  var m = v[t[i][0]] > 0 ? v[t[i][0]] : 0, k = t[i][1] * v.peso * m / 60;
+  kcal += k; min += m;
+  if (k > topK) { topK = k; top = t[i][2]; }
+}
+if (!(min > 0)) return "Pon los minutos de al menos una tarea.";
+return [["Calorías en total (kcal)", kcal, "int"], ["Calorías por encima del reposo (kcal)", kcal - v.peso * min / 60, "int"],
+        ["Tiempo total (minutos)", min, "int"], ["Calorías por hora de media (kcal)", kcal / min * 60, "int"],
+        ["Intensidad media (METs)", kcal / (v.peso * min / 60), "num"], ["Tarea que más gasta", top, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada tarea tiene su intensidad en METs según el Compendio de Actividades Físicas para adultos, en su actualización de 2024 (pacompendium.com): pintar por dentro, empapelar o rascar pintura, 3,3; pintar el exterior de la casa, 5,0; lijar suelos con lijadora, 4,5; restaurar muebles, 3,3; poner baldosas o linóleo, 3,8; colgar pladur, 5,0; carpintería general en el taller, 3,0; serrar, cepillar o taladrar madera con esfuerzo, 6,0; clavar, 3,0, y fontanería, 3,0 (para la electricidad, el compendio da 3,3). Los valores de lijar, el pladur y la fontanería son estimados en el propio compendio. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = Σ METs de la tarea × peso (kg) × minutos ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que pinta paredes 2 horas y dedica media hora a la fontanería: 3,3 × 70 × 2 + 3 × 70 × 0,5 = 462 + 105 = <strong>unas 567 kcal</strong> en dos horas y media.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pintar y hacer bricolaje es actividad física ligera o moderada: pintar una habitación grande en una tarde gasta tanto como una caminata de hora y media. Subir y bajar de la escalera muchas veces aumenta algo el gasto. Ventila bien cuando pintes o barnices, usa gafas al lijar o taladrar y no te subas al último peldaño de la escalera.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman pintando paredes?", "Una persona de 70 kg quema unas 230 kcal por hora pintando por dentro, y unas 350 pintando la fachada."),
+            ("¿Hacer bricolaje cuenta como ejercicio?", "Sí: casi todas las tareas de bricolaje son actividad física ligera o moderada, de 3 a 6 METs."),
+            ("¿Qué tarea de reformas gasta más?", "Serrar, cepillar o taladrar madera con esfuerzo (6 METs), unas 420 kcal por hora para 70 kg, y montar pladur (5 METs)."),
+        ],
+        "relacionadas": ["calorias-limpiar-casa", "calorias-mudanza-cargar-cajas", "calorias-jardineria-huerto", "calorias-diarias"],
+    },
+    {
+        "slug": "calorias-tocar-instrumento",
+        "titulo": "Calorías tocando un instrumento",
+        "titulo_seo": "Calorías que se queman tocando la batería, la guitarra, el piano u otro instrumento",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas tocando la batería, la guitarra, el piano, el violín, un instrumento de viento o desfilando en una banda.",
+        "palabras": ["calorias tocar la bateria", "cuantas calorias se queman tocando la bateria", "calorias tocar la guitarra", "calorias tocar el piano", "tocar un instrumento quema calorias", "calorias banda de musica"],
+        "intro": "Elige el instrumento y cómo lo tocas, tu peso y los minutos de ensayo o de concierto.",
+        "campos": [
+            {"id": "i", "etiqueta": "Instrumento", "tipo": "opciones", "valor": "bat",
+             "opciones": [("bat", "Batería, sentado"), ("batv", "Batería en un concierto en directo"), ("per", "Percusión de mano: bongos, congas, cajón"), ("gc", "Guitarra clásica o acústica, sentado"), ("gg", "Guitarra o bajo en un grupo, de pie"), ("pia", "Piano"), ("org", "Órgano o teclado"), ("vio", "Violín"), ("che", "Violonchelo"), ("cba", "Contrabajo, de pie"), ("fla", "Flauta"), ("vm", "Clarinete, saxofón u otro de viento madera"), ("tro", "Trompeta, de pie"), ("trb", "Trombón, de pie"), ("aco", "Acordeón"), ("dir", "Dirigir una orquesta"), ("ban", "Tocar desfilando en una banda a paso vivo"), ("otr", "Otro instrumento")]},
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "m", "etiqueta": "Minutos tocando", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "s", "etiqueta": "Sesiones a la semana", "valor": 3, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var met = {bat: 3.8, batv: 8.3, per: 3.0, gc: 2.0, gg: 3.0, pia: 2.3, org: 2.0, vio: 2.5, che: 2.3, cba: 2.5, fla: 2.0, vm: 1.8, tro: 2.5, trb: 3.5, aco: 1.8, dir: 2.3, ban: 5.5, otr: 2.0}[v.i];
+if (!(met > 0)) return "Elige el instrumento.";
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.m > 0)) return "Pon los minutos que tocas.";
+var kcal = met * v.peso * v.m / 60;
+var r = [["Calorías en la sesión (kcal)", kcal, "int"], ["Calorías por encima del reposo (kcal)", kcal - v.peso * v.m / 60, "int"],
+         ["Calorías por hora (kcal)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"]];
+if (v.s > 0) { r.push(["Calorías a la semana (kcal)", kcal * v.s, "int"]); r.push(["Calorías al año (kcal)", kcal * v.s * 52, "int"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada instrumento tiene su intensidad en METs según el Compendio de Actividades Físicas para adultos, en su actualización de 2024 (pacompendium.com): batería sentado, 3,8; batería en un concierto en directo, 8,3; percusión de mano, 3,0; guitarra clásica sentado, 2,0; guitarra en un grupo de rock de pie, 3,0; piano, 2,3; órgano, 2,0; violín, 2,5; violonchelo, 2,3; contrabajo, 2,5; flauta, 2,0; viento madera, 1,8; trompeta, 2,5; trombón, 3,5; acordeón, 1,8; dirigir una orquesta, 2,3; banda desfilando a paso vivo, 5,5, y tocar un instrumento en general, 2,0. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = METs × peso (kg) × minutos ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que toca la batería sentada durante una hora: 3,8 × 70 × 1 = <strong>266 kcal</strong>. Con 3 ensayos a la semana, unas 800 kcal semanales. En un concierto en directo, la misma hora serían 581 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La mayoría de instrumentos son actividad ligera, de 2 a 3 METs, poco más que estar de pie. La batería es la excepción: tocada con energía en directo es tan intensa como correr despacio. Lo que cuenta es la intensidad: un ensayo tranquilo gasta menos que un bolo de dos horas, y los valores del compendio de la guitarra en grupo y de la percusión de mano son estimados.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman tocando la batería?", "Una persona de 70 kg quema unas 266 kcal por hora tocando la batería sentada, y hasta unas 580 en un concierto en directo."),
+            ("¿Tocar la guitarra quema calorías?", "Pocas: unas 140 kcal por hora sentado para 70 kg y unas 210 de pie en un grupo."),
+            ("¿Cuántas calorías se queman tocando el piano?", "Unas 160 kcal por hora para una persona de 70 kg."),
+        ],
+        "relacionadas": ["frecuencia-notas-musicales", "calorias-baile-zumba", "calorias-diarias", "calorias-quemadas"],
+    },
+    {
+        "slug": "calorias-videojuegos-activos",
+        "titulo": "Calorías jugando a videojuegos activos o de realidad virtual",
+        "titulo_seo": "Calorías que se queman con videojuegos de baile, realidad virtual o de movimiento",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas con videojuegos de baile, de realidad virtual, de fitness o de movimiento, y comparadas con jugar sentado con el mando.",
+        "palabras": ["calorias realidad virtual", "cuantas calorias se queman jugando just dance", "calorias videojuegos de baile", "calorias ring fit", "calorias beat saber", "videojuegos activos calorias"],
+        "intro": "Elige el tipo de juego según cuánto te mueves, tu peso y los minutos que juegas.",
+        "campos": [
+            {"id": "j", "etiqueta": "Tipo de juego", "tipo": "opciones", "valor": "4.0",
+             "opciones": [("1.3", "Sentado con el mando, sin moverse"), ("1.5", "Con el mando, esfuerzo ligero"), ("2.3", "Juegos tranquilos de movimiento: yoga, bolos, equilibrio"),
+                          ("3.0", "De movimiento usando los brazos (tenis, boxeo suave)"), ("4.0", "De movimiento con todo el cuerpo, esfuerzo moderado"),
+                          ("5.0", "Con todo el cuerpo, de moderado a intenso (realidad virtual de ritmo)"), ("7.5", "Baile o entrenamientos intensos (exergames)"),
+                          ("9.8", "Fitness en realidad virtual a intensidad alta")]},
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "m", "etiqueta": "Minutos jugando", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "s", "etiqueta": "Sesiones a la semana", "valor": 4, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var met = Number(v.j);
+if (!(met > 0)) return "Elige el tipo de juego.";
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.m > 0)) return "Pon los minutos que juegas.";
+var kcal = met * v.peso * v.m / 60, sentado = 1.3 * v.peso * v.m / 60;
+var r = [["Calorías en la sesión (kcal)", kcal, "int"], ["Calorías más que jugando sentado (kcal)", kcal - sentado, "int"],
+         ["Calorías por hora (kcal)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+         ["Nivel de actividad", met < 3 ? "Ligera" : (met < 6 ? "Moderada" : "Intensa"), "texto"]];
+if (v.s > 0) { r.push(["Calorías a la semana (kcal)", kcal * v.s, "int"]); r.push(["Minutos de actividad moderada o intensa a la semana", met >= 3 ? v.m * v.s : 0, "int"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Compendio de Actividades Físicas para adultos, en su actualización de 2024 (pacompendium.com), tiene un apartado propio para los videojuegos: sentado con el mando sin moverse, 1,3 METs; con el mando y esfuerzo ligero, 1,5; juegos de movimiento suaves como yoga o bolos, 2,3; de movimiento con los brazos, 3,0; con todo el cuerpo y esfuerzo moderado, 4,0; de moderado a intenso, 5,0; baile, entrenamientos y exergames intensos, 7,5, y fitness en realidad virtual a intensidad alta, 9,8. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = METs × peso (kg) × minutos ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que juega 30 minutos a un juego de movimiento con todo el cuerpo a esfuerzo moderado: 4 × 70 × 0,5 = <strong>140 kcal</strong>, 94,5 kcal más que si jugara sentada con el mando. Con 4 sesiones a la semana son 560 kcal y 120 minutos de actividad moderada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los juegos de baile y de fitness en realidad virtual pueden ser ejercicio de verdad: a partir de 3 METs cuentan para los 150 a 300 minutos semanales de actividad moderada que recomienda la Organización Mundial de la Salud. Elige el tipo según cómo juegues tú: el mismo juego gasta mucho más si saltas y te agachas que si solo mueves las manos. Deja espacio libre a tu alrededor y bebe agua en las sesiones largas.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman jugando a un juego de baile?", "Bailando con intensidad, unos 7,5 METs: unas 525 kcal por hora para una persona de 70 kg."),
+            ("¿La realidad virtual quema calorías?", "Sí: los juegos de ritmo y de fitness en realidad virtual van de 5 a casi 10 METs, de 350 a 690 kcal por hora para 70 kg."),
+            ("¿Jugar a la consola sentado quema calorías?", "Muy pocas: 1,3 METs, unas 90 kcal por hora para 70 kg, casi lo mismo que estar en reposo."),
+        ],
+        "relacionadas": ["calorias-baile-zumba", "calorias-crossfit-hiit", "calorias-diarias", "calorias-quemadas"],
+    },
 ]

@@ -4796,4 +4796,50 @@ return r;
         ],
         "relacionadas": ["masa-pizza-bolas", "cantidad-comida-fiesta", "dividir-cuenta", "cantidad-tapas-por-persona"],
     },
+    {
+        "slug": "cantidad-potaje-vigilia-personas",
+        "titulo": "Calculadora de potaje de vigilia: ingredientes por personas",
+        "titulo_seo": "Cuántos garbanzos, espinacas y bacalao para un potaje de vigilia según las personas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los garbanzos, las espinacas, el bacalao, los huevos, la cebolla, el tomate y el agua para un potaje de vigilia de Semana Santa según las personas.",
+        "palabras": ["potaje de vigilia cantidades", "potaje de vigilia para 6 personas", "cuantos garbanzos por persona potaje", "cuanto bacalao para potaje", "ingredientes potaje de vigilia", "potaje de garbanzos y espinacas"],
+        "intro": "Pon cuántas personas vais a comer, si el potaje es plato único o hay más platos, y si el bacalao lo compras ya desalado o en salazón.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "ap", "etiqueta": "Apetito", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.75", "Primer plato o hay más platos"), ("1", "Plato único normal"), ("1.25", "Mucho apetito o queréis que sobre")]},
+            {"id": "b", "etiqueta": "Bacalao", "tipo": "opciones", "valor": "des",
+             "opciones": [("des", "Ya desalado, en migas o lomos"), ("sal", "En salazón, para desalar en casa")]},
+        ],
+        "calculo": r"""
+var p = Math.round(v.p);
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var k = p * Number(v.ap);
+var bac = k * 70;
+var r = [["Garbanzos secos (g)", k * 80, "int"], ["Espinacas frescas (g)", k * 100, "int"],
+         [v.b === "sal" ? "Bacalao en salazón (g)" : "Bacalao desalado (g)", v.b === "sal" ? bac / 1.2 : bac, "int"],
+         ["Huevos para cocer", Math.max(1, Math.ceil(k / 2)), "int"], ["Cebollas medianas", Math.max(1, Math.ceil(k / 4)), "int"],
+         ["Tomates maduros o de rallar", Math.max(1, Math.ceil(k / 3)), "int"], ["Dientes de ajo", Math.max(2, Math.ceil(k / 2)), "int"],
+         ["Rebanadas de pan para el majado", Math.max(1, Math.ceil(k / 3)), "int"], ["Pimentón dulce (cucharaditas)", Math.max(1, Math.round(k / 3)), "int"],
+         ["Aceite de oliva (ml)", k * 15, "int"], ["Agua para empezar (litros)", k * 0.4, "num"]];
+if (v.b === "sal") r.push(["Desalado del bacalao", "Migas, unas 6 horas; trozos de 1,5 a 2 cm, de 24 a 36 horas; lomos de 3 cm, unas 48 horas. En agua fría en la nevera, cambiándola cada 8 horas", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan cantidades caseras por persona para un potaje de vigilia como plato único: 80 g de garbanzos secos, 100 g de espinacas frescas, 70 g de bacalao desalado, medio huevo cocido, un cuarto de cebolla, un tercio de tomate, medio diente de ajo, un tercio de rebanada de pan para el majado, 15 ml de aceite y unos 400 ml de agua. El apetito multiplica todo por 0,75, 1 o 1,25.</p>
+<p>El bacalao en salazón gana más o menos un 20 % de peso al desalarse, así que se compra algo menos: los gramos desalados se dividen entre 1,2.</p>
+<code class="formula">Cantidad = cantidad por persona × personas × apetito</code>
+<h2>Ejemplo</h2>
+<p>Para <strong>6 personas</strong> con apetito normal: 480 g de garbanzos, 600 g de espinacas, 420 g de bacalao desalado (unos 350 g en salazón), 3 huevos, 2 cebollas, 2 tomates, 3 dientes de ajo, 2 rebanadas de pan, 2 cucharaditas de pimentón, 90 ml de aceite y unos 2,4 litros de agua.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pon los garbanzos en remojo la noche anterior y échalos en el agua ya caliente para que no se endurezcan. Se hace un sofrito con la cebolla, el tomate y el pimentón, un majado con el ajo y el pan frito, y al final se añaden las espinacas y el bacalao, que solo necesita unos minutos. El huevo cocido se pica por encima al servir. Si usas espinacas congeladas, calcula unos 80 g por persona.</p>
+""",
+        "faq": [
+            ("¿Cuántos garbanzos por persona para un potaje?", "Unos 80 g de garbanzos secos por persona si es plato único, y unos 60 g si es primer plato."),
+            ("¿Cuánto bacalao lleva un potaje de vigilia para 4 personas?", "Unos 280 g de bacalao desalado, unos 230 g si lo compras en salazón."),
+            ("¿Cuánto tiempo hay que desalar el bacalao para el potaje?", "Las migas, unas 6 horas; los trozos de 1,5 a 2 cm, de 24 a 36 horas, y los lomos gruesos de 3 cm, unas 48 horas, en agua fría en la nevera y cambiando el agua cada 8 horas."),
+        ],
+        "relacionadas": ["cantidad-legumbres-por-persona", "desalar-bacalao-tiempo", "coccion-legumbres", "escalar-receta"],
+    },
 ]
