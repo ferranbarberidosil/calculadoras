@@ -6941,4 +6941,232 @@ return r;
         ],
         "relacionadas": ["area-terreno-irregular", "area-poligono-coordenadas", "resolver-triangulo", "area-trapecio-rombo"],
     },
+    {
+        "slug": "tronco-piramide-volumen",
+        "titulo": "Calculadora del volumen y el área de un tronco de pirámide",
+        "titulo_seo": "Volumen, área lateral y área total de un tronco de pirámide cuadrada o rectangular",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el volumen en litros, las apotemas, el área lateral y el área total de un tronco de pirámide de bases cuadradas o rectangulares.",
+        "palabras": ["volumen tronco de piramide", "tronco de piramide cuadrangular", "area tronco de piramide", "tronco de piramide rectangular", "volumen tolva", "volumen jardinera trapezoidal"],
+        "intro": "Escribe las medidas de la base mayor, las de la base menor y la altura (la distancia entre las dos bases, en vertical). Sirve para tolvas, jardineras, zanjas o macetas con forma de pirámide cortada.",
+        "campos": [
+            {"id": "forma", "etiqueta": "Forma de las bases", "tipo": "opciones", "valor": "cuad", "opciones": [("cuad", "Cuadradas"), ("rect", "Rectangulares")]},
+            {"id": "a1", "etiqueta": "Lado de la base mayor", "valor": 6, "paso": "any", "min": 0, "segun": {"forma": {"cuad": "Lado de la base mayor", "rect": "Largo de la base mayor"}}},
+            {"id": "b1", "etiqueta": "Ancho de la base mayor", "valor": 6, "paso": "any", "min": 0, "segun": {"forma": {"cuad": None, "rect": "Ancho de la base mayor"}}},
+            {"id": "a2", "etiqueta": "Lado de la base menor", "valor": 4, "paso": "any", "min": 0, "segun": {"forma": {"cuad": "Lado de la base menor", "rect": "Largo de la base menor"}}},
+            {"id": "b2", "etiqueta": "Ancho de la base menor", "valor": 4, "paso": "any", "min": 0, "segun": {"forma": {"cuad": None, "rect": "Ancho de la base menor"}}},
+            {"id": "h", "etiqueta": "Altura del tronco", "valor": 3, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de las medidas", "tipo": "opciones", "valor": "cm", "opciones": [("mm", "Milímetros"), ("cm", "Centímetros"), ("m", "Metros")]},
+        ],
+        "calculo": r"""
+var a1 = +v.a1, a2 = +v.a2, h = +v.h, b1 = v.forma === "rect" ? +v.b1 : a1, b2 = v.forma === "rect" ? +v.b2 : a2, u = v.u || "cm";
+if (!(a1 > 0) || !(b1 > 0) || !(a2 >= 0) || !(b2 >= 0) || !(h > 0)) return "Pon todas las medidas, mayores que 0 (la base menor puede ser 0: entonces es una pirámide entera).";
+if (a2 > a1 || b2 > b1) return "La base menor no puede ser más grande que la mayor en ninguna de sus medidas.";
+var A1 = a1 * b1, A2 = a2 * b2, Am = (a1 + a2) / 2 * ((b1 + b2) / 2);
+var V = h / 6 * (A1 + A2 + 4 * Am);
+var ha = Math.sqrt(h * h + Math.pow((b1 - b2) / 2, 2)), hb = Math.sqrt(h * h + Math.pow((a1 - a2) / 2, 2));
+var L = (a1 + a2) * ha + (b1 + b2) * hb;
+var lit = { mm: 1e-6, cm: 1e-3, m: 1000 }[u] || 1e-3;
+var r = [["Volumen (" + u + "³)", V, "num"], ["Capacidad en litros", V * lit, "num"], ["Área lateral (" + u + "²)", L, "num"], ["Área total (" + u + "²)", L + A1 + A2, "num"], ["Área de la base mayor (" + u + "²)", A1, "num"], ["Área de la base menor (" + u + "²)", A2, "num"]];
+if (v.forma === "rect") r.push(["Apotema de las caras sobre el largo (" + u + ")", ha, "num"], ["Apotema de las caras sobre el ancho (" + u + ")", hb, "num"]);
+else r.push(["Apotema de las caras (" + u + ")", ha, "num"]);
+r.push(["Arista lateral (" + u + ")", Math.sqrt(h * h + Math.pow((a1 - a2) / 2, 2) + Math.pow((b1 - b2) / 2, 2)), "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un tronco de pirámide es lo que queda al cortar una pirámide con un plano paralelo a la base. Con bases de área A₁ (mayor) y A₂ (menor) y altura h, el volumen se calcula con la fórmula del prismatoide, que usa también la sección a media altura (Aₘ, con las medias de los lados):</p>
+<code class="formula">V = h ÷ 6 × (A₁ + A₂ + 4·Aₘ)</code>
+<p>Si las bases son cuadradas (o rectángulos proporcionales), da lo mismo que la fórmula clásica V = h ÷ 3 × (A₁ + A₂ + √(A₁·A₂)). Las caras laterales son trapecios; su altura (la apotema) sale de Pitágoras: apotema = √(h² + ((lado mayor − lado menor) ÷ 2)²). El área lateral es la suma de los cuatro trapecios y el área total le suma las dos bases.</p>
+<h2>Ejemplo</h2>
+<p>Con bases cuadradas de 6 y 4 cm y 3 cm de altura: V = 3 ÷ 3 × (36 + 16 + √576) = 36 + 16 + 24 = <strong>76 cm³</strong>. La apotema es √(9 + 1) ≈ 3,162 cm, así que el área lateral es 4 × (6 + 4) ÷ 2 × 3,162 ≈ <strong>63,25 cm²</strong> y el área total, 63,25 + 36 + 16 ≈ 115,25 cm².</p>
+<h2>Cómo interpretarlo</h2>
+<p>Se supone que la base menor está centrada sobre la mayor y que las caras son planas. Para calcular lo que cabe dentro de una jardinera o una tolva, usa las medidas interiores. El área lateral te dice cuánto material hace falta para forrar los costados.</p>
+""",
+        "faq": [
+            ("¿Qué altura tengo que medir?", "La distancia en vertical entre las dos bases, no la longitud inclinada de la cara (esa es la apotema)."),
+            ("¿Y si la base menor mide 0?", "Entonces es una pirámide entera y el volumen es el área de la base por la altura dividido entre 3."),
+            ("¿Vale la media de las dos bases por la altura?", "No: (A₁ + A₂) ÷ 2 × h siempre da algo más de la cuenta. En el ejemplo saldría 78 cm³ en vez de 76."),
+        ],
+        "relacionadas": ["volumen-tronco-cono", "area-superficie-prisma-piramide", "volumen-cono-esfera", "volumen"],
+    },
+    {
+        "slug": "elipsoide-volumen-superficie",
+        "titulo": "Calculadora del volumen y la superficie de un elipsoide",
+        "titulo_seo": "Volumen y superficie de un elipsoide con sus tres semiejes",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el volumen exacto y la superficie aproximada de un elipsoide a partir de sus tres semiejes o de sus tres diámetros, con la capacidad en litros.",
+        "palabras": ["volumen elipsoide", "superficie elipsoide", "area elipsoide", "volumen de un huevo", "elipsoide de revolucion", "esferoide volumen", "volumen ovalado"],
+        "intro": "Escribe los tres semiejes del elipsoide (la mitad de su largo, de su ancho y de su alto) o, si lo prefieres, sus tres medidas completas de lado a lado.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué medidas tienes", "tipo": "opciones", "valor": "semi", "opciones": [("semi", "Los tres semiejes (mitades)"), ("diam", "El largo, el ancho y el alto completos")]},
+            {"id": "a", "etiqueta": "Semieje a", "valor": 3, "paso": "any", "min": 0, "segun": {"modo": {"semi": "Semieje a", "diam": "Largo total"}}},
+            {"id": "b", "etiqueta": "Semieje b", "valor": 2, "paso": "any", "min": 0, "segun": {"modo": {"semi": "Semieje b", "diam": "Ancho total"}}},
+            {"id": "c", "etiqueta": "Semieje c", "valor": 1, "paso": "any", "min": 0, "segun": {"modo": {"semi": "Semieje c", "diam": "Alto total"}}},
+            {"id": "u", "etiqueta": "Unidad de las medidas", "tipo": "opciones", "valor": "cm", "opciones": [("mm", "Milímetros"), ("cm", "Centímetros"), ("m", "Metros")]},
+        ],
+        "calculo": r"""
+var k = v.modo === "diam" ? 0.5 : 1, a = +v.a * k, b = +v.b * k, c = +v.c * k, u = v.u || "cm";
+if (!(a > 0) || !(b > 0) || !(c > 0)) return "Pon las tres medidas, mayores que 0.";
+var V = 4 / 3 * Math.PI * a * b * c, p = 1.6075;
+var S = 4 * Math.PI * Math.pow((Math.pow(a * b, p) + Math.pow(a * c, p) + Math.pow(b * c, p)) / 3, 1 / p);
+var lit = { mm: 1e-6, cm: 1e-3, m: 1000 }[u] || 1e-3;
+var r = [["Volumen (" + u + "³)", V, "num"], ["Capacidad en litros", V * lit, "num"], ["Superficie aproximada (" + u + "²)", S, "num"]];
+var e = 1e-9 * Math.max(a, b, c);
+if (Math.abs(a - b) < e && Math.abs(b - c) < e) r.push(["Tipo", "Es una esfera: la superficie es exacta, 4·π·r²", "texto"]);
+else if (Math.abs(a - b) < e || Math.abs(a - c) < e || Math.abs(b - c) < e) r.push(["Tipo", "Elipsoide de revolución (dos semiejes iguales)", "texto"]);
+else r.push(["Tipo", "Elipsoide de tres ejes distintos", "texto"]);
+r.push(["Diámetro de la esfera del mismo volumen (" + u + ")", 2 * Math.cbrt(a * b * c), "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un elipsoide es una esfera estirada o aplastada en tres direcciones. Si sus semiejes son a, b y c (la mitad de cada medida), el volumen es exacto:</p>
+<code class="formula">V = 4 ÷ 3 × π × a × b × c</code>
+<p>La superficie, en cambio, no tiene una fórmula sencilla exacta. Usamos la aproximación de Knud Thomsen, con p ≈ 1,6075, que se equivoca como mucho en un 1,06 %:</p>
+<code class="formula">S ≈ 4·π × ((aᵖ·bᵖ + aᵖ·cᵖ + bᵖ·cᵖ) ÷ 3)^(1/p)</code>
+<h2>Ejemplo</h2>
+<p>Con semiejes de 3, 2 y 1 cm, el volumen es 4 ÷ 3 × π × 6 = 8π ≈ <strong>25,13 cm³</strong> y la superficie sale unos <strong>49 cm²</strong>. Una esfera del mismo volumen tendría 2 × ∛6 ≈ 3,63 cm de diámetro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si los tres semiejes son iguales, el elipsoide es una esfera y la superficie es exacta. Con dos iguales es un elipsoide de revolución (como un balón de rugby o una lenteja). Para un huevo, que es más ancho por un lado, el resultado es una buena aproximación.</p>
+""",
+        "faq": [
+            ("¿Qué es un semieje?", "La distancia del centro al borde en una dirección: la mitad del largo, del ancho o del alto."),
+            ("¿Por qué la superficie es aproximada?", "La superficie de un elipsoide de ejes distintos necesita integrales elípticas. La fórmula de Thomsen da un error menor del 1,06 %, de sobra para un uso práctico."),
+            ("¿Cómo calculo el volumen de un huevo?", "Mide su largo y su ancho máximo, pon el ancho dos veces (ancho y alto) con la opción de medidas completas. Sale el volumen de un elipsoide parecido, con un error pequeño."),
+        ],
+        "relacionadas": ["volumen-cono-esfera", "area-perimetro-elipse", "casquete-esferico", "toro-volumen-superficie"],
+    },
+    {
+        "slug": "distancia-punto-plano",
+        "titulo": "Calculadora de la distancia de un punto a un plano",
+        "titulo_seo": "Distancia de un punto a un plano en el espacio y pie de la perpendicular",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la distancia de un punto a un plano Ax + By + Cz + D = 0, el pie de la perpendicular y a qué lado del plano está el punto.",
+        "palabras": ["distancia punto plano", "distancia de un punto a un plano", "proyeccion de un punto sobre un plano", "pie de la perpendicular plano", "geometria en el espacio", "distancia punto plano formula"],
+        "intro": "Escribe los coeficientes del plano en la forma general Ax + By + Cz + D = 0 y las tres coordenadas del punto.",
+        "campos": [
+            {"id": "A", "etiqueta": "Coeficiente de x del plano (A)", "valor": 2, "paso": "any"},
+            {"id": "B", "etiqueta": "Coeficiente de y del plano (B)", "valor": -1, "paso": "any"},
+            {"id": "C", "etiqueta": "Coeficiente de z del plano (C)", "valor": 2, "paso": "any"},
+            {"id": "D", "etiqueta": "Término independiente del plano (D)", "valor": -3, "paso": "any"},
+            {"id": "x0", "etiqueta": "Coordenada x del punto", "valor": 1, "paso": "any"},
+            {"id": "y0", "etiqueta": "Coordenada y del punto", "valor": 2, "paso": "any"},
+            {"id": "z0", "etiqueta": "Coordenada z del punto", "valor": 3, "paso": "any"},
+        ],
+        "calculo": r"""
+var A = +v.A || 0, B = +v.B || 0, C = +v.C || 0, D = +v.D || 0, x = +v.x0 || 0, y = +v.y0 || 0, z = +v.z0 || 0;
+var n2 = A * A + B * B + C * C;
+if (!(n2 > 0)) return "A, B y C no pueden ser 0 a la vez: no sería un plano.";
+var f = function (q) { return (Math.round(q * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }).replace("-", "−"); };
+var s = A * x + B * y + C * z + D, t = s / n2, d = Math.abs(s) / Math.sqrt(n2);
+var lado = Math.abs(s) < 1e-12 ? "El punto está sobre el plano" : (s > 0 ? "En el lado hacia el que apunta el vector normal (A, B, C)" : "En el lado contrario al vector normal (A, B, C)");
+return [["Distancia del punto al plano", d, "num"], ["Pie de la perpendicular (proyección)", "(" + f(x - A * t) + "; " + f(y - B * t) + "; " + f(z - C * t) + ")", "texto"], ["Simétrico del punto respecto del plano", "(" + f(x - 2 * A * t) + "; " + f(y - 2 * B * t) + "; " + f(z - 2 * C * t) + ")", "texto"], ["Posición", lado, "texto"], ["Módulo del vector normal", Math.sqrt(n2), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La distancia de un punto P(x₀, y₀, z₀) a un plano Ax + By + Cz + D = 0 es la longitud del segmento perpendicular que va del punto al plano. Se calcula sustituyendo el punto en la ecuación y dividiendo por el módulo del vector normal (A, B, C):</p>
+<code class="formula">d = |A·x₀ + B·y₀ + C·z₀ + D| ÷ √(A² + B² + C²)</code>
+<p>El pie de la perpendicular (la proyección del punto en el plano) es P − t·(A, B, C), con t = (A·x₀ + B·y₀ + C·z₀ + D) ÷ (A² + B² + C²). El signo de ese valor indica a qué lado del plano está el punto.</p>
+<h2>Ejemplo</h2>
+<p>Para el punto (1, 2, 3) y el plano 2x − y + 2z − 3 = 0: al sustituir sale 2 − 2 + 6 − 3 = 3, y el módulo del vector normal es √(4 + 1 + 4) = 3. La distancia es 3 ÷ 3 = <strong>1</strong>. Con t = 3 ÷ 9 = 1/3, el pie de la perpendicular es (1 − 2/3, 2 + 1/3, 3 − 2/3) ≈ <strong>(0,3333; 2,3333; 2,3333)</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una distancia 0 significa que el punto está en el plano. Si tienes el plano dado por tres puntos, saca antes su ecuación general con la calculadora de la ecuación del plano. La distancia sale en las mismas unidades que las coordenadas.</p>
+""",
+        "faq": [
+            ("¿Y si el plano no está en forma general?", "Pasa todos los términos a un lado: por ejemplo, z = 2x + 1 se escribe 2x + 0y − z + 1 = 0, así que A = 2, B = 0, C = −1 y D = 1."),
+            ("¿Cómo sé si dos puntos están al mismo lado del plano?", "Sustituye los dos en Ax + By + Cz + D: si los resultados tienen el mismo signo, están al mismo lado."),
+            ("¿Cómo calculo la distancia entre dos planos paralelos?", "Toma cualquier punto de uno de ellos y calcula su distancia al otro plano."),
+        ],
+        "relacionadas": ["ecuacion-plano-tres-puntos", "distancia-punto-recta", "producto-vectorial", "distancia-entre-dos-puntos"],
+    },
+    {
+        "slug": "area-segmento-circular",
+        "titulo": "Calculadora del área de un segmento circular",
+        "titulo_seo": "Área de un segmento circular con el radio y la cuerda, la flecha o ambas",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área de un segmento circular con el radio y la cuerda, el radio y la flecha, o la cuerda y la flecha, y el ángulo y el arco.",
+        "palabras": ["area segmento circular", "segmento circular cuerda flecha", "area de un segmento de circulo", "flecha de un arco", "area arco cuerda", "segmento circular formula"],
+        "intro": "Un segmento circular es la parte del círculo que queda entre una cuerda y su arco. Elige los dos datos que tienes: el radio, la cuerda (el ancho en recto) o la flecha (la altura del arco sobre la cuerda).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Datos que tienes", "tipo": "opciones", "valor": "rc", "opciones": [("rc", "Radio y cuerda"), ("rh", "Radio y flecha"), ("ch", "Cuerda y flecha")]},
+            {"id": "p", "etiqueta": "Radio", "valor": 10, "paso": "any", "min": 0, "segun": {"modo": {"rc": "Radio", "rh": "Radio", "ch": "Cuerda"}}},
+            {"id": "q", "etiqueta": "Cuerda", "valor": 10, "paso": "any", "min": 0, "segun": {"modo": {"rc": "Cuerda", "rh": "Flecha (altura del arco)", "ch": "Flecha (altura del arco)"}}},
+        ],
+        "calculo": r"""
+var p = +v.p, q = +v.q, r, h;
+if (!(p > 0) || !(q > 0)) return "Pon los dos datos, mayores que 0.";
+if (v.modo === "rc") { if (q > 2 * p) return "La cuerda no puede ser mayor que el diámetro (2 × radio)."; r = p; h = r - Math.sqrt(r * r - q * q / 4); }
+else if (v.modo === "rh") { if (q > 2 * p) return "La flecha no puede ser mayor que el diámetro (2 × radio)."; r = p; h = q; }
+else { r = (p * p / 4 + q * q) / (2 * q); h = q; }
+var t = 2 * Math.acos((r - h) / r), A = r * r / 2 * (t - Math.sin(t)), c = 2 * Math.sqrt(Math.max(0, h * (2 * r - h)));
+return [["Área del segmento circular", A, "num"], ["Área del resto del círculo", Math.PI * r * r - A, "num"], ["Ángulo central (°)", t * 180 / Math.PI, "num"], ["Longitud del arco", r * t, "num"], ["Radio", r, "num"], ["Cuerda", c, "num"], ["Flecha", h, "num"], ["Porcentaje del círculo", A / (Math.PI * r * r) * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El área del segmento es la del sector circular menos la del triángulo que forman los dos radios y la cuerda. Con el ángulo central θ en radianes:</p>
+<code class="formula">área = r² ÷ 2 × (θ − sen θ)</code>
+<p>El ángulo sale de la flecha h (la altura del arco sobre la cuerda): θ = 2·arccos((r − h) ÷ r). Si tienes la cuerda c en lugar de la flecha, h = r − √(r² − c²/4), que corresponde al segmento menor. Con la cuerda y la flecha, el radio es r = (c²/4 + h²) ÷ (2·h).</p>
+<h2>Ejemplo</h2>
+<p>Con radio 10 y cuerda 10, el ángulo central es 60° (θ ≈ 1,0472 rad) y la flecha, 10 − √75 ≈ 1,34. El área es 50 × (1,0472 − 0,8660) ≈ <strong>9,06</strong>, un 2,9 % del círculo, y el arco mide 10 × 1,0472 ≈ 10,47.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con una flecha mayor que el radio, el segmento es el mayor (más de medio círculo). Con la cuerda y la flecha se puede calcular el área de un arco de ventana, de un ojo de puente o del líquido en un depósito cilíndrico tumbado. Las unidades del área son las de las medidas al cuadrado.</p>
+""",
+        "faq": [
+            ("¿Qué es la flecha de un arco?", "La distancia máxima entre la cuerda y el arco, medida en perpendicular desde el centro de la cuerda. También se llama sagita."),
+            ("¿Y si quiero el segmento mayor?", "Con el radio y la cuerda te damos el menor y, en «resto del círculo», el mayor. Con la flecha, pon una flecha mayor que el radio."),
+            ("¿Cómo saco el radio de un arco que he medido?", "Mide la cuerda y la flecha y elige esa opción: el radio sale de r = (c²/4 + h²) ÷ (2·h)."),
+        ],
+        "relacionadas": ["arco-sector-circular", "area-corona-circular", "circunferencia-tres-puntos", "area-figuras"],
+    },
+    {
+        "slug": "interseccion-recta-circunferencia",
+        "titulo": "Calculadora de los puntos de corte de una recta y una circunferencia",
+        "titulo_seo": "Intersección de una recta y una circunferencia: secante, tangente o exterior",
+        "categoria": "matematicas",
+        "descripcion": "Calcula los puntos de corte de una recta y una circunferencia, si la recta es secante, tangente o exterior, y la longitud de la cuerda.",
+        "palabras": ["interseccion recta circunferencia", "puntos de corte recta circunferencia", "posicion relativa recta circunferencia", "recta tangente secante exterior", "corte recta y circulo"],
+        "intro": "Escribe el centro y el radio de la circunferencia, y la recta en forma explícita (y = m·x + n) o general (Ax + By + C = 0).",
+        "campos": [
+            {"id": "a", "etiqueta": "Coordenada x del centro", "valor": 0, "paso": "any"},
+            {"id": "b", "etiqueta": "Coordenada y del centro", "valor": 0, "paso": "any"},
+            {"id": "r", "etiqueta": "Radio de la circunferencia", "valor": 5, "paso": "any", "min": 0},
+            {"id": "forma", "etiqueta": "Forma de la recta", "tipo": "opciones", "valor": "exp", "opciones": [("exp", "y = m·x + n"), ("gen", "A·x + B·y + C = 0")]},
+            {"id": "A", "etiqueta": "Pendiente (m)", "valor": 1, "paso": "any", "segun": {"forma": {"exp": "Pendiente (m)", "gen": "Coeficiente de x (A)"}}},
+            {"id": "B", "etiqueta": "Ordenada en el origen (n)", "valor": 1, "paso": "any", "segun": {"forma": {"exp": "Ordenada en el origen (n)", "gen": "Coeficiente de y (B)"}}},
+            {"id": "C", "etiqueta": "Término independiente (C)", "valor": 0, "paso": "any", "segun": {"forma": {"exp": None, "gen": "Término independiente (C)"}}},
+        ],
+        "calculo": r"""
+var a = +v.a || 0, b = +v.b || 0, r = +v.r, A, B, C;
+if (!(r > 0)) return "El radio tiene que ser mayor que 0.";
+if (v.forma === "gen") { A = +v.A || 0; B = +v.B || 0; C = +v.C || 0; } else { A = +v.A || 0; B = -1; C = +v.B || 0; }
+var n2 = A * A + B * B;
+if (!(n2 > 0)) return "A y B no pueden ser 0 a la vez: no sería una recta.";
+var f = function (x) { return (Math.round(x * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }).replace("-", "−"); };
+var s = A * a + B * b + C, d = Math.abs(s) / Math.sqrt(n2), fx = a - A * s / n2, fy = b - B * s / n2;
+var res = [["Distancia del centro a la recta", d, "num"]];
+if (d > r * (1 + 1e-9)) { res.unshift(["Posición", "Exterior: la recta no corta la circunferencia", "texto"]); res.push(["Punto de la recta más cercano al centro", "(" + f(fx) + "; " + f(fy) + ")", "texto"], ["Separación entre la recta y la circunferencia", d - r, "num"]); return res; }
+if (Math.abs(d - r) <= r * 1e-9) { res.unshift(["Posición", "Tangente: la toca en un solo punto", "texto"], ["Punto de tangencia", "(" + f(fx) + "; " + f(fy) + ")", "texto"]); return res; }
+var k = Math.sqrt(r * r - d * d) / Math.sqrt(n2), ux = -B * k, uy = A * k;
+res.unshift(["Posición", "Secante: la corta en dos puntos", "texto"], ["Punto de corte 1", "(" + f(fx + ux) + "; " + f(fy + uy) + ")", "texto"], ["Punto de corte 2", "(" + f(fx - ux) + "; " + f(fy - uy) + ")", "texto"]);
+res.push(["Longitud de la cuerda", 2 * Math.sqrt(r * r - d * d), "num"], ["Punto medio de la cuerda", "(" + f(fx) + "; " + f(fy) + ")", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se mide la distancia d del centro (a, b) a la recta Ax + By + C = 0 (una recta y = m·x + n equivale a m·x − y + n = 0):</p>
+<code class="formula">d = |A·a + B·b + C| ÷ √(A² + B²)</code>
+<p>Si d es mayor que el radio, la recta es <strong>exterior</strong>; si es igual, <strong>tangente</strong>, y si es menor, <strong>secante</strong>. En ese caso, los dos puntos de corte están a ambos lados del pie de la perpendicular desde el centro, a una distancia √(r² − d²) a lo largo de la recta. Es lo mismo que resolver el sistema que forman las dos ecuaciones.</p>
+<h2>Ejemplo</h2>
+<p>Para la circunferencia de centro (0, 0) y radio 5 y la recta y = x + 1: al sustituir, x² + (x + 1)² = 25, es decir, x² + x − 12 = 0, con soluciones x = 3 y x = −4. Los puntos de corte son <strong>(3, 4)</strong> y <strong>(−4, −3)</strong>. La distancia del centro a la recta es 1 ÷ √2 ≈ 0,707 y la cuerda mide 2 × √(25 − 0,5) ≈ 9,90.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los resultados se redondean a cuatro decimales. Si la recta es vertical (x = k), usa la forma general con A = 1, B = 0 y C = −k. Si tienes la circunferencia como x² + y² + Dx + Ey + F = 0, el centro es (−D/2, −E/2) y el radio, √(D²/4 + E²/4 − F).</p>
+""",
+        "faq": [
+            ("¿Cómo escribo una recta vertical?", "Con la forma general: x = 4 es 1·x + 0·y − 4 = 0, así que A = 1, B = 0 y C = −4."),
+            ("¿Qué significa que la recta sea tangente?", "Que solo toca la circunferencia en un punto, y en ese punto es perpendicular al radio."),
+            ("¿Para qué sirve la longitud de la cuerda?", "Es la distancia entre los dos puntos de corte, el trozo de recta que queda dentro del círculo."),
+        ],
+        "relacionadas": ["ecuacion-circunferencia", "distancia-punto-recta", "interseccion-dos-rectas", "ecuacion-segundo-grado"],
+    },
 ]

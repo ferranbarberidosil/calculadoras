@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área de un segmento circular con el radio y la cuerda, la flecha o ambas | TodoCalcula</title>
+<meta name="description" content="Calcula el área de un segmento circular con el radio y la cuerda, el radio y la flecha, o la cuerda y la flecha, y el ángulo y el arco.">
+<link rel="canonical" href="https://todocalcula.es/area-segmento-circular/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Área de un segmento circular con el radio y la cuerda, la flecha o ambas | TodoCalcula">
+<meta property="og:description" content="Calcula el área de un segmento circular con el radio y la cuerda, el radio y la flecha, o la cuerda y la flecha, y el ángulo y el arco.">
+<meta property="og:url" content="https://todocalcula.es/area-segmento-circular/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del área de un segmento circular", "url": "https://todocalcula.es/area-segmento-circular/", "description": "Calcula el área de un segmento circular con el radio y la cuerda, el radio y la flecha, o la cuerda y la flecha, y el ángulo y el arco.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la flecha de un arco?", "acceptedAnswer": {"@type": "Answer", "text": "La distancia máxima entre la cuerda y el arco, medida en perpendicular desde el centro de la cuerda. También se llama sagita."}}, {"@type": "Question", "name": "¿Y si quiero el segmento mayor?", "acceptedAnswer": {"@type": "Answer", "text": "Con el radio y la cuerda te damos el menor y, en «resto del círculo», el mayor. Con la flecha, pon una flecha mayor que el radio."}}, {"@type": "Question", "name": "¿Cómo saco el radio de un arco que he medido?", "acceptedAnswer": {"@type": "Answer", "text": "Mide la cuerda y la flecha y elige esa opción: el radio sale de r = (c²/4 + h²) ÷ (2·h)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del área de un segmento circular", "item": "https://todocalcula.es/area-segmento-circular/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del área de un segmento circular</span></nav>
+  <h1>Calculadora del área de un segmento circular</h1>
+  <p class="intro">Un segmento circular es la parte del círculo que queda entre una cuerda y su arco. Elige los dos datos que tienes: el radio, la cuerda (el ancho en recto) o la flecha (la altura del arco sobre la cuerda).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Datos que tienes</span><select id="modo" name="modo"><option value="rc" selected>Radio y cuerda</option><option value="rh">Radio y flecha</option><option value="ch">Cuerda y flecha</option></select></label><label class="campo" for="p" data-segun="{&quot;modo&quot;: {&quot;rc&quot;: &quot;Radio&quot;, &quot;rh&quot;: &quot;Radio&quot;, &quot;ch&quot;: &quot;Cuerda&quot;}}"><span class="et">Radio</span><input type="number" inputmode="decimal" step="any" min="0" id="p" name="p" value="10"></label><label class="campo" for="q" data-segun="{&quot;modo&quot;: {&quot;rc&quot;: &quot;Cuerda&quot;, &quot;rh&quot;: &quot;Flecha (altura del arco)&quot;, &quot;ch&quot;: &quot;Flecha (altura del arco)&quot;}}"><span class="et">Cuerda</span><input type="number" inputmode="decimal" step="any" min="0" id="q" name="q" value="10"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El área del segmento es la del sector circular menos la del triángulo que forman los dos radios y la cuerda. Con el ángulo central θ en radianes:</p>
+<code class="formula">área = r² ÷ 2 × (θ − sen θ)</code>
+<p>El ángulo sale de la flecha h (la altura del arco sobre la cuerda): θ = 2·arccos((r − h) ÷ r). Si tienes la cuerda c en lugar de la flecha, h = r − √(r² − c²/4), que corresponde al segmento menor. Con la cuerda y la flecha, el radio es r = (c²/4 + h²) ÷ (2·h).</p>
+<h2>Ejemplo</h2>
+<p>Con radio 10 y cuerda 10, el ángulo central es 60° (θ ≈ 1,0472 rad) y la flecha, 10 − √75 ≈ 1,34. El área es 50 × (1,0472 − 0,8660) ≈ <strong>9,06</strong>, un 2,9 % del círculo, y el arco mide 10 × 1,0472 ≈ 10,47.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con una flecha mayor que el radio, el segmento es el mayor (más de medio círculo). Con la cuerda y la flecha se puede calcular el área de un arco de ventana, de un ojo de puente o del líquido en un depósito cilíndrico tumbado. Las unidades del área son las de las medidas al cuadrado.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es la flecha de un arco?</summary><p>La distancia máxima entre la cuerda y el arco, medida en perpendicular desde el centro de la cuerda. También se llama sagita.</p></details><details><summary>¿Y si quiero el segmento mayor?</summary><p>Con el radio y la cuerda te damos el menor y, en «resto del círculo», el mayor. Con la flecha, pon una flecha mayor que el radio.</p></details><details><summary>¿Cómo saco el radio de un arco que he medido?</summary><p>Mide la cuerda y la flecha y elige esa opción: el radio sale de r = (c²/4 + h²) ÷ (2·h).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../arco-sector-circular/"><strong>Calculadora de arco y sector circular</strong><span>Calcula la longitud de un arco, el área del sector circular, la cuerda y el área del segmento circular a partir del radio y el ángulo.</span></a><a class="tarjeta" href="../area-corona-circular/"><strong>Calculadora del área de una corona circular</strong><span>Calcula el área de una corona circular (un anillo entre dos círculos con el mismo centro), su ancho y sus perímetros a partir de los radios o diámetros.</span></a><a class="tarjeta" href="../circunferencia-tres-puntos/"><strong>Ecuación de la circunferencia que pasa por tres puntos</strong><span>Calcula el centro, el radio y la ecuación (reducida y general) de la circunferencia que pasa por tres puntos del plano.</span></a><a class="tarjeta" href="../area-figuras/"><strong>Calculadora de áreas y perímetros</strong><span>Calcula el área y el perímetro de un círculo, cuadrado, rectángulo o triángulo. Útil también para calcular metros cuadrados.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "p", "tipo": "numero"}, {"id": "q", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var p = +v.p, q = +v.q, r, h;
+if (!(p > 0) || !(q > 0)) return "Pon los dos datos, mayores que 0.";
+if (v.modo === "rc") { if (q > 2 * p) return "La cuerda no puede ser mayor que el diámetro (2 × radio)."; r = p; h = r - Math.sqrt(r * r - q * q / 4); }
+else if (v.modo === "rh") { if (q > 2 * p) return "La flecha no puede ser mayor que el diámetro (2 × radio)."; r = p; h = q; }
+else { r = (p * p / 4 + q * q) / (2 * q); h = q; }
+var t = 2 * Math.acos((r - h) / r), A = r * r / 2 * (t - Math.sin(t)), c = 2 * Math.sqrt(Math.max(0, h * (2 * r - h)));
+return [["Área del segmento circular", A, "num"], ["Área del resto del círculo", Math.PI * r * r - A, "num"], ["Ángulo central (°)", t * 180 / Math.PI, "num"], ["Longitud del arco", r * t, "num"], ["Radio", r, "num"], ["Cuerda", c, "num"], ["Flecha", h, "num"], ["Porcentaje del círculo", A / (Math.PI * r * r) * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

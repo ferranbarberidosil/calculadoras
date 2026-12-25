@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volumen y superficie de un elipsoide con sus tres semiejes | TodoCalcula</title>
+<meta name="description" content="Calcula el volumen exacto y la superficie aproximada de un elipsoide a partir de sus tres semiejes o de sus tres diámetros, con la capacidad en litros.">
+<link rel="canonical" href="https://todocalcula.es/elipsoide-volumen-superficie/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Volumen y superficie de un elipsoide con sus tres semiejes | TodoCalcula">
+<meta property="og:description" content="Calcula el volumen exacto y la superficie aproximada de un elipsoide a partir de sus tres semiejes o de sus tres diámetros, con la capacidad en litros.">
+<meta property="og:url" content="https://todocalcula.es/elipsoide-volumen-superficie/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del volumen y la superficie de un elipsoide", "url": "https://todocalcula.es/elipsoide-volumen-superficie/", "description": "Calcula el volumen exacto y la superficie aproximada de un elipsoide a partir de sus tres semiejes o de sus tres diámetros, con la capacidad en litros.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un semieje?", "acceptedAnswer": {"@type": "Answer", "text": "La distancia del centro al borde en una dirección: la mitad del largo, del ancho o del alto."}}, {"@type": "Question", "name": "¿Por qué la superficie es aproximada?", "acceptedAnswer": {"@type": "Answer", "text": "La superficie de un elipsoide de ejes distintos necesita integrales elípticas. La fórmula de Thomsen da un error menor del 1,06 %, de sobra para un uso práctico."}}, {"@type": "Question", "name": "¿Cómo calculo el volumen de un huevo?", "acceptedAnswer": {"@type": "Answer", "text": "Mide su largo y su ancho máximo, pon el ancho dos veces (ancho y alto) con la opción de medidas completas. Sale el volumen de un elipsoide parecido, con un error pequeño."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del volumen y la superficie de un elipsoide", "item": "https://todocalcula.es/elipsoide-volumen-superficie/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del volumen y la superficie de un elipsoide</span></nav>
+  <h1>Calculadora del volumen y la superficie de un elipsoide</h1>
+  <p class="intro">Escribe los tres semiejes del elipsoide (la mitad de su largo, de su ancho y de su alto) o, si lo prefieres, sus tres medidas completas de lado a lado.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Qué medidas tienes</span><select id="modo" name="modo"><option value="semi" selected>Los tres semiejes (mitades)</option><option value="diam">El largo, el ancho y el alto completos</option></select></label><label class="campo" for="a" data-segun="{&quot;modo&quot;: {&quot;semi&quot;: &quot;Semieje a&quot;, &quot;diam&quot;: &quot;Largo total&quot;}}"><span class="et">Semieje a</span><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="3"></label><label class="campo" for="b" data-segun="{&quot;modo&quot;: {&quot;semi&quot;: &quot;Semieje b&quot;, &quot;diam&quot;: &quot;Ancho total&quot;}}"><span class="et">Semieje b</span><input type="number" inputmode="decimal" step="any" min="0" id="b" name="b" value="2"></label><label class="campo" for="c" data-segun="{&quot;modo&quot;: {&quot;semi&quot;: &quot;Semieje c&quot;, &quot;diam&quot;: &quot;Alto total&quot;}}"><span class="et">Semieje c</span><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="1"></label><label class="campo" for="u"><span class="et">Unidad de las medidas</span><select id="u" name="u"><option value="mm">Milímetros</option><option value="cm" selected>Centímetros</option><option value="m">Metros</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Un elipsoide es una esfera estirada o aplastada en tres direcciones. Si sus semiejes son a, b y c (la mitad de cada medida), el volumen es exacto:</p>
+<code class="formula">V = 4 ÷ 3 × π × a × b × c</code>
+<p>La superficie, en cambio, no tiene una fórmula sencilla exacta. Usamos la aproximación de Knud Thomsen, con p ≈ 1,6075, que se equivoca como mucho en un 1,06 %:</p>
+<code class="formula">S ≈ 4·π × ((aᵖ·bᵖ + aᵖ·cᵖ + bᵖ·cᵖ) ÷ 3)^(1/p)</code>
+<h2>Ejemplo</h2>
+<p>Con semiejes de 3, 2 y 1 cm, el volumen es 4 ÷ 3 × π × 6 = 8π ≈ <strong>25,13 cm³</strong> y la superficie sale unos <strong>49 cm²</strong>. Una esfera del mismo volumen tendría 2 × ∛6 ≈ 3,63 cm de diámetro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si los tres semiejes son iguales, el elipsoide es una esfera y la superficie es exacta. Con dos iguales es un elipsoide de revolución (como un balón de rugby o una lenteja). Para un huevo, que es más ancho por un lado, el resultado es una buena aproximación.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un semieje?</summary><p>La distancia del centro al borde en una dirección: la mitad del largo, del ancho o del alto.</p></details><details><summary>¿Por qué la superficie es aproximada?</summary><p>La superficie de un elipsoide de ejes distintos necesita integrales elípticas. La fórmula de Thomsen da un error menor del 1,06 %, de sobra para un uso práctico.</p></details><details><summary>¿Cómo calculo el volumen de un huevo?</summary><p>Mide su largo y su ancho máximo, pon el ancho dos veces (ancho y alto) con la opción de medidas completas. Sale el volumen de un elipsoide parecido, con un error pequeño.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../volumen-cono-esfera/"><strong>Volumen y área de un cono, una esfera, una pirámide o un tronco de cono</strong><span>Calcula el volumen, el área lateral y el área total de una esfera, un cono, una pirámide de base rectangular o un tronco de cono.</span></a><a class="tarjeta" href="../area-perimetro-elipse/"><strong>Calculadora del área y el perímetro de una elipse</strong><span>Calcula el área y el perímetro de una elipse (u óvalo) a partir de sus ejes o semiejes, y también la excentricidad y la distancia de los focos.</span></a><a class="tarjeta" href="../casquete-esferico/"><strong>Calculadora del volumen y la superficie de un casquete esférico</strong><span>Calcula el volumen, la superficie curva y total y el radio de la base de un casquete esférico a partir del radio de la esfera o de la base y su altura.</span></a><a class="tarjeta" href="../toro-volumen-superficie/"><strong>Calculadora del volumen y la superficie de un toro</strong><span>Calcula el volumen y la superficie de un toro, la forma de un donut o un flotador, con los radios o con los diámetros exterior e interior.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "u", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var k = v.modo === "diam" ? 0.5 : 1, a = +v.a * k, b = +v.b * k, c = +v.c * k, u = v.u || "cm";
+if (!(a > 0) || !(b > 0) || !(c > 0)) return "Pon las tres medidas, mayores que 0.";
+var V = 4 / 3 * Math.PI * a * b * c, p = 1.6075;
+var S = 4 * Math.PI * Math.pow((Math.pow(a * b, p) + Math.pow(a * c, p) + Math.pow(b * c, p)) / 3, 1 / p);
+var lit = { mm: 1e-6, cm: 1e-3, m: 1000 }[u] || 1e-3;
+var r = [["Volumen (" + u + "³)", V, "num"], ["Capacidad en litros", V * lit, "num"], ["Superficie aproximada (" + u + "²)", S, "num"]];
+var e = 1e-9 * Math.max(a, b, c);
+if (Math.abs(a - b) < e && Math.abs(b - c) < e) r.push(["Tipo", "Es una esfera: la superficie es exacta, 4·π·r²", "texto"]);
+else if (Math.abs(a - b) < e || Math.abs(a - c) < e || Math.abs(b - c) < e) r.push(["Tipo", "Elipsoide de revolución (dos semiejes iguales)", "texto"]);
+else r.push(["Tipo", "Elipsoide de tres ejes distintos", "texto"]);
+r.push(["Diámetro de la esfera del mismo volumen (" + u + ")", 2 * Math.cbrt(a * b * c), "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

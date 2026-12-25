@@ -23,11 +23,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] tronco-piramide-volumen — volumen y área de un tronco de pirámide de bases cuadradas o rectangulares (matematicas)
-- [ ] elipsoide-volumen-superficie — volumen y superficie aproximada de un elipsoide (matematicas)
-- [ ] distancia-punto-plano — distancia de un punto a un plano en el espacio (matematicas)
-- [ ] area-segmento-circular — área de un segmento circular con el radio y la cuerda o la flecha (matematicas)
-- [ ] interseccion-recta-circunferencia — puntos de corte de una recta y una circunferencia (matematicas)
 - [ ] angulo-entre-planos — ángulo entre dos planos o entre una recta y un plano (matematicas)
 - [ ] ocupacion-camion-peso-volumen — porcentaje de carga de un camión o furgoneta por peso y por volumen (compras-y-negocio)
 - [ ] huecos-palet-almacen — cuántos huecos de palet caben en las estanterías de un almacén (compras-y-negocio)
@@ -38,6 +33,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] tronco-piramide-volumen — publicada el 2026-12-25
+- [x] elipsoide-volumen-superficie — publicada el 2026-12-25
+- [x] distancia-punto-plano — publicada el 2026-12-25
+- [x] area-segmento-circular — publicada el 2026-12-25
+- [x] interseccion-recta-circunferencia — publicada el 2026-12-25
 - [x] clasificacion-abc-inventario — publicada el 2026-12-25
 - [x] dias-cobertura-stock — publicada el 2026-12-25
 - [x] nivel-servicio-pedidos-otif — publicada el 2026-12-25

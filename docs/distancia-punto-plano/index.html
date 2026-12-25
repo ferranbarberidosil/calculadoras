@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distancia de un punto a un plano en el espacio y pie de la perpendicular | TodoCalcula</title>
+<meta name="description" content="Calcula la distancia de un punto a un plano Ax + By + Cz + D = 0, el pie de la perpendicular y a qué lado del plano está el punto.">
+<link rel="canonical" href="https://todocalcula.es/distancia-punto-plano/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Distancia de un punto a un plano en el espacio y pie de la perpendicular | TodoCalcula">
+<meta property="og:description" content="Calcula la distancia de un punto a un plano Ax + By + Cz + D = 0, el pie de la perpendicular y a qué lado del plano está el punto.">
+<meta property="og:url" content="https://todocalcula.es/distancia-punto-plano/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la distancia de un punto a un plano", "url": "https://todocalcula.es/distancia-punto-plano/", "description": "Calcula la distancia de un punto a un plano Ax + By + Cz + D = 0, el pie de la perpendicular y a qué lado del plano está el punto.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Y si el plano no está en forma general?", "acceptedAnswer": {"@type": "Answer", "text": "Pasa todos los términos a un lado: por ejemplo, z = 2x + 1 se escribe 2x + 0y − z + 1 = 0, así que A = 2, B = 0, C = −1 y D = 1."}}, {"@type": "Question", "name": "¿Cómo sé si dos puntos están al mismo lado del plano?", "acceptedAnswer": {"@type": "Answer", "text": "Sustituye los dos en Ax + By + Cz + D: si los resultados tienen el mismo signo, están al mismo lado."}}, {"@type": "Question", "name": "¿Cómo calculo la distancia entre dos planos paralelos?", "acceptedAnswer": {"@type": "Answer", "text": "Toma cualquier punto de uno de ellos y calcula su distancia al otro plano."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la distancia de un punto a un plano", "item": "https://todocalcula.es/distancia-punto-plano/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de la distancia de un punto a un plano</span></nav>
+  <h1>Calculadora de la distancia de un punto a un plano</h1>
+  <p class="intro">Escribe los coeficientes del plano en la forma general Ax + By + Cz + D = 0 y las tres coordenadas del punto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="A"><span class="et">Coeficiente de x del plano (A)</span><input type="number" inputmode="decimal" step="any" id="A" name="A" value="2"></label><label class="campo" for="B"><span class="et">Coeficiente de y del plano (B)</span><input type="number" inputmode="decimal" step="any" id="B" name="B" value="-1"></label><label class="campo" for="C"><span class="et">Coeficiente de z del plano (C)</span><input type="number" inputmode="decimal" step="any" id="C" name="C" value="2"></label><label class="campo" for="D"><span class="et">Término independiente del plano (D)</span><input type="number" inputmode="decimal" step="any" id="D" name="D" value="-3"></label><label class="campo" for="x0"><span class="et">Coordenada x del punto</span><input type="number" inputmode="decimal" step="any" id="x0" name="x0" value="1"></label><label class="campo" for="y0"><span class="et">Coordenada y del punto</span><input type="number" inputmode="decimal" step="any" id="y0" name="y0" value="2"></label><label class="campo" for="z0"><span class="et">Coordenada z del punto</span><input type="number" inputmode="decimal" step="any" id="z0" name="z0" value="3"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La distancia de un punto P(x₀, y₀, z₀) a un plano Ax + By + Cz + D = 0 es la longitud del segmento perpendicular que va del punto al plano. Se calcula sustituyendo el punto en la ecuación y dividiendo por el módulo del vector normal (A, B, C):</p>
+<code class="formula">d = |A·x₀ + B·y₀ + C·z₀ + D| ÷ √(A² + B² + C²)</code>
+<p>El pie de la perpendicular (la proyección del punto en el plano) es P − t·(A, B, C), con t = (A·x₀ + B·y₀ + C·z₀ + D) ÷ (A² + B² + C²). El signo de ese valor indica a qué lado del plano está el punto.</p>
+<h2>Ejemplo</h2>
+<p>Para el punto (1, 2, 3) y el plano 2x − y + 2z − 3 = 0: al sustituir sale 2 − 2 + 6 − 3 = 3, y el módulo del vector normal es √(4 + 1 + 4) = 3. La distancia es 3 ÷ 3 = <strong>1</strong>. Con t = 3 ÷ 9 = 1/3, el pie de la perpendicular es (1 − 2/3, 2 + 1/3, 3 − 2/3) ≈ <strong>(0,3333; 2,3333; 2,3333)</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una distancia 0 significa que el punto está en el plano. Si tienes el plano dado por tres puntos, saca antes su ecuación general con la calculadora de la ecuación del plano. La distancia sale en las mismas unidades que las coordenadas.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Y si el plano no está en forma general?</summary><p>Pasa todos los términos a un lado: por ejemplo, z = 2x + 1 se escribe 2x + 0y − z + 1 = 0, así que A = 2, B = 0, C = −1 y D = 1.</p></details><details><summary>¿Cómo sé si dos puntos están al mismo lado del plano?</summary><p>Sustituye los dos en Ax + By + Cz + D: si los resultados tienen el mismo signo, están al mismo lado.</p></details><details><summary>¿Cómo calculo la distancia entre dos planos paralelos?</summary><p>Toma cualquier punto de uno de ellos y calcula su distancia al otro plano.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-plano-tres-puntos/"><strong>Ecuación del plano que pasa por tres puntos</strong><span>Calcula la ecuación general del plano que pasa por tres puntos, su vector normal, las ecuaciones paramétricas y la distancia al origen.</span></a><a class="tarjeta" href="../distancia-punto-recta/"><strong>Calculadora de la distancia de un punto a una recta</strong><span>Calcula la distancia de un punto a una recta dada en forma general (Ax + By + C = 0) o explícita (y = mx + n), y el punto más cercano.</span></a><a class="tarjeta" href="../producto-vectorial/"><strong>Calculadora de producto vectorial</strong><span>Calcula el producto vectorial u × v de dos vectores en el espacio, su módulo, el área del paralelogramo y del triángulo que forman y el ángulo entre ellos.</span></a><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "A", "tipo": "numero"}, {"id": "B", "tipo": "numero"}, {"id": "C", "tipo": "numero"}, {"id": "D", "tipo": "numero"}, {"id": "x0", "tipo": "numero"}, {"id": "y0", "tipo": "numero"}, {"id": "z0", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var A = +v.A || 0, B = +v.B || 0, C = +v.C || 0, D = +v.D || 0, x = +v.x0 || 0, y = +v.y0 || 0, z = +v.z0 || 0;
+var n2 = A * A + B * B + C * C;
+if (!(n2 > 0)) return "A, B y C no pueden ser 0 a la vez: no sería un plano.";
+var f = function (q) { return (Math.round(q * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }).replace("-", "−"); };
+var s = A * x + B * y + C * z + D, t = s / n2, d = Math.abs(s) / Math.sqrt(n2);
+var lado = Math.abs(s) < 1e-12 ? "El punto está sobre el plano" : (s > 0 ? "En el lado hacia el que apunta el vector normal (A, B, C)" : "En el lado contrario al vector normal (A, B, C)");
+return [["Distancia del punto al plano", d, "num"], ["Pie de la perpendicular (proyección)", "(" + f(x - A * t) + "; " + f(y - B * t) + "; " + f(z - C * t) + ")", "texto"], ["Simétrico del punto respecto del plano", "(" + f(x - 2 * A * t) + "; " + f(y - 2 * B * t) + "; " + f(z - 2 * C * t) + ")", "texto"], ["Posición", lado, "texto"], ["Módulo del vector normal", Math.sqrt(n2), "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
