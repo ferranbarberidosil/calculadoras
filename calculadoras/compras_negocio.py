@@ -4805,4 +4805,185 @@ return r;
         ],
         "relacionadas": ["consumo-electrico", "precio-hora-maquina", "coste-total-propiedad", "periodo-recuperacion-payback"],
     },
+    {
+        "slug": "cajas-palet-contenedor",
+        "titulo": "Calculadora de cajas por palet y palets por camión",
+        "titulo_seo": "Cuántas cajas caben en un palet y cuántos palets en un camión o contenedor",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántas cajas caben en un europalet o un palet americano, por capa y en total, el peso del palet y cuántas cajas lleva un camión o contenedor.",
+        "palabras": ["cajas por palet", "cuantas cajas caben en un palet", "paletizado calculadora", "cajas por europalet", "palets por camion", "palets en un contenedor"],
+        "intro": "Elige el palet, pon las medidas exteriores de la caja, la altura máxima de la carga (con el palet) y los pesos. Al final, pon cuántos palets caben en el camión o el contenedor.",
+        "campos": [
+            {"id": "pal", "etiqueta": "Palet", "tipo": "opciones", "valor": "euro", "opciones": [("euro", "Europalet (120 × 80 cm)"), ("usa", "Palet americano o universal (120 × 100 cm)"), ("medio", "Medio palet (80 × 60 cm)")]},
+            {"id": "l", "etiqueta": "Largo de la caja", "valor": 40, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "w", "etiqueta": "Ancho de la caja", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Alto de la caja", "valor": 25, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "hmax", "etiqueta": "Altura máxima de la carga, con el palet", "valor": 180, "paso": "any", "min": 0, "unidad": "cm", "ayuda": "La que admite el almacén, el transportista o la resistencia de las cajas. El palet mide unos 14,4 cm."},
+            {"id": "pc", "etiqueta": "Peso de cada caja", "valor": 8, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "pmax", "etiqueta": "Peso máximo de la carga del palet", "valor": 1000, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "np", "etiqueta": "Palets por camión o contenedor", "valor": 33, "paso": 1, "min": 0, "ayuda": "Tráiler de 13,6 m: unos 33 europalets o 26 americanos. Contenedor de 20 pies: 11 europalets o 10 americanos; de 40 pies: 23-24 o 20-21."},
+        ],
+        "calculo": r"""
+if (!(v.l > 0 && v.w > 0 && v.h > 0)) return "Pon las tres medidas de la caja.";
+var P = {euro: [120, 80], usa: [120, 100], medio: [80, 60]}[v.pal] || [120, 80], hp = 14.4;
+var c1 = Math.floor(P[0] / v.l) * Math.floor(P[1] / v.w), c2 = Math.floor(P[0] / v.w) * Math.floor(P[1] / v.l), capa = Math.max(c1, c2);
+if (capa < 1) return "La caja es más grande que el palet.";
+var capas = Math.floor((v.hmax - hp) / v.h + 1e-9);
+if (capas < 1) return "Con esa altura máxima no cabe ni una capa de cajas.";
+var tot = capa * capas, limit = "";
+if (v.pc > 0 && v.pmax > 0 && tot * v.pc > v.pmax) { var cpp = Math.floor(v.pmax / v.pc + 1e-9); limit = "Sí: el peso limita a " + cpp + " cajas"; tot = cpp; }
+var r = [["Cajas por palet", tot, "int"], ["Cajas por capa", capa, "int"], ["Capas", capas, "int"], ["Altura del palet cargado (cm)", hp + Math.ceil(tot / capa) * v.h, "num"]];
+if (v.pc > 0) r.push(["Peso de la carga del palet (kg)", tot * v.pc, "num"]);
+r.push(["¿Limita el peso?", limit || "No", "texto"]);
+r.push(["Aprovechamiento de la superficie del palet", capa * v.l * v.w / (P[0] * P[1]) * 100, "pct"]);
+if (v.np > 0) { r.push(["Cajas por camión o contenedor", tot * v.np, "int"]); if (v.pc > 0) r.push(["Peso de las cajas por camión (kg)", tot * v.np * v.pc, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se prueba a colocar las cajas en el palet de las dos formas posibles (a lo largo y girada 90°) y se elige la que más cajas mete por capa. Después se calcula cuántas capas caben en la altura:</p>
+<code class="formula">cajas por capa = máx[(⌊L ÷ l⌋ × ⌊A ÷ a⌋), (⌊L ÷ a⌋ × ⌊A ÷ l⌋)]<br>capas = ⌊(altura máxima − 14,4 cm) ÷ alto de la caja⌋<br>cajas por palet = cajas por capa × capas, salvo que el peso limite antes</code>
+<h2>Ejemplo</h2>
+<p>Cajas de 40 × 30 × 25 cm en un europalet de 120 × 80: a lo largo caben 3 × 2 = 6, pero giradas caben 4 × 2 = <strong>8 por capa</strong>. Con 180 cm de altura máxima caben (180 − 14,4) ÷ 25 = 6 capas: <strong>48 cajas</strong>, 384 kg si pesan 8 kg. En un tráiler con 33 palets van 1.584 cajas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La calculadora usa un mosaico sencillo, con todas las cajas de una capa en la misma dirección. Con cajas que no encajan bien, un mosaico mixto (unas filas giradas) puede meter alguna caja más; si el aprovechamiento de la superficie sale bajo, merece la pena probarlo. No dejes que las cajas sobresalgan del palet. Comprueba también el peso máximo del camión y la resistencia de las cajas de abajo.</p>
+""",
+        "faq": [
+            ("¿Cuánto mide un europalet?", "120 × 80 cm y unos 14,4 cm de alto. El palet americano o universal mide 120 × 100 cm."),
+            ("¿Cuántos palets caben en un tráiler?", "En un semirremolque de 13,6 m caben unos 33 europalets o 26 palets de 120 × 100, en una sola altura."),
+            ("¿Qué altura puede tener un palet cargado?", "Depende del almacén, de las estanterías y del transporte; se suele trabajar entre 1,2 y 2 m. Pregunta al transportista o al almacén."),
+        ],
+        "relacionadas": ["peso-volumetrico", "coste-envio-por-pedido", "coste-almacenamiento-inventario", "metros-cubicos-mudanza"],
+    },
+    {
+        "slug": "alquiler-local-sobre-ventas",
+        "titulo": "Calculadora del peso del alquiler de un local sobre las ventas",
+        "titulo_seo": "Tasa de esfuerzo del alquiler de un local: porcentaje sobre ventas y precio por m²",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula qué porcentaje de las ventas se va en el alquiler del local, el precio por metro cuadrado y el alquiler máximo que te puedes permitir.",
+        "palabras": ["alquiler local porcentaje ventas", "tasa de esfuerzo alquiler local", "cuanto alquiler puede pagar un negocio", "alquiler por metro cuadrado local", "precio alquiler local m2", "renta local sobre facturacion"],
+        "intro": "Pon el alquiler mensual del local (sin IVA), las ventas mensuales sin IVA y los metros cuadrados. Si quieres, cambia el porcentaje máximo de las ventas que quieres dedicar al alquiler.",
+        "campos": [
+            {"id": "a", "etiqueta": "Alquiler mensual (con gastos de comunidad, sin IVA)", "valor": 2000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vn", "etiqueta": "Ventas mensuales sin IVA", "valor": 25000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "m2", "etiqueta": "Superficie del local", "valor": 80, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "obj", "etiqueta": "Porcentaje máximo de las ventas para el alquiler", "valor": 10, "paso": "any", "min": 0, "max": 100, "unidad": "%", "ayuda": "Es una referencia tuya: depende del margen del negocio."},
+        ],
+        "calculo": r"""
+if (!(v.a > 0)) return "Pon el alquiler mensual.";
+if (!(v.vn > 0)) return "Pon las ventas mensuales.";
+var t = v.a / v.vn * 100, r = [["Alquiler sobre las ventas", t, "pct"]];
+if (v.m2 > 0) { r.push(["Alquiler por m² al mes", v.a / v.m2, "eur"]); r.push(["Alquiler por m² al año", v.a * 12 / v.m2, "eur"]); r.push(["Ventas por m² al mes", v.vn / v.m2, "eur"]); }
+if (v.obj > 0) { r.push(["Alquiler máximo con tu porcentaje", v.vn * v.obj / 100, "eur"]); r.push(["Ventas necesarias para ese alquiler con tu porcentaje", v.a / (v.obj / 100), "eur"]); r.push(["¿Está dentro de tu límite?", t <= v.obj ? "Sí" : "No: pasa en " + String(Math.round((t - v.obj) * 10) / 10).replace(".", ",") + " puntos", "texto"]); }
+r.push(["Alquiler al año", v.a * 12, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La tasa de esfuerzo del alquiler mide qué parte de lo que vendes se va en pagar el local. Se calcula con importes sin IVA, porque el IVA no es un ingreso ni un gasto del negocio:</p>
+<code class="formula">tasa de esfuerzo = alquiler ÷ ventas × 100<br>alquiler por m² = alquiler ÷ superficie · alquiler máximo = ventas × porcentaje objetivo</code>
+<h2>Ejemplo</h2>
+<p>Un local de 80 m² por 2.000 € al mes en un negocio que vende 25.000 € al mes supone un <strong>8 %</strong> de las ventas, 25 € por m² al mes (300 € al año). Con un límite del 10 %, el alquiler máximo sería de 2.500 €, y para pagar 2.000 € harían falta 20.000 € de ventas al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>No hay un porcentaje oficial: lo que un negocio puede pagar depende de su margen bruto. Un negocio de margen alto aguanta un alquiler más caro que uno de margen bajo, como un supermercado. Como orientación, muchos comercios y restaurantes procuran que el alquiler no pase de alrededor del 10 % de las ventas; si te sale bastante por encima, revisa el plan de negocio o negocia la renta. Usa las ventas de un mes normal o la media del año, no las de los meses fuertes.</p>
+""",
+        "faq": [
+            ("¿Qué porcentaje de las ventas debería ser el alquiler?", "Depende del sector y del margen. Muchos negocios toman como referencia que no pase del 8 al 12 % de las ventas, pero lo importante es que, tras pagar el alquiler y el resto de gastos, quede beneficio."),
+            ("¿Incluyo la comunidad y el IBI?", "Sí, si los pagas tú: cuenta todo lo que cuesta ocupar el local cada mes (renta, comunidad, IBI repercutido, seguro del local). Sin IVA."),
+            ("¿Cómo comparo dos locales?", "Por el precio por m² y, sobre todo, por las ventas que esperas en cada uno: un local más caro en una calle con más paso puede tener una tasa de esfuerzo menor."),
+        ],
+        "relacionadas": ["ventas-por-metro-cuadrado", "punto-equilibrio", "break-even-restaurante", "margen-bruto-operativo-neto"],
+    },
+    {
+        "slug": "defectos-por-millon-dpmo",
+        "titulo": "Calculadora de defectos por millón (DPMO) y nivel sigma",
+        "titulo_seo": "DPMO, DPU, rendimiento y nivel sigma de un proceso (Six Sigma)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula los defectos por millón de oportunidades (DPMO), los defectos por unidad, el rendimiento del proceso y su nivel sigma.",
+        "palabras": ["dpmo calculadora", "defectos por millon", "nivel sigma calculadora", "six sigma dpmo", "ppm defectos", "rendimiento proceso yield"],
+        "intro": "Pon cuántas unidades has revisado, cuántos defectos has encontrado y cuántas oportunidades de defecto tiene cada unidad (los puntos en los que puede fallar). Si solo cuentas piezas buenas o malas, deja 1.",
+        "campos": [
+            {"id": "u", "etiqueta": "Unidades revisadas", "valor": 1000, "paso": "any", "min": 0},
+            {"id": "d", "etiqueta": "Defectos encontrados", "valor": 27, "paso": "any", "min": 0},
+            {"id": "o", "etiqueta": "Oportunidades de defecto por unidad", "valor": 5, "paso": "any", "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.u > 0)) return "Pon las unidades revisadas.";
+var o = v.o >= 1 ? v.o : 1, d = v.d > 0 ? v.d : 0, dpo = d / (v.u * o);
+if (dpo > 1) return "Hay más defectos que oportunidades: revisa los datos.";
+function inv(p) {
+  var a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  var b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  var c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  var e = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416], q, r;
+  if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((e[0] * q + e[1]) * q + e[2]) * q + e[3]) * q + 1); }
+  if (p > 0.97575) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((e[0] * q + e[1]) * q + e[2]) * q + e[3]) * q + 1); }
+  q = p - 0.5; r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+var res = [["Defectos por millón de oportunidades (DPMO)", dpo * 1e6, "num"], ["Defectos por unidad (DPU)", d / v.u, "num"], ["Rendimiento del proceso", (1 - dpo) * 100, "pct"]];
+if (dpo === 0) res.push(["Nivel sigma (con desplazamiento de 1,5)", "Sin defectos en la muestra: no se puede estimar", "texto"]);
+else if (dpo >= 1) res.push(["Nivel sigma (con desplazamiento de 1,5)", "Todas las oportunidades tienen defecto", "texto"]);
+else res.push(["Nivel sigma (con desplazamiento de 1,5)", inv(1 - dpo) + 1.5, "num"]);
+res.push(["Unidades sin ningún defecto (estimación de Poisson)", Math.exp(-d / v.u) * 100, "pct"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En Six Sigma se cuentan las <strong>oportunidades</strong> de defecto: cada punto de una unidad que puede salir mal (una soldadura, un campo de un formulario, una medida). Así se pueden comparar procesos sencillos y complejos:</p>
+<code class="formula">DPU = defectos ÷ unidades · DPO = defectos ÷ (unidades × oportunidades)<br>DPMO = DPO × 1.000.000 · rendimiento = 1 − DPO<br>nivel sigma = z(1 − DPO) + 1,5</code>
+<p>z es el valor de la distribución normal estándar, y el 1,5 es el desplazamiento que el método Six Sigma supone que tiene un proceso a largo plazo.</p>
+<h2>Ejemplo</h2>
+<p>Se revisan 1.000 unidades con 5 oportunidades cada una y se encuentran 27 defectos: DPO = 27 ÷ 5.000 = 0,0054, es decir, <strong>5.400 DPMO</strong>. El rendimiento es del 99,46 % y el nivel sigma, unos 4,05.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un proceso de 6 sigma tiene 3,4 DPMO; uno de 4 sigma, unos 6.210; y uno de 3 sigma, unos 66.800. Define bien las oportunidades y no las infles: con más oportunidades por unidad, el DPMO baja aunque haya los mismos defectos. Si solo clasificas las piezas en buenas o malas, pon 1 oportunidad y el DPMO coincide con las piezas defectuosas por millón (ppm).</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre DPMO y ppm?", "El ppm cuenta unidades defectuosas por millón de unidades; el DPMO, defectos por millón de oportunidades. Con una sola oportunidad por unidad coinciden."),
+            ("¿Qué significa 6 sigma?", "Un nivel de calidad de 3,4 defectos por millón de oportunidades, contando el desplazamiento de 1,5 sigma a largo plazo."),
+            ("¿Qué es una oportunidad de defecto?", "Cada característica de la unidad que se comprueba y que puede no cumplir lo especificado. Una factura con 10 campos que pueden estar mal tiene 10 oportunidades."),
+        ],
+        "relacionadas": ["oee-eficiencia-produccion", "utilizacion-capacidad-produccion", "coste-unitario-produccion", "porcentaje-de-error"],
+    },
+    {
+        "slug": "takt-time-produccion",
+        "titulo": "Calculadora del takt time de producción",
+        "titulo_seo": "Takt time: ritmo de producción para cubrir la demanda y operarios necesarios",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el takt time, el ritmo al que hay que producir para cubrir la demanda, y compáralo con tu tiempo de ciclo y los operarios o puestos necesarios.",
+        "palabras": ["takt time", "calcular takt time", "takt time formula", "tiempo takt lean", "tiempo de ciclo vs takt time", "ritmo de produccion demanda"],
+        "intro": "Pon cuánto dura cada turno, el tiempo de descansos y paradas previstas por turno, los turnos al día y la demanda diaria. Si quieres, añade tu tiempo de ciclo y el tiempo de trabajo total por unidad.",
+        "campos": [
+            {"id": "ht", "etiqueta": "Duración de cada turno", "valor": 8, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "desc", "etiqueta": "Descansos y paradas previstas por turno", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "nt", "etiqueta": "Turnos al día", "valor": 2, "paso": "any", "min": 0},
+            {"id": "dem", "etiqueta": "Demanda diaria", "valor": 420, "paso": "any", "min": 0, "unidad": "unidades"},
+            {"id": "ciclo", "etiqueta": "Tiempo de ciclo actual de la línea (opcional)", "valor": 110, "paso": "any", "min": 0, "unidad": "s", "ayuda": "Cada cuántos segundos sale una unidad del puesto más lento."},
+            {"id": "tc", "etiqueta": "Tiempo total de trabajo por unidad (opcional)", "valor": 540, "paso": "any", "min": 0, "unidad": "s", "ayuda": "La suma de los tiempos de todas las operaciones de una unidad."},
+        ],
+        "calculo": r"""
+if (!(v.ht > 0) || !(v.nt > 0)) return "Pon la duración del turno y los turnos al día.";
+if (!(v.dem > 0)) return "Pon la demanda diaria.";
+var disp = (v.ht * 60 - (v.desc > 0 ? v.desc : 0)) * v.nt * 60;
+if (!(disp > 0)) return "Los descansos no pueden ocupar todo el turno.";
+var takt = disp / v.dem, r = [["Takt time (segundos por unidad)", takt, "num"], ["Takt time (minutos por unidad)", takt / 60, "num"], ["Tiempo disponible al día (min)", disp / 60, "num"], ["Unidades por hora que hay que sacar", 3600 / takt, "num"]];
+if (v.ciclo > 0) { var cap = disp / v.ciclo; r.push(["Producción posible con tu tiempo de ciclo", cap, "num"]); r.push(["¿Llegas a la demanda?", v.ciclo <= takt ? "Sí, con un margen del " + String(Math.round((1 - v.ciclo / takt) * 1000) / 10).replace(".", ",") + " %" : "No: faltan unas " + Math.ceil(v.dem - cap) + " unidades al día", "texto"]); }
+if (v.tc > 0) { r.push(["Operarios o puestos mínimos", Math.ceil(v.tc / takt - 1e-9), "int"]); r.push(["Operarios exactos (sin redondear)", v.tc / takt, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El takt time (de la palabra alemana <em>Takt</em>, compás) es el ritmo al que tiene que salir cada unidad para fabricar justo lo que piden los clientes con el tiempo que hay:</p>
+<code class="formula">tiempo disponible = (duración del turno − descansos) × turnos<br>takt time = tiempo disponible ÷ demanda<br>operarios mínimos = tiempo total de trabajo por unidad ÷ takt time (redondeado hacia arriba)</code>
+<h2>Ejemplo</h2>
+<p>Con 2 turnos de 8 horas y 60 minutos de descansos en cada uno hay 840 minutos al día. Para 420 unidades, el takt time es 840 ÷ 420 = <strong>2 minutos (120 s) por unidad</strong>. Con un tiempo de ciclo de 110 s se llega con un 8,3 % de margen y se podrían hacer unas 458 unidades. Si cada unidad lleva 540 s de trabajo en total, hacen falta al menos 540 ÷ 120 = 4,5, es decir, 5 operarios o puestos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El takt time lo marca la demanda, no la máquina. Si el tiempo de ciclo del puesto más lento (el cuello de botella) es mayor que el takt, no llegas y hay que mejorar ese puesto, repartir mejor las tareas o añadir tiempo. Si es mucho menor, hay capacidad de sobra. Conviene dejar algo de margen para averías, cambios y defectos.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre takt time y tiempo de ciclo?", "El takt time es el ritmo que necesita el cliente; el tiempo de ciclo, el ritmo al que de verdad produce el proceso. Para cubrir la demanda, el tiempo de ciclo tiene que ser igual o menor que el takt."),
+            ("¿Se restan las paradas por averías?", "Se restan las paradas previstas, como descansos, reuniones o limpiezas. Las averías no se restan del takt: se tienen en cuenta dejando margen en el tiempo de ciclo."),
+            ("¿Y si la demanda cambia cada semana?", "Recalcula el takt con la demanda prevista de cada periodo. Muchas fábricas lo revisan cada mes o cada vez que cambia el plan."),
+        ],
+        "relacionadas": ["utilizacion-capacidad-produccion", "oee-eficiencia-produccion", "coste-unitario-produccion", "turnos-rotativos-horas"],
+    },
 ]

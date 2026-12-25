@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takt time: ritmo de producción para cubrir la demanda y operarios necesarios | TodoCalcula</title>
+<meta name="description" content="Calcula el takt time, el ritmo al que hay que producir para cubrir la demanda, y compáralo con tu tiempo de ciclo y los operarios o puestos necesarios.">
+<link rel="canonical" href="https://todocalcula.es/takt-time-produccion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Takt time: ritmo de producción para cubrir la demanda y operarios necesarios | TodoCalcula">
+<meta property="og:description" content="Calcula el takt time, el ritmo al que hay que producir para cubrir la demanda, y compáralo con tu tiempo de ciclo y los operarios o puestos necesarios.">
+<meta property="og:url" content="https://todocalcula.es/takt-time-produccion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del takt time de producción", "url": "https://todocalcula.es/takt-time-produccion/", "description": "Calcula el takt time, el ritmo al que hay que producir para cubrir la demanda, y compáralo con tu tiempo de ciclo y los operarios o puestos necesarios.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre takt time y tiempo de ciclo?", "acceptedAnswer": {"@type": "Answer", "text": "El takt time es el ritmo que necesita el cliente; el tiempo de ciclo, el ritmo al que de verdad produce el proceso. Para cubrir la demanda, el tiempo de ciclo tiene que ser igual o menor que el takt."}}, {"@type": "Question", "name": "¿Se restan las paradas por averías?", "acceptedAnswer": {"@type": "Answer", "text": "Se restan las paradas previstas, como descansos, reuniones o limpiezas. Las averías no se restan del takt: se tienen en cuenta dejando margen en el tiempo de ciclo."}}, {"@type": "Question", "name": "¿Y si la demanda cambia cada semana?", "acceptedAnswer": {"@type": "Answer", "text": "Recalcula el takt con la demanda prevista de cada periodo. Muchas fábricas lo revisan cada mes o cada vez que cambia el plan."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del takt time de producción", "item": "https://todocalcula.es/takt-time-produccion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora del takt time de producción</span></nav>
+  <h1>Calculadora del takt time de producción</h1>
+  <p class="intro">Pon cuánto dura cada turno, el tiempo de descansos y paradas previstas por turno, los turnos al día y la demanda diaria. Si quieres, añade tu tiempo de ciclo y el tiempo de trabajo total por unidad.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ht"><span class="et">Duración de cada turno</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ht" name="ht" value="8"><span>h</span></div></label><label class="campo" for="desc"><span class="et">Descansos y paradas previstas por turno</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="desc" name="desc" value="60"><span>min</span></div></label><label class="campo" for="nt"><span class="et">Turnos al día</span><input type="number" inputmode="decimal" step="any" min="0" id="nt" name="nt" value="2"></label><label class="campo" for="dem"><span class="et">Demanda diaria</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="dem" name="dem" value="420"><span>unidades</span></div></label><label class="campo" for="ciclo"><span class="et">Tiempo de ciclo actual de la línea (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ciclo" name="ciclo" value="110"><span>s</span></div><small>Cada cuántos segundos sale una unidad del puesto más lento.</small></label><label class="campo" for="tc"><span class="et">Tiempo total de trabajo por unidad (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="tc" name="tc" value="540"><span>s</span></div><small>La suma de los tiempos de todas las operaciones de una unidad.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El takt time (de la palabra alemana <em>Takt</em>, compás) es el ritmo al que tiene que salir cada unidad para fabricar justo lo que piden los clientes con el tiempo que hay:</p>
+<code class="formula">tiempo disponible = (duración del turno − descansos) × turnos<br>takt time = tiempo disponible ÷ demanda<br>operarios mínimos = tiempo total de trabajo por unidad ÷ takt time (redondeado hacia arriba)</code>
+<h2>Ejemplo</h2>
+<p>Con 2 turnos de 8 horas y 60 minutos de descansos en cada uno hay 840 minutos al día. Para 420 unidades, el takt time es 840 ÷ 420 = <strong>2 minutos (120 s) por unidad</strong>. Con un tiempo de ciclo de 110 s se llega con un 8,3 % de margen y se podrían hacer unas 458 unidades. Si cada unidad lleva 540 s de trabajo en total, hacen falta al menos 540 ÷ 120 = 4,5, es decir, 5 operarios o puestos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El takt time lo marca la demanda, no la máquina. Si el tiempo de ciclo del puesto más lento (el cuello de botella) es mayor que el takt, no llegas y hay que mejorar ese puesto, repartir mejor las tareas o añadir tiempo. Si es mucho menor, hay capacidad de sobra. Conviene dejar algo de margen para averías, cambios y defectos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre takt time y tiempo de ciclo?</summary><p>El takt time es el ritmo que necesita el cliente; el tiempo de ciclo, el ritmo al que de verdad produce el proceso. Para cubrir la demanda, el tiempo de ciclo tiene que ser igual o menor que el takt.</p></details><details><summary>¿Se restan las paradas por averías?</summary><p>Se restan las paradas previstas, como descansos, reuniones o limpiezas. Las averías no se restan del takt: se tienen en cuenta dejando margen en el tiempo de ciclo.</p></details><details><summary>¿Y si la demanda cambia cada semana?</summary><p>Recalcula el takt con la demanda prevista de cada periodo. Muchas fábricas lo revisan cada mes o cada vez que cambia el plan.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../utilizacion-capacidad-produccion/"><strong>Utilización de la capacidad productiva</strong><span>Calcula qué porcentaje de tu capacidad de producción usas, cuánta capacidad está ociosa, cuánto cuesta y cuántas unidades faltan para tu objetivo.</span></a><a class="tarjeta" href="../oee-eficiencia-produccion/"><strong>Calculadora de OEE (eficiencia global de los equipos)</strong><span>Calcula el OEE de una máquina o línea de producción a partir de las paradas, el tiempo de ciclo y las piezas defectuosas, con su valoración.</span></a><a class="tarjeta" href="../coste-unitario-produccion/"><strong>Coste unitario de producción</strong><span>Calcula cuánto te cuesta fabricar cada unidad de un lote sumando materiales, mano de obra y costes fijos, y a qué precio venderla.</span></a><a class="tarjeta" href="../turnos-rotativos-horas/"><strong>Horas con turnos rotativos</strong><span>Escribe tu cuadrante de turnos rotativos y calcula cuántas mañanas, tardes, noches, días libres y horas te tocan en un mes.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ht", "tipo": "numero"}, {"id": "desc", "tipo": "numero"}, {"id": "nt", "tipo": "numero"}, {"id": "dem", "tipo": "numero"}, {"id": "ciclo", "tipo": "numero"}, {"id": "tc", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.ht > 0) || !(v.nt > 0)) return "Pon la duración del turno y los turnos al día.";
+if (!(v.dem > 0)) return "Pon la demanda diaria.";
+var disp = (v.ht * 60 - (v.desc > 0 ? v.desc : 0)) * v.nt * 60;
+if (!(disp > 0)) return "Los descansos no pueden ocupar todo el turno.";
+var takt = disp / v.dem, r = [["Takt time (segundos por unidad)", takt, "num"], ["Takt time (minutos por unidad)", takt / 60, "num"], ["Tiempo disponible al día (min)", disp / 60, "num"], ["Unidades por hora que hay que sacar", 3600 / takt, "num"]];
+if (v.ciclo > 0) { var cap = disp / v.ciclo; r.push(["Producción posible con tu tiempo de ciclo", cap, "num"]); r.push(["¿Llegas a la demanda?", v.ciclo <= takt ? "Sí, con un margen del " + String(Math.round((1 - v.ciclo / takt) * 1000) / 10).replace(".", ",") + " %" : "No: faltan unas " + Math.ceil(v.dem - cap) + " unidades al día", "texto"]); }
+if (v.tc > 0) { r.push(["Operarios o puestos mínimos", Math.ceil(v.tc / takt - 1e-9), "int"]); r.push(["Operarios exactos (sin redondear)", v.tc / takt, "num"]); }
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

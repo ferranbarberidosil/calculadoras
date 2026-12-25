@@ -6124,4 +6124,50 @@ return [["Volumen en litros", litros, "num"], ["Volumen (unidades cúbicas)", V,
         ],
         "relacionadas": ["volumen-cono-esfera", "volumen", "tierra-macetas-litros", "capacidad-deposito-litros"],
     },
+    {
+        "slug": "angulos-poligono",
+        "titulo": "Calculadora de los ángulos y las diagonales de un polígono",
+        "titulo_seo": "Suma de los ángulos interiores, ángulo interior y exterior y diagonales de un polígono",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la suma de los ángulos interiores de un polígono, el ángulo interior, exterior y central de uno regular y su número de diagonales.",
+        "palabras": ["suma angulos interiores poligono", "angulo interior poligono regular", "angulo exterior poligono", "numero de diagonales poligono", "angulos de un hexagono", "cuantos lados tiene un poligono"],
+        "intro": "Pon el número de lados del polígono. Si lo que sabes es el ángulo interior de un polígono regular, elige la otra opción y te decimos cuántos lados tiene.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué sabes?", "tipo": "opciones", "valor": "n", "opciones": [("n", "El número de lados"), ("ang", "El ángulo interior de un polígono regular")]},
+            {"id": "n", "etiqueta": "Número de lados", "valor": 6, "paso": 1, "min": 3, "segun": {"modo": {"n": "Número de lados", "ang": None}}},
+            {"id": "a", "etiqueta": "Ángulo interior", "valor": 140, "paso": "any", "min": 0, "max": 179.99, "unidad": "°", "segun": {"modo": {"n": None, "ang": "Ángulo interior"}}},
+        ],
+        "calculo": r"""
+var n;
+if (v.modo === "ang") {
+  if (!(v.a >= 60 && v.a < 180)) return "El ángulo interior de un polígono regular está entre 60° (triángulo) y 180°.";
+  n = 360 / (180 - v.a);
+  if (Math.abs(n - Math.round(n)) > 1e-6) return "No hay ningún polígono regular con ese ángulo interior: saldrían " + String(Math.round(n * 100) / 100).replace(".", ",") + " lados.";
+  n = Math.round(n);
+} else {
+  n = Math.round(v.n);
+  if (!(n >= 3)) return "Un polígono tiene al menos 3 lados.";
+}
+var nom = {3: "triángulo", 4: "cuadrilátero", 5: "pentágono", 6: "hexágono", 7: "heptágono", 8: "octógono", 9: "eneágono", 10: "decágono", 11: "endecágono", 12: "dodecágono", 15: "pentadecágono", 20: "icoságono"}[n];
+var r = [["Suma de los ángulos interiores (°)", (n - 2) * 180, "num"], ["Ángulo interior si es regular (°)", (n - 2) * 180 / n, "num"], ["Ángulo exterior si es regular (°)", 360 / n, "num"], ["Ángulo central si es regular (°)", 360 / n, "num"], ["Número de diagonales", n * (n - 3) / 2, "int"], ["Número de lados", n, "int"]];
+if (nom) r.push(["Nombre", nom, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Desde un vértice se puede dividir cualquier polígono de <em>n</em> lados en n − 2 triángulos, y cada uno suma 180°. Si el polígono es regular, todos sus ángulos son iguales:</p>
+<code class="formula">suma de ángulos interiores = (n − 2) × 180°<br>ángulo interior = (n − 2) × 180° ÷ n · ángulo exterior = ángulo central = 360° ÷ n<br>diagonales = n (n − 3) ÷ 2</code>
+<p>Al revés, si conoces el ángulo interior α de un polígono regular: n = 360 ÷ (180 − α).</p>
+<h2>Ejemplo</h2>
+<p>Un hexágono tiene 6 lados: sus ángulos interiores suman 4 × 180 = <strong>720°</strong>, así que en uno regular cada uno mide 120°. El exterior mide 60° y tiene 6 × 3 ÷ 2 = 9 diagonales. Un polígono regular con ángulos de 140° tiene 360 ÷ 40 = 9 lados: es un eneágono.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La suma de los ángulos interiores vale para cualquier polígono convexo de n lados, sea regular o no. Los ángulos exteriores de cualquier polígono convexo suman siempre 360°. Los valores «si es regular» solo sirven cuando todos los lados y ángulos son iguales.</p>
+""",
+        "faq": [
+            ("¿Cuánto suman los ángulos de un pentágono?", "(5 − 2) × 180 = 540°. En un pentágono regular cada ángulo mide 108°."),
+            ("¿Cuántas diagonales tiene un octógono?", "8 × 5 ÷ 2 = 20 diagonales."),
+            ("¿Qué diferencia hay entre el ángulo exterior y el central?", "El exterior es el que forma un lado con la prolongación del lado de al lado; el central, el que forman dos radios a vértices seguidos. En un polígono regular los dos miden 360° ÷ n."),
+        ],
+        "relacionadas": ["poligono-regular-area", "perimetro-figuras", "resolver-triangulo", "seno-coseno-tangente"],
+    },
 ]

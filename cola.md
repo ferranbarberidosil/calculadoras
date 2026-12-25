@@ -23,14 +23,24 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] angulos-poligono — suma de ángulos interiores, ángulo interior y exterior y diagonales de un polígono (matematicas)
-- [ ] cajas-palet-contenedor — cuántas cajas caben en un palet y cuántos palets en un camión o contenedor (compras-y-negocio)
-- [ ] alquiler-local-sobre-ventas — tasa de esfuerzo del alquiler de un local sobre las ventas y alquiler por m² (compras-y-negocio)
-- [ ] defectos-por-millon-dpmo — defectos por millón (DPMO), rendimiento y nivel sigma de un proceso (compras-y-negocio)
-- [ ] takt-time-produccion — takt time: ritmo de producción necesario para cubrir la demanda (compras-y-negocio)
+- [ ] area-corona-circular — área de una corona circular o un anillo (matematicas)
+- [ ] casquete-esferico — volumen y superficie de un casquete esférico (matematicas)
+- [ ] recta-paralela-perpendicular — recta paralela y perpendicular a otra por un punto (matematicas)
+- [ ] area-superficie-prisma-piramide — área lateral y total de un prisma o una pirámide (matematicas)
+- [ ] teorema-de-tales — segmentos proporcionales con el teorema de Tales (matematicas)
+- [ ] media-cuadratica-rms — media cuadrática o valor eficaz (RMS) de una lista de números (matematicas)
+- [ ] precio-tarifa-descuento-margen — precio de tarifa para mantener el margen después de un descuento (compras-y-negocio)
+- [ ] ventas-metro-lineal-estanteria — ventas y margen por metro lineal de estantería (compras-y-negocio)
+- [ ] coste-rotura-stock — ventas y margen perdidos por quedarse sin stock (compras-y-negocio)
+- [ ] coste-piezas-rechazadas — coste de las piezas rechazadas, el reproceso y la chatarra (compras-y-negocio)
 
 ## Hechas
 
+- [x] angulos-poligono — publicada el 2026-12-25
+- [x] cajas-palet-contenedor — publicada el 2026-12-25
+- [x] alquiler-local-sobre-ventas — publicada el 2026-12-25
+- [x] defectos-por-millon-dpmo — publicada el 2026-12-25
+- [x] takt-time-produccion — publicada el 2026-12-25
 - [x] area-perimetro-elipse — publicada el 2026-12-25
 - [x] numero-aureo-proporcion — publicada el 2026-12-25
 - [x] media-recortada — publicada el 2026-12-25
