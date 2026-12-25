@@ -5741,4 +5741,129 @@ return [["Láminas de masa quebrada (redondas, de unos 30 cm)", Math.max(1, Math
         ],
         "relacionadas": ["tarta-de-queso-molde-cantidades", "cambiar-molde-receta", "escalar-receta"],
     },
+    {
+        "slug": "cuscus-quinoa-agua-proporcion",
+        "titulo": "Agua para el cuscús, la quinoa, el bulgur o el mijo",
+        "titulo_seo": "Cuánta agua lleva el cuscús, la quinoa, el bulgur o el mijo y cuánto tiempo se cuecen",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta agua o caldo necesitan el cuscús, la quinoa, el bulgur o el mijo según los gramos, con el tiempo de cocción y el peso ya cocido.",
+        "palabras": ["cuanta agua lleva el cuscus", "proporcion agua quinoa", "como cocer quinoa", "agua para bulgur", "cocer mijo agua", "cuscus para 4 personas", "quinoa cuanto tiempo"],
+        "intro": "Elige el grano y pon los gramos en crudo. Como guarnición se suelen calcular unos 60-80 g por persona, y como plato principal unos 100 g.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Grano", "tipo": "opciones", "valor": "cuscus",
+             "opciones": [("cuscus", "Cuscús"), ("quinoa", "Quinoa"), ("bulgur", "Bulgur"), ("mijo", "Mijo")]},
+            {"id": "g", "etiqueta": "Cantidad en crudo", "valor": 250, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+var g = +v.g;
+if (!(g > 0)) return "Pon los gramos en crudo.";
+var d = { cuscus: [1.25, "No se cuece: echa el agua o el caldo hirviendo, tapa y deja reposar 5 minutos; luego suéltalo con un tenedor.", 2.4],
+          quinoa: [2, "Lávala, ponla con el agua fría, y cuando hierva cuécela 15 minutos tapada a fuego bajo; reposa 5 minutos.", 2.8],
+          bulgur: [2, "Cuécelo tapado a fuego bajo 12-15 minutos (el fino basta con remojarlo 10 minutos en agua hirviendo); reposa 5 minutos.", 2.7],
+          mijo: [2.5, "Tuéstalo un poco en la cazuela, añade el agua y cuécelo tapado 20 minutos a fuego bajo; reposa 10 minutos.", 3.2] }[v.tipo];
+return [["Agua o caldo (ml)", g * d[0], "int"], ["Cómo se hace", d[1], "texto"],
+        ["Peso aproximado ya cocido (g)", g * d[2], "int"], ["Raciones de guarnición (70 g en crudo)", g / 70, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Estos granos se cocinan con el agua justa, que absorben por completo, así que la proporción es importante. Las cantidades son por cada gramo de grano en crudo:</p>
+<code class="formula">cuscús: 1,25 ml de agua por gramo<br>quinoa y bulgur: 2 ml por gramo<br>mijo: 2,5 ml por gramo</code>
+<p>En volumen son las proporciones de siempre: el cuscús lleva más o menos el mismo vaso de agua que de sémola, y la quinoa, dos vasos de agua por uno de grano.</p>
+<h2>Ejemplo</h2>
+<p>Para 250 g de cuscús (unas 3-4 raciones de guarnición) hacen falta <strong>unos 310 ml de agua o caldo</strong> hirviendo. Para 250 g de quinoa, 500 ml.</p>
+<h2>Consejos</h2>
+<p>Cada marca puede pedir un poco más o menos de agua: si el envase da otra proporción, síguela. Si al final queda agua, destapa y deja que se evapore a fuego bajo; si se queda duro, añade un chorrito de agua caliente y tapa unos minutos. Lava la quinoa antes de cocerla para quitarle el amargor de las saponinas.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua lleva el cuscús?", "Más o menos el mismo volumen que de cuscús, unos 125 ml por cada 100 g. Se echa hirviendo y se deja reposar tapado 5 minutos."),
+            ("¿Cuánto tarda en cocerse la quinoa?", "Unos 15 minutos desde que hierve, con el doble de agua que de quinoa en volumen, y 5 minutos de reposo."),
+            ("¿Cuánto cuscús por persona?", "Unos 60-80 g en crudo como guarnición y unos 100 g como plato principal."),
+        ],
+        "relacionadas": ["arroz-agua-proporcion", "cantidad-legumbres-por-persona", "coccion-legumbres", "cantidad-pasta-arroz-por-persona"],
+    },
+    {
+        "slug": "masa-gofres-cantidades",
+        "titulo": "Calculadora de masa de gofres",
+        "titulo_seo": "Cantidades para gofres caseros: harina, leche, huevos y mantequilla según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, los huevos, la mantequilla, el azúcar y la levadura para hacer gofres caseros en gofrera según cuántos quieras.",
+        "palabras": ["receta gofres cantidades", "masa gofres", "gofres caseros", "masa waffles", "cuanta harina para gofres", "gofres para 4 personas", "gofres de lieja"],
+        "intro": "Elige el tipo de gofre y pon cuántos quieres. Un gofre de gofrera normal, rectangular o redondo de unos 18 cm, lleva unos 90 ml de masa.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de gofre", "tipo": "opciones", "valor": "clasico",
+             "opciones": [("clasico", "Clásico o de Bruselas (masa líquida con levadura química)"), ("lieja", "De Lieja (masa de levadura con azúcar perlado)")]},
+            {"id": "n", "etiqueta": "Número de gofres", "valor": 8, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos gofres quieres.";
+if (v.tipo === "lieja") {
+  var f = n / 10;
+  return [["Harina de fuerza (g)", 500 * f, "int"], ["Mantequilla blanda (g)", 250 * f, "int"], ["Huevos", Math.max(1, Math.round(3 * f)), "int"],
+          ["Leche tibia (ml)", 120 * f, "int"], ["Levadura fresca (g)", 20 * f, "int"], ["Azúcar normal (g)", 30 * f, "int"],
+          ["Azúcar perlado (g)", 200 * f, "int"], ["Sal (g)", 5 * f, "num"], ["Masa por gofre (g aprox.)", 113, "int"]];
+}
+var f = n / 8;
+return [["Harina (g)", 250 * f, "int"], ["Leche (ml)", 400 * f, "int"], ["Huevos", Math.max(1, Math.round(2 * f)), "int"],
+        ["Mantequilla derretida (g)", 80 * f, "int"], ["Azúcar (g)", 30 * f, "int"], ["Levadura química (g)", 10 * f, "num"],
+        ["Sal (g)", 2 * f, "num"], ["Masa total (ml aprox.)", 90 * n, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Hay dos recetas base:</p>
+<ul>
+<li><strong>Gofre clásico</strong>, para unos 8 gofres: 250 g de harina, 400 ml de leche, 2 huevos, 80 g de mantequilla derretida, 30 g de azúcar, 10 g de levadura química y una pizca de sal. Da unos 720 ml de masa, 90 ml por gofre.</li>
+<li><strong>Gofre de Lieja</strong>, para unos 10 gofres: 500 g de harina de fuerza, 250 g de mantequilla, 3 huevos, 120 ml de leche, 20 g de levadura fresca, 30 g de azúcar, 200 g de azúcar perlado y 5 g de sal. Cada bola de masa pesa unos 110-115 g.</li>
+</ul>
+<code class="formula">cada ingrediente = receta base × gofres ÷ gofres de la receta base</code>
+<h2>Ejemplo</h2>
+<p>Para 12 gofres clásicos, el factor es 12 ÷ 8 = 1,5: <strong>375 g de harina, 600 ml de leche y 3 huevos</strong>, con 120 g de mantequilla.</p>
+<h2>Consejos</h2>
+<p>Para que el gofre clásico quede más crujiente, separa las claras, móntalas y añádelas al final con movimientos suaves. La masa de Lieja hay que dejarla subir una hora, añadir el azúcar perlado al final y dividirla en bolas; se hace en gofrera a fuego medio para que el azúcar se caramelice sin quemarse. Si usas levadura seca de panadería en lugar de fresca, pon un tercio del peso.</p>
+""",
+        "faq": [
+            ("¿Cuántos gofres salen con 250 g de harina?", "Unos 8 gofres clásicos de gofrera normal."),
+            ("¿Qué diferencia hay entre el gofre de Bruselas y el de Lieja?", "El de Bruselas es de masa líquida, ligero y crujiente. El de Lieja es de masa de levadura más densa, con azúcar perlado que se carameliza."),
+            ("¿Puedo hacer la masa la noche antes?", "La de Lieja sí, en la nevera. La clásica con levadura química es mejor hacerla en el momento o como mucho una hora antes."),
+        ],
+        "relacionadas": ["masa-tortitas-pancakes", "masa-crepes-cantidades", "levadura-fresca-seca", "escalar-receta"],
+    },
+    {
+        "slug": "masa-donuts-caseros",
+        "titulo": "Calculadora de masa de donuts caseros",
+        "titulo_seo": "Cantidades para donuts caseros: harina, leche, levadura y mantequilla según las unidades",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, los huevos, la levadura, el azúcar y la mantequilla para hacer donuts o rosquillas de levadura caseras según cuántos quieres.",
+        "palabras": ["receta donuts caseros cantidades", "masa donuts", "donuts caseros", "cuanta harina para donuts", "rosquillas de levadura", "donuts fritos caseros", "masa donuts para 12"],
+        "intro": "Pon cuántos donuts quieres. La receta es para donuts fritos de levadura de unos 8-9 cm, de unos 60 g de masa cada uno.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de donuts", "valor": 16, "paso": 1, "min": 1},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "fresca",
+             "opciones": [("fresca", "Levadura fresca de panadería"), ("seca", "Levadura seca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos donuts quieres.";
+var f = n / 16;
+return [["Harina de fuerza (g)", 500 * f, "int"], ["Leche tibia (ml)", 220 * f, "int"], ["Huevos", Math.max(1, Math.round(2 * f)), "int"],
+        ["Mantequilla blanda (g)", 60 * f, "int"], ["Azúcar (g)", 60 * f, "int"],
+        [v.lev === "seca" ? "Levadura seca (g)" : "Levadura fresca (g)", (v.lev === "seca" ? 7 : 20) * f, "num"],
+        ["Sal (g)", 6 * f, "num"], ["Masa total (g aprox.)", 975 * f, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base da para unos <strong>16 donuts</strong> de 8-9 cm: 500 g de harina de fuerza, 220 ml de leche tibia, 2 huevos, 60 g de mantequilla, 60 g de azúcar, 20 g de levadura fresca (o 7 g de levadura seca) y 6 g de sal. Son unos 975 g de masa, unos 60 g por donut antes de quitar el agujero.</p>
+<code class="formula">factor = donuts ÷ 16<br>cada ingrediente = receta base × factor</code>
+<h2>Ejemplo</h2>
+<p>Para 24 donuts, el factor es 1,5: <strong>750 g de harina, 330 ml de leche, 3 huevos</strong>, 90 g de mantequilla, 90 g de azúcar y 30 g de levadura fresca.</p>
+<h2>Consejos</h2>
+<p>Amasa hasta que la masa esté lisa y elástica, déjala doblar su volumen (1-2 horas), estírala a 1,5 cm, corta los donuts y déjalos subir otra media hora. Fríelos en aceite a unos 170-175 °C, alrededor de un minuto por cada lado: si el aceite está más caliente se queman por fuera y quedan crudos por dentro. Para el glaseado básico mezcla 200 g de azúcar glas con unos 40 ml de leche.</p>
+""",
+        "faq": [
+            ("¿Cuántos donuts salen con 500 g de harina?", "Unos 16 donuts de 8-9 cm, algunos más si aprovechas los recortes y los agujeros."),
+            ("¿A qué temperatura se fríen los donuts?", "A unos 170-175 °C. Si no tienes termómetro, echa un trozo de masa: debe subir enseguida y dorarse en un minuto."),
+            ("¿Se pueden hacer al horno?", "Sí, a 180 °C unos 10-12 minutos, pero quedan más parecidos a un bollo que a un donut frito."),
+        ],
+        "relacionadas": ["masa-bunuelos-cantidades", "masa-churros-cantidades", "levadura-fresca-seca", "rendimiento-fritura-aceite"],
+    },
 ]

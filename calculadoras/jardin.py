@@ -6264,4 +6264,87 @@ return [["Postes de cabecera (extremos)", cab, "int"], ["Postes intermedios", in
         ],
         "relacionadas": ["cepas-vina-hectarea", "marco-plantacion", "vallado-finca", "tutores-tomateras-canas"],
     },
+    {
+        "slug": "volumen-caldo-copa-trv",
+        "titulo": "Volumen de caldo por hectárea según la copa (método TRV)",
+        "titulo_seo": "Calculadora TRV: litros de caldo por hectárea en frutales, olivar o viña según el volumen de copa",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula el volumen de copa por hectárea (TRV) de frutales, olivar o viña y los litros de caldo que hay que echar en un tratamiento.",
+        "palabras": ["trv volumen de copa", "tree row volume", "litros de caldo por hectarea", "volumen de aplicacion frutales", "cuanto caldo por hectarea olivo", "litros por hectarea atomizador", "volumen de vegetacion"],
+        "intro": "Mide la altura y la anchura de la parte con hojas de la copa y la distancia entre filas. Elige la dosis de caldo por cada 1.000 m³ de copa según el cultivo y lo frondoso que esté.",
+        "campos": [
+            {"id": "h", "etiqueta": "Altura de la copa con hojas", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Anchura de la copa", "valor": 2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "d", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "i", "etiqueta": "Litros de caldo por cada 1.000 m³ de copa", "valor": 60, "paso": "any", "min": 0, "unidad": "l",
+             "ayuda": "Orientación: frutales de hueso y pepita, 50-90 l; cítricos, 90-120 l; viña en espaldera o parral, 40-80 l. Usa la parte baja con poca hoja y la alta con mucha."},
+            {"id": "dep", "etiqueta": "Capacidad del depósito del atomizador (opcional)", "valor": 1500, "paso": "any", "min": 0, "unidad": "l"},
+        ],
+        "calculo": r"""
+var h = +v.h, a = +v.a, d = +v.d, i = +v.i, dep = +v.dep || 0;
+if (!(h > 0 && a > 0 && d > 0)) return "Pon la altura y la anchura de la copa y la distancia entre filas.";
+if (a > d) return "La anchura de la copa no puede ser mayor que la distancia entre filas.";
+if (!(i > 0)) return "Pon los litros por cada 1.000 m³ de copa.";
+var trv = h * a * 10000 / d, l = trv * i / 1000;
+var r = [["Litros de caldo por hectárea", l, "int"], ["Volumen de copa (TRV, m³/ha)", trv, "int"]];
+if (dep > 0) r.push(["Hectáreas que tratas con un depósito", dep / l, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El método TRV (<em>tree row volume</em>, volumen de la fila de árboles) ajusta el caldo de un tratamiento al tamaño real de la vegetación en lugar de usar siempre los mismos litros por hectárea. Se trata la fila como un bloque continuo de hojas:</p>
+<code class="formula">TRV (m³/ha) = altura de la copa × anchura de la copa × 10.000 ÷ distancia entre filas<br>litros por hectárea = TRV × dosis por 1.000 m³ ÷ 1.000</code>
+<p>Las dosis de orientación que usan los técnicos de fruticultura van de unos 50 a 90 litros por cada 1.000 m³ de copa en frutales de hueso y pepita, de 90 a 120 en cítricos y de 40 a 80 en viña.</p>
+<h2>Ejemplo</h2>
+<p>Con una copa de 3 m de alto y 2 m de ancho en filas separadas 5 m, el TRV es 3 × 2 × 10.000 ÷ 5 = <strong>12.000 m³/ha</strong>. A 60 litros por 1.000 m³ salen <strong>720 litros de caldo por hectárea</strong>, y un depósito de 1.500 l da para unas 2,1 ha.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En árboles aislados en marco real (como un olivar tradicional), las copas no forman una fila continua y el TRV exagera la vegetación: mide la anchura de la copa a lo largo de la fila y reduce la dosis. Sigue siempre la etiqueta del producto fitosanitario: si da la dosis por hectárea, no la cambies; si la da en concentración (por cada 100 litros), el volumen de caldo decide cuánto producto echas. Después calibra el atomizador para que eche esos litros por hectárea.</p>
+""",
+        "faq": [
+            ("¿Qué es el TRV?", "El volumen de vegetación por hectárea de una plantación en filas: altura por anchura de la copa por 10.000, dividido entre la distancia entre filas."),
+            ("¿Cuántos litros de caldo por hectárea echo en frutales?", "Depende de la copa. Con el TRV y una dosis de 50-90 litros por 1.000 m³ de copa, una plantación media sale entre 400 y 1.000 l/ha."),
+            ("¿Sirve para olivar?", "Sí, aunque en olivar tradicional con árboles separados conviene corregir a la baja porque los árboles no forman una fila continua."),
+        ],
+        "relacionadas": ["calibrar-pulverizador-tractor", "dosis-fitosanitario", "marco-plantacion"],
+    },
+    {
+        "slug": "horas-frio-frutales",
+        "titulo": "Horas frío acumuladas por un frutal",
+        "titulo_seo": "Calculadora de horas frío para frutales con la fórmula de Crossa-Raynaud",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima las horas frío (por debajo de 7 °C) que acumula un frutal en invierno a partir de las temperaturas máximas y mínimas medias, con la fórmula de Crossa-Raynaud.",
+        "palabras": ["horas frio", "calcular horas frio", "horas frio frutales", "formula crossa raynaud", "horas por debajo de 7 grados", "necesidades de frio frutales", "acumulacion de frio"],
+        "intro": "Pon la temperatura máxima media y la mínima media de un periodo (por ejemplo, un mes de invierno) y los días que tiene. Repite para cada mes y suma los resultados.",
+        "campos": [
+            {"id": "tmax", "etiqueta": "Temperatura máxima media", "valor": 12, "paso": "any", "unidad": "°C"},
+            {"id": "tmin", "etiqueta": "Temperatura mínima media", "valor": 2, "paso": "any", "unidad": "°C"},
+            {"id": "dias", "etiqueta": "Días del periodo", "valor": 31, "paso": 1, "min": 1},
+            {"id": "met", "etiqueta": "Fórmula", "tipo": "opciones", "valor": "24",
+             "opciones": [("24", "Crossa-Raynaud original"), ("36", "Corregida para clima mediterráneo (× 1,5)")]},
+        ],
+        "calculo": r"""
+var M = +v.tmax, m = +v.tmin, n = Math.round(v.dias), k = +v.met;
+if (!(n >= 1)) return "Pon los días del periodo.";
+if (!(M > m)) return "La máxima media tiene que ser mayor que la mínima media.";
+var hd;
+if (m >= 7) hd = 0; else if (M <= 7) hd = 24; else hd = Math.min(24, k * (7 - m) / (M - m));
+return [["Horas frío en el periodo", hd * n, "int"], ["Horas frío por día", hd, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Muchos frutales, como el manzano, el cerezo o el melocotonero, necesitan acumular frío en invierno para salir del reposo y florecer bien. La medida clásica son las horas frío: horas por debajo de 7 °C. Si no tienes un registro hora a hora, la fórmula de Crossa-Raynaud las estima con las temperaturas máxima y mínima, suponiendo que la temperatura sube y baja en línea recta durante el día:</p>
+<code class="formula">horas frío por día = 24 × (7 − Tmín) ÷ (Tmáx − Tmín)</code>
+<p>Si la mínima no baja de 7 °C, el día no suma horas frío, y si la máxima no pasa de 7 °C, suma las 24 horas. Como la fórmula original suele quedarse corta frente a los termógrafos, en clima mediterráneo se usa a menudo una versión corregida que multiplica por 1,5 (36 en lugar de 24), según el análisis climático del Cabildo de Tenerife (Agrocabildo).</p>
+<h2>Ejemplo</h2>
+<p>En un mes de 31 días con 12 °C de máxima media y 2 °C de mínima media: 24 × (7 − 2) ÷ (12 − 2) = 12 horas frío al día, <strong>372 horas frío en el mes</strong>. Con la fórmula corregida serían 558.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Suma las horas de los meses fríos (normalmente de noviembre a febrero) y compáralas con lo que necesita tu variedad, que lo indica el vivero: hay variedades de bajo requerimiento y otras que necesitan más de 1.000 horas. Es una estimación: con las temperaturas de cada día en lugar de medias mensuales el resultado es más preciso. Otros modelos, como el de Utah, cuentan también que el calor del día resta frío.</p>
+""",
+        "faq": [
+            ("¿Qué son las horas frío?", "Las horas que un frutal pasa por debajo de 7 °C durante el reposo invernal. Cada variedad necesita un mínimo para florecer bien."),
+            ("¿Qué pasa si un frutal no acumula suficientes horas frío?", "Brota tarde y de forma irregular, florece mal y produce menos fruta."),
+            ("¿Puedo usar los datos de una estación meteorológica?", "Sí. Usa las temperaturas máximas y mínimas medias de cada mes, o mejor las de cada día, de una estación cercana."),
+        ],
+        "relacionadas": ["grados-dia-cultivo", "helada-proteccion-cultivos", "calendario-siembra-cosecha"],
+    },
 ]

@@ -301,3 +301,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Jardín y campo y Deporte: tiempo de riego a manta, dosis de siembra de cereal en kg/ha, unidades fertilizantes a kilos de abono, materiales de una espaldera de viña y factor de caída en escalada; añadidas 8 ideas nuevas a cola.md) | 1526 |
 | 2026-12-25 | 0 (fin de la tanda: 15 publicadas en total; añadidas 17 ideas nuevas a cola.md) | 1526 |
 | 2026-12-25 | 5 (publicadas directamente, Deporte y Préstamos: puntos Wilks de powerlifting, potencia crítica en ciclismo, velocidad crítica en running, test de Åstrand-Rhyming en bicicleta y ahorro al bajar el diferencial de la hipoteca; añadidas 7 ideas nuevas a cola.md) | 1531 |
+| 2026-12-25 | 5 (publicadas directamente, Jardín y campo y Cocina: volumen de caldo por hectárea con el método TRV, horas frío de los frutales, agua para el cuscús y la quinoa, masa de gofres y masa de donuts caseros; descartadas 2 ideas repetidas) | 1536 |
