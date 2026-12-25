@@ -4390,7 +4390,7 @@ return [["Masa total (g)", masa, "int"], ["Harina de fuerza (g)", har, "int"], [
         "titulo": "Calculadora de hielo para una fiesta",
         "titulo_seo": "Cuántos kilos de hielo comprar para una fiesta según los invitados y las horas",
         "categoria": "cocina-y-recetas",
-        "descripcion": "Calcula cuántos kilos y bolsas de hielo comprar para una fiesta según los invitados, las horas, el tipo de bebida, el calor y si también hay que enfriar las bebidas.",
+        "descripcion": "Calcula cuántos kilos y bolsas de hielo comprar para una fiesta según los invitados, las horas, la bebida, el calor y si hay que enfriar las bebidas.",
         "palabras": ["cuanto hielo para una fiesta", "kilos de hielo por persona", "hielo para 50 personas", "bolsas de hielo cuantas", "hielo para enfriar bebidas", "cubitos por persona boda"],
         "intro": "Pon cuántos invitados vienen, cuántas horas dura la fiesta, qué se va a beber y si tienes que enfriar las bebidas con hielo en barreños o neveras.",
         "campos": [
