@@ -4599,4 +4599,172 @@ return r;
         ],
         "relacionadas": ["marco-plantacion", "riego-arboles-frutales", "helada-proteccion-cultivos", "produccion-aguacate-kilos"],
     },
+    {
+        "slug": "produccion-caqui-kilos",
+        "titulo": "Calculadora de producción de caquis",
+        "titulo_seo": "Cuántos kilos de caquis da un árbol y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos y el número de caquis por árbol y por hectárea según la edad de los árboles y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un caqui", "produccion caqui por arbol", "kilos de caqui por hectarea", "caquis por hectarea", "rendimiento persimon rojo brillante", "caqui cuando da fruto"],
+        "intro": "Pon cuántos caquis tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 500, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad", "tipo": "opciones", "valor": "70", "opciones": [("10", "3 a 4 años (unos 10 kg por árbol)"), ("30", "5 a 6 años (unos 30 kg)"), ("50", "7 a 9 años (unos 50 kg)"), ("70", "Adultos, más de 9 años (unos 70 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 70, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"10": None, "30": None, "50": None, "70": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"],
+         ["Caquis aproximados (de unos 250 g)", tot / 0.25, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de árboles por los kilos que da cada uno, que dependen sobre todo de la edad. Como referencia para caquis en regadío y bien cuidados (como el Rojo Brillante o Persimon de la Ribera del Xúquer):</p>
+<ul>
+<li>De 3 a 4 años: unos 10 kg por árbol, las primeras cosechas.</li>
+<li>De 5 a 6 años: unos 30 kg.</li>
+<li>De 7 a 9 años: unos 50 kg.</li>
+<li>Adultos de más de 9 años: unos 70 kg.</li>
+</ul>
+<code class="formula">cosecha = árboles × kg por árbol<br>superficie (ha) = árboles × distancia entre filas × distancia entre árboles ÷ 10.000</code>
+<p>El número de caquis se calcula con un peso medio de 250 g por pieza.</p>
+<h2>Ejemplo</h2>
+<p>500 caquis adultos a 5 × 4 m: 500 × 70 = <strong>35.000 kg</strong> de caquis en 1 hectárea, unos 140.000 caquis.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El caqui es muy productivo, pero tiende a cargar mucho y a dar fruta pequeña: aclarar los frutos en primavera y podar cada año mejora el tamaño y evita la vecería. Necesita riego regular en verano y sufre con el viento, que roza y mancha la piel. Si sabes lo que dan tus árboles, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da un caqui?", "Un caqui adulto en regadío da de 50 a 100 kg al año, unas 200 a 400 piezas."),
+            ("¿Cuántos años tarda un caqui en dar fruto?", "Da las primeras cosechas al tercer o cuarto año y llega a plena producción hacia los 8 o 10 años."),
+            ("¿Cuántos kilos de caqui da una hectárea?", "Una plantación adulta bien llevada da de 25.000 a 45.000 kg por hectárea."),
+        ],
+        "relacionadas": ["produccion-granado-kilos", "marco-plantacion", "riego-arboles-frutales", "produccion-naranjo-kilos"],
+    },
+    {
+        "slug": "produccion-mandarino-kilos",
+        "titulo": "Calculadora de producción de mandarinos",
+        "titulo_seo": "Cuántos kilos de mandarinas da un mandarino y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos y el número de mandarinas por árbol y por hectárea según la edad de los mandarinos y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un mandarino", "produccion mandarino por arbol", "kilos de mandarinas por hectarea", "mandarinos por hectarea", "rendimiento clementina", "mandarino cuando da fruto"],
+        "intro": "Pon cuántos mandarinos tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 500, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad", "tipo": "opciones", "valor": "60", "opciones": [("8", "3 a 4 años (unos 8 kg por árbol)"), ("25", "5 a 6 años (unos 25 kg)"), ("45", "7 a 9 años (unos 45 kg)"), ("60", "Adultos, más de 9 años (unos 60 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 60, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"8": None, "25": None, "45": None, "60": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"],
+         ["Mandarinas aproximadas (de unos 80 g)", tot / 0.08, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de árboles por los kilos que da cada uno, que dependen sobre todo de la edad. Como referencia para mandarinos y clementinos en regadío y bien cuidados:</p>
+<ul>
+<li>De 3 a 4 años: unos 8 kg por árbol, las primeras cosechas.</li>
+<li>De 5 a 6 años: unos 25 kg.</li>
+<li>De 7 a 9 años: unos 45 kg.</li>
+<li>Adultos de más de 9 años: unos 60 kg.</li>
+</ul>
+<code class="formula">cosecha = árboles × kg por árbol<br>superficie (ha) = árboles × distancia entre filas × distancia entre árboles ÷ 10.000</code>
+<p>El número de mandarinas se calcula con un peso medio de 80 g por pieza, lo normal en una clementina.</p>
+<h2>Ejemplo</h2>
+<p>500 mandarinos adultos a 5 × 4 m: 500 × 60 = <strong>30.000 kg</strong> de mandarinas en 1 hectárea, unas 375.000 mandarinas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las variedades cambian mucho: las clementinas tempranas suelen dar menos kilos que las híbridas tardías como la Ortanique o la Tango. Algunas variedades alternan años de mucha y poca cosecha, y un mal cuajado en primavera baja los kilos. Si sabes lo que dan tus árboles, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da un mandarino?", "Un mandarino adulto en regadío da de 50 a 80 kg al año, unas 600 a 1.000 mandarinas."),
+            ("¿Cuántos años tarda un mandarino en dar fruto?", "Un árbol injertado da las primeras mandarinas al tercer año y llega a plena producción hacia los 8 o 10 años."),
+            ("¿Cuántos kilos de mandarinas da una hectárea?", "Una plantación adulta bien llevada da de 25.000 a 40.000 kg por hectárea."),
+        ],
+        "relacionadas": ["produccion-naranjo-kilos", "marco-plantacion", "riego-arboles-frutales", "produccion-caqui-kilos"],
+    },
+    {
+        "slug": "produccion-nispero-kilos",
+        "titulo": "Calculadora de producción de nísperos",
+        "titulo_seo": "Cuántos kilos de nísperos da un árbol y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos y el número de nísperos por árbol y por hectárea según la edad de los árboles y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un nispero", "produccion nispero por arbol", "kilos de nisperos por hectarea", "nisperos por hectarea", "rendimiento nispero algerie", "nispero cuando da fruto"],
+        "intro": "Pon cuántos nísperos tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 500, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad", "tipo": "opciones", "valor": "45", "opciones": [("5", "3 a 4 años (unos 5 kg por árbol)"), ("15", "5 a 6 años (unos 15 kg)"), ("30", "7 a 9 años (unos 30 kg)"), ("45", "Adultos, más de 9 años (unos 45 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 45, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"5": None, "15": None, "30": None, "45": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"],
+         ["Nísperos aproximados (de unos 50 g)", tot / 0.05, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de árboles por los kilos que da cada uno, que dependen sobre todo de la edad. Como referencia para nísperos japoneses en regadío y bien cuidados (como el Algerie de Callosa d'en Sarrià):</p>
+<ul>
+<li>De 3 a 4 años: unos 5 kg por árbol, las primeras cosechas.</li>
+<li>De 5 a 6 años: unos 15 kg.</li>
+<li>De 7 a 9 años: unos 30 kg.</li>
+<li>Adultos de más de 9 años: unos 45 kg.</li>
+</ul>
+<code class="formula">cosecha = árboles × kg por árbol<br>superficie (ha) = árboles × distancia entre filas × distancia entre árboles ÷ 10.000</code>
+<p>El número de nísperos se calcula con un peso medio de 50 g por pieza.</p>
+<h2>Ejemplo</h2>
+<p>500 nísperos adultos a 5 × 4 m: 500 × 45 = <strong>22.500 kg</strong> de nísperos en 1 hectárea, unos 450.000 nísperos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El níspero florece en otoño y madura en primavera, así que las heladas del invierno pueden dañar los frutos pequeños. Para conseguir piezas grandes se aclaran los racimos dejando 4 o 5 frutos, y en las zonas productoras se embolsan o se cubren con malla. Si sabes lo que dan tus árboles, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da un níspero?", "Un níspero adulto en regadío da de 30 a 60 kg al año, unas 600 a 1.200 piezas."),
+            ("¿Cuántos años tarda un níspero en dar fruto?", "Un árbol injertado da los primeros frutos al tercer o cuarto año; uno de semilla puede tardar de 6 a 8 años."),
+            ("¿Cuántos kilos de nísperos da una hectárea?", "Una plantación adulta bien llevada da de 15.000 a 30.000 kg por hectárea."),
+        ],
+        "relacionadas": ["produccion-caqui-kilos", "marco-plantacion", "riego-arboles-frutales", "helada-proteccion-cultivos"],
+    },
 ]

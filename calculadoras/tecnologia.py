@@ -4637,4 +4637,95 @@ return r;
         ],
         "relacionadas": ["consumo-televisor-pulgadas", "consumo-aparatos-en-espera", "consumo-ordenador", "tiempo-descarga-juego-consola"],
     },
+    {
+        "slug": "consumo-proyector-anual",
+        "titulo": "Calculadora de consumo de un proyector",
+        "titulo_seo": "Cuánta luz gasta un proyector al año según las horas y la lámpara",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta al año un proyector de lámpara, LED o láser según las horas de uso, y lo que cuesta cambiar la lámpara.",
+        "palabras": ["cuanto consume un proyector", "consumo proyector al año", "cuanta luz gasta un proyector", "consumo proyector modo eco", "proyector led consumo", "vida lampara proyector coste"],
+        "intro": "Elige el tipo de proyector, cuántas horas lo usas al día y lo que pagas por kWh. Si es de lámpara, pon también cuántas horas dura y lo que cuesta una nueva para saber el gasto en lámparas.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de proyector", "tipo": "opciones", "valor": "280",
+             "opciones": [("280", "De lámpara, modo normal (unos 280 W)"), ("210", "De lámpara, modo eco (unos 210 W)"), ("120", "LED de salón (unos 120 W)"), ("250", "Láser de cine en casa (unos 250 W)"), ("40", "Mini proyector portátil (unos 40 W)"), ("propio", "Otro (pongo los vatios)")]},
+            {"id": "w", "etiqueta": "Consumo encendido", "valor": 200, "paso": "any", "min": 0, "unidad": "W", "segun": {"t": {"280": None, "210": None, "120": None, "250": None, "40": None, "propio": "Consumo encendido"}}},
+            {"id": "h", "etiqueta": "Horas de uso al día", "valor": 2, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "e", "etiqueta": "Consumo en espera el resto del día", "valor": 0.5, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "vl", "etiqueta": "Horas que dura la lámpara (opcional)", "valor": 4000, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "pl", "etiqueta": "Precio de una lámpara nueva (opcional)", "valor": 80, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var w = v.t === "propio" ? v.w : Number(v.t);
+if (!(w > 0)) return "Pon el consumo del proyector encendido.";
+if (!(v.h >= 0) || v.h > 24) return "Pon las horas de uso, entre 0 y 24.";
+var hu = v.h * 365, ku = w * hu / 1000, ke = (v.e || 0) * (24 - v.h) * 365 / 1000, k = ku + ke;
+var r = [["Consumo al año (kWh)", k, "num"], ["Encendido (kWh al año)", ku, "num"], ["En espera (kWh al año)", ke, "num"], ["Horas de uso al año", hu, "int"]];
+if (v.p > 0) { r.push(["Coste de la luz al año", k * v.p, "eur"]); r.push(["Coste de la luz al mes", k * v.p / 12, "eur"]); if (v.h > 0) r.push(["Coste de la luz por película de 2 horas", w * 2 / 1000 * v.p, "eur"]); }
+if (v.vl > 0 && v.pl > 0 && v.h > 0) {
+  var lam = hu / v.vl * v.pl;
+  r.push(["Gasto en lámparas al año", lam, "eur"]);
+  r.push(["Años hasta cambiar la lámpara", v.vl / hu, "num"]);
+  if (v.p > 0) r.push(["Coste total al año (luz y lámpara)", k * v.p + lam, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica lo que gasta el proyector encendido por las horas de uso del año y se suma lo que gasta en espera el resto del tiempo. Si es de lámpara, el gasto en lámparas es la parte de la vida de la lámpara que gastas cada año por su precio.</p>
+<code class="formula">kWh al año = (vatios encendido × horas de uso + vatios en espera × horas restantes) × 365 ÷ 1.000<br>lámparas al año = horas de uso al año ÷ horas que dura la lámpara × precio de la lámpara</code>
+<p>Los consumos son valores medios: un proyector de lámpara de cine en casa gasta de 250 a 350 W en modo normal y un 25 % menos en modo eco, un LED de salón de 80 a 150 W, un láser de 200 a 300 W y un mini proyector portátil de 20 a 60 W. Una lámpara dura de 3.000 a 5.000 horas en modo normal y bastante más en eco; los LED y los láser duran unas 20.000 horas y no se cambian.</p>
+<h2>Ejemplo</h2>
+<p>Un proyector de lámpara en modo normal, 2 horas al día y 0,5 W en espera: 280 × 730 ÷ 1.000 = 204,4 kWh encendido y 0,5 × 22 × 365 ÷ 1.000 = 4 kWh en espera. En total, <strong>208,4 kWh al año</strong>: a 0,15 €/kWh, unos 31,26 €. Con una lámpara de 80 € que dura 4.000 horas se gastan 730 ÷ 4.000 × 80 = 14,60 € al año en lámparas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Ver una película de 2 horas cuesta unos 8 céntimos de luz. En los proyectores de lámpara, el desgaste de la lámpara cuesta casi la mitad que la luz: el modo eco baja las dos cosas a la vez. A eso hay que sumar el altavoz o la barra de sonido y el reproductor que uses.</p>
+""",
+        "faq": [
+            ("¿Cuánto consume un proyector en una hora?", "Un proyector de lámpara gasta unos 0,28 kWh en una hora en modo normal, unos 4 céntimos a 0,15 €/kWh; uno LED, menos de la mitad."),
+            ("¿Gasta más un proyector o una tele?", "Un proyector de lámpara gasta más que una tele LED de 55 pulgadas (unos 100 W), pero da una imagen de 100 pulgadas o más. Un proyector LED gasta parecido a la tele."),
+            ("¿Cuánto dura la lámpara de un proyector?", "De 3.000 a 5.000 horas en modo normal y de 6.000 a 10.000 en modo eco. Con 2 horas al día, de 4 a 7 años en modo normal."),
+        ],
+        "relacionadas": ["consumo-televisor-pulgadas", "consumo-aparatos-en-espera", "consumo-consola-anual", "consumo-ordenador"],
+    },
+    {
+        "slug": "consumo-camaras-vigilancia-anual",
+        "titulo": "Calculadora de consumo de cámaras de vigilancia",
+        "titulo_seo": "Cuánta luz gastan las cámaras IP y el grabador al año",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gastan al año las cámaras de vigilancia IP, el grabador (NVR o DVR) y sus discos encendidos las 24 horas.",
+        "palabras": ["cuanto consume una camara ip", "consumo camaras de vigilancia al año", "cuanta luz gasta una camara de seguridad", "consumo grabador nvr", "consumo dvr disco duro", "gasto electrico videovigilancia"],
+        "intro": "Pon cuántas cámaras tienes y lo que gasta cada una, lo que gasta el grabador y cuántos discos duros lleva. Se calcula con todo encendido las 24 horas, como funciona un sistema de vigilancia.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de cámaras", "valor": 4, "paso": 1, "min": 0},
+            {"id": "wc", "etiqueta": "Consumo de cada cámara (media del día y la noche)", "valor": 5, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "wg", "etiqueta": "Consumo del grabador sin discos (0 si no tienes)", "valor": 12, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "d", "etiqueta": "Discos duros del grabador", "valor": 1, "paso": 1, "min": 0},
+            {"id": "wd", "etiqueta": "Consumo de cada disco duro", "valor": 5, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var wcam = (v.n || 0) * (v.wc || 0), wgr = (v.wg || 0) + (v.d || 0) * (v.wd || 0), w = wcam + wgr;
+if (!(w > 0)) return "Pon las cámaras y lo que gastan, o el grabador.";
+var h = 24 * 365, k = w * h / 1000;
+var r = [["Consumo al año (kWh)", k, "num"], ["Potencia total encendida (W)", w, "num"], ["Cámaras (kWh al año)", wcam * h / 1000, "num"], ["Grabador y discos (kWh al año)", wgr * h / 1000, "num"]];
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste al mes", k * v.p / 12, "eur"]); if (v.n > 0) r.push(["Coste al año de cada cámara", (v.wc || 0) * h / 1000 * v.p, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un sistema de vigilancia está encendido todo el año, 8.760 horas. Se suman los vatios de las cámaras, del grabador y de sus discos duros y se multiplican por esas horas.</p>
+<code class="formula">vatios = cámaras × vatios por cámara + grabador + discos × vatios por disco<br>kWh al año = vatios × 24 × 365 ÷ 1.000</code>
+<p>Una cámara IP de casa gasta de 3 a 6 W, y algo más de noche con los infrarrojos encendidos; una motorizada o con focos, de 8 a 15 W. Un grabador NVR o DVR gasta de 8 a 15 W sin discos, y cada disco duro de videovigilancia de 4 a 7 W. Si las cámaras van por PoE, su consumo sale del grabador o del switch, pero se cuenta igual. Las cámaras de batería no gastan de la red, solo al cargarlas.</p>
+<h2>Ejemplo</h2>
+<p>4 cámaras de 5 W, un grabador de 12 W y un disco de 5 W: 4 × 5 + 12 + 5 = 37 W. Al año: 37 × 8.760 ÷ 1.000 = <strong>324,1 kWh</strong>, unos 48,62 € a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada cámara de 5 W cuesta unos 6,60 € de luz al año. Más de la mitad del gasto suele ser el grabador y sus discos, así que con pocas cámaras puede salir más barato grabar en una tarjeta de memoria dentro de cada cámara o en la nube. Si quieres saber el consumo real, mide el enchufe del grabador con un medidor de consumo durante un día.</p>
+""",
+        "faq": [
+            ("¿Cuánto consume una cámara de vigilancia?", "Una cámara IP de casa gasta de 3 a 6 W, de 26 a 53 kWh al año: de 4 a 8 € a 0,15 €/kWh."),
+            ("¿Cuánta luz gasta un grabador NVR?", "Con un disco duro, de 15 a 20 W, unos 130 a 175 kWh al año: de 20 a 26 € a 0,15 €/kWh."),
+            ("¿Gastan más las cámaras de noche?", "Sí, los infrarrojos de visión nocturna suben el consumo de 1 a 3 W mientras están encendidos."),
+        ],
+        "relacionadas": ["consumo-router-wifi-anual", "consumo-aparatos-en-espera", "consumo-ordenador", "consumo-proyector-anual"],
+    },
 ]

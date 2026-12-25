@@ -21,9 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] produccion-caqui-kilos — kilos de caquis por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] consumo-proyector-anual — consumo eléctrico y coste al año de un proyector según las horas de uso y el modo de la lámpara (tecnologia-e-informatica)
-- [ ] consumo-camaras-vigilancia-anual — consumo y coste al año de las cámaras IP y el grabador encendidos todo el día (tecnologia-e-informatica)
 - [ ] consumo-acuario-anual — consumo del calentador, el filtro y la luz de un acuario según los litros y la temperatura de la casa (tecnologia-e-informatica)
 - [ ] consumo-impresora-laser-tinta — consumo eléctrico de una impresora láser o de tinta según las páginas al mes (tecnologia-e-informatica)
 - [ ] altura-base-nubes — altura de la base de las nubes a partir de la temperatura y el punto de rocío (ciencia)
@@ -35,12 +32,15 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-tiro-con-arco-tiro — calorías haciendo tiro con arco o tiro al plato según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] calorias-pasear-perro — calorías paseando al perro según el peso, los minutos y el ritmo (deporte-y-entrenamiento)
 - [ ] calorias-frisbee-ultimate — calorías jugando al frisbee o al ultimate según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] produccion-mandarino-kilos — kilos de mandarinas por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] produccion-nispero-kilos — kilos de nísperos por árbol y por hectárea según la edad (jardin-y-campo)
 - [ ] produccion-membrillero-kilos — kilos de membrillos por árbol y por hectárea según la edad (jardin-y-campo)
 
 ## Hechas
 
+- [x] produccion-caqui-kilos — publicada el 2026-12-25
+- [x] produccion-mandarino-kilos — publicada el 2026-12-25
+- [x] produccion-nispero-kilos — publicada el 2026-12-25
+- [x] consumo-proyector-anual — publicada el 2026-12-25
+- [x] consumo-camaras-vigilancia-anual — publicada el 2026-12-25
 - [x] calorias-cama-elastica-trampolin — publicada el 2026-12-25
 - [x] produccion-ciruelo-kilos — publicada el 2026-12-25
 - [x] produccion-albaricoquero-kilos — publicada el 2026-12-25
