@@ -5467,4 +5467,51 @@ return [["VO2 máx estimado (ml/kg/min)", vo2, "num"], ["Velocidad del último p
         ],
         "relacionadas": ["vo2max-cooper", "test-rockport", "indice-ruffier-dickson", "vam-test-pista"],
     },
+{
+        "slug": "indice-harvard-step-test",
+        "titulo": "Test del escalón de Harvard: índice de forma física",
+        "titulo_seo": "Test de Harvard (step test): calcula tu índice de forma física con el pulso",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el índice de forma física del test del escalón de Harvard con la duración y el pulso de recuperación, en su versión completa o corta.",
+        "palabras": ["test de harvard", "harvard step test", "test del escalon", "indice de harvard", "calcular indice harvard", "step test formula", "prueba del escalon de harvard"],
+        "intro": "Sube y baja un escalón de unos 50 cm a 30 subidas por minuto durante 5 minutos (o hasta que no puedas seguir el ritmo). Siéntate y cuenta el pulso durante 30 segundos en los momentos que se indican.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tiempo que aguantaste subiendo", "valor": 300, "paso": 1, "min": 1, "max": 300, "unidad": "segundos"},
+            {"id": "f", "etiqueta": "Versión del test", "tipo": "opciones", "valor": "larga", "opciones": [("larga", "Completa: tres recuentos de pulso"), ("corta", "Corta: un recuento de pulso")]},
+            {"id": "p1", "etiqueta": "Latidos contados de 1:00 a 1:30 min", "valor": 80, "paso": 1, "min": 0, "unidad": "latidos"},
+            {"id": "p2", "etiqueta": "Latidos contados de 2:00 a 2:30 min", "valor": 70, "paso": 1, "min": 0, "unidad": "latidos", "segun": {"f": {"corta": None}}},
+            {"id": "p3", "etiqueta": "Latidos contados de 3:00 a 3:30 min", "valor": 60, "paso": 1, "min": 0, "unidad": "latidos", "segun": {"f": {"corta": None}}},
+        ],
+        "calculo": r"""
+var t = +v.t, p1 = +v.p1, p2 = +v.p2, p3 = +v.p3, i, val;
+if (!(t > 0 && t <= 300)) return "Pon un tiempo entre 1 y 300 segundos.";
+if (!(p1 > 0)) return "Pon los latidos contados.";
+if (v.f === "larga") {
+  if (!(p2 > 0 && p3 > 0)) return "Pon los tres recuentos de pulso.";
+  i = 100 * t / (2 * (p1 + p2 + p3));
+  val = i >= 90 ? "Excelente" : i >= 80 ? "Buena" : i >= 65 ? "Media" : i >= 55 ? "Por debajo de la media" : "Baja";
+  return [["Índice de Harvard", i, "num"], ["Valoración", val, "texto"], ["Suma de los tres recuentos", p1 + p2 + p3, "int"], ["Pulso medio en la recuperación (lpm)", (p1 + p2 + p3) * 2 / 3, "num"]];
+}
+i = 100 * t / (5.5 * p1);
+val = i > 80 ? "Buena" : i >= 50 ? "Media" : "Baja";
+return [["Índice de Harvard (versión corta)", i, "num"], ["Valoración", val, "texto"], ["Pulso de 1:00 a 1:30 (lpm)", p1 * 2, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El test del escalón de Harvard (Brouha, 1943) mide la capacidad cardiovascular por lo rápido que baja el pulso tras un esfuerzo. Se sube y se baja un escalón de unos 50 cm (20 pulgadas; 40 cm en algunas adaptaciones para mujeres) a 30 ciclos por minuto durante 5 minutos como máximo. Después, sentado, se cuentan los latidos durante 30 segundos:</p>
+<code class="formula">versión completa: índice = 100 × segundos ÷ (2 × (P1 + P2 + P3))<br>versión corta: índice = 100 × segundos ÷ (5,5 × P1)</code>
+<p>P1, P2 y P3 son los latidos contados entre 1:00 y 1:30, 2:00 y 2:30, y 3:00 y 3:30 minutos después de parar.</p>
+<table><tr><th>Índice (versión completa)</th><th>Valoración</th></tr><tr><td>90 o más</td><td>Excelente</td></tr><tr><td>80 a 89</td><td>Buena</td></tr><tr><td>65 a 79</td><td>Media</td></tr><tr><td>55 a 64</td><td>Por debajo de la media</td></tr><tr><td>Menos de 55</td><td>Baja</td></tr></table>
+<h2>Ejemplo</h2>
+<p>Si aguantas los 5 minutos (300 s) y cuentas 80, 70 y 60 latidos, el índice es 100 × 300 ÷ (2 × 210) = <strong>71,4</strong>, una forma física media. Con la versión corta y solo el primer recuento: 100 × 300 ÷ (5,5 × 80) = 68,2.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más rápido vuelve el pulso a la normalidad, mayor es el índice y mejor la forma aeróbica. Es una prueba sencilla y orientativa: el resultado depende de la altura del escalón respecto a tu estatura y de que mantengas bien el ritmo (usa un metrónomo a 120 golpes por minuto: un paso por golpe). Si notas dolor en el pecho, mareo o falta de aire anormal, para.</p>
+""",
+        "faq": [
+            ("¿Cómo se hace el test de Harvard?", "Se sube y baja un escalón de unos 50 cm a 30 subidas por minuto durante 5 minutos. Luego, sentado, se cuenta el pulso 30 segundos al minuto, a los dos y a los tres minutos de parar."),
+            ("¿Qué es un buen resultado en el test de Harvard?", "En la versión completa, 80 o más es una forma física buena y 90 o más, excelente. Por debajo de 55 es baja."),
+            ("¿Qué pasa si no aguanto los 5 minutos?", "Se apunta el tiempo que has aguantado siguiendo el ritmo y se usa en la fórmula. El índice saldrá más bajo."),
+        ],
+        "relacionadas": ["indice-ruffier-dickson", "frecuencia-cardiaca-recuperacion", "test-rockport", "vo2max-cooper"],
+    },
 ]

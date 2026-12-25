@@ -5823,4 +5823,96 @@ return res;
         ],
         "relacionadas": ["huerto-metros-familia", "calendario-siembra-cosecha", "densidad-siembra-cultivos", "estiercol-dosis"],
     },
+{
+        "slug": "tutores-tomateras-canas",
+        "titulo": "Cañas y cuerda para entutorar las tomateras",
+        "titulo_seo": "Cuántas cañas y metros de cuerda necesito para entutorar tomateras (calculadora)",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula las cañas, estacas o postes y los metros de cuerda para entutorar las tomateras: una caña por planta, cañas cruzadas en A o hilo colgado.",
+        "palabras": ["entutorar tomates", "cañas para tomateras", "cuantas cañas necesito tomates", "tutores tomateras", "cuerda para entutorar", "entutorado de tomates con cañas", "tomateras en A cañas cruzadas"],
+        "intro": "Pon cuántas tomateras vas a plantar, la separación entre ellas en la fila, hasta qué altura quieres que suban y cómo las vas a entutorar.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de tomateras", "valor": 20, "paso": 1, "min": 1},
+            {"id": "sep", "etiqueta": "Separación entre plantas en la fila", "valor": 50, "paso": 1, "min": 10, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Altura del entutorado (sobre el suelo)", "valor": 1.8, "paso": 0.1, "min": 0.5, "unidad": "m"},
+            {"id": "m", "etiqueta": "Sistema de entutorado", "tipo": "opciones", "valor": "a", "opciones": [("ind", "Una caña o estaca por planta"), ("a", "Cañas cruzadas en A (doble fila)"), ("col", "Hilo colgado de un alambre o cuerda guía")]},
+        ],
+        "calculo": r"""
+var n = Math.round(+v.n), sep = +v.sep / 100, h = +v.h;
+if (!(n >= 1 && sep > 0 && h > 0)) return "Pon las plantas, la separación y la altura.";
+var atad = Math.ceil(h / 0.3 - 1e-9), largoCana = h + 0.4, r = [];
+if (v.m === "ind") {
+  var cu = n * atad * 0.4 * 1.1;
+  r = [["Cañas o estacas", n, "int"], ["Largo de cada caña (m)", largoCana, "num"], ["Ataduras por planta", atad, "int"], ["Cuerda o rafia (m, con un 10 % de margen)", Math.ceil(cu), "int"], ["Largo de la fila (m)", n * sep, "num"]];
+} else if (v.m === "a") {
+  var porFila = Math.ceil(n / 2), L = porFila * sep, hor = Math.ceil(L / 2) + 1;
+  var cu2 = (n * atad * 0.4 + porFila * 0.6 + hor * 1) * 1.1;
+  r = [["Cañas verticales (una por planta)", n, "int"], ["Cañas horizontales para el caballete", hor, "int"], ["Total de cañas", n + hor, "int"],
+       ["Largo de cada caña vertical (m)", largoCana, "num"], ["Cuerda o rafia (m, con un 10 % de margen)", Math.ceil(cu2), "int"], ["Largo de cada fila (m)", L, "num"]];
+} else {
+  var L3 = n * sep, postes = Math.ceil(L3 / 3) + 1, hilos = n * (h + 0.6), guia = L3 + 1;
+  r = [["Postes o estacas fuertes (uno cada 3 m)", postes, "int"], ["Largo de cada poste (m)", h + 0.5, "num"], ["Hilo para colgar las plantas (m)", Math.ceil(hilos * 1.1), "int"],
+       ["Alambre o cuerda guía de arriba (m)", Math.ceil(guia), "int"], ["Largo de la fila (m)", L3, "num"]];
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las tomateras de crecimiento indeterminado necesitan un tutor que las sujete hasta 1,5 o 2 metros. La calculadora cuenta los materiales de los tres sistemas más usados en los huertos:</p>
+<ul>
+<li><strong>Una caña por planta</strong>: cada caña se clava unos 40 cm y la planta se ata a ella cada 30 cm, con unos 40 cm de cuerda por atadura.</li>
+<li><strong>Cañas cruzadas en A</strong>: se plantan dos filas y las cañas de cada pareja se cruzan arriba. Una fila de cañas horizontales sobre los cruces (de unos 2 m, solapadas) da rigidez al caballete.</li>
+<li><strong>Hilo colgado</strong>: se tiende un alambre o una cuerda fuerte sobre la fila, sujeto con postes cada 3 m, y de él cuelga un hilo por planta que se enrolla en el tallo.</li>
+</ul>
+<code class="formula">ataduras por planta = altura ÷ 0,3 (redondeado hacia arriba)<br>cuerda ≈ plantas × ataduras × 0,4 m + 10 %</code>
+<h2>Ejemplo</h2>
+<p>Con 20 tomateras a 50 cm y 1,8 m de altura en A, hay dos filas de 10 plantas y 5 m. Hacen falta 20 cañas verticales de 2,2 m y 4 horizontales: <strong>24 cañas</strong>. Cada planta lleva 6 ataduras, así que la cuerda sale por (20 × 6 × 0,4 + 10 × 0,6 + 4) × 1,1 = 64 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son cantidades orientativas: compra alguna caña de más por si se rompe. Usa rafia, cuerda de algodón o cinta de jardín, nunca alambre directo sobre el tallo, y no aprietes las ataduras: el tallo engorda. Las variedades determinadas (de mata baja) suelen bastar con una estaca corta o una jaula.</p>
+""",
+        "faq": [
+            ("¿Qué largo deben tener las cañas para tomates?", "Para que la planta suba 1,8 m hacen falta cañas de unos 2,2 a 2,5 m, porque hay que clavarlas unos 40 cm en la tierra."),
+            ("¿Cada cuánto se atan las tomateras?", "Cada 25 o 30 cm de crecimiento, debajo de una hoja o un racimo, con una atadura floja en forma de ocho."),
+            ("¿Qué entutorado es mejor para tomates?", "En un huerto pequeño, el de cañas en A es muy estable frente al viento. El de hilo colgado es el más barato y rápido para muchas plantas, sobre todo en invernadero."),
+        ],
+        "relacionadas": ["produccion-tomatera-kilos", "marco-plantacion", "huerto-metros-familia", "plantas-jardinera-separacion"],
+    },
+    {
+        "slug": "recebo-arena-cesped",
+        "titulo": "Arena para recebar el césped: kilos y sacos",
+        "titulo_seo": "Cuánta arena necesito para recebar el césped: kilos, m³ y sacos (calculadora)",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los metros cúbicos, kilos y sacos de arena para recebar el césped según los metros cuadrados y el grosor de la capa.",
+        "palabras": ["recebo cesped arena", "cuanta arena para recebar cesped", "recebar cesped", "arena para cesped kilos", "sacos de arena para cesped", "top dressing cesped", "recebo de arena m2"],
+        "intro": "Pon la superficie del césped, el grosor de la capa de arena que vas a echar y el tamaño de los sacos. Para un recebo normal se echan de 3 a 5 mm.",
+        "campos": [
+            {"id": "a", "etiqueta": "Superficie del césped", "valor": 100, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "e", "etiqueta": "Grosor de la capa", "valor": 4, "paso": 0.5, "min": 0.5, "unidad": "mm"},
+            {"id": "d", "etiqueta": "Tipo de arena", "tipo": "opciones", "valor": "1550", "opciones": [("1550", "Arena silícea lavada y seca (1.550 kg/m³)"), ("1700", "Arena de río algo húmeda (1.700 kg/m³)"), ("1300", "Mezcla de arena y turba o compost (1.300 kg/m³)")]},
+            {"id": "s", "etiqueta": "Peso de cada saco", "valor": 25, "paso": 1, "min": 1, "unidad": "kg"},
+        ],
+        "calculo": r"""
+var a = +v.a, e = +v.e, d = +v.d, s = +v.s;
+if (!(a > 0 && e > 0 && s > 0)) return "Pon la superficie, el grosor y el peso del saco.";
+var m3 = a * e / 1000, kg = m3 * d;
+return [["Arena necesaria (kg)", kg, "num"], ["Volumen (m³)", m3, "num"], ["Sacos", Math.ceil(kg / s), "int"],
+        ["Big bags de 1 tonelada", kg / 1000, "num"], ["Kilos por metro cuadrado", kg / a, "num"], ["Litros por metro cuadrado", e, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El recebo es una capa fina de arena (o de arena con materia orgánica) que se extiende sobre el césped, normalmente después de airearlo o escarificarlo. Mejora el drenaje, nivela pequeños hoyos y ayuda a que la hierba se espese. La cantidad es el volumen de la capa por su densidad:</p>
+<code class="formula">volumen (m³) = superficie (m²) × grosor (mm) ÷ 1.000<br>kilos = volumen × densidad de la arena</code>
+<p>Cada milímetro de grosor equivale a 1 litro de arena por metro cuadrado. La arena silícea lavada y seca pesa unos 1.500-1.600 kg/m³; húmeda pesa más, y las mezclas con turba o compost, menos.</p>
+<h2>Ejemplo</h2>
+<p>Para 100 m² con una capa de 4 mm hacen falta 100 × 4 ÷ 1.000 = 0,4 m³. Con arena silícea seca son 0,4 × 1.550 = <strong>620 kg</strong>, es decir, 25 sacos de 25 kg (6,2 kg por m²).</p>
+<h2>Cómo interpretarlo</h2>
+<p>No eches más de 5-6 mm de una vez: la hierba tiene que seguir viéndose entre la arena para no ahogarse. Si quieres nivelar hoyos más profundos, hazlo en varias pasadas separadas unas semanas. Usa arena lavada sin cal ni arcilla, extiéndela con un rastrillo o una escoba y riega después para que baje hasta el suelo.</p>
+""",
+        "faq": [
+            ("¿Cuánta arena hace falta para recebar un césped de 100 m²?", "Con una capa de 3 a 5 mm, entre 465 y 775 kg de arena silícea seca, es decir, de 19 a 31 sacos de 25 kg."),
+            ("¿Qué arena se usa para recebar el césped?", "Arena silícea lavada, de grano medio (entre 0,2 y 1 mm), sin cal ni arcilla. La arena de playa no sirve por la sal."),
+            ("¿Cuándo se hace el recebo?", "En primavera u otoño, justo después de airear o escarificar, cuando el césped está creciendo y se recupera rápido."),
+        ],
+        "relacionadas": ["semillas-cesped", "abono-cesped-dosis", "tepe-cesped-rollos", "cesped-artificial-rollos-arena"],
+    },
 ]

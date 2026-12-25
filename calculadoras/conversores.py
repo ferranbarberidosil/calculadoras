@@ -5256,4 +5256,85 @@ return [["Milímetros", m, "num"], ["Puntos tipográficos (pt)", m * 72 / 25.4, 
         ],
         "relacionadas": ["pixeles-a-centimetros", "pulgadas-a-milimetros", "cm-pulgadas", "tamanos-papel-din"],
     },
+{
+        "slug": "bushels-a-kilos",
+        "titulo": "Bushels a kilos y toneladas según el cereal",
+        "titulo_seo": "Convertir bushels a kilos y toneladas: trigo, maíz, soja, cebada y avena (pesos del USDA)",
+        "categoria": "conversores",
+        "descripcion": "Convierte bushels a kilos y toneladas, y al revés, para trigo, maíz, soja, cebada, avena, centeno o sorgo con los pesos estándar del USDA.",
+        "palabras": ["bushel a kilos", "bushels a toneladas", "cuantos kilos tiene un bushel", "bushel de soja en kg", "bushel de maiz en toneladas", "bushel de trigo kilos", "convertir bushels"],
+        "intro": "Elige el cereal, escribe la cantidad y si está en bushels o en toneladas. Útil para leer los precios de la bolsa de Chicago, que van en dólares por bushel.",
+        "campos": [
+            {"id": "g", "etiqueta": "Cereal o semilla", "tipo": "opciones", "valor": "soja", "opciones": [("trigo", "Trigo (60 lb)"), ("soja", "Soja (60 lb)"), ("maiz", "Maíz en grano (56 lb)"), ("centeno", "Centeno (56 lb)"), ("sorgo", "Sorgo (56 lb)"), ("cebada", "Cebada (48 lb)"), ("avena", "Avena (32 lb)")]},
+            {"id": "q", "etiqueta": "Cantidad", "valor": 1000, "paso": "any", "min": 0},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "bu", "opciones": [("bu", "Bushels"), ("t", "Toneladas métricas"), ("kg", "Kilos")]},
+            {"id": "p", "etiqueta": "Precio por bushel (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "USD/bu"},
+        ],
+        "calculo": r"""
+var LB = { trigo: 60, soja: 60, maiz: 56, centeno: 56, sorgo: 56, cebada: 48, avena: 32 };
+var q = +v.q, p = +v.p, kgbu = LB[v.g] * 0.45359237;
+if (!(q > 0)) return "Pon una cantidad mayor que cero.";
+var kg = v.de === "bu" ? q * kgbu : v.de === "t" ? q * 1000 : q;
+var bu = kg / kgbu;
+var r = [["Bushels", bu, "num"], ["Kilos", kg, "num"], ["Toneladas métricas", kg / 1000, "num"], ["Kilos por bushel", kgbu, "num"], ["Bushels por tonelada", 1000 / kgbu, "num"]];
+if (p > 0) { r.push(["Precio por tonelada (USD/t)", p * 1000 / kgbu, "num"]); r.push(["Valor total (USD)", p * bu, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El bushel es una medida de volumen (35,24 litros en EE. UU.), pero en el comercio de grano se usa como un peso fijo distinto para cada cereal. El Departamento de Agricultura de EE. UU. (USDA) fija estos pesos estándar en su manual de pesos, medidas y factores de conversión de productos agrícolas:</p>
+<table><tr><th>Cereal</th><th>Libras por bushel</th><th>Kilos por bushel</th><th>Bushels por tonelada</th></tr>
+<tr><td>Trigo y soja</td><td>60</td><td>27,216</td><td>36,74</td></tr>
+<tr><td>Maíz, centeno y sorgo</td><td>56</td><td>25,401</td><td>39,37</td></tr>
+<tr><td>Cebada</td><td>48</td><td>21,772</td><td>45,93</td></tr>
+<tr><td>Avena</td><td>32</td><td>14,515</td><td>68,89</td></tr></table>
+<code class="formula">kilos = bushels × libras por bushel × 0,45359237<br>precio por tonelada = precio por bushel × bushels por tonelada</code>
+<h2>Ejemplo</h2>
+<p>1.000 bushels de soja son 1.000 × 60 × 0,45359237 = <strong>27.216 kg</strong>, es decir, 27,2 toneladas. Si la soja cotiza a 10 USD por bushel, la tonelada sale a 10 × 36,74 = 367,4 USD.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son pesos de referencia para el comercio y las cotizaciones de futuros (como las de Chicago). El peso real de un bushel de grano varía con la humedad y la calidad: por eso las lonjas hablan de «peso específico» o «peso hectolítrico». Para convertir una cotización a euros por tonelada, multiplica además por el tipo de cambio del día.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos tiene un bushel de soja?", "27,216 kg, porque el USDA fija el bushel de soja en 60 libras. Una tonelada de soja son unos 36,74 bushels."),
+            ("¿Cuántos kilos tiene un bushel de maíz?", "25,401 kg (56 libras). Una tonelada de maíz son unos 39,37 bushels."),
+            ("¿Por qué cada cereal tiene un bushel distinto?", "Porque el bushel es un volumen y cada grano pesa distinto: un bushel de avena pesa casi la mitad que uno de trigo. Para comerciar se fija un peso estándar por cereal."),
+        ],
+        "relacionadas": ["kg-libras", "rendimiento-cosecha-hectarea", "toneladas-cortas-largas", "litros-a-barriles-petroleo"],
+    },
+    {
+        "slug": "bpm-a-milisegundos-delay",
+        "titulo": "BPM a milisegundos para el delay y la reverb",
+        "titulo_seo": "Calculadora de delay: BPM a milisegundos y hercios, con notas con puntillo y tresillos",
+        "categoria": "conversores",
+        "descripcion": "Convierte el tempo en BPM a milisegundos y hercios para ajustar el delay, la reverb o un LFO: redondas, negras, corcheas, puntillos y tresillos.",
+        "palabras": ["bpm a ms", "calculadora delay", "bpm a milisegundos", "delay en ms segun bpm", "tiempo de delay", "bpm a hz", "predelay reverb bpm", "corchea con puntillo ms"],
+        "intro": "Escribe el tempo de la canción en BPM (pulsos por minuto, contando negras) y elige la figura. Te damos la duración en milisegundos y en hercios.",
+        "campos": [
+            {"id": "bpm", "etiqueta": "Tempo", "valor": 120, "paso": "any", "min": 1, "unidad": "BPM"},
+            {"id": "fig", "etiqueta": "Figura", "tipo": "opciones", "valor": "8", "opciones": [("1", "Redonda (1/1)"), ("2", "Blanca (1/2)"), ("4", "Negra (1/4)"), ("8", "Corchea (1/8)"), ("16", "Semicorchea (1/16)"), ("32", "Fusa (1/32)")]},
+        ],
+        "calculo": r"""
+var bpm = +v.bpm, d = +v.fig;
+if (!(bpm > 0)) return "Pon un tempo mayor que cero.";
+var negra = 60000 / bpm, ms = negra * 4 / d;
+return [["Normal (ms)", ms, "num"], ["Con puntillo (ms)", ms * 1.5, "num"], ["Tresillo (ms)", ms * 2 / 3, "num"],
+        ["Normal (Hz)", 1000 / ms, "num"], ["Con puntillo (Hz)", 1000 / (ms * 1.5), "num"], ["Tresillo (Hz)", 1000 / (ms * 2 / 3), "num"],
+        ["Duración de un compás de 4/4 (ms)", negra * 4, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tempo en BPM dice cuántas negras caben en un minuto. Una negra dura 60.000 ms dividido entre los BPM, y el resto de figuras salen multiplicando o dividiendo por dos:</p>
+<code class="formula">negra (ms) = 60.000 ÷ BPM<br>figura (ms) = negra × 4 ÷ figura (1 redonda, 2 blanca, 8 corchea…)<br>con puntillo = × 1,5 · tresillo = × 2/3 · hercios = 1.000 ÷ ms</code>
+<h2>Ejemplo</h2>
+<p>A 120 BPM la negra dura 60.000 ÷ 120 = 500 ms y la corchea, <strong>250 ms</strong>. La corchea con puntillo, el delay típico de muchos guitarristas, dura 375 ms, y la corchea en tresillo, 166,7 ms. Para un LFO sincronizado a corcheas, 1.000 ÷ 250 = 4 Hz.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Ajustar el delay a una figura del tempo hace que las repeticiones caigan a tiempo y se mezclen con el ritmo en vez de emborronarlo. Para la reverb, muchos técnicos ponen el predelay en una figura pequeña (una fusa o semicorchea) y el tiempo de cola en una blanca o un compás, para que se apague antes del siguiente golpe. Son puntos de partida: luego ajusta de oído.</p>
+""",
+        "faq": [
+            ("¿Cuántos ms es una corchea a 120 BPM?", "250 ms. Con puntillo son 375 ms y en tresillo, unos 167 ms."),
+            ("¿Cómo paso de BPM a milisegundos?", "Divide 60.000 entre los BPM y tendrás la duración de una negra. La corchea es la mitad y la blanca, el doble."),
+            ("¿Qué delay se usa con puntillo?", "La corchea con puntillo es muy común en guitarra porque las repeticiones caen a contratiempo y crean un ritmo de semicorcheas al tocar corcheas."),
+        ],
+        "relacionadas": ["frecuencia-notas-musicales", "frecuencia-longitud-onda", "decibelios-sumar", "horas-musica-por-gb"],
+    },
 ]

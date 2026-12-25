@@ -25,15 +25,24 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-- [ ] bushels-a-kilos — bushels a kilos y toneladas según el cereal (trigo, maíz, soja, cebada, avena), con los pesos estándar del USDA (conversores)
-- [ ] bpm-a-milisegundos-delay — tempo en BPM a milisegundos para el delay y la reverb, con notas con puntillo y tresillos (conversores)
-- [ ] tutores-tomateras-canas — cañas, estacas y metros de cuerda para entutorar las tomateras de un bancal (jardin-y-campo)
-- [ ] recebo-arena-cesped — kilos o sacos de arena para recebar el césped según los metros y el grosor (jardin-y-campo)
-- [ ] indice-harvard-step-test — índice de forma física del test del escalón de Harvard (deporte-y-entrenamiento)
 - [ ] potencia-anaerobica-margaria-kalamen — potencia anaeróbica en vatios con el test de escaleras de Margaria-Kalamen (deporte-y-entrenamiento)
+- [ ] pintas-a-litros — pintas, cuartos y tazas de EE. UU. y del Reino Unido a mililitros y litros (conversores)
+- [ ] grados-baume-densidad — grados Baumé a densidad relativa y al revés, para líquidos más y menos densos que el agua (conversores)
+- [ ] grados-plato-densidad-cerveza — grados Plato a densidad (OG y FG) y grado alcohólico de la cerveza casera (conversores)
+- [ ] consumo-coche-electrico-unidades — kWh/100 km, Wh/km, km/kWh, mi/kWh y MPGe del coche eléctrico (conversores)
+- [ ] horas-trabajadas-en-la-vida — cuántas horas habré trabajado en toda mi vida laboral y qué parte de mi vida es (trabajo-y-sueldo)
+- [ ] tarifa-transcripcion-audio — precio y horas de trabajo de transcribir un audio según los minutos y la tarifa (trabajo-y-sueldo)
+- [ ] llamadas-necesarias-ventas — llamadas, reuniones y propuestas necesarias para llegar al objetivo de ventas (trabajo-y-sueldo)
+- [ ] calendario-vacaciones-equipo-cobertura — cuántas personas pueden coger vacaciones a la vez sin bajar de la cobertura mínima (trabajo-y-sueldo)
+- [ ] anios-hasta-sueldo-objetivo — cuántos años tardaré en llegar a un sueldo con las subidas anuales, con y sin inflación (trabajo-y-sueldo)
 
 ## Hechas
 
+- [x] bushels-a-kilos — publicada el 2026-12-25
+- [x] bpm-a-milisegundos-delay — publicada el 2026-12-25
+- [x] tutores-tomateras-canas — publicada el 2026-12-25
+- [x] recebo-arena-cesped — publicada el 2026-12-25
+- [x] indice-harvard-step-test — publicada el 2026-12-25
 - [x] huerto-metros-familia — publicada el 2026-12-25
 - [x] rotacion-cultivos-huerto — publicada el 2026-12-25
 - [x] puntos-tipograficos-a-milimetros — publicada el 2026-12-25
