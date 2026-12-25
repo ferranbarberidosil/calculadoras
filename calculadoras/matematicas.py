@@ -5905,4 +5905,223 @@ return [
         ],
         "relacionadas": ["determinante-matriz", "multiplicar-matrices", "sistema-ecuaciones-3x3", "sistema-ecuaciones-2x2"],
     },
+    {
+        "slug": "area-perimetro-elipse",
+        "titulo": "Calculadora del área y el perímetro de una elipse",
+        "titulo_seo": "Área, perímetro, excentricidad y focos de una elipse",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área y el perímetro de una elipse (u óvalo) a partir de sus ejes o semiejes, y también la excentricidad y la distancia de los focos.",
+        "palabras": ["area elipse", "perimetro elipse", "area de un ovalo", "excentricidad elipse", "focos de una elipse", "formula perimetro elipse ramanujan"],
+        "intro": "Pon las dos medidas de la elipse y elige si son los ejes completos (de borde a borde) o los semiejes (del centro al borde). Las unidades del resultado son las mismas que uses.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "¿Qué medidas tienes?", "tipo": "opciones", "valor": "semi", "opciones": [("semi", "Los semiejes (del centro al borde)"), ("ejes", "Los ejes completos (de borde a borde)")]},
+            {"id": "a", "etiqueta": "Semieje mayor", "valor": 5, "paso": "any", "min": 0, "segun": {"tipo": {"semi": "Semieje mayor", "ejes": "Eje mayor (largo total)"}}},
+            {"id": "b", "etiqueta": "Semieje menor", "valor": 3, "paso": "any", "min": 0, "segun": {"tipo": {"semi": "Semieje menor", "ejes": "Eje menor (ancho total)"}}},
+        ],
+        "calculo": r"""
+if (!(v.a > 0) || !(v.b > 0)) return "Pon las dos medidas de la elipse.";
+var a = Math.max(v.a, v.b), b = Math.min(v.a, v.b);
+if (v.tipo === "ejes") { a = a / 2; b = b / 2; }
+var h = Math.pow((a - b) / (a + b), 2);
+var per = Math.PI * (a + b) * (1 + 3 * h / (10 + Math.sqrt(4 - 3 * h)));
+var c = Math.sqrt(a * a - b * b);
+return [["Área", Math.PI * a * b, "num"], ["Perímetro", per, "num"], ["Excentricidad", c / a, "num"], ["Distancia del centro a cada foco", c, "num"], ["Semieje mayor", a, "num"], ["Semieje menor", b, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una elipse tiene un semieje mayor <em>a</em> y un semieje menor <em>b</em>, que van del centro al borde. El área tiene una fórmula exacta; el perímetro no, y se usa la aproximación de Ramanujan, que es muy precisa (el error es despreciable incluso en elipses muy alargadas):</p>
+<code class="formula">área = π · a · b<br>perímetro ≈ π (a + b) [1 + 3h ÷ (10 + √(4 − 3h))], con h = ((a − b) ÷ (a + b))²<br>c = √(a² − b²) · excentricidad = c ÷ a</code>
+<h2>Ejemplo</h2>
+<p>Con semiejes de 5 y 3 cm, el área es π × 5 × 3 ≈ <strong>47,12 cm²</strong> y el perímetro, unos <strong>25,53 cm</strong>. Los focos están a √(25 − 9) = 4 cm del centro y la excentricidad es 0,8.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La excentricidad va de 0 a 1: 0 es un círculo y, cuanto más se acerca a 1, más alargada es la elipse. Si los dos semiejes son iguales, el resultado es el de un círculo de ese radio. Sirve, por ejemplo, para calcular la superficie de una mesa o un parterre ovalado, o el borde que hace falta para rodearlo.</p>
+""",
+        "faq": [
+            ("¿Cuál es la fórmula del área de una elipse?", "π multiplicado por los dos semiejes: A = π · a · b. Si tienes los ejes completos, divídelos antes entre 2."),
+            ("¿Por qué el perímetro de la elipse es aproximado?", "Porque no existe una fórmula exacta con operaciones sencillas: el valor exacto es una integral elíptica. La aproximación de Ramanujan acierta en varias cifras decimales."),
+            ("¿Un óvalo es una elipse?", "En el lenguaje común sí, aunque en geometría un óvalo dibujado con arcos de circunferencia no es exactamente una elipse. Para mesas y parterres la diferencia es pequeña."),
+        ],
+        "relacionadas": ["area-figuras", "perimetro-figuras", "arco-sector-circular", "circunferencia-tres-puntos"],
+    },
+    {
+        "slug": "numero-aureo-proporcion",
+        "titulo": "Calculadora del número áureo y la proporción áurea",
+        "titulo_seo": "Proporción áurea: dividir una medida con el número áureo (1,618)",
+        "categoria": "matematicas",
+        "descripcion": "Divide una longitud en proporción áurea o calcula la medida que falta con el número áureo φ = 1,618 para diseños, rectángulos y composiciones.",
+        "palabras": ["numero aureo", "proporcion aurea", "calcular proporcion aurea", "rectangulo aureo", "phi 1,618", "seccion aurea medidas"],
+        "intro": "Elige qué medida tienes: la longitud total que quieres dividir, la parte mayor o la parte menor. Te damos las otras dos para que estén en proporción áurea.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué medida tienes?", "tipo": "opciones", "valor": "total", "opciones": [("total", "La longitud total (la quiero dividir)"), ("mayor", "La parte mayor (o el lado largo)"), ("menor", "La parte menor (o el lado corto)")]},
+            {"id": "x", "etiqueta": "Medida", "valor": 100, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "Pon una medida mayor que cero.";
+var phi = (1 + Math.sqrt(5)) / 2, M, m;
+if (v.modo === "mayor") { M = v.x; m = M / phi; } else if (v.modo === "menor") { m = v.x; M = m * phi; } else { M = v.x / phi; m = v.x - M; }
+return [["Parte mayor", M, "num"], ["Parte menor", m, "num"], ["Total (mayor + menor)", M + m, "num"], ["Lado largo de un rectángulo áureo con lado corto " + String(Math.round(m * 100) / 100).replace(".", ","), M, "num"], ["Número áureo φ", phi, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Dos medidas están en proporción áurea cuando el total es a la parte mayor lo que la parte mayor es a la menor. Esa razón es el número áureo:</p>
+<code class="formula">φ = (1 + √5) ÷ 2 ≈ 1,6180339887<br>parte mayor = total ÷ φ · parte menor = total − parte mayor = parte mayor ÷ φ</code>
+<h2>Ejemplo</h2>
+<p>Para dividir 100 cm en proporción áurea, la parte mayor mide 100 ÷ 1,618 ≈ <strong>61,80 cm</strong> y la menor, 38,20 cm. Comprobación: 100 ÷ 61,80 ≈ 61,80 ÷ 38,20 ≈ 1,618.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un rectángulo áureo tiene sus lados en esta proporción: si el corto mide 38,2, el largo mide 61,8. Se usa en diseño gráfico, fotografía, arquitectura y maquetación porque resulta equilibrado a la vista, aunque no es una regla obligatoria. Los cocientes de dos números seguidos de la sucesión de Fibonacci (8/5, 13/8, 21/13…) se acercan cada vez más a φ.</p>
+""",
+        "faq": [
+            ("¿Cuánto vale el número áureo?", "φ = (1 + √5) / 2 ≈ 1,6180339887. Es un número irracional: sus decimales no se acaban ni se repiten."),
+            ("¿Qué relación tiene con Fibonacci?", "Si divides un número de la sucesión de Fibonacci entre el anterior (por ejemplo, 89 / 55), el resultado se acerca a 1,618, y se acerca más cuanto más avanzas."),
+            ("¿Qué es un rectángulo áureo?", "Un rectángulo en el que el lado largo es 1,618 veces el corto. Si le quitas un cuadrado, el rectángulo que queda vuelve a ser áureo."),
+        ],
+        "relacionadas": ["sucesion-fibonacci", "escala-planos", "regla-de-tres", "poligono-regular-area"],
+    },
+    {
+        "slug": "media-recortada",
+        "titulo": "Calculadora de la media recortada (media truncada)",
+        "titulo_seo": "Media recortada o truncada: la media sin los valores extremos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la media recortada de una lista de números quitando un porcentaje de valores por cada extremo, y compárala con la media y la mediana.",
+        "palabras": ["media recortada", "media truncada", "media acotada excel", "trimmed mean", "media sin valores extremos", "media recortada al 10"],
+        "intro": "Pega tus números separados por espacios, punto y coma o saltos de línea, y elige qué porcentaje de datos quitas por cada extremo (por arriba y por abajo).",
+        "campos": [
+            {"id": "datos", "etiqueta": "Lista de números", "tipo": "texto", "valor": "1 2 3 4 5 6 7 8 9 100", "ejemplo": "Por ejemplo: 12 15 14 90 13 16"},
+            {"id": "p", "etiqueta": "Porcentaje que se quita por cada extremo", "valor": 10, "paso": "any", "min": 0, "max": 49.9, "unidad": "%", "ayuda": "Un 10 % quita el 10 % de los datos más bajos y el 10 % de los más altos."},
+        ],
+        "calculo": r"""
+var trozos = String(v.datos || "").trim().split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t.replace(",", ".")];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var n = Number(partes[j].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+}
+if (xs.length < 3) return "Escribe al menos 3 números.";
+var p = v.p > 0 ? v.p : 0;
+if (p >= 50) return "El porcentaje por cada extremo tiene que ser menor del 50 %.";
+xs.sort(function (a, b) { return a - b; });
+var N = xs.length, k = Math.floor(N * p / 100 + 1e-9);
+if (N - 2 * k < 1) return "Con ese porcentaje no queda ningún dato.";
+var s = 0, st = 0;
+for (var i = 0; i < N; i++) { s += xs[i]; if (i >= k && i < N - k) st += xs[i]; }
+var med = N % 2 ? xs[(N - 1) / 2] : (xs[N / 2 - 1] + xs[N / 2]) / 2;
+return [["Media recortada", st / (N - 2 * k), "num"], ["Media normal", s / N, "num"], ["Mediana", med, "num"], ["Datos quitados por cada extremo", k, "int"], ["Datos usados", N - 2 * k, "int"], ["Datos en total", N, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se ordenan los datos de menor a mayor, se quitan los <em>k</em> más bajos y los <em>k</em> más altos, y se hace la media de los que quedan:</p>
+<code class="formula">k = parte entera de (n × porcentaje por extremo)<br>media recortada = suma de los datos que quedan ÷ (n − 2k)</code>
+<h2>Ejemplo</h2>
+<p>Con los datos 1, 2, 3, 4, 5, 6, 7, 8, 9 y 100 y un recorte del 10 %, se quita 1 dato por cada lado (el 1 y el 100). La media de 2 a 9 es <strong>5,5</strong>, mientras que la media normal sale 14,5 por culpa del 100.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La media recortada está entre la media y la mediana: aprovecha casi todos los datos pero no se deja arrastrar por los valores extremos o los errores de medida. Se usa en jurados deportivos (se quitan la nota más alta y la más baja), en estadísticas económicas y con datos que tienen valores atípicos. Con un 0 % es la media normal; cerca del 50 % se acerca a la mediana.</p>
+""",
+        "faq": [
+            ("¿Cómo se hace en Excel?", "Con MEDIA.ACOTADA (TRIMMEAN en inglés). Ojo: Excel pide el porcentaje total que se quita, así que un 20 % en Excel equivale a un 10 % por cada extremo aquí."),
+            ("¿Qué pasa si el porcentaje no da un número entero de datos?", "Se redondea hacia abajo. Con 15 datos y un 10 % por extremo, 1,5 se queda en 1 dato por cada lado."),
+            ("¿Cuándo usar la media recortada en vez de la mediana?", "Cuando quieres reducir el efecto de los extremos sin desaprovechar tanta información como la mediana, que solo mira el valor central."),
+        ],
+        "relacionadas": ["media-mediana-moda", "media-ponderada", "desviacion-tipica", "percentiles-cuartiles"],
+    },
+    {
+        "slug": "ecuacion-circunferencia",
+        "titulo": "Ecuación de la circunferencia: centro y radio",
+        "titulo_seo": "Centro y radio de una circunferencia a partir de su ecuación general, y al revés",
+        "categoria": "matematicas",
+        "descripcion": "Halla el centro y el radio de una circunferencia a partir de su ecuación general x² + y² + Dx + Ey + F = 0, o escribe la ecuación desde el centro y el radio.",
+        "palabras": ["ecuacion de la circunferencia", "centro y radio circunferencia", "ecuacion general circunferencia", "ecuacion canonica circunferencia", "x2+y2+dx+ey+f=0", "hallar centro y radio"],
+        "intro": "Elige qué tienes. Si es la ecuación general, escribe sus coeficientes (A es el número que multiplica a x² y a y², normalmente 1). Si tienes el centro y el radio, te damos las dos formas de la ecuación.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué tienes?", "tipo": "opciones", "valor": "gen", "opciones": [("gen", "La ecuación general Ax² + Ay² + Dx + Ey + F = 0"), ("cr", "El centro y el radio")]},
+            {"id": "a", "etiqueta": "Coeficiente A (de x² y y²)", "valor": 1, "paso": "any", "segun": {"modo": {"gen": "Coeficiente A (de x² y y²)", "cr": None}}},
+            {"id": "d", "etiqueta": "Coeficiente D (de x)", "valor": -4, "paso": "any", "segun": {"modo": {"gen": "Coeficiente D (de x)", "cr": None}}},
+            {"id": "e", "etiqueta": "Coeficiente E (de y)", "valor": 6, "paso": "any", "segun": {"modo": {"gen": "Coeficiente E (de y)", "cr": None}}},
+            {"id": "f", "etiqueta": "Término independiente F", "valor": -12, "paso": "any", "segun": {"modo": {"gen": "Término independiente F", "cr": None}}},
+            {"id": "h", "etiqueta": "Coordenada x del centro", "valor": 2, "paso": "any", "segun": {"modo": {"gen": None, "cr": "Coordenada x del centro"}}},
+            {"id": "k", "etiqueta": "Coordenada y del centro", "valor": -3, "paso": "any", "segun": {"modo": {"gen": None, "cr": "Coordenada y del centro"}}},
+            {"id": "r", "etiqueta": "Radio", "valor": 5, "paso": "any", "min": 0, "segun": {"modo": {"gen": None, "cr": "Radio"}}},
+        ],
+        "calculo": r"""
+function f(x) { var y = Math.round(x * 10000) / 10000; if (y === 0) y = 0; return String(y).replace(".", ",").replace("-", "−"); }
+function t(c, s) { if (c === 0) return ""; return (c < 0 ? " − " : " + ") + (Math.abs(c) === 1 && s ? "" : f(Math.abs(c))) + s; }
+function des(var_, c) { return c === 0 ? var_ + "²" : "(" + var_ + (c > 0 ? " − " + f(c) : " + " + f(-c)) + ")²"; }
+var h, k, r2, D, E, F;
+if (v.modo === "cr") {
+  if (!(v.r > 0)) return "Pon un radio mayor que cero.";
+  h = Number(v.h) || 0; k = Number(v.k) || 0; r2 = v.r * v.r; D = -2 * h; E = -2 * k; F = h * h + k * k - r2;
+} else {
+  var A = Number(v.a);
+  if (!A) return "El coeficiente A no puede ser 0: entonces no es una circunferencia.";
+  D = (Number(v.d) || 0) / A; E = (Number(v.e) || 0) / A; F = (Number(v.f) || 0) / A;
+  h = -D / 2; k = -E / 2; r2 = h * h + k * k - F;
+  if (r2 < -1e-12) return "No es una circunferencia real: el radio al cuadrado sale " + f(r2) + ", negativo.";
+  if (r2 < 1e-12) return "Es un solo punto, el (" + f(h) + ", " + f(k) + "): el radio es 0.";
+}
+var r = Math.sqrt(r2);
+return [["Centro", "(" + f(h) + ", " + f(k) + ")", "texto"], ["Radio", r, "num"], ["Ecuación reducida", des("x", h) + " + " + des("y", k) + " = " + f(r2), "texto"], ["Ecuación general", "x² + y²" + t(D, "x") + t(E, "y") + t(F, "") + " = 0", "texto"], ["Área del círculo", Math.PI * r2, "num"], ["Longitud de la circunferencia", 2 * Math.PI * r, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La ecuación reducida (o canónica) de una circunferencia de centro (h, k) y radio r es (x − h)² + (y − k)² = r². Si se desarrollan los cuadrados sale la ecuación general:</p>
+<code class="formula">x² + y² + Dx + Ey + F = 0, con D = −2h, E = −2k, F = h² + k² − r²<br>centro = (−D/2, −E/2) · r = √((D/2)² + (E/2)² − F)</code>
+<p>Si x² e y² llevan un coeficiente A distinto de 1, primero se divide toda la ecuación entre A.</p>
+<h2>Ejemplo</h2>
+<p>En x² + y² − 4x + 6y − 12 = 0, el centro es (4/2, −6/2) = <strong>(2, −3)</strong> y r² = 2² + 3² + 12 = 25, así que el radio es <strong>5</strong>. La ecuación reducida es (x − 2)² + (y + 3)² = 25.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el radio al cuadrado sale negativo, la ecuación no representa ninguna circunferencia real; si sale 0, es un solo punto. Para que una ecuación de segundo grado sea una circunferencia, x² e y² deben tener el mismo coeficiente y no puede haber término en xy.</p>
+""",
+        "faq": [
+            ("¿Cómo saco el centro de la ecuación general?", "Divide entre el coeficiente de x² si no es 1 y cambia de signo la mitad de D y de E: el centro es (−D/2, −E/2)."),
+            ("¿Cuándo una ecuación no es una circunferencia?", "Cuando x² e y² tienen coeficientes distintos (sería una elipse o una hipérbola), cuando hay un término en xy o cuando el radio al cuadrado sale negativo."),
+            ("¿Qué es la ecuación canónica?", "Es la forma (x − h)² + (y − k)² = r², en la que se leen directamente el centro y el radio."),
+        ],
+        "relacionadas": ["circunferencia-tres-puntos", "distancia-entre-dos-puntos", "ecuacion-de-la-recta", "ecuacion-segundo-grado"],
+    },
+    {
+        "slug": "volumen-tronco-cono",
+        "titulo": "Calculadora del volumen y la superficie de un tronco de cono",
+        "titulo_seo": "Volumen, generatriz y superficie de un tronco de cono (en litros)",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el volumen en litros, la generatriz y la superficie lateral y total de un tronco de cono, como un cubo, una maceta o una tolva.",
+        "palabras": ["volumen tronco de cono", "tronco de cono formula", "superficie tronco cono", "generatriz tronco de cono", "volumen cubo litros", "volumen tronco conico"],
+        "intro": "Pon las medidas de la base grande, la base pequeña y la altura (en línea recta, no por el lado). Elige si las bases son radios o diámetros y la unidad, y te damos también el volumen en litros.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Medidas de las bases", "tipo": "opciones", "valor": "radio", "opciones": [("radio", "Radios"), ("diam", "Diámetros")]},
+            {"id": "R", "etiqueta": "Radio de la base grande", "valor": 10, "paso": "any", "min": 0, "segun": {"tipo": {"radio": "Radio de la base grande", "diam": "Diámetro de la base grande"}}},
+            {"id": "r", "etiqueta": "Radio de la base pequeña", "valor": 5, "paso": "any", "min": 0, "segun": {"tipo": {"radio": "Radio de la base pequeña", "diam": "Diámetro de la base pequeña"}}},
+            {"id": "h", "etiqueta": "Altura", "valor": 12, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de las medidas", "tipo": "opciones", "valor": "cm", "opciones": [("cm", "Centímetros"), ("m", "Metros"), ("mm", "Milímetros")]},
+        ],
+        "calculo": r"""
+if (!(v.R > 0) || !(v.r >= 0) || !(v.h > 0)) return "Pon las dos bases y la altura.";
+var R = Math.max(v.R, v.r), r = Math.min(v.R, v.r);
+if (v.tipo === "diam") { R /= 2; r /= 2; }
+var V = Math.PI * v.h / 3 * (R * R + R * r + r * r), g = Math.sqrt(v.h * v.h + (R - r) * (R - r));
+var lat = Math.PI * (R + r) * g, tot = lat + Math.PI * (R * R + r * r);
+var litros = v.u === "m" ? V * 1000 : (v.u === "mm" ? V / 1e6 : V / 1000);
+return [["Volumen en litros", litros, "num"], ["Volumen (unidades cúbicas)", V, "num"], ["Generatriz (largo del lado)", g, "num"], ["Superficie lateral", lat, "num"], ["Superficie total (con las dos bases)", tot, "num"], ["Superficie abierta por arriba (lateral + base pequeña)", lat + Math.PI * r * r, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un tronco de cono es un cono al que se le ha cortado la punta con un corte paralelo a la base. Con el radio grande R, el pequeño r y la altura h:</p>
+<code class="formula">V = π · h ÷ 3 · (R² + R·r + r²)<br>generatriz g = √(h² + (R − r)²)<br>superficie lateral = π (R + r) g · total = lateral + πR² + πr²</code>
+<p>Si mides en centímetros, el volumen sale en cm³: divide entre 1.000 para tenerlo en litros.</p>
+<h2>Ejemplo</h2>
+<p>Un cubo con radios de 10 y 5 cm y 12 cm de altura tiene un volumen de π × 12 ÷ 3 × (100 + 50 + 25) ≈ 2.199 cm³, unos <strong>2,2 litros</strong>. Su generatriz mide √(144 + 25) = 13 cm, y la superficie lateral, π × 15 × 13 ≈ 612,6 cm².</p>
+<h2>Cómo interpretarlo</h2>
+<p>La altura es la distancia en vertical entre las dos bases; si solo puedes medir el lado inclinado, esa medida es la generatriz, y la altura es √(g² − (R − r)²). La superficie «abierta por arriba» sirve para recipientes sin tapa, como un cubo o una maceta, cuando la boca es la base grande. Si r es 0, el resultado es el de un cono completo.</p>
+""",
+        "faq": [
+            ("¿Cómo calculo los litros de un cubo o una maceta?", "Mide en centímetros el diámetro de arriba, el del fondo y la altura por dentro, elige diámetros y lee el resultado en litros."),
+            ("¿Qué es la generatriz?", "La longitud del lado inclinado, desde el borde de una base hasta el borde de la otra."),
+            ("¿Por qué no basta con la media de las bases?", "Usar el radio medio da un volumen algo menor que el real. La fórmula con R² + R·r + r² es la exacta."),
+        ],
+        "relacionadas": ["volumen-cono-esfera", "volumen", "tierra-macetas-litros", "capacidad-deposito-litros"],
+    },
 ]

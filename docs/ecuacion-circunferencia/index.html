@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro y radio de una circunferencia a partir de su ecuación general, y al revés | TodoCalcula</title>
+<meta name="description" content="Halla el centro y el radio de una circunferencia a partir de su ecuación general x² + y² + Dx + Ey + F = 0, o escribe la ecuación desde el centro y el radio.">
+<link rel="canonical" href="https://todocalcula.es/ecuacion-circunferencia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Centro y radio de una circunferencia a partir de su ecuación general, y al revés | TodoCalcula">
+<meta property="og:description" content="Halla el centro y el radio de una circunferencia a partir de su ecuación general x² + y² + Dx + Ey + F = 0, o escribe la ecuación desde el centro y el radio.">
+<meta property="og:url" content="https://todocalcula.es/ecuacion-circunferencia/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ecuación de la circunferencia: centro y radio", "url": "https://todocalcula.es/ecuacion-circunferencia/", "description": "Halla el centro y el radio de una circunferencia a partir de su ecuación general x² + y² + Dx + Ey + F = 0, o escribe la ecuación desde el centro y el radio.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo saco el centro de la ecuación general?", "acceptedAnswer": {"@type": "Answer", "text": "Divide entre el coeficiente de x² si no es 1 y cambia de signo la mitad de D y de E: el centro es (−D/2, −E/2)."}}, {"@type": "Question", "name": "¿Cuándo una ecuación no es una circunferencia?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando x² e y² tienen coeficientes distintos (sería una elipse o una hipérbola), cuando hay un término en xy o cuando el radio al cuadrado sale negativo."}}, {"@type": "Question", "name": "¿Qué es la ecuación canónica?", "acceptedAnswer": {"@type": "Answer", "text": "Es la forma (x − h)² + (y − k)² = r², en la que se leen directamente el centro y el radio."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Ecuación de la circunferencia: centro y radio", "item": "https://todocalcula.es/ecuacion-circunferencia/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Ecuación de la circunferencia: centro y radio</span></nav>
+  <h1>Ecuación de la circunferencia: centro y radio</h1>
+  <p class="intro">Elige qué tienes. Si es la ecuación general, escribe sus coeficientes (A es el número que multiplica a x² y a y², normalmente 1). Si tienes el centro y el radio, te damos las dos formas de la ecuación.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">¿Qué tienes?</span><select id="modo" name="modo"><option value="gen" selected>La ecuación general Ax² + Ay² + Dx + Ey + F = 0</option><option value="cr">El centro y el radio</option></select></label><label class="campo" for="a" data-segun="{&quot;modo&quot;: {&quot;gen&quot;: &quot;Coeficiente A (de x² y y²)&quot;, &quot;cr&quot;: null}}"><span class="et">Coeficiente A (de x² y y²)</span><input type="number" inputmode="decimal" step="any" id="a" name="a" value="1"></label><label class="campo" for="d" data-segun="{&quot;modo&quot;: {&quot;gen&quot;: &quot;Coeficiente D (de x)&quot;, &quot;cr&quot;: null}}"><span class="et">Coeficiente D (de x)</span><input type="number" inputmode="decimal" step="any" id="d" name="d" value="-4"></label><label class="campo" for="e" data-segun="{&quot;modo&quot;: {&quot;gen&quot;: &quot;Coeficiente E (de y)&quot;, &quot;cr&quot;: null}}"><span class="et">Coeficiente E (de y)</span><input type="number" inputmode="decimal" step="any" id="e" name="e" value="6"></label><label class="campo" for="f" data-segun="{&quot;modo&quot;: {&quot;gen&quot;: &quot;Término independiente F&quot;, &quot;cr&quot;: null}}"><span class="et">Término independiente F</span><input type="number" inputmode="decimal" step="any" id="f" name="f" value="-12"></label><label class="campo" for="h" data-segun="{&quot;modo&quot;: {&quot;gen&quot;: null, &quot;cr&quot;: &quot;Coordenada x del centro&quot;}}"><span class="et">Coordenada x del centro</span><input type="number" inputmode="decimal" step="any" id="h" name="h" value="2"></label><label class="campo" for="k" data-segun="{&quot;modo&quot;: {&quot;gen&quot;: null, &quot;cr&quot;: &quot;Coordenada y del centro&quot;}}"><span class="et">Coordenada y del centro</span><input type="number" inputmode="decimal" step="any" id="k" name="k" value="-3"></label><label class="campo" for="r" data-segun="{&quot;modo&quot;: {&quot;gen&quot;: null, &quot;cr&quot;: &quot;Radio&quot;}}"><span class="et">Radio</span><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="5"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La ecuación reducida (o canónica) de una circunferencia de centro (h, k) y radio r es (x − h)² + (y − k)² = r². Si se desarrollan los cuadrados sale la ecuación general:</p>
+<code class="formula">x² + y² + Dx + Ey + F = 0, con D = −2h, E = −2k, F = h² + k² − r²<br>centro = (−D/2, −E/2) · r = √((D/2)² + (E/2)² − F)</code>
+<p>Si x² e y² llevan un coeficiente A distinto de 1, primero se divide toda la ecuación entre A.</p>
+<h2>Ejemplo</h2>
+<p>En x² + y² − 4x + 6y − 12 = 0, el centro es (4/2, −6/2) = <strong>(2, −3)</strong> y r² = 2² + 3² + 12 = 25, así que el radio es <strong>5</strong>. La ecuación reducida es (x − 2)² + (y + 3)² = 25.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el radio al cuadrado sale negativo, la ecuación no representa ninguna circunferencia real; si sale 0, es un solo punto. Para que una ecuación de segundo grado sea una circunferencia, x² e y² deben tener el mismo coeficiente y no puede haber término en xy.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo saco el centro de la ecuación general?</summary><p>Divide entre el coeficiente de x² si no es 1 y cambia de signo la mitad de D y de E: el centro es (−D/2, −E/2).</p></details><details><summary>¿Cuándo una ecuación no es una circunferencia?</summary><p>Cuando x² e y² tienen coeficientes distintos (sería una elipse o una hipérbola), cuando hay un término en xy o cuando el radio al cuadrado sale negativo.</p></details><details><summary>¿Qué es la ecuación canónica?</summary><p>Es la forma (x − h)² + (y − k)² = r², en la que se leen directamente el centro y el radio.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../circunferencia-tres-puntos/"><strong>Ecuación de la circunferencia que pasa por tres puntos</strong><span>Calcula el centro, el radio y la ecuación (reducida y general) de la circunferencia que pasa por tres puntos del plano.</span></a><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../ecuacion-de-la-recta/"><strong>Ecuación de la recta que pasa por dos puntos</strong><span>Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "e", "tipo": "numero"}, {"id": "f", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "k", "tipo": "numero"}, {"id": "r", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+function f(x) { var y = Math.round(x * 10000) / 10000; if (y === 0) y = 0; return String(y).replace(".", ",").replace("-", "−"); }
+function t(c, s) { if (c === 0) return ""; return (c < 0 ? " − " : " + ") + (Math.abs(c) === 1 && s ? "" : f(Math.abs(c))) + s; }
+function des(var_, c) { return c === 0 ? var_ + "²" : "(" + var_ + (c > 0 ? " − " + f(c) : " + " + f(-c)) + ")²"; }
+var h, k, r2, D, E, F;
+if (v.modo === "cr") {
+  if (!(v.r > 0)) return "Pon un radio mayor que cero.";
+  h = Number(v.h) || 0; k = Number(v.k) || 0; r2 = v.r * v.r; D = -2 * h; E = -2 * k; F = h * h + k * k - r2;
+} else {
+  var A = Number(v.a);
+  if (!A) return "El coeficiente A no puede ser 0: entonces no es una circunferencia.";
+  D = (Number(v.d) || 0) / A; E = (Number(v.e) || 0) / A; F = (Number(v.f) || 0) / A;
+  h = -D / 2; k = -E / 2; r2 = h * h + k * k - F;
+  if (r2 < -1e-12) return "No es una circunferencia real: el radio al cuadrado sale " + f(r2) + ", negativo.";
+  if (r2 < 1e-12) return "Es un solo punto, el (" + f(h) + ", " + f(k) + "): el radio es 0.";
+}
+var r = Math.sqrt(r2);
+return [["Centro", "(" + f(h) + ", " + f(k) + ")", "texto"], ["Radio", r, "num"], ["Ecuación reducida", des("x", h) + " + " + des("y", k) + " = " + f(r2), "texto"], ["Ecuación general", "x² + y²" + t(D, "x") + t(E, "y") + t(F, "") + " = 0", "texto"], ["Área del círculo", Math.PI * r2, "num"], ["Longitud de la circunferencia", 2 * Math.PI * r, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

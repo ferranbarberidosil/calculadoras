@@ -23,11 +23,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] area-perimetro-elipse — área y perímetro de una elipse (matematicas)
-- [ ] numero-aureo-proporcion — número áureo: dividir un segmento o un rectángulo en proporción áurea (matematicas)
-- [ ] media-recortada — media recortada o truncada de una lista de datos (matematicas)
-- [ ] ecuacion-circunferencia — centro y radio de una circunferencia a partir de su ecuación general (matematicas)
-- [ ] volumen-tronco-cono — volumen y superficie de un tronco de cono (matematicas)
 - [ ] angulos-poligono — suma de ángulos interiores, ángulo interior y exterior y diagonales de un polígono (matematicas)
 - [ ] cajas-palet-contenedor — cuántas cajas caben en un palet y cuántos palets en un camión o contenedor (compras-y-negocio)
 - [ ] alquiler-local-sobre-ventas — tasa de esfuerzo del alquiler de un local sobre las ventas y alquiler por m² (compras-y-negocio)
@@ -36,6 +31,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] area-perimetro-elipse — publicada el 2026-12-25
+- [x] numero-aureo-proporcion — publicada el 2026-12-25
+- [x] media-recortada — publicada el 2026-12-25
+- [x] ecuacion-circunferencia — publicada el 2026-12-25
+- [x] volumen-tronco-cono — publicada el 2026-12-25
 - [x] coste-energia-motor-electrico — publicada el 2026-12-25
 - [x] semillas-pradera-mezcla — publicada el 2026-12-25
 - [x] aceleracion-0-100-coche — publicada el 2026-12-25

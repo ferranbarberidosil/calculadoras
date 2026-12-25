@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proporción áurea: dividir una medida con el número áureo (1,618) | TodoCalcula</title>
+<meta name="description" content="Divide una longitud en proporción áurea o calcula la medida que falta con el número áureo φ = 1,618 para diseños, rectángulos y composiciones.">
+<link rel="canonical" href="https://todocalcula.es/numero-aureo-proporcion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proporción áurea: dividir una medida con el número áureo (1,618) | TodoCalcula">
+<meta property="og:description" content="Divide una longitud en proporción áurea o calcula la medida que falta con el número áureo φ = 1,618 para diseños, rectángulos y composiciones.">
+<meta property="og:url" content="https://todocalcula.es/numero-aureo-proporcion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del número áureo y la proporción áurea", "url": "https://todocalcula.es/numero-aureo-proporcion/", "description": "Divide una longitud en proporción áurea o calcula la medida que falta con el número áureo φ = 1,618 para diseños, rectángulos y composiciones.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto vale el número áureo?", "acceptedAnswer": {"@type": "Answer", "text": "φ = (1 + √5) / 2 ≈ 1,6180339887. Es un número irracional: sus decimales no se acaban ni se repiten."}}, {"@type": "Question", "name": "¿Qué relación tiene con Fibonacci?", "acceptedAnswer": {"@type": "Answer", "text": "Si divides un número de la sucesión de Fibonacci entre el anterior (por ejemplo, 89 / 55), el resultado se acerca a 1,618, y se acerca más cuanto más avanzas."}}, {"@type": "Question", "name": "¿Qué es un rectángulo áureo?", "acceptedAnswer": {"@type": "Answer", "text": "Un rectángulo en el que el lado largo es 1,618 veces el corto. Si le quitas un cuadrado, el rectángulo que queda vuelve a ser áureo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del número áureo y la proporción áurea", "item": "https://todocalcula.es/numero-aureo-proporcion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del número áureo y la proporción áurea</span></nav>
+  <h1>Calculadora del número áureo y la proporción áurea</h1>
+  <p class="intro">Elige qué medida tienes: la longitud total que quieres dividir, la parte mayor o la parte menor. Te damos las otras dos para que estén en proporción áurea.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">¿Qué medida tienes?</span><select id="modo" name="modo"><option value="total" selected>La longitud total (la quiero dividir)</option><option value="mayor">La parte mayor (o el lado largo)</option><option value="menor">La parte menor (o el lado corto)</option></select></label><label class="campo" for="x"><span class="et">Medida</span><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="100"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Dos medidas están en proporción áurea cuando el total es a la parte mayor lo que la parte mayor es a la menor. Esa razón es el número áureo:</p>
+<code class="formula">φ = (1 + √5) ÷ 2 ≈ 1,6180339887<br>parte mayor = total ÷ φ · parte menor = total − parte mayor = parte mayor ÷ φ</code>
+<h2>Ejemplo</h2>
+<p>Para dividir 100 cm en proporción áurea, la parte mayor mide 100 ÷ 1,618 ≈ <strong>61,80 cm</strong> y la menor, 38,20 cm. Comprobación: 100 ÷ 61,80 ≈ 61,80 ÷ 38,20 ≈ 1,618.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un rectángulo áureo tiene sus lados en esta proporción: si el corto mide 38,2, el largo mide 61,8. Se usa en diseño gráfico, fotografía, arquitectura y maquetación porque resulta equilibrado a la vista, aunque no es una regla obligatoria. Los cocientes de dos números seguidos de la sucesión de Fibonacci (8/5, 13/8, 21/13…) se acercan cada vez más a φ.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto vale el número áureo?</summary><p>φ = (1 + √5) / 2 ≈ 1,6180339887. Es un número irracional: sus decimales no se acaban ni se repiten.</p></details><details><summary>¿Qué relación tiene con Fibonacci?</summary><p>Si divides un número de la sucesión de Fibonacci entre el anterior (por ejemplo, 89 / 55), el resultado se acerca a 1,618, y se acerca más cuanto más avanzas.</p></details><details><summary>¿Qué es un rectángulo áureo?</summary><p>Un rectángulo en el que el lado largo es 1,618 veces el corto. Si le quitas un cuadrado, el rectángulo que queda vuelve a ser áureo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../sucesion-fibonacci/"><strong>Calculadora de la sucesión de Fibonacci</strong><span>Calcula el término n de la sucesión de Fibonacci con todas sus cifras, la lista de términos, la suma y lo cerca que está el cociente del número áureo.</span></a><a class="tarjeta" href="../escala-planos/"><strong>Calculadora de escalas de planos y mapas</strong><span>Calcula la medida real a partir de un plano o mapa a escala (1:100, 1:50.000…) o la medida que tendrá en el plano una distancia real.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../poligono-regular-area/"><strong>Área, perímetro y ángulos de un polígono regular</strong><span>Calcula el área, el perímetro, la apotema, el radio y los ángulos de un polígono regular (pentágono, hexágono…) a partir del lado, la apotema o el radio.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.x > 0)) return "Pon una medida mayor que cero.";
+var phi = (1 + Math.sqrt(5)) / 2, M, m;
+if (v.modo === "mayor") { M = v.x; m = M / phi; } else if (v.modo === "menor") { m = v.x; M = m * phi; } else { M = v.x / phi; m = v.x - M; }
+return [["Parte mayor", M, "num"], ["Parte menor", m, "num"], ["Total (mayor + menor)", M + m, "num"], ["Lado largo de un rectángulo áureo con lado corto " + String(Math.round(m * 100) / 100).replace(".", ","), M, "num"], ["Número áureo φ", phi, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
