@@ -4463,4 +4463,49 @@ return res;
         ],
         "relacionadas": ["coste-impresion-3d", "consumo-impresora-3d", "tiempo-render-video", "coste-electrico-servidor"],
     },
+    {
+        "slug": "tamano-gif-animado",
+        "titulo": "Calculadora del tamaño de un GIF animado",
+        "titulo_seo": "Cuánto pesa un GIF animado según la resolución, los fotogramas y los colores",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto pesa un GIF animado según el ancho, el alto, la duración, los fotogramas por segundo, los colores de la paleta y el tipo de imagen.",
+        "palabras": ["cuanto pesa un gif", "tamaño gif animado", "calcular peso gif", "reducir tamaño gif", "gif cuantos megas", "fotogramas gif peso"],
+        "intro": "Pon el tamaño del GIF en píxeles, cuántos segundos dura, los fotogramas por segundo y los colores. El tipo de imagen influye mucho: un dibujo con colores planos se comprime mucho mejor que un trozo de vídeo.",
+        "campos": [
+            {"id": "w", "etiqueta": "Ancho", "valor": 480, "paso": 1, "min": 1, "unidad": "píxeles"},
+            {"id": "h", "etiqueta": "Alto", "valor": 270, "paso": 1, "min": 1, "unidad": "píxeles"},
+            {"id": "s", "etiqueta": "Duración", "valor": 5, "paso": "any", "min": 0, "unidad": "segundos"},
+            {"id": "fps", "etiqueta": "Fotogramas por segundo", "valor": 15, "paso": 1, "min": 1, "max": 50},
+            {"id": "col", "etiqueta": "Colores de la paleta", "tipo": "opciones", "valor": "256",
+             "opciones": [("256", "256 colores (8 bits)"), ("128", "128 colores (7 bits)"), ("64", "64 colores (6 bits)"), ("32", "32 colores (5 bits)"), ("16", "16 colores (4 bits)")]},
+            {"id": "tipo", "etiqueta": "Tipo de imagen", "tipo": "opciones", "valor": "0.8",
+             "opciones": [("0.15", "Dibujo, icono o pixel art con colores planos"), ("0.4", "Captura de pantalla o animación con degradados"), ("0.8", "Trozo de vídeo o foto real")]},
+        ],
+        "calculo": r"""
+if (!(v.w > 0) || !(v.h > 0)) return "Pon el ancho y el alto en píxeles.";
+if (!(v.s > 0) || !(v.fps > 0)) return "Pon la duración y los fotogramas por segundo.";
+var fr = Math.max(1, Math.round(v.s * v.fps)), bits = Math.log2(Number(v.col));
+var bruto = v.w * v.h * fr * bits / 8, peso = bruto * Number(v.tipo);
+var r = [["Peso estimado del GIF (MB)", peso / 1e6, "num"], ["Fotogramas", fr, "int"], ["Peso de cada fotograma (KB)", peso / fr / 1000, "num"],
+         ["Peso sin comprimir (MB)", bruto / 1e6, "num"], ["Píxeles por fotograma", v.w * v.h, "int"]];
+if (peso > 10e6) r.push(["Aviso", "Más de 10 MB es mucho para una web o un chat: baja la resolución, los fotogramas por segundo o los colores, o usa un vídeo MP4 o un WebP animado", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un GIF guarda cada fotograma como una imagen de hasta 256 colores: cada píxel ocupa tantos bits como hagan falta para numerar los colores de la paleta (8 bits para 256, 4 bits para 16). Después se comprime con el algoritmo LZW, que funciona muy bien con zonas del mismo color y mal con el ruido y los degradados de un vídeo.</p>
+<code class="formula">fotogramas = duración × fotogramas por segundo<br>sin comprimir = ancho × alto × fotogramas × bits por píxel ÷ 8<br>peso ≈ sin comprimir × factor de compresión</code>
+<p>El factor es de 0,15 para dibujos con colores planos, de 0,4 para capturas de pantalla o animaciones con degradados y de 0,8 para vídeo real. En MB se cuenta 1 MB = 1.000.000 bytes.</p>
+<h2>Ejemplo</h2>
+<p>Un GIF de 480 × 270 píxeles, de 5 segundos a 15 fotogramas por segundo, tiene 75 fotogramas. Con 256 colores son 480 × 270 × 75 × 8 ÷ 8 = 9,72 MB sin comprimir; si es un trozo de vídeo, pesará unos <strong>7,8 MB</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: los programas que crean GIF pueden ahorrar mucho guardando solo lo que cambia entre fotogramas, y el tramado (dithering) lo hace pesar más. Para bajar el peso, lo que más ayuda es reducir la resolución, porque el peso baja con el cuadrado del tamaño: un GIF a la mitad de ancho y de alto pesa una cuarta parte. Un vídeo MP4 de la misma escena suele pesar diez veces menos.</p>
+""",
+        "faq": [
+            ("¿Por qué los GIF pesan tanto?", "Porque guardan cada fotograma casi como una imagen independiente y su compresión es antigua. Con vídeo real, un GIF de pocos segundos pasa fácilmente de 5 MB."),
+            ("¿Cómo reduzco el peso de un GIF?", "Baja la resolución, deja 10–15 fotogramas por segundo, recorta la duración y reduce la paleta a 64 o 128 colores. Lo primero es lo que más se nota."),
+            ("¿Cuántos colores puede tener un GIF?", "Como máximo 256 colores por fotograma. Por eso los degradados y las fotos se ven con bandas o con puntitos de tramado."),
+        ],
+        "relacionadas": ["peso-imagen-web", "profundidad-color-bits", "tasa-compresion-zip", "tiempo-carga-pagina-web"],
+    },
 ]

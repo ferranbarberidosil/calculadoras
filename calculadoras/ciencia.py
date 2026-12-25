@@ -4100,4 +4100,128 @@ return [["Calor que pasa (W)", w, "int"], ["Calor por metro cuadrado (W/m²)", u
         ],
         "relacionadas": ["ley-enfriamiento-newton", "radiacion-stefan-boltzmann", "dilatacion-termica", "calor-especifico"],
     },
+    {
+        "slug": "fuerza-viento-superficie-toldo",
+        "titulo": "Calculadora de la fuerza del viento sobre un toldo, una valla o un cartel",
+        "titulo_seo": "Fuerza que hace el viento sobre un toldo, una lona o un cartel según la velocidad",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza que hace el viento sobre un toldo, una lona, una valla o un cartel según la velocidad del viento, la superficie y la forma.",
+        "palabras": ["fuerza del viento sobre una superficie", "presion del viento formula", "fuerza viento toldo", "carga de viento lona", "cuanto empuja el viento", "fuerza viento cartel valla"],
+        "intro": "Pon la velocidad del viento (la de las rachas, que es la que tira), la superficie que le da de frente y qué tipo de superficie es. El resultado es la fuerza que tendrán que aguantar los anclajes.",
+        "campos": [
+            {"id": "vel", "etiqueta": "Velocidad del viento", "valor": 50, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de la velocidad", "tipo": "opciones", "valor": "kmh",
+             "opciones": [("kmh", "km/h"), ("ms", "m/s"), ("kn", "Nudos")]},
+            {"id": "a", "etiqueta": "Superficie que da al viento", "valor": 10, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "cf", "etiqueta": "Tipo de superficie", "tipo": "opciones", "valor": "1.2",
+             "opciones": [("1.2", "Lona, cartel o placa plana de frente al viento (Cf 1,2)"), ("0.8", "Toldo inclinado o lona con el viento algo de lado (Cf 0,8)"),
+                          ("0.6", "Malla de ocultación o cortavientos con huecos (Cf 0,6)")]},
+        ],
+        "calculo": r"""
+if (!(v.vel > 0)) return "Pon la velocidad del viento.";
+if (!(v.a > 0)) return "Pon la superficie en metros cuadrados.";
+var ms = v.u === "kmh" ? v.vel / 3.6 : (v.u === "kn" ? v.vel * 0.514444 : v.vel);
+var q = 0.5 * 1.225 * ms * ms, cf = Number(v.cf), F = q * cf * v.a;
+return [["Fuerza total del viento (N)", F, "int"], ["Equivale a colgar un peso de (kg)", F / 9.81, "int"],
+        ["Fuerza por metro cuadrado (kg/m²)", q * cf / 9.81, "num"], ["Presión dinámica del viento (Pa)", q, "num"],
+        ["Velocidad (m/s)", ms, "num"], ["Velocidad (km/h)", ms * 3.6, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El viento que choca contra una superficie la empuja con una fuerza que crece con el <strong>cuadrado de la velocidad</strong>. Primero se calcula la presión dinámica del aire y luego se multiplica por la superficie y por un coeficiente de forma:</p>
+<code class="formula">q = ½ × ρ × v²  (ρ = 1,225 kg/m³, aire a nivel del mar y 15 °C)<br>F = q × Cf × superficie</code>
+<p>El coeficiente de fuerza <strong>Cf</strong> depende de la forma: una placa plana de frente al viento tiene un valor de alrededor de 1,2; si la superficie está inclinada o el viento le llega de lado, empuja menos, y una malla con huecos deja pasar parte del aire. Para pasar la fuerza a kilos (kilopondios) se divide entre 9,81.</p>
+<h2>Ejemplo</h2>
+<p>Una racha de 50 km/h son 13,9 m/s. La presión dinámica es ½ × 1,225 × 13,9² = 118 Pa. Sobre una lona plana de 10 m²: 118 × 1,2 × 10 = <strong>1.418 N</strong>, como colgar unos 145 kg de los anclajes. A 100 km/h la fuerza es cuatro veces mayor: unos 580 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación física, no un cálculo de estructura: la fuerza real depende de la altura, de los edificios de alrededor y de las rachas, que pueden doblar la velocidad media. Para instalaciones fijas, el Código Técnico de la Edificación (documento DB SE-AE) fija cómo calcular la acción del viento; consulta a un técnico si la estructura puede caer sobre personas.</p>
+""",
+        "faq": [
+            ("¿Cuánta fuerza hace el viento sobre un toldo?", "Sobre un toldo de 3 × 2,5 m de frente al viento, una racha de 40 km/h empuja con unos 68 kg y una de 60 km/h, con unos 155 kg."),
+            ("¿Con cuánto viento hay que recoger el toldo?", "Los fabricantes suelen indicar la clase de resistencia al viento del toldo; muchos toldos de brazos solo aguantan vientos moderados, de unos 30–40 km/h. Ante la duda, recógelo cuando sopla racheado."),
+            ("¿Por qué una racha el doble de fuerte hace tanto daño?", "Porque la fuerza va con el cuadrado de la velocidad: el doble de velocidad empuja cuatro veces más."),
+        ],
+        "relacionadas": ["presion-fuerza-area", "ecuacion-bernoulli", "momento-de-fuerza", "segunda-ley-newton"],
+    },
+    {
+        "slug": "carga-nieve-tejado-peso",
+        "titulo": "Calculadora del peso de la nieve sobre un tejado",
+        "titulo_seo": "Cuánto pesa la nieve sobre un tejado según el espesor y el tipo de nieve",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto pesa la nieve acumulada sobre un tejado, una pérgola o un invernadero según el espesor y si es nieve en polvo, asentada, húmeda o hielo.",
+        "palabras": ["peso de la nieve en un tejado", "cuanto pesa la nieve", "carga de nieve kg/m2", "densidad de la nieve", "peso nieve humeda", "nieve sobre pergola peso"],
+        "intro": "Pon el espesor de la nieve, de qué tipo es y, si quieres el peso total, la superficie del tejado. La nieve húmeda puede pesar cuatro veces más que la recién caída con el mismo espesor.",
+        "campos": [
+            {"id": "e", "etiqueta": "Espesor de la nieve", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "d", "etiqueta": "Tipo de nieve", "tipo": "opciones", "valor": "400",
+             "opciones": [("100", "Nieve en polvo recién caída (unos 100 kg/m³)"), ("250", "Nieve asentada de unos días (unos 250 kg/m³)"),
+                          ("400", "Nieve húmeda o pesada (unos 400 kg/m³)"), ("550", "Nieve muy húmeda o empapada de lluvia (unos 550 kg/m³)"), ("900", "Hielo (unos 900 kg/m³)")]},
+            {"id": "a", "etiqueta": "Superficie del tejado (opcional)", "valor": 80, "paso": "any", "min": 0, "unidad": "m²"},
+        ],
+        "calculo": r"""
+if (!(v.e > 0)) return "Pon el espesor de la nieve en centímetros.";
+var kgm2 = v.e / 100 * Number(v.d);
+var r = [["Peso por metro cuadrado (kg/m²)", kgm2, "num"], ["Carga (kN/m²)", kgm2 * 9.81 / 1000, "num"]];
+if (v.a > 0) { r.push(["Peso total sobre el tejado (kg)", kgm2 * v.a, "int"]); r.push(["Equivale a personas de 75 kg", kgm2 * v.a / 75, "int"]); }
+r.push(["Agua que da al derretirse (litros/m²)", kgm2, "num"]);
+if (kgm2 >= 100) r.push(["Aviso", "Es mucha carga para pérgolas, invernaderos, naves ligeras y tejados en mal estado", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El peso de la nieve es su volumen por su densidad. Por cada metro cuadrado de tejado, el volumen es el espesor en metros:</p>
+<code class="formula">kg/m² = espesor (m) × densidad de la nieve (kg/m³)<br>kN/m² = kg/m² × 9,81 ÷ 1.000</code>
+<p>La densidad cambia mucho: la nieve en polvo recién caída tiene mucho aire (unos 50–150 kg/m³), al asentarse se compacta (200–300 kg/m³), la nieve húmeda llega a 400–500 kg/m³ y el hielo a unos 900. Como la nieve que se derrite es agua, los kilos por metro cuadrado coinciden con los litros por metro cuadrado de agua.</p>
+<h2>Ejemplo</h2>
+<p>30 cm de nieve húmeda pesan 0,30 × 400 = <strong>120 kg/m²</strong> (1,18 kN/m²). Sobre un tejado de 80 m² son 9.600 kg, el peso de unas 128 personas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La carga de nieve que tiene que aguantar un edificio la fija el Código Técnico de la Edificación (documento DB SE-AE) según la zona y la altitud; esta calculadora te dice lo que pesa la nieve que tienes, no lo que aguanta tu tejado. Si llueve sobre la nieve, el peso sube mucho sin que cambie el espesor. No subas al tejado a quitar nieve: hazlo desde el suelo con un rastrillo de mango largo o llama a profesionales.</p>
+""",
+        "faq": [
+            ("¿Cuánto pesa un metro cúbico de nieve?", "Entre 100 kg si es nieve en polvo recién caída y 400–500 kg si es nieve húmeda. Un metro cúbico de hielo pesa unos 900 kg."),
+            ("¿Cuánto pesan 10 cm de nieve en un tejado?", "De 10 a 40 kg por metro cuadrado, según lo húmeda que esté."),
+            ("¿Cuántos litros de agua son 10 cm de nieve?", "Con nieve recién caída, unos 10 litros por metro cuadrado: la regla habitual es que 1 cm de nieve da 1 litro de agua por metro cuadrado."),
+        ],
+        "relacionadas": ["presion-fuerza-area", "densidad-mezcla-liquidos", "fusion-hielo-agua-mezcla", "calor-latente"],
+    },
+    {
+        "slug": "energia-impacto-caida-objeto",
+        "titulo": "Calculadora de la energía y la fuerza de impacto de un objeto que cae",
+        "titulo_seo": "Fuerza de impacto de un objeto que cae desde una altura: energía y velocidad",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la velocidad, la energía y la fuerza media de impacto de un objeto que cae desde una altura según su masa y lo que se frena al chocar.",
+        "palabras": ["fuerza de impacto caida", "energia de un objeto que cae", "con que fuerza cae un objeto", "velocidad caida libre altura", "fuerza impacto formula", "kilos de impacto caida"],
+        "intro": "Pon la masa del objeto, la altura desde la que cae y cuánto se hunde o se deforma al chocar. Cuanto más corta es la frenada, mayor es la fuerza del golpe. No se tiene en cuenta el rozamiento del aire.",
+        "campos": [
+            {"id": "m", "etiqueta": "Masa del objeto", "valor": 1, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "h", "etiqueta": "Altura de la caída", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "d", "etiqueta": "Distancia de frenado al chocar", "valor": 1, "paso": "any", "min": 0, "unidad": "cm",
+             "ayuda": "Lo que se hunde o se deforma: 0,5–1 cm en suelo duro, 3–5 cm en tierra o césped, 20–30 cm en un colchón."},
+        ],
+        "calculo": r"""
+if (!(v.m > 0)) return "Pon la masa del objeto.";
+if (!(v.h > 0)) return "Pon la altura de la caída.";
+if (!(v.d > 0)) return "Pon la distancia de frenado en centímetros.";
+var g = 9.81, E = v.m * g * v.h, vel = Math.sqrt(2 * g * v.h), d = v.d / 100, F = E / d;
+return [["Fuerza media del impacto (N)", F, "int"], ["Equivale a un peso de (kg)", F / g, "int"], ["Veces su propio peso", F / (v.m * g), "num"],
+        ["Energía del impacto (J)", E, "num"], ["Velocidad al llegar al suelo (km/h)", vel * 3.6, "num"], ["Velocidad (m/s)", vel, "num"],
+        ["Tiempo de caída (s)", Math.sqrt(2 * v.h / g), "num"], ["Duración del choque (ms)", 2 * d / vel * 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al caer, el objeto convierte su energía potencial en energía cinética. Al chocar, esa energía se gasta en la distancia que tarda en pararse, y de ahí sale la fuerza media del golpe:</p>
+<code class="formula">E = m × g × h<br>v = √(2 × g × h)<br>F media = E ÷ distancia de frenado</code>
+<p>Se toma g = 9,81 m/s² y se supone que el objeto se frena de forma uniforme. La duración del choque es 2 × distancia ÷ velocidad. No se tiene en cuenta el aire, que en caídas de pocos metros apenas influye pero sí en objetos ligeros o en caídas muy largas.</p>
+<h2>Ejemplo</h2>
+<p>Un objeto de 1 kg que cae desde 10 m llega a 14 m/s (50 km/h) con una energía de 1 × 9,81 × 10 = 98,1 J. Si choca con un suelo duro y se frena en 1 cm, la fuerza media es 98,1 ÷ 0,01 = <strong>9.810 N</strong>, como si pesara unos 1.000 kg durante un instante de 1,4 milésimas de segundo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La fuerza depende muchísimo de la distancia de frenado: el mismo objeto sobre un colchón que se hunde 25 cm golpea con 40 kg en lugar de 1.000. Por eso los cascos, las colchonetas y las zonas de deformación de los coches protegen: alargan la frenada. Es una fuerza media; el pico real puede ser el doble.</p>
+""",
+        "faq": [
+            ("¿Con qué fuerza cae un objeto desde 10 metros?", "Llega a unos 50 km/h. La fuerza del golpe depende de lo que se frene: un kilo que choca contra un suelo duro y se para en 1 cm golpea con el equivalente a unos 1.000 kg."),
+            ("¿Por qué la fuerza de impacto no se puede calcular solo con la masa y la altura?", "Porque la energía sí sale de la masa y la altura, pero la fuerza depende de en cuánta distancia o tiempo se frena el objeto."),
+            ("¿Cuánto pesa una caída?", "Lo que se suele llamar \"kilos de impacto\" es la fuerza media dividida entre 9,81. Es un valor que dura solo unas milésimas de segundo."),
+        ],
+        "relacionadas": ["mrua-aceleracion", "trabajo-y-potencia-fisica", "velocidad-terminal-caida", "choque-conservacion-momento"],
+    },
 ]

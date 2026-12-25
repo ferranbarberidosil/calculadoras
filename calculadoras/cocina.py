@@ -4303,4 +4303,44 @@ return [["Legumbre en seco (g)", seco, "int"], ["Peso ya cocida (g)", coc, "int"
         ],
         "relacionadas": ["coccion-legumbres", "olla-express-tiempos", "cantidad-cocido-madrileno-personas", "escalar-receta"],
     },
+    {
+        "slug": "cantidad-pollo-asado-personas",
+        "titulo": "Calculadora de pollos asados por personas",
+        "titulo_seo": "Cuántos pollos asados comprar o hacer según los comensales",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos pollos asados hay que comprar o hacer al horno según los adultos, los niños, el tamaño del pollo y si hay guarniciones o entrantes.",
+        "palabras": ["cuantos pollos asados para 10 personas", "pollo asado para cuantas personas", "cuanto pollo por persona", "pollo asado cantidad", "un pollo para cuantos", "tiempo horno pollo entero"],
+        "intro": "Pon cuántos adultos y niños comen, el tamaño de los pollos y si hay muchas guarniciones o entrantes. Los pesos son de pollo entero en crudo, que es como se compra.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 6, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 2, "paso": 1, "min": 0},
+            {"id": "t", "etiqueta": "Tamaño del pollo", "tipo": "opciones", "valor": "1.5",
+             "opciones": [("1.2", "Pequeño, de unos 1,2 kg"), ("1.5", "Mediano, de unos 1,5 kg"), ("2", "Grande, de unos 2 kg"), ("2.5", "Pollo de corral o capón pequeño, de unos 2,5 kg")]},
+            {"id": "ap", "etiqueta": "Comida", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.75", "Con muchos entrantes o guarniciones"), ("1", "Normal: pollo con patatas o ensalada"), ("1.25", "El pollo es casi lo único")]},
+        ],
+        "calculo": r"""
+if (!(v.ad >= 0) || !(v.ni >= 0) || v.ad + v.ni <= 0) return "Pon cuántas personas comen.";
+var t = Number(v.t), porAd = 0.4 * Number(v.ap), rac = v.ad + v.ni / 2, kg = rac * porAd;
+var n = Math.max(1, Math.ceil(kg / t - 0.05)), min = Math.round(t * 45 + 20);
+return [["Pollos que hay que comprar", n, "int"], ["Pollo en crudo necesario (kg)", kg, "num"], ["Personas por pollo (adultos)", t / porAd, "num"],
+        ["Por adulto, en crudo (g)", porAd * 1000, "int"], ["Tiempo de horno de cada pollo a 180 °C", Math.floor(min / 60) + " h " + (min % 60) + " min", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un pollo entero tiene mucho hueso y pierde peso al asarse, así que se cuentan unos <strong>400 g de pollo en crudo por adulto</strong> si va con una guarnición normal, y la mitad por niño. Si hay muchos entrantes basta con unos 300 g, y si el pollo es casi lo único, con unos 500 g.</p>
+<code class="formula">kg de pollo = (adultos + niños ÷ 2) × 0,4 × ajuste de la comida<br>pollos = kg ÷ peso de cada pollo, redondeado hacia arriba</code>
+<p>El tiempo de horno es la regla habitual para aves enteras a 180 °C: 45 minutos por kilo más 20 minutos.</p>
+<h2>Ejemplo</h2>
+<p>Para 6 adultos y 2 niños con patatas: (6 + 1) × 0,4 = 2,8 kg de pollo, es decir, <strong>2 pollos medianos</strong> de 1,5 kg. Cada uno tarda unos 1 h 28 min a 180 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un pollo mediano da para 3 o 4 personas. Si compras los pollos ya asados en un asador, el peso que te dicen suele ser en crudo; un pollo asado de asador da para unas 3 personas con guarnición. El pollo está hecho cuando la parte más gruesa del muslo llega a 74 °C, que es la temperatura que recomienda el Departamento de Agricultura de EE. UU. (USDA-FSIS) para las aves, y el jugo sale transparente.</p>
+""",
+        "faq": [
+            ("¿Para cuántas personas da un pollo asado?", "Un pollo de 1,5 kg da para 3 o 4 adultos con una guarnición. Si hay muchos entrantes, para 5."),
+            ("¿Cuántos pollos asados necesito para 10 personas?", "Para 10 adultos con patatas o ensalada hacen falta unos 4 kg de pollo en crudo: 3 pollos medianos de 1,5 kg."),
+            ("¿Cuánto tarda un pollo entero en el horno?", "A 180 °C, unos 45 minutos por kilo más 20 minutos: un pollo de 1,5 kg tarda alrededor de 1 h 30 min."),
+        ],
+        "relacionadas": ["cantidad-cordero-asado-personas", "tiempo-coccion-carne", "temperatura-interna-carne", "freidora-de-aire"],
+    },
 ]
