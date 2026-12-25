@@ -24,11 +24,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
-- [ ] ascenso-capilar-tension-superficial — cuánto sube un líquido por un tubo fino o por la tierra (ley de Jurin) (ciencia)
-- [ ] ventaja-mecanica-tornillo-cuna — fuerza que se gana con un tornillo, un gato de rosca o una cuña (ciencia)
-- [ ] rueda-y-eje-torno-manivela — fuerza para subir un peso con un torno o una manivela (ciencia)
-- [ ] ancho-banda-memoria-ram — ancho de banda de la memoria RAM o de la tarjeta gráfica según los MT/s y el bus (tecnologia-e-informatica)
-- [ ] memoria-vram-modelo-ia — memoria de vídeo que necesita un modelo de IA según los parámetros y la cuantización (tecnologia-e-informatica)
 - [ ] probabilidad-colision-hash-cumpleanos — probabilidad de que dos identificadores o hashes coincidan (paradoja del cumpleaños) (tecnologia-e-informatica)
 - [ ] fallo-disco-mtbf-afr — probabilidad de que falle un disco en un año según el MTBF o la tasa anual de fallos (tecnologia-e-informatica)
 - [ ] cantidad-empanada-gallega-personas — tamaño de la empanada y cantidades de masa y relleno según las personas (cocina-y-recetas)
@@ -1500,3 +1495,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] contador-caracteres-sms — publicada el 2026-12-24
 - [x] coste-por-tb-disco — publicada el 2026-12-24
 - [x] balance-perdidas-fibra-optica — publicada el 2026-12-24
+- [x] ascenso-capilar-tension-superficial — publicada el 2026-12-25
+- [x] ventaja-mecanica-tornillo-cuna — publicada el 2026-12-25
+- [x] rueda-y-eje-torno-manivela — publicada el 2026-12-25
+- [x] ancho-banda-memoria-ram — publicada el 2026-12-25
+- [x] memoria-vram-modelo-ia — publicada el 2026-12-25

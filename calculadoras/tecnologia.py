@@ -5949,4 +5949,93 @@ return [["Velocidad máxima teórica (Mbit/s)", C / 1e6, "num"], ["Bits por herc
         ],
         "relacionadas": ["perdida-senal-espacio-libre", "dbm-a-milivatios", "velocidad-wifi-real-estandar", "megabits-a-megabytes"],
     },
+    {
+        "slug": "ancho-banda-memoria-ram",
+        "titulo": "Ancho de banda de la memoria RAM o de la tarjeta gráfica",
+        "titulo_seo": "Calculadora de ancho de banda de memoria: RAM DDR4, DDR5 y GDDR de la gráfica en GB/s",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula el ancho de banda teórico en GB/s de la memoria RAM DDR4 o DDR5 según los MT/s y los canales, o de la VRAM de una gráfica según los Gbps y el bus.",
+        "palabras": ["ancho de banda memoria ram", "ancho de banda ddr5", "gb/s memoria", "ancho de banda vram", "bus de memoria grafica", "mt/s a gb/s", "dual channel ancho de banda"],
+        "intro": "Elige si es la RAM del ordenador o la memoria de una tarjeta gráfica. En la RAM, pon el número que acompaña a DDR (por ejemplo DDR5-6000) y los canales; en la gráfica, la velocidad por pin en Gbps y el ancho del bus.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Memoria", "tipo": "opciones", "valor": "ram", "opciones": [("ram", "RAM del ordenador (DDR4, DDR5)"), ("gpu", "Memoria de la tarjeta gráfica (GDDR, HBM)")]},
+            {"id": "vel", "etiqueta": "Velocidad (MT/s, el número de DDR5-6000)", "valor": 6000, "paso": "any", "min": 0, "segun": {"tipo": {"ram": "Velocidad (MT/s, el número de DDR5-6000)", "gpu": "Velocidad efectiva por pin (Gbps)"}}},
+            {"id": "can", "etiqueta": "Canales de memoria", "tipo": "opciones", "valor": "2", "opciones": [("1", "1 canal (un módulo)"), ("2", "2 canales (dual channel)"), ("4", "4 canales"), ("8", "8 canales (servidor)")], "segun": {"tipo": {"gpu": None}}},
+            {"id": "bus", "etiqueta": "Ancho del bus de memoria", "valor": 256, "paso": 1, "min": 0, "unidad": "bits", "segun": {"tipo": {"ram": None}}},
+        ],
+        "calculo": r"""
+var vel = +v.vel, gbs;
+if (!(vel > 0)) return "Pon la velocidad de la memoria.";
+if (v.tipo === "ram") {
+  var can = +v.can || 1;
+  gbs = vel * 64 / 8 * can / 1000;
+  return [["Ancho de banda total (GB/s)", gbs, "num"], ["Por canal (GB/s)", vel * 8 / 1000, "num"], ["Ancho total del bus (bits)", 64 * can, "int"],
+          ["Datos que se mueven en un fotograma a 60 FPS (GB)", gbs / 60, "num"]];
+}
+var bus = +v.bus;
+if (!(bus > 0)) return "Pon el ancho del bus en bits (128, 192, 256, 384…).";
+gbs = vel * bus / 8;
+return [["Ancho de banda total (GB/s)", gbs, "num"], ["Ancho de banda (TB/s)", gbs / 1000, "num"], ["Datos que se mueven en un fotograma a 60 FPS (GB)", gbs / 60, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ancho de banda es cuántos datos puede mover la memoria por segundo: las transferencias por segundo por los bits que viajan en cada una, divididos entre 8 para pasar a bytes.</p>
+<code class="formula">RAM: GB/s = MT/s × 64 bits × canales ÷ 8 ÷ 1.000<br>gráfica: GB/s = Gbps por pin × bits del bus ÷ 8</code>
+<p>Cada canal de RAM DDR4 o DDR5 tiene 64 bits (en DDR5 son dos subcanales de 32). El número del nombre, como DDR5-6000, son megatransferencias por segundo, aunque a menudo se escriba «MHz». En las gráficas, el fabricante da la velocidad efectiva por pin (por ejemplo 21 Gbps en GDDR6X) y el ancho del bus.</p>
+<h2>Ejemplo</h2>
+<p>Dos módulos DDR5-6000 en dual channel: 6.000 × 64 × 2 ÷ 8 ÷ 1.000 = <strong>96 GB/s</strong>. Una gráfica con GDDR6 a 14 Gbps y bus de 256 bits: 14 × 256 ÷ 8 = 448 GB/s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es un máximo teórico: en la práctica se consigue entre un 70 % y un 90 %. Poner los módulos en dual channel duplica el ancho de banda respecto a uno solo, y eso se nota en los gráficos integrados y en algunos juegos. En los modelos de IA que se ejecutan en local, el ancho de banda marca cuántos tokens por segundo salen.</p>
+""",
+        "faq": [
+            ("¿MT/s y MHz es lo mismo en la RAM?", "No exactamente. La DDR hace dos transferencias por ciclo de reloj, así que DDR4-3200 funciona a 1.600 MHz reales y 3.200 MT/s. El número comercial son las MT/s."),
+            ("¿Cuánto ancho de banda tiene la DDR4-3200 en dual channel?", "51,2 GB/s: 3.200 × 64 × 2 ÷ 8 ÷ 1.000."),
+            ("¿Cuatro módulos son cuatro canales?", "No en un ordenador normal: la mayoría de placas tienen dos canales con dos ranuras cada uno. Con cuatro módulos sigues en dual channel."),
+        ],
+        "relacionadas": ["megabits-a-megabytes", "fps-a-milisegundos", "fuente-alimentacion-pc", "memoria-vram-modelo-ia"],
+    },
+    {
+        "slug": "memoria-vram-modelo-ia",
+        "titulo": "Memoria de vídeo (VRAM) que necesita un modelo de IA",
+        "titulo_seo": "VRAM para un modelo de IA: cuánta memoria necesita un LLM según los parámetros y la cuantización",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánta memoria de la gráfica (VRAM) necesita un modelo de IA o LLM según los miles de millones de parámetros y la precisión: FP16, 8 bits o 4 bits.",
+        "palabras": ["vram modelo ia", "cuanta vram necesita un llm", "memoria modelo 7b", "cuantizacion 4 bits memoria", "vram llama local", "gpu para ia local", "memoria entrenar modelo"],
+        "intro": "Pon el tamaño del modelo en miles de millones de parámetros (el número de «7B», «70B»…), la precisión con la que lo vas a cargar y la memoria de tu tarjeta para saber si cabe.",
+        "campos": [
+            {"id": "p", "etiqueta": "Parámetros del modelo (miles de millones)", "valor": 8, "paso": "any", "min": 0, "unidad": "B"},
+            {"id": "uso", "etiqueta": "Para qué", "tipo": "opciones", "valor": "inf", "opciones": [("inf", "Usarlo (inferencia)"), ("ent", "Entrenarlo completo (Adam, precisión mixta)")]},
+            {"id": "q", "etiqueta": "Precisión de los pesos", "tipo": "opciones", "valor": "4", "opciones": [("32", "FP32 (4 bytes)"), ("16", "FP16 o BF16 (2 bytes)"), ("8", "8 bits (1 byte)"), ("4", "4 bits (medio byte)")], "segun": {"uso": {"ent": None}}},
+            {"id": "ex", "etiqueta": "Margen para contexto y sistema", "valor": 20, "paso": "any", "min": 0, "unidad": "%", "ayuda": "Para el caché de contexto y el propio programa. Con contextos muy largos, súbelo."},
+            {"id": "vr", "etiqueta": "Memoria de tu tarjeta gráfica", "valor": 12, "paso": "any", "min": 0, "unidad": "GB"},
+        ],
+        "calculo": r"""
+var p = +v.p, ex = (+v.ex || 0) / 100, vr = +v.vr || 0;
+if (!(p > 0)) return "Pon cuántos miles de millones de parámetros tiene el modelo.";
+var bytes = v.uso === "ent" ? 16 : (+v.q) / 8;
+var pesos = p * bytes, total = pesos * (1 + ex);
+var res = [["Memoria necesaria (GB)", total, "num"], ["Solo los pesos del modelo (GB)", pesos, "num"], ["Bytes por parámetro", bytes, "num"]];
+if (vr > 0) {
+  res.push(["¿Cabe en tu tarjeta?", total <= vr ? "Sí, cabe entero en la gráfica" : "No cabe: haría falta repartirlo con la RAM o usar menos precisión", "texto"]);
+  res.push(["Tarjetas como la tuya que harían falta", Math.ceil(total / vr), "int"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada parámetro del modelo ocupa en memoria según la precisión con que se guarda. Se multiplican los parámetros por los bytes de cada uno y se añade un margen para el caché del contexto (el «KV cache») y lo que reserva el programa:</p>
+<code class="formula">memoria (GB) = miles de millones de parámetros × bytes por parámetro × (1 + margen)<br>FP32: 4 bytes · FP16/BF16: 2 · 8 bits: 1 · 4 bits: 0,5</code>
+<p>Para entrenar un modelo completo con el optimizador Adam y precisión mixta se usa la regla habitual de unos 16 bytes por parámetro (pesos, gradientes y estados del optimizador), sin contar las activaciones, que dependen del tamaño del lote.</p>
+<h2>Ejemplo</h2>
+<p>Un modelo de 8B cuantizado a 4 bits ocupa 8 × 0,5 = 4 GB de pesos; con un 20 % de margen, unos <strong>4,8 GB</strong>, así que cabe en una gráfica de 8 o 12 GB. El mismo modelo en FP16 pide 8 × 2 × 1,2 = 19,2 GB. Uno de 70B a 4 bits necesita unos 42 GB.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: los formatos de 4 bits reales suelen ocupar algo más (entre 4,5 y 5 bits por peso) y un contexto muy largo puede necesitar varios GB extra. Si el modelo no cabe, los programas pueden repartir capas entre la gráfica y la RAM, pero va mucho más lento. La cuantización a 8 bits casi no pierde calidad; la de 4 bits pierde un poco.</p>
+""",
+        "faq": [
+            ("¿Cuánta VRAM necesita un modelo de 7B?", "Unos 4 a 5 GB cuantizado a 4 bits, unos 8 a 9 GB a 8 bits y unos 16 a 17 GB en FP16, contando un margen para el contexto."),
+            ("¿Qué significa la B de 7B o 70B?", "Miles de millones de parámetros (del inglés billion): 7B son 7.000 millones de pesos."),
+            ("¿Puedo usar la RAM del ordenador en vez de la VRAM?", "Sí, pero la velocidad baja mucho porque la RAM tiene bastante menos ancho de banda que la memoria de la gráfica."),
+        ],
+        "relacionadas": ["precio-por-token-ia", "ancho-banda-memoria-ram", "coste-energia-mineria-gpu", "gb-a-gib-capacidad-real-disco"],
+    },
 ]

@@ -5995,4 +5995,141 @@ return res;
         ],
         "relacionadas": ["momento-de-fuerza", "poleas-polipasto-fuerza", "plano-inclinado-rozamiento", "newton-a-kilogramos"],
     },
+    {
+        "slug": "ascenso-capilar-tension-superficial",
+        "titulo": "Ascenso capilar: cuánto sube un líquido por un tubo fino (ley de Jurin)",
+        "titulo_seo": "Ley de Jurin: calcula la altura capilar de un líquido en un tubo fino",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto sube (o baja) el agua, el alcohol o el mercurio por un tubo capilar según su diámetro, con la ley de Jurin y la tensión superficial.",
+        "palabras": ["ley de jurin", "ascenso capilar", "capilaridad formula", "altura capilar tubo", "tension superficial agua", "capilaridad agua suelo"],
+        "intro": "Elige el líquido y pon el diámetro interior del tubo. Si tu líquido no está en la lista, elige «Otro» y pon su tensión superficial, su densidad y el ángulo de contacto.",
+        "campos": [
+            {"id": "liq", "etiqueta": "Líquido", "tipo": "opciones", "valor": "agua", "opciones": [("agua", "Agua a 20 °C en vidrio limpio"), ("etanol", "Alcohol etílico a 20 °C"), ("glicerina", "Glicerina a 20 °C"), ("mercurio", "Mercurio en vidrio (baja)"), ("otro", "Otro: pongo yo los datos")]},
+            {"id": "d", "etiqueta": "Diámetro interior del tubo", "valor": 1, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "gam", "etiqueta": "Tensión superficial", "valor": 0.0728, "paso": "any", "min": 0, "unidad": "N/m", "segun": {"liq": {"agua": None, "etanol": None, "glicerina": None, "mercurio": None, "otro": "Tensión superficial"}}},
+            {"id": "rho", "etiqueta": "Densidad del líquido", "valor": 998, "paso": "any", "min": 0, "unidad": "kg/m³", "segun": {"liq": {"agua": None, "etanol": None, "glicerina": None, "mercurio": None, "otro": "Densidad del líquido"}}},
+            {"id": "ang", "etiqueta": "Ángulo de contacto", "valor": 0, "paso": "any", "min": 0, "max": 180, "unidad": "°", "segun": {"liq": {"agua": None, "etanol": None, "glicerina": None, "mercurio": None, "otro": "Ángulo de contacto"}}},
+        ],
+        "calculo": r"""
+var pre = {agua: [0.0728, 998, 0], etanol: [0.0223, 789, 0], glicerina: [0.0634, 1261, 0], mercurio: [0.485, 13534, 140]}[v.liq];
+var gam = pre ? pre[0] : +v.gam, rho = pre ? pre[1] : +v.rho, ang = pre ? pre[2] : +v.ang, d = +v.d, g = 9.80665;
+if (!(d > 0)) return "Pon el diámetro interior del tubo.";
+if (!(gam > 0 && rho > 0)) return "Pon la tensión superficial y la densidad del líquido.";
+if (!(ang >= 0 && ang <= 180)) return "El ángulo de contacto va de 0 a 180 grados.";
+var r = d / 2000, h = 2 * gam * Math.cos(ang * Math.PI / 180) / (rho * g * r);
+return [["Altura capilar (mm)", h * 1000, "num"], ["Altura capilar (cm)", h * 100, "num"],
+        ["Qué pasa", h > 0 ? "El líquido sube por el tubo por encima del nivel de fuera" : (h < 0 ? "El líquido baja: queda por debajo del nivel de fuera" : "El líquido se queda al mismo nivel"), "texto"],
+        ["Presión capilar (Pa)", Math.abs(rho * g * h), "num"]];
+""",
+        "explicacion": """
+<h2>La ley de Jurin</h2>
+<p>En un tubo muy fino, la tensión superficial tira del borde del líquido hacia arriba (o hacia abajo) hasta que el peso de la columna la compensa. La altura que alcanza es:</p>
+<code class="formula">h = 2 · γ · cos θ ÷ (ρ · g · r)</code>
+<p>γ es la tensión superficial (N/m), θ el ángulo de contacto entre el líquido y la pared, ρ la densidad, g la gravedad (9,81 m/s²) y r el radio interior del tubo. Los valores de los líquidos de la lista son aproximados a 20 °C. Si el ángulo es menor de 90° el líquido «moja» la pared y sube; si es mayor, como el mercurio en el vidrio, baja.</p>
+<h2>Ejemplo</h2>
+<p>Agua en un tubo de vidrio de 1 mm de diámetro (r = 0,5 mm): h = 2 × 0,0728 ÷ (998 × 9,81 × 0,0005) = <strong>29,7 mm</strong>. En un tubo de 0,1 mm subiría diez veces más, casi 30 cm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La altura es inversamente proporcional al radio: cuanto más fino el tubo, más sube. Por eso el agua asciende más en la tierra arcillosa, de poros muy finos, que en la arena, y por eso sube la humedad por los muros. La fórmula vale para tubos estrechos; en tubos de varios centímetros el efecto es despreciable. El agua sucia o con jabón tiene menos tensión superficial y sube menos.</p>
+""",
+        "faq": [
+            ("¿Qué es la capilaridad?", "La capacidad de un líquido de subir o bajar por un tubo o un poro muy estrecho por la atracción entre el líquido y la pared, sin bomba y contra la gravedad."),
+            ("¿Por qué el mercurio baja en un tubo de vidrio?", "Porque no moja el vidrio: su ángulo de contacto es de unos 140°, el coseno es negativo y la superficie queda curvada hacia abajo."),
+            ("¿Cuánto sube el agua en la tierra?", "Depende del tamaño de los poros: en arena gruesa unos pocos centímetros, en limos y arcillas puede pasar del metro, aunque tarda mucho en llegar."),
+        ],
+        "relacionadas": ["presion-hidrostatica", "empuje-arquimedes", "viscosidad-cp-cst"],
+    },
+    {
+        "slug": "ventaja-mecanica-tornillo-cuna",
+        "titulo": "Fuerza que se gana con un tornillo, un gato de rosca o una cuña",
+        "titulo_seo": "Ventaja mecánica del tornillo y la cuña: fuerza necesaria para levantar o partir",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza que hay que hacer en un gato de rosca, un tornillo o una cuña según el paso de rosca, el brazo de la manivela y el rendimiento.",
+        "palabras": ["ventaja mecanica tornillo", "gato de rosca fuerza", "fuerza cuña", "paso de rosca fuerza", "maquinas simples tornillo", "ventaja mecanica cuña formula"],
+        "intro": "Elige la máquina y pon el peso o la resistencia que quieres vencer. En el tornillo, pon el paso de la rosca y la longitud de la palanca con la que lo giras; en la cuña, su longitud y su grosor.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Máquina", "tipo": "opciones", "valor": "tornillo", "opciones": [("tornillo", "Tornillo o gato de rosca"), ("cuna", "Cuña (hacha, cincel, calzo)")]},
+            {"id": "w", "etiqueta": "Peso que quieres levantar", "valor": 1000, "paso": "any", "min": 0, "unidad": "kg", "segun": {"tipo": {"tornillo": "Peso que quieres levantar", "cuna": "Resistencia que hay que separar (en kilos)"}}},
+            {"id": "p", "etiqueta": "Paso de la rosca (lo que avanza en una vuelta)", "valor": 5, "paso": "any", "min": 0, "unidad": "mm", "segun": {"tipo": {"cuna": None}}},
+            {"id": "b", "etiqueta": "Longitud de la palanca o manivela", "valor": 30, "paso": "any", "min": 0, "unidad": "cm", "segun": {"tipo": {"cuna": None}}},
+            {"id": "l", "etiqueta": "Longitud de la cuña", "valor": 20, "paso": "any", "min": 0, "unidad": "cm", "segun": {"tipo": {"tornillo": None}}},
+            {"id": "t", "etiqueta": "Grosor de la cuña en la parte ancha", "valor": 4, "paso": "any", "min": 0, "unidad": "cm", "segun": {"tipo": {"tornillo": None}}},
+            {"id": "ef", "etiqueta": "Rendimiento (por el rozamiento)", "valor": 30, "paso": "any", "min": 1, "max": 100, "unidad": "%", "ayuda": "Un gato de rosca sin engrasar ronda el 20-40 %. Pon 100 para el caso ideal sin rozamiento."},
+        ],
+        "calculo": r"""
+var w = +v.w, ef = +v.ef / 100, g = 9.80665, vm, rec;
+if (!(w > 0)) return "Pon el peso o la resistencia.";
+if (!(ef > 0 && ef <= 1)) return "El rendimiento va de 1 a 100 %.";
+if (v.tipo === "tornillo") {
+  var p = +v.p, b = +v.b;
+  if (!(p > 0 && b > 0)) return "Pon el paso de la rosca y la longitud de la palanca.";
+  vm = 2 * Math.PI * b * 10 / p;
+  rec = ["Vueltas para subir 1 cm", 10 / p, "num"];
+} else {
+  var l = +v.l, t = +v.t;
+  if (!(l > 0 && t > 0)) return "Pon la longitud y el grosor de la cuña.";
+  vm = l / t;
+  rec = ["Cuánto hay que meter la cuña para abrir 1 cm (cm)", vm, "num"];
+}
+var vr = vm * ef;
+return [["Fuerza que tienes que hacer (kg)", w / vr, "num"], ["Fuerza que tienes que hacer (newtons)", w / vr * g, "num"],
+        ["Ventaja mecánica ideal", vm, "num"], ["Ventaja mecánica real", vr, "num"], rec];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tornillo y la cuña son planos inclinados disfrazados. En un tornillo, en cada vuelta tu mano recorre una circunferencia completa mientras la carga solo avanza el paso de la rosca. En una cuña, se empuja a lo largo de toda su longitud para separar solo su grosor:</p>
+<code class="formula">tornillo: ventaja ideal = 2π · brazo ÷ paso<br>cuña: ventaja ideal = longitud ÷ grosor<br>fuerza = peso ÷ (ventaja ideal × rendimiento)</code>
+<p>El rendimiento recoge lo que se pierde por rozamiento. En los tornillos es alto: un gato de rosca normal aprovecha entre un 20 % y un 40 % de la fuerza, y precisamente por ese rozamiento no baja solo cuando lo sueltas.</p>
+<h2>Ejemplo</h2>
+<p>Un gato de rosca con paso de 5 mm y manivela de 30 cm tiene una ventaja ideal de 2π × 300 ÷ 5 = 377. Con un rendimiento del 30 %, queda en 113: para levantar 1.000 kg basta con hacer <strong>8,8 kg de fuerza</strong>, aunque hay que dar 2 vueltas por cada centímetro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más fina la rosca o más larga la palanca, menos fuerza y más vueltas. En una cuña, cuanto más larga y afilada, menos fuerza hay que hacer, pero hay que meterla más. El cálculo de la cuña es una aproximación: en la práctica, el rozamiento con la madera o la piedra cambia mucho.</p>
+""",
+        "faq": [
+            ("¿Qué es el paso de una rosca?", "La distancia que avanza el tornillo en una vuelta completa, que coincide con la distancia entre dos filetes de la rosca. En los tornillos métricos va en milímetros: M10 tiene un paso normal de 1,5 mm."),
+            ("¿Por qué un gato de rosca no baja solo?", "Porque su rendimiento es menor del 50 %: el rozamiento es tan grande que el peso no consigue girar la rosca. Se dice que es irreversible o autoblocante."),
+            ("¿Por qué corta mejor un hacha afilada?", "Porque es una cuña más larga respecto a su grosor: la ventaja mecánica es mayor y con el mismo golpe separa la madera con más fuerza."),
+        ],
+        "relacionadas": ["plano-inclinado-rozamiento", "ley-de-la-palanca", "poleas-polipasto-fuerza", "momento-de-fuerza"],
+    },
+    {
+        "slug": "rueda-y-eje-torno-manivela",
+        "titulo": "Torno y manivela: fuerza para subir un peso",
+        "titulo_seo": "Calculadora de torno y manivela (rueda y eje): fuerza necesaria y vueltas",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza para subir un cubo de un pozo o una carga con un torno de manivela según el radio del tambor y la longitud de la manivela.",
+        "palabras": ["torno manivela fuerza", "rueda y eje", "torno pozo fuerza", "maquinas simples torno", "ventaja mecanica torno", "cabrestante manual fuerza"],
+        "intro": "Pon el peso que quieres subir, el radio del tambor donde se enrolla la cuerda y la longitud de la manivela. También te dice cuántas vueltas hay que dar.",
+        "campos": [
+            {"id": "w", "etiqueta": "Peso que quieres subir", "valor": 50, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "r", "etiqueta": "Radio del tambor (eje donde se enrolla la cuerda)", "valor": 5, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "m", "etiqueta": "Longitud de la manivela", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Altura que hay que subir", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ef", "etiqueta": "Rendimiento (por el rozamiento)", "valor": 90, "paso": "any", "min": 1, "max": 100, "unidad": "%", "ayuda": "Un torno con buenos rodamientos, 90-95 %. Pon 100 para el caso ideal."},
+        ],
+        "calculo": r"""
+var w = +v.w, r = +v.r, m = +v.m, h = +v.h || 0, ef = +v.ef / 100, g = 9.80665;
+if (!(w > 0)) return "Pon el peso que quieres subir.";
+if (!(r > 0 && m > 0)) return "Pon el radio del tambor y la longitud de la manivela.";
+if (!(ef > 0 && ef <= 1)) return "El rendimiento va de 1 a 100 %.";
+var vm = m / r, F = w / (vm * ef), vueltas = h / (2 * Math.PI * r / 100);
+return [["Fuerza en la manivela (kg)", F, "num"], ["Fuerza en la manivela (newtons)", F * g, "num"], ["Ventaja mecánica", vm, "num"],
+        ["Vueltas para subir la altura", vueltas, "num"], ["Recorrido de tu mano (m)", vueltas * 2 * Math.PI * m / 100, "num"],
+        ["Trabajo que haces (julios)", w * g * h / ef, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El torno es una palanca que da vueltas: el punto de apoyo es el eje, la carga cuelga a la distancia del radio del tambor y tú empujas a la distancia de la manivela. En equilibrio:</p>
+<code class="formula">fuerza × manivela = peso × radio del tambor<br>fuerza = peso × radio ÷ (manivela × rendimiento)<br>vueltas = altura ÷ (2π × radio)</code>
+<h2>Ejemplo</h2>
+<p>Para subir un cubo de 50 kg con un tambor de 5 cm de radio y una manivela de 30 cm, la ventaja mecánica es 30 ÷ 5 = 6. Con un rendimiento del 90 %, la fuerza es 50 ÷ (6 × 0,9) = <strong>9,3 kg</strong>. Para subirlo 10 m hay que dar 10 ÷ (2π × 0,05) = 31,8 vueltas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un tambor más fino o una manivela más larga reducen la fuerza, pero piden más vueltas: el trabajo total no cambia. Al enrollarse la cuerda, el radio del tambor crece con cada capa y la fuerza sube un poco; si usas mucha cuerda, pon el radio con la cuerda ya enrollada. Un adulto puede mantener con comodidad unos 10 a 15 kg de fuerza en una manivela.</p>
+""",
+        "faq": [
+            ("¿Qué es la rueda y eje?", "Una máquina simple formada por una rueda o manivela unida a un eje más fino. Al girar la parte grande se multiplica la fuerza en la pequeña: un torno, un volante o un destornillador funcionan así."),
+            ("¿Cuántas vueltas hay que dar para sacar el cubo de un pozo?", "La profundidad dividida entre la circunferencia del tambor. Con un tambor de 10 cm de diámetro, unos 3,2 vueltas por cada metro."),
+            ("¿Se puede bajar la fuerza más allá?", "Sí, añadiendo engranajes o una polea móvil, que multiplican la ventaja. A cambio hay que dar todavía más vueltas."),
+        ],
+        "relacionadas": ["ley-de-la-palanca", "poleas-polipasto-fuerza", "momento-de-fuerza", "ventaja-mecanica-tornillo-cuna"],
+    },
 ]

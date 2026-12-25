@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ancho de banda de memoria: RAM DDR4, DDR5 y GDDR de la gráfica en GB/s | TodoCalcula</title>
+<meta name="description" content="Calcula el ancho de banda teórico en GB/s de la memoria RAM DDR4 o DDR5 según los MT/s y los canales, o de la VRAM de una gráfica según los Gbps y el bus.">
+<link rel="canonical" href="https://todocalcula.es/ancho-banda-memoria-ram/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de ancho de banda de memoria: RAM DDR4, DDR5 y GDDR de la gráfica en GB/s | TodoCalcula">
+<meta property="og:description" content="Calcula el ancho de banda teórico en GB/s de la memoria RAM DDR4 o DDR5 según los MT/s y los canales, o de la VRAM de una gráfica según los Gbps y el bus.">
+<meta property="og:url" content="https://todocalcula.es/ancho-banda-memoria-ram/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ancho de banda de la memoria RAM o de la tarjeta gráfica", "url": "https://todocalcula.es/ancho-banda-memoria-ram/", "description": "Calcula el ancho de banda teórico en GB/s de la memoria RAM DDR4 o DDR5 según los MT/s y los canales, o de la VRAM de una gráfica según los Gbps y el bus.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿MT/s y MHz es lo mismo en la RAM?", "acceptedAnswer": {"@type": "Answer", "text": "No exactamente. La DDR hace dos transferencias por ciclo de reloj, así que DDR4-3200 funciona a 1.600 MHz reales y 3.200 MT/s. El número comercial son las MT/s."}}, {"@type": "Question", "name": "¿Cuánto ancho de banda tiene la DDR4-3200 en dual channel?", "acceptedAnswer": {"@type": "Answer", "text": "51,2 GB/s: 3.200 × 64 × 2 ÷ 8 ÷ 1.000."}}, {"@type": "Question", "name": "¿Cuatro módulos son cuatro canales?", "acceptedAnswer": {"@type": "Answer", "text": "No en un ordenador normal: la mayoría de placas tienen dos canales con dos ranuras cada uno. Con cuatro módulos sigues en dual channel."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Ancho de banda de la memoria RAM o de la tarjeta gráfica", "item": "https://todocalcula.es/ancho-banda-memoria-ram/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Ancho de banda de la memoria RAM o de la tarjeta gráfica</span></nav>
+  <h1>Ancho de banda de la memoria RAM o de la tarjeta gráfica</h1>
+  <p class="intro">Elige si es la RAM del ordenador o la memoria de una tarjeta gráfica. En la RAM, pon el número que acompaña a DDR (por ejemplo DDR5-6000) y los canales; en la gráfica, la velocidad por pin en Gbps y el ancho del bus.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">Memoria</span><select id="tipo" name="tipo"><option value="ram" selected>RAM del ordenador (DDR4, DDR5)</option><option value="gpu">Memoria de la tarjeta gráfica (GDDR, HBM)</option></select></label><label class="campo" for="vel" data-segun="{&quot;tipo&quot;: {&quot;ram&quot;: &quot;Velocidad (MT/s, el número de DDR5-6000)&quot;, &quot;gpu&quot;: &quot;Velocidad efectiva por pin (Gbps)&quot;}}"><span class="et">Velocidad (MT/s, el número de DDR5-6000)</span><input type="number" inputmode="decimal" step="any" min="0" id="vel" name="vel" value="6000"></label><label class="campo" for="can" data-segun="{&quot;tipo&quot;: {&quot;gpu&quot;: null}}"><span class="et">Canales de memoria</span><select id="can" name="can"><option value="1">1 canal (un módulo)</option><option value="2" selected>2 canales (dual channel)</option><option value="4">4 canales</option><option value="8">8 canales (servidor)</option></select></label><label class="campo" for="bus" data-segun="{&quot;tipo&quot;: {&quot;ram&quot;: null}}"><span class="et">Ancho del bus de memoria</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="bus" name="bus" value="256"><span>bits</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El ancho de banda es cuántos datos puede mover la memoria por segundo: las transferencias por segundo por los bits que viajan en cada una, divididos entre 8 para pasar a bytes.</p>
+<code class="formula">RAM: GB/s = MT/s × 64 bits × canales ÷ 8 ÷ 1.000<br>gráfica: GB/s = Gbps por pin × bits del bus ÷ 8</code>
+<p>Cada canal de RAM DDR4 o DDR5 tiene 64 bits (en DDR5 son dos subcanales de 32). El número del nombre, como DDR5-6000, son megatransferencias por segundo, aunque a menudo se escriba «MHz». En las gráficas, el fabricante da la velocidad efectiva por pin (por ejemplo 21 Gbps en GDDR6X) y el ancho del bus.</p>
+<h2>Ejemplo</h2>
+<p>Dos módulos DDR5-6000 en dual channel: 6.000 × 64 × 2 ÷ 8 ÷ 1.000 = <strong>96 GB/s</strong>. Una gráfica con GDDR6 a 14 Gbps y bus de 256 bits: 14 × 256 ÷ 8 = 448 GB/s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es un máximo teórico: en la práctica se consigue entre un 70 % y un 90 %. Poner los módulos en dual channel duplica el ancho de banda respecto a uno solo, y eso se nota en los gráficos integrados y en algunos juegos. En los modelos de IA que se ejecutan en local, el ancho de banda marca cuántos tokens por segundo salen.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿MT/s y MHz es lo mismo en la RAM?</summary><p>No exactamente. La DDR hace dos transferencias por ciclo de reloj, así que DDR4-3200 funciona a 1.600 MHz reales y 3.200 MT/s. El número comercial son las MT/s.</p></details><details><summary>¿Cuánto ancho de banda tiene la DDR4-3200 en dual channel?</summary><p>51,2 GB/s: 3.200 × 64 × 2 ÷ 8 ÷ 1.000.</p></details><details><summary>¿Cuatro módulos son cuatro canales?</summary><p>No en un ordenador normal: la mayoría de placas tienen dos canales con dos ranuras cada uno. Con cuatro módulos sigues en dual channel.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../megabits-a-megabytes/"><strong>Pasar Mbps a MB/s (megabits a megabytes por segundo)</strong><span>Convierte la velocidad de tu conexión en Mbps a MB/s de descarga, y al revés. Ve también cuánto tarda en bajar 1 GB.</span></a><a class="tarjeta" href="../fps-a-milisegundos/"><strong>Convertir FPS a milisegundos por fotograma</strong><span>Convierte fotogramas por segundo (FPS) a milisegundos por fotograma (frame time) y al revés, con la diferencia entre dos tasas de refresco.</span></a><a class="tarjeta" href="../fuente-alimentacion-pc/"><strong>Calculadora de fuente de alimentación para PC</strong><span>Calcula cuántos vatios de fuente de alimentación necesita tu PC según el procesador, la tarjeta gráfica, los discos y los ventiladores, con margen de seguridad.</span></a><a class="tarjeta" href="../memoria-vram-modelo-ia/"><strong>Memoria de vídeo (VRAM) que necesita un modelo de IA</strong><span>Calcula cuánta memoria de la gráfica (VRAM) necesita un modelo de IA o LLM según los miles de millones de parámetros y la precisión: FP16, 8 bits o 4 bits.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "vel", "tipo": "numero"}, {"id": "can", "tipo": "opciones"}, {"id": "bus", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var vel = +v.vel, gbs;
+if (!(vel > 0)) return "Pon la velocidad de la memoria.";
+if (v.tipo === "ram") {
+  var can = +v.can || 1;
+  gbs = vel * 64 / 8 * can / 1000;
+  return [["Ancho de banda total (GB/s)", gbs, "num"], ["Por canal (GB/s)", vel * 8 / 1000, "num"], ["Ancho total del bus (bits)", 64 * can, "int"],
+          ["Datos que se mueven en un fotograma a 60 FPS (GB)", gbs / 60, "num"]];
+}
+var bus = +v.bus;
+if (!(bus > 0)) return "Pon el ancho del bus en bits (128, 192, 256, 384…).";
+gbs = vel * bus / 8;
+return [["Ancho de banda total (GB/s)", gbs, "num"], ["Ancho de banda (TB/s)", gbs / 1000, "num"], ["Datos que se mueven en un fotograma a 60 FPS (GB)", gbs / 60, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
