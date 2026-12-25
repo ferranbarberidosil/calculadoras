@@ -5809,7 +5809,7 @@ return [["VO2 máx estimado (ml/kg/min)", vo2, "num"], ["Idas y vueltas de 40 m 
         "titulo": "Factor de caída en escalada",
         "titulo_seo": "Calculadora del factor de caída en escalada: altura de la caída y gravedad según la cuerda",
         "categoria": "deporte-y-entrenamiento",
-        "descripcion": "Calcula el factor de caída y la altura de la caída en escalada según lo que has subido por encima del último seguro y la cuerda que hay entre tú y el asegurador.",
+        "descripcion": "Calcula el factor de caída y la altura de la caída en escalada según lo que has subido sobre el último seguro y la cuerda que hay hasta el asegurador.",
         "palabras": ["factor de caida", "factor de caida escalada", "calcular factor de caida", "caida factor 2", "altura caida escalada", "fuerza de choque cuerda", "caida de primero escalada"],
         "intro": "Pon cuántos metros estás por encima del último seguro (o de la reunión si no has puesto ninguno), la cuerda que hay desplegada entre tú y el asegurador y la comba que deja este.",
         "campos": [

@@ -6181,7 +6181,7 @@ return r;
         "titulo": "Unidades fertilizantes a kilos de abono",
         "titulo_seo": "Pasar unidades fertilizantes (UF) de N, P y K a kilos de abono por hectárea",
         "categoria": "jardin-y-campo",
-        "descripcion": "Calcula cuántos kilos de abono comercial (urea, 15-15-15, nitrato...) hacen falta por hectárea para aportar las unidades fertilizantes de N, P₂O₅ y K₂O que necesitas.",
+        "descripcion": "Calcula los kilos de abono (urea, 15-15-15, nitrato...) por hectárea para aportar las unidades fertilizantes de N, P₂O₅ y K₂O que necesitas.",
         "palabras": ["unidades fertilizantes", "unidades fertilizantes a kilos", "uf nitrogeno hectarea", "kilos de urea por hectarea", "calcular abonado 15 15 15", "unidades de nitrogeno abono", "riqueza abono npk"],
         "intro": "Pon las unidades fertilizantes por hectárea que necesita tu cultivo (1 UF = 1 kg de nutriente), la riqueza del abono (los tres números del saco) y en qué nutriente te quieres basar para la dosis.",
         "campos": [
