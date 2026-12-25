@@ -23,17 +23,17 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] cantidad-cordero-guisado-caldereta — cordero, patatas y verduras para una caldereta o un guiso según las personas (cocina-y-recetas)
-- [ ] cantidad-crema-catalana-natillas — leche, yemas, azúcar y maicena para crema catalana o natillas según las raciones (cocina-y-recetas)
-- [ ] cantidad-torrijas-personas — pan, leche, huevos y azúcar para hacer torrijas según las personas (cocina-y-recetas)
-- [ ] flan-casero-cantidades — huevos, leche y azúcar para un flan casero según el molde o las raciones (cocina-y-recetas)
-- [ ] cantidad-fabada-asturiana-personas — fabes, compango y agua para una fabada según las personas (cocina-y-recetas)
 - [ ] consumo-congelador-arcon-anual — cuánta luz gasta un congelador o un arcón según la etiqueta y la temperatura de la habitación (tecnologia-e-informatica)
 - [ ] porcentaje-saque-voleibol — porcentaje de saques, recepción y ataque de un jugador de voleibol (deporte-y-entrenamiento)
 - [ ] pureza-reactivo-riqueza — masa de reactivo puro según la riqueza o pureza del producto comercial (ciencia)
 
 ## Hechas
 
+- [x] cantidad-cordero-guisado-caldereta — publicada el 2026-12-25
+- [x] cantidad-crema-catalana-natillas — publicada el 2026-12-25
+- [x] cantidad-torrijas-personas — publicada el 2026-12-25
+- [x] flan-casero-cantidades — publicada el 2026-12-25
+- [x] cantidad-fabada-asturiana-personas — publicada el 2026-12-25
 - [x] consumo-plancha-ropa-anual — publicada el 2026-12-25
 - [x] porcentaje-paradas-portero — publicada el 2026-12-25
 - [x] promedio-bateo-beisbol — publicada el 2026-12-25

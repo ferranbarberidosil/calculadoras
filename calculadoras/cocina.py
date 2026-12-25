@@ -4936,4 +4936,208 @@ return r;
         ],
         "relacionadas": ["escalar-receta", "cantidad-cava-uvas-nochevieja", "cantidad-marisco-personas", "cuajada-queso-rendimiento"],
     },
+    {
+        "slug": "cantidad-cordero-guisado-caldereta",
+        "titulo": "Cantidades para una caldereta de cordero por personas",
+        "titulo_seo": "Cuánto cordero por persona para una caldereta o un guiso de cordero",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el cordero, las patatas, la verdura, el vino y el caldo para una caldereta o un guiso de cordero según las personas y el apetito.",
+        "palabras": ["caldereta de cordero para 4", "cuanto cordero por persona guisado", "cantidad cordero caldereta", "guiso de cordero cantidades", "caldereta extremeña cantidades", "cordero guisado con patatas"],
+        "intro": "Pon cuántas personas sois y elige si el guiso es el plato principal o va con otros platos. Las cantidades son para cordero troceado con hueso (paletilla, pierna o cuello), que es lo habitual en la caldereta.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "c", "etiqueta": "Tipo de comida", "tipo": "opciones", "valor": "pri",
+             "opciones": [("pri", "Plato principal"), ("abu", "Plato único con buen apetito"), ("seg", "Con entrantes u otros platos")]},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon cuántas personas sois.";
+var f = {pri: 1, abu: 1.25, seg: 0.75}[v.c] || 1, n = v.n * f;
+return [["Cordero troceado con hueso (g)", Math.round(350 * n / 50) * 50, "int"], ["Patatas (g)", Math.round(200 * n / 50) * 50, "int"],
+        ["Cebollas medianas", Math.max(1, Math.round(n / 4)), "int"], ["Pimientos (rojo o verde)", Math.max(1, Math.round(n / 4)), "int"],
+        ["Tomate maduro o triturado (g)", Math.round(50 * n), "int"], ["Dientes de ajo", Math.max(2, Math.round(n)), "int"],
+        ["Vino blanco (ml)", Math.round(50 * n), "int"], ["Agua o caldo (ml)", Math.round(150 * n), "int"],
+        ["Aceite de oliva (ml)", Math.round(15 * n), "int"], ["Pimentón (cucharaditas)", Math.max(1, Math.round(n / 2)), "int"],
+        ["Hojas de laurel", v.n > 6 ? 3 : 2, "int"], ["Cordero por persona", Math.round(350 * f) + " g con hueso", "texto"]];
+""",
+        "explicacion": """
+<h2>Las cantidades por persona</h2>
+<p>Para una caldereta o un guiso de cordero como plato principal se calculan <strong>unos 350 g de cordero con hueso por persona</strong>, que se quedan en unos 200-250 g de carne limpia. Con buen apetito y como plato único, un 25 % más; si hay entrantes u otros platos, un 25 % menos.</p>
+<p>Por persona: 350 g de cordero, 200 g de patatas, un cuarto de cebolla y de pimiento, 50 g de tomate, un diente de ajo, 50 ml de vino blanco, 150 ml de agua o caldo, una cucharada de aceite y media cucharadita de pimentón. Muchas recetas añaden también el hígado del cordero majado con el ajo para espesar la salsa.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 personas como plato principal: <strong>1,4 kg de cordero</strong>, 800 g de patatas, 1 cebolla, 1 pimiento, 200 g de tomate, 4 dientes de ajo, 200 ml de vino blanco, 600 ml de agua o caldo, 60 ml de aceite y 2 cucharaditas de pimentón.</p>
+<h2>Consejos</h2>
+<p>Dora bien el cordero antes de añadir la verdura y el vino, y guísalo a fuego suave con la tapa entreabierta: el lechal está tierno en unos 45 minutos y el cordero pascual o de más edad necesita de una hora a hora y media. Las patatas se añaden en la última media hora para que no se deshagan. Como todos los guisos, está más rico de un día para otro.</p>
+""",
+        "faq": [
+            ("¿Cuánto cordero por persona para una caldereta?", "Unos 350 g de cordero troceado con hueso por persona como plato principal, que son unos 200-250 g de carne."),
+            ("¿Qué parte del cordero es mejor para guisar?", "La paletilla, el cuello y la falda, que tienen algo de grasa y colágeno y quedan jugosos en guiso. La pierna también vale."),
+            ("¿Cuánto tarda en hacerse una caldereta de cordero?", "Entre 45 minutos (lechal) y hora y media (cordero de más edad) a fuego suave, más el tiempo de dorar la carne y el sofrito."),
+        ],
+        "relacionadas": ["cantidad-cordero-asado-personas", "cantidad-cocido-madrileno-personas", "escalar-receta", "cantidad-potaje-vigilia-personas"],
+    },
+    {
+        "slug": "cantidad-crema-catalana-natillas",
+        "titulo": "Cantidades para crema catalana o natillas caseras",
+        "titulo_seo": "Leche, yemas, azúcar y maicena para crema catalana o natillas según las raciones",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la leche, las yemas de huevo, el azúcar y la maicena para hacer crema catalana o natillas caseras según las raciones que quieras.",
+        "palabras": ["crema catalana cantidades", "natillas caseras para 6", "cuantas yemas para natillas", "crema catalana 1 litro de leche", "natillas proporciones", "receta natillas cantidades"],
+        "intro": "Elige si haces crema catalana o natillas y cuántas raciones quieres. Cada ración es una cazuelita o un vasito de unos 125 ml de leche.",
+        "campos": [
+            {"id": "t", "etiqueta": "Qué vas a preparar", "tipo": "opciones", "valor": "cat",
+             "opciones": [("cat", "Crema catalana"), ("nat", "Natillas")]},
+            {"id": "n", "etiqueta": "Raciones", "valor": 8, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon cuántas raciones quieres.";
+var l = 125 * v.n;
+if (v.t === "cat") {
+  return [["Leche entera (ml)", l, "int"], ["Yemas de huevo", Math.ceil(v.n), "int"], ["Azúcar para la crema (g)", 25 * v.n, "int"],
+          ["Maicena (g)", 5 * v.n, "int"], ["Azúcar para quemar por encima (g)", 10 * v.n, "int"],
+          ["Ramas de canela", Math.max(1, Math.round(l / 1000)), "int"], ["Pieles de limón (sin la parte blanca)", Math.max(1, Math.round(l / 1000)), "int"]];
+} else if (v.t === "nat") {
+  return [["Leche entera (ml)", l, "int"], ["Yemas de huevo", Math.ceil(0.75 * v.n), "int"], ["Azúcar (g)", Math.round(18.75 * v.n), "int"],
+          ["Maicena (g)", Math.round(3 * v.n), "int"], ["Ramas de canela", Math.max(1, Math.round(l / 1000)), "int"],
+          ["Pieles de limón (sin la parte blanca)", Math.max(1, Math.round(l / 1000)), "int"], ["Galletas María para poner encima (opcional)", Math.ceil(v.n), "int"]];
+}
+return "Elige crema catalana o natillas.";
+""",
+        "explicacion": """
+<h2>Las proporciones</h2>
+<p>Las dos son cremas de leche, yema y azúcar aromatizadas con canela y limón. La crema catalana lleva más yema y más maicena para quedar más espesa y aguantar el azúcar quemado por encima; las natillas son más ligeras y cremosas.</p>
+<ul>
+<li><strong>Crema catalana</strong>, por cada litro de leche (8 raciones): 8 yemas, 200 g de azúcar, 40 g de maicena y unos 80 g de azúcar para quemar.</li>
+<li><strong>Natillas</strong>, por cada litro de leche (8 raciones): 6 yemas, 150 g de azúcar y 25 g de maicena.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Para 8 cazuelitas de crema catalana: <strong>1 litro de leche</strong>, 8 yemas, 200 g de azúcar, 40 g de maicena, una rama de canela, la piel de un limón y 80 g de azúcar para quemar.</p>
+<h2>Consejos</h2>
+<p>Infusiona la leche con la canela y el limón, disuelve la maicena en un poco de leche fría y bátela con las yemas y el azúcar. Cuécelo todo a fuego suave sin dejar de remover y retíralo en cuanto espese, antes de que hierva, para que no se corte. La crema catalana se quema justo antes de servir, con una plancha de hierro o un soplete.</p>
+""",
+        "faq": [
+            ("¿Cuántas yemas lleva un litro de leche para natillas?", "Unas 6 yemas por litro, con 150 g de azúcar y 25 g de maicena. Para crema catalana, 8 yemas y 40 g de maicena."),
+            ("¿Qué diferencia hay entre crema catalana y natillas?", "La crema catalana es más espesa (más yema y maicena) y se sirve con una capa de azúcar quemado por encima. Las natillas son más líquidas y suelen llevar canela en polvo o una galleta."),
+            ("¿Por qué se cortan las natillas?", "Porque la yema se cuaja si la crema hierve o se calienta demasiado deprisa. Cocínalas a fuego suave, removiendo, y retíralas en cuanto espesen."),
+        ],
+        "relacionadas": ["cantidad-arroz-con-leche", "flan-casero-cantidades", "escalar-receta", "sustituir-huevos"],
+    },
+    {
+        "slug": "cantidad-torrijas-personas",
+        "titulo": "Cantidades para hacer torrijas por personas",
+        "titulo_seo": "Cuánto pan, leche y huevos para hacer torrijas caseras",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el pan, la leche, los huevos, el azúcar y la canela para hacer torrijas de leche según las personas y las torrijas por persona.",
+        "palabras": ["torrijas cantidades", "torrijas para 6 personas", "cuanta leche para torrijas", "cuantos huevos para torrijas", "torrijas con una barra de pan", "receta torrijas cantidades"],
+        "intro": "Pon cuántas personas sois y cuántas torrijas por persona. Las cantidades son para torrijas de leche con rebanadas de unos 2 cm de pan de torrijas o de una barra del día anterior.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Torrijas por persona", "valor": 2, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon cuántas personas sois.";
+if (!(v.t >= 1)) return "Pon cuántas torrijas por persona.";
+var k = v.n * v.t, l = 60 * k;
+return [["Torrijas en total", k, "int"], ["Pan de torrijas o barra del día anterior (g)", 30 * k, "int"], ["Rebanadas de unos 2 cm", k, "int"],
+        ["Leche entera (ml)", l, "int"], ["Azúcar para la leche (g)", 6 * k, "int"], ["Huevos para rebozar", Math.max(1, Math.ceil(k / 4)), "int"],
+        ["Azúcar para rebozar (g)", 8 * k, "int"], ["Canela molida para rebozar (cucharaditas)", Math.max(1, Math.round(k / 8)), "int"],
+        ["Ramas de canela para la leche", Math.max(1, Math.round(l / 1000)), "int"], ["Pieles de limón o naranja", Math.max(1, Math.round(l / 1000)), "int"],
+        ["Aceite de oliva suave para freír (ml)", k > 20 ? 750 : 500, "int"]];
+""",
+        "explicacion": """
+<h2>Las cantidades por torrija</h2>
+<p>Cada torrija es una rebanada de unos 2 cm (unos 30 g de pan). Para empaparla hacen falta <strong>unos 60 ml de leche</strong> aromatizada con canela, limón y un poco de azúcar, y un cuarto de huevo batido para rebozarla. Después de freírla se pasa por una mezcla de azúcar y canela.</p>
+<p>Una barra de pan de torrijas de unos 400 g da para unas 12-14 torrijas, que necesitan algo más de 3/4 de litro de leche y 3 o 4 huevos. El aceite no depende tanto de las torrijas: con medio litro en una sartén honda se fríen por tandas.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 personas a 2 torrijas cada una (8 torrijas): <strong>240 g de pan</strong>, 480 ml de leche con 48 g de azúcar, una rama de canela y una piel de limón, 2 huevos y unos 64 g de azúcar con una cucharadita de canela para rebozar.</p>
+<h2>Consejos</h2>
+<p>Usa pan del día anterior o pan especial de torrijas, que es más denso y no se deshace. Deja la leche templada, no caliente, y empapa las rebanadas sin que se rompan. Fríe a fuego medio (unos 170 °C) para que se doren sin quemarse y escúrrelas sobre papel antes de rebozarlas en azúcar y canela.</p>
+""",
+        "faq": [
+            ("¿Cuánta leche hace falta para las torrijas?", "Unos 60 ml por torrija: para una barra de pan de torrijas (12-14 rebanadas), algo más de 3/4 de litro."),
+            ("¿Cuántos huevos se usan para hacer torrijas?", "Un huevo por cada 4 torrijas, más o menos. Para una barra de pan de torrijas, 3 o 4 huevos."),
+            ("¿Qué pan es mejor para torrijas?", "El pan especial de torrijas o una barra del día anterior con miga densa. El pan muy aireado se deshace al empaparlo."),
+        ],
+        "relacionadas": ["cantidad-arroz-con-leche", "cantidad-crema-catalana-natillas", "escalar-receta", "rendimiento-fritura-aceite"],
+    },
+    {
+        "slug": "flan-casero-cantidades",
+        "titulo": "Cantidades para un flan de huevo casero",
+        "titulo_seo": "Cuántos huevos, leche y azúcar para un flan casero según el molde o las raciones",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los huevos, la leche y el azúcar del flan y del caramelo para un flan de huevo casero según el tamaño del molde o las raciones individuales.",
+        "palabras": ["flan casero cantidades", "flan de huevo para 6", "cuantos huevos lleva un flan", "flan 1 litro de leche", "flan molde cantidades", "flanes individuales cantidades"],
+        "intro": "Elige si quieres calcularlo por la capacidad del molde (en litros, lo que cabe de agua hasta el borde) o por el número de flanes individuales de unos 125 ml.",
+        "campos": [
+            {"id": "m", "etiqueta": "Cómo lo calculas", "tipo": "opciones", "valor": "mol",
+             "opciones": [("mol", "Por la capacidad del molde"), ("rac", "Por flanes individuales")]},
+            {"id": "v", "etiqueta": "Capacidad del molde", "valor": 1.3, "paso": "any", "min": 0, "unidad": "litros",
+             "segun": {"m": {"rac": None}}},
+            {"id": "n", "etiqueta": "Flanes individuales (flaneras de 125 ml)", "valor": 8, "paso": 1, "min": 1,
+             "segun": {"m": {"mol": None}}},
+        ],
+        "calculo": r"""
+var mezcla;
+if (v.m === "mol") { if (!(v.v > 0)) return "Pon la capacidad del molde en litros."; mezcla = v.v; }
+else { if (!(v.n >= 1)) return "Pon cuántos flanes individuales."; mezcla = v.n * 0.125; }
+var l = mezcla / 1.3;
+var r = [["Leche entera (ml)", Math.round(l * 1000 / 10) * 10, "int"], ["Huevos (medianos)", Math.max(1, Math.round(6 * l)), "int"],
+         ["Azúcar para el flan (g)", Math.round(150 * l), "int"], ["Azúcar para el caramelo (g)", Math.max(50, Math.round(100 * l)), "int"],
+         ["Raciones aproximadas", Math.round(mezcla / 0.125), "int"]];
+r.push(["Tiempo al baño maría a 160-170 °C", v.m === "mol" ? (mezcla > 1 ? "50-60 minutos" : "35-45 minutos") : "25-30 minutos", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>La proporción del flan de huevo</h2>
+<p>La proporción clásica es <strong>6 huevos y 150 g de azúcar por cada litro de leche</strong>, más unos 100 g de azúcar para el caramelo del fondo. Seis huevos medianos ocupan unos 300 ml, así que un litro de leche da unos 1,3 litros de mezcla:</p>
+<code class="formula">Leche = capacidad del molde ÷ 1,3<br>Huevos = 6 por litro de leche · Azúcar = 150 g por litro · Caramelo = 100 g por litro</code>
+<p>Para un flan más denso y cremoso puedes cambiar 2 de los huevos por 3 o 4 yemas, o sustituir una parte de la leche por nata.</p>
+<h2>Ejemplo</h2>
+<p>Para un molde de 1,3 litros: <strong>1 litro de leche, 6 huevos</strong>, 150 g de azúcar y 100 g de azúcar para el caramelo. Salen unas 10 raciones y se cuaja al baño maría en unos 50-60 minutos.</p>
+<h2>Consejos</h2>
+<p>Bate los huevos sin hacer espuma, porque las burbujas dejan agujeros en el flan. Cuécelo al baño maría con el agua caliente pero sin que llegue a hervir, a 160-170 °C. Está hecho cuando, al pinchar el centro con un palillo, sale limpio. Déjalo enfriar en la nevera al menos 4 horas antes de desmoldarlo.</p>
+""",
+        "faq": [
+            ("¿Cuántos huevos lleva un flan de un litro de leche?", "Unos 6 huevos medianos y 150 g de azúcar, más unos 100 g de azúcar para el caramelo."),
+            ("¿Cuánto tarda en hacerse un flan al baño maría?", "Un flan grande de 1 a 1,5 litros, unos 50-60 minutos a 160-170 °C. Los flanes individuales, unos 25-30 minutos."),
+            ("¿Por qué el flan sale con agujeros?", "Por batir demasiado los huevos o porque el agua del baño maría ha hervido. Bate lo justo y mantén el horno a temperatura moderada."),
+        ],
+        "relacionadas": ["cantidad-crema-catalana-natillas", "bizcocho-molde-cantidades", "escalar-receta", "sustituir-huevos"],
+    },
+    {
+        "slug": "cantidad-fabada-asturiana-personas",
+        "titulo": "Cantidades para una fabada asturiana por personas",
+        "titulo_seo": "Cuántas fabes y compango por persona para una fabada asturiana",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula las fabes, el chorizo, la morcilla, el lacón, la panceta y el agua para una fabada asturiana según las personas y el apetito.",
+        "palabras": ["fabada asturiana para 4", "cuantas fabes por persona", "fabada cantidades", "compango fabada cantidades", "fabada para 6 personas", "cuanto chorizo para fabada"],
+        "intro": "Pon cuántas personas sois y elige si la fabada es plato único con buen apetito o va como primer plato. Las cantidades son de fabes secas, antes de ponerlas a remojo.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "c", "etiqueta": "Tipo de comida", "tipo": "opciones", "valor": "uni",
+             "opciones": [("uni", "Plato único"), ("pri", "Primer plato, con un segundo")]},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon cuántas personas sois.";
+var f = v.c === "pri" ? 0.75 : 1, n = v.n * f, fa = 110 * n;
+return [["Fabes secas (g)", Math.round(fa / 10) * 10, "int"], ["Chorizos asturianos", Math.max(1, Math.round(n / 2)), "int"], ["Morcillas asturianas", Math.max(1, Math.round(n / 2)), "int"],
+        ["Lacón o paletilla curada (g)", Math.round(50 * n / 10) * 10, "int"], ["Panceta o tocino (g)", Math.round(50 * n / 10) * 10, "int"],
+        ["Agua fría para empezar (litros)", Math.round(fa * 5 / 100) / 10, "num"], ["Azafrán", "una pizca (unas hebras)", "texto"],
+        ["Fabes por persona", Math.round(110 * f) + " g en seco", "texto"]];
+""",
+        "explicacion": """
+<h2>Las cantidades por persona</h2>
+<p>Como plato único se calculan <strong>unos 110 g de fabes secas por persona</strong>, que al hidratarse y cocerse pesan más del doble. El compango (la parte de cerdo) se reparte así por persona: medio chorizo y media morcilla asturianos, unos 50 g de lacón o paletilla curada y otros 50 g de panceta o tocino. Si la fabada va como primer plato, un 25 % menos de todo.</p>
+<p>El agua tiene que cubrir las fabes unos dos dedos al empezar: aproximadamente medio litro por cada 100 g de fabes secas. Durante la cocción se «asustan» con un chorrito de agua fría varias veces, en lugar de añadir mucha de golpe.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 personas como plato único: <strong>440 g de fabes</strong>, 2 chorizos, 2 morcillas, 200 g de lacón, 200 g de panceta y unos 2,2 litros de agua fría, con unas hebras de azafrán.</p>
+<h2>Consejos</h2>
+<p>Pon las fabes a remojo la noche anterior (unas 12 horas) y desala el lacón si es muy salado. Cuece todo junto a fuego muy suave, sin remover con cuchara (mueve la cazuela por las asas) para que las fabes no se rompan. Suele tardar de 2 horas y media a 3 horas, según la fabe. Como todas las legumbres con compango, está mejor reposada.</p>
+""",
+        "faq": [
+            ("¿Cuántas fabes por persona para una fabada?", "Unos 100-120 g de fabes secas por persona como plato único, y unos 80 g si va de primer plato."),
+            ("¿Qué lleva el compango de la fabada?", "Chorizo asturiano, morcilla asturiana, lacón o paletilla curada y panceta o tocino. Todo ahumado, que es lo que da el sabor característico."),
+            ("¿Cuánto tiempo hay que cocer la fabada?", "Entre 2 horas y media y 3 horas a fuego muy suave, después de tener las fabes a remojo unas 12 horas."),
+        ],
+        "relacionadas": ["cantidad-cocido-madrileno-personas", "coccion-legumbres", "cantidad-legumbres-por-persona", "cantidad-potaje-vigilia-personas"],
+    },
 ]
