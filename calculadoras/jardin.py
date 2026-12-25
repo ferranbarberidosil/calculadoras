@@ -5410,4 +5410,83 @@ return [["Tiempo de llenado", (h ? h + " h " : "") + mm + " min", "texto"], ["En
         ],
         "relacionadas": ["deposito-agua-lluvia", "litros-deposito-cilindrico-horizontal", "litros-estanque-jardin", "pozo-agua-litros"],
     },
+    {
+        "slug": "coste-agua-riego-jardin",
+        "titulo": "Cuánto cuesta regar el jardín o el huerto",
+        "titulo_seo": "Coste del agua de riego del jardín o el huerto al mes y en toda la temporada",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos metros cúbicos de agua gastas regando el jardín o el huerto y cuánto cuestan al mes y en toda la temporada según el precio del m³.",
+        "palabras": ["cuanto cuesta regar el jardin", "coste agua riego", "gasto agua jardin al mes", "precio regar cesped", "cuanta agua gasto regando", "coste riego huerto"],
+        "intro": "Pon la superficie que riegas y los litros por metro cuadrado de cada riego, o los litros de cada riego si ya los sabes. El precio del m³ sale de tu factura del agua: divide el importe que depende del consumo entre los m³ facturados.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué sabes", "tipo": "opciones", "valor": "sup", "opciones": [("sup", "La superficie y los litros por m²"), ("lit", "Los litros de cada riego")]},
+            {"id": "s", "etiqueta": "Superficie que riegas", "valor": 100, "paso": "any", "min": 0, "unidad": "m²", "segun": {"modo": {"sup": "Superficie que riegas (m²)", "lit": "Litros de cada riego"}}},
+            {"id": "lm", "etiqueta": "Litros por m² en cada riego", "valor": 5, "paso": "any", "min": 0, "segun": {"modo": {"sup": "Litros por m² en cada riego", "lit": None}}},
+            {"id": "f", "etiqueta": "Riegos por semana", "valor": 4, "paso": "any", "min": 0},
+            {"id": "m", "etiqueta": "Meses de riego al año", "valor": 6, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio del agua", "valor": 2, "paso": "any", "min": 0, "unidad": "€/m³"},
+        ],
+        "calculo": r"""
+var s = +v.s, f = +v.f, m = +v.m, p = +v.p, L;
+if (!(s > 0)) return v.modo === "lit" ? "Escribe los litros de cada riego." : "Escribe la superficie que riegas.";
+L = v.modo === "lit" ? s : s * (+v.lm || 0);
+if (!(L > 0)) return "Escribe los litros por m² de cada riego.";
+if (!(f > 0) || !(m > 0)) return "Pon los riegos por semana y los meses de riego.";
+if (!(p >= 0)) return "Escribe el precio del agua.";
+var sem = L * f, mes = sem * 52 / 12 / 1000, tem = mes * m;
+return [["Coste al mes", mes * p, "eur"], ["Coste de la temporada", tem * p, "eur"], ["Litros por riego", L, "num"], ["Litros por semana", sem, "num"], ["Agua al mes (m³)", mes, "num"], ["Agua en la temporada (m³)", tem, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se saca el agua de cada riego y después se multiplica por los riegos de un mes. Un mes tiene de media 52 ÷ 12 ≈ 4,33 semanas, y 1 m³ son 1.000 litros:</p>
+<code class="formula">litros por riego = superficie × litros por m²<br>m³ al mes = litros por riego × riegos por semana × 4,33 ÷ 1.000<br>coste = m³ × precio del m³</code>
+<h2>Ejemplo</h2>
+<p>Un césped de 100 m² regado con 5 L/m² cuatro veces por semana gasta 2.000 litros a la semana, unos <strong>8,7 m³ al mes</strong>. A 2 €/m³ son unos 17 € al mes, y en una temporada de 6 meses, unos 104 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El precio del agua cambia mucho de un municipio a otro y casi siempre va por tramos: cuanto más gastas en el periodo, más caro es el m³, así que el riego puede hacer que pases a un tramo más caro. Mira tu factura para saber los precios de cada tramo. El alcantarillado y la depuración también suelen cobrarse por m³, aunque el agua de riego no vaya al desagüe. Para gastar menos, riega a primera hora o al anochecer, usa goteo en el huerto y aprovecha el agua de lluvia.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua necesita un césped?", "En verano, en zonas cálidas, entre 4 y 7 litros por m² al día. Mejor riegos más espaciados y abundantes que poca agua cada día."),
+            ("¿Dónde veo el precio del m³ de agua?", "En la factura del agua: suele haber una cuota fija y un precio por m³ para cada tramo de consumo, más el alcantarillado y la depuración."),
+            ("¿Sale más barato regar con agua de pozo?", "Normalmente sí, aunque hay que contar la electricidad de la bomba y tener el pozo legalizado en la confederación hidrográfica."),
+        ],
+        "relacionadas": ["riego-jardin-litros", "consumo-agua-casa", "riego-cesped-minutos-aspersor", "deposito-agua-lluvia"],
+    },
+    {
+        "slug": "plantas-tapizantes-por-m2",
+        "titulo": "Cuántas plantas caben en un parterre",
+        "titulo_seo": "Cuántas plantas tapizantes, vivaces o de flor por m² según la distancia de plantación",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas plantas tapizantes, vivaces o arbustos bajos necesitas para cubrir un parterre según la distancia entre plantas, en cuadrícula o al tresbolillo.",
+        "palabras": ["cuantas plantas por metro cuadrado", "plantas tapizantes por m2", "distancia de plantacion vivaces", "cuantas plantas para un parterre", "plantar al tresbolillo cuantas", "plantas de flor por m2"],
+        "intro": "Pon la superficie del parterre y la distancia a la que se plantan (la indica la etiqueta o el vivero). Al tresbolillo, en triángulo, caben algo más de plantas y el parterre se cubre antes.",
+        "campos": [
+            {"id": "a", "etiqueta": "Superficie del parterre", "valor": 10, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "d", "etiqueta": "Distancia entre plantas", "valor": 30, "paso": "any", "min": 1, "unidad": "cm"},
+            {"id": "t", "etiqueta": "Cómo las vas a plantar", "tipo": "opciones", "valor": "tb", "opciones": [("tb", "Al tresbolillo (en triángulo)"), ("cu", "En cuadrícula (filas y columnas)")]},
+            {"id": "x", "etiqueta": "Margen para reponer marras", "valor": 5, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var a = +v.a, d = (+v.d || 0) / 100, x = +v.x || 0;
+if (!(a > 0)) return "Escribe la superficie del parterre.";
+if (!(d > 0)) return "Escribe la distancia entre plantas.";
+var porm2 = 1 / (d * d * (v.t === "cu" ? 1 : 0.8660254)), n = porm2 * a;
+return [["Plantas necesarias", Math.ceil(n * (1 + x / 100) - 1e-9), "int"], ["Plantas por m²", porm2, "num"], ["Plantas sin margen", Math.ceil(n - 1e-9), "int"], ["Superficie que ocupa cada planta (m²)", 1 / porm2, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En cuadrícula, cada planta ocupa un cuadrado de lado igual a la distancia de plantación. Al tresbolillo, las filas se desplazan media distancia y cada planta ocupa un rombo algo más pequeño, de 0,866 veces el cuadrado:</p>
+<code class="formula">cuadrícula: plantas por m² = 1 ÷ d² · tresbolillo: plantas por m² = 1 ÷ (d² × 0,866)<br>(d en metros)</code>
+<h2>Ejemplo</h2>
+<p>A 30 cm en cuadrícula caben 1 ÷ 0,09 ≈ 11,1 plantas por m²; al tresbolillo, unas 12,8. Para un parterre de 10 m² al tresbolillo hacen falta 129 plantas, y con un 5 % de margen, <strong>135</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como orientación, las tapizantes rastreras se plantan a 20-30 cm, las vivaces medianas a 30-50 cm y los arbustos bajos a 60-100 cm; usa la distancia que indique la etiqueta de tu planta. Si plantas más juntas, el parterre se cierra antes pero tendrás que aclarar en unos años. El margen sirve para reponer las plantas que no agarren. Pon un acolchado entre las plantas mientras crecen para frenar las malas hierbas.</p>
+""",
+        "faq": [
+            ("¿Cuántas plantas tapizantes por metro cuadrado?", "Entre 9 y 16, según la especie: unas 11 a 30 cm de distancia en cuadrícula y unas 13 al tresbolillo."),
+            ("¿Qué es plantar al tresbolillo?", "Plantar en filas desplazadas, de modo que cada planta queda frente al hueco de la fila de al lado y forma triángulos. Cubre mejor el suelo."),
+            ("¿Qué distancia pongo si la etiqueta da un ancho?", "Si la etiqueta dice que la planta mide 40 cm de ancho de adulta, plántala a unos 40 cm para que se toquen al crecer."),
+        ],
+        "relacionadas": ["marco-plantacion", "plantas-seto-metro", "acolchado-mulching-volumen", "tierra-macetas-litros"],
+    },
 ]

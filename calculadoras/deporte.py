@@ -5100,4 +5100,49 @@ return [["Tiempo bajo tensión por serie (s)", tut, "num"], ["Tiempo bajo tensi�
         ],
         "relacionadas": ["volumen-entrenamiento", "tiempo-recuperacion-entre-series", "una-repeticion-maxima", "porcentajes-1rm"],
     },
+    {
+        "slug": "rating-pasador-quarterback",
+        "titulo": "Calculadora del rating de pasador (quarterback)",
+        "titulo_seo": "Rating de pasador de un quarterback en la NFL y en el fútbol americano universitario",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el rating de pasador (passer rating) de un quarterback de fútbol americano con la fórmula de la NFL y la de la NCAA, con pases, yardas, touchdowns e intercepciones.",
+        "palabras": ["passer rating", "rating de pasador nfl", "como se calcula el rating de un quarterback", "qb rating formula", "rating quarterback calcular", "passer rating ncaa"],
+        "intro": "Escribe la estadística de pase del quarterback en el partido o en la temporada: pases intentados, completados, yardas, touchdowns de pase e intercepciones.",
+        "campos": [
+            {"id": "att", "etiqueta": "Pases intentados", "valor": 35, "paso": 1, "min": 0},
+            {"id": "cmp", "etiqueta": "Pases completados", "valor": 25, "paso": 1, "min": 0},
+            {"id": "yds", "etiqueta": "Yardas de pase", "valor": 300, "paso": 1},
+            {"id": "td", "etiqueta": "Touchdowns de pase", "valor": 2, "paso": 1, "min": 0},
+            {"id": "int", "etiqueta": "Intercepciones", "valor": 1, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+var A = +v.att, C = +v.cmp || 0, Y = +v.yds || 0, T = +v.td || 0, I = +v.int || 0;
+if (!(A > 0)) return "Escribe los pases intentados.";
+if (C < 0 || T < 0 || I < 0) return "Los datos no pueden ser negativos.";
+if (C > A) return "Los pases completados no pueden ser más que los intentados.";
+if (T + I > A) return "Los touchdowns y las intercepciones no pueden sumar más que los pases intentados.";
+var lim = function (x) { return Math.max(0, Math.min(2.375, x)); };
+var a = lim((C / A - 0.3) * 5), b = lim((Y / A - 3) * 0.25), c = lim(T / A * 20), d = lim(2.375 - I / A * 25);
+var nfl = (a + b + c + d) / 6 * 100, ncaa = (8.4 * Y + 330 * T + 100 * C - 200 * I) / A;
+return [["Rating NFL", nfl, "num"], ["Rating NCAA (universitario)", ncaa, "num"], ["Porcentaje de pases completados", C / A * 100, "pct"], ["Yardas por intento", Y / A, "num"],
+        ["Porcentaje de touchdowns", T / A * 100, "pct"], ["Porcentaje de intercepciones", I / A * 100, "pct"], ["Rating NFL perfecto", "158,3", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La fórmula de la NFL tiene cuatro partes, una por cada estadística, y cada una se limita entre 0 y 2,375:</p>
+<code class="formula">a = (completados ÷ intentos − 0,3) × 5 · b = (yardas ÷ intentos − 3) × 0,25<br>c = touchdowns ÷ intentos × 20 · d = 2,375 − intercepciones ÷ intentos × 25<br>rating = (a + b + c + d) ÷ 6 × 100</code>
+<p>El máximo posible es 158,3, el llamado «partido perfecto». En el fútbol americano universitario (NCAA) se usa otra fórmula sin límites:</p>
+<code class="formula">rating NCAA = (8,4 × yardas + 330 × touchdowns + 100 × completados − 200 × intercepciones) ÷ intentos</code>
+<h2>Ejemplo</h2>
+<p>Con 25 de 35 pases, 300 yardas, 2 touchdowns y 1 intercepción: a = 2,07, b = 1,39, c = 1,14 y d = 1,66. La suma, 6,27, entre 6 y por 100 da un rating NFL de <strong>104,5</strong>. El rating NCAA es de 156,6.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En la NFL, un rating de temporada por encima de 100 es de élite, y por debajo de 80, flojo. Solo mide el juego de pase: no cuenta las carreras del quarterback, los sacks ni la dificultad de cada pase. Por eso existen otras medidas, como el QBR de ESPN, que no se pueden calcular con la estadística básica.</p>
+""",
+        "faq": [
+            ("¿Cuál es el rating máximo en la NFL?", "158,3. Se consigue con al menos un 77,5 % de pases completados, 12,5 yardas por intento, un 11,875 % de touchdowns y ninguna intercepción."),
+            ("¿Es lo mismo el passer rating que el QBR?", "No. El passer rating es una fórmula pública con cuatro estadísticas; el QBR es un índice de ESPN que tiene en cuenta cada jugada y su contexto."),
+            ("¿Qué es un buen rating de quarterback?", "En la NFL actual, alrededor de 90 es la media de la liga; más de 100 en una temporada es de los mejores."),
+        ],
+        "relacionadas": ["valoracion-baloncesto-acb", "expectativa-pitagorica-victorias", "promedio-bateo-beisbol", "efectividad-pitcher-era"],
+    },
 ]

@@ -5219,4 +5219,80 @@ return [["Botellas de vino (75 cl)", vino, "int"], ["Cervezas (botellines o lata
         ],
         "relacionadas": ["cantidad-sangria-jarra", "cantidad-hielo-fiesta", "canapes-por-persona", "cantidad-tapas-por-persona"],
     },
+    {
+        "slug": "cantidad-pan-por-persona",
+        "titulo": "Cuánto pan comprar por persona",
+        "titulo_seo": "Cuánto pan por persona para una comida, una barbacoa o una fiesta: barras y gramos",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántas barras de pan y panecillos comprar para una comida, una barbacoa con bocadillos o un aperitivo según los adultos y los niños.",
+        "palabras": ["cuanto pan por persona", "cuantas barras de pan para 20 personas", "pan para una comida familiar", "pan por persona gramos", "cuanto pan comprar para una fiesta", "pan barbacoa cuantas barras"],
+        "intro": "Pon cuántos adultos y niños sois y elige el tipo de comida. Una barra normal pesa unos 250 g; si tu panadería las hace de otro peso, cámbialo.",
+        "campos": [
+            {"id": "a", "etiqueta": "Adultos", "valor": 10, "paso": 1, "min": 0},
+            {"id": "n", "etiqueta": "Niños", "valor": 2, "paso": 1, "min": 0},
+            {"id": "c", "etiqueta": "Tipo de comida", "tipo": "opciones", "valor": "com", "opciones": [("com", "Comida o cena normal"), ("sal", "Con platos de salsa o cuchara (para mojar)"), ("bbq", "Barbacoa o comida de bocadillos"), ("ape", "Aperitivo o picoteo, con otros platos")]},
+            {"id": "b", "etiqueta": "Peso de la barra", "valor": 250, "paso": "any", "min": 1, "unidad": "g"},
+        ],
+        "calculo": r"""
+var a = Math.round(+v.a) || 0, n = Math.round(+v.n) || 0, b = +v.b || 250;
+if (a < 0 || n < 0 || a + n < 1) return "Pon cuántas personas sois.";
+var g = { com: 80, sal: 110, bbq: 180, ape: 50 }[v.c] || 80, tot = (a + n * 0.5) * g;
+return [["Barras de pan", Math.ceil(tot / b - 1e-9), "int"], ["Pan en total (g)", Math.round(tot / 10) * 10, "int"], ["O en panecillos de 60 g", Math.ceil(tot / 60 - 1e-9), "int"], ["Pan por adulto (g)", g, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Usamos estas cantidades de pan por adulto, que son las habituales en las comidas en España:</p>
+<code class="formula">comida normal: 80 g · con salsas o de cuchara: 110 g<br>barbacoa o bocadillos: 180 g · aperitivo o picoteo: 50 g</code>
+<p>Los niños cuentan como media ración. El total se divide entre el peso de la barra y se redondea hacia arriba.</p>
+<h2>Ejemplo</h2>
+<p>Una comida normal para 10 adultos y 2 niños: (10 + 1) × 80 g = 880 g de pan, que son <strong>4 barras de 250 g</strong> o unos 15 panecillos.</p>
+<h2>Consejos</h2>
+<p>El pan que sobra se puede congelar el mismo día, bien cerrado, y se regenera unos minutos en el horno. Si hay platos con salsa, como unas albóndigas o una caldereta, se consume más pan. En una barbacoa con chorizos, panceta o hamburguesas, cuenta un bocadillo o un panecillo por pieza de carne.</p>
+""",
+        "faq": [
+            ("¿Cuánto pan se calcula por persona en una comida?", "Unos 80 g por adulto, algo menos de un tercio de barra. Si hay salsas para mojar, unos 100-120 g."),
+            ("¿Cuántas barras de pan para 20 personas?", "Para una comida normal de 20 adultos, unas 7 barras de 250 g."),
+            ("¿Cuánto pesa una barra de pan?", "La barra normal o «de cuarto» pesa unos 250 g, y las baguettes, entre 200 y 300 g según la panadería."),
+        ],
+        "relacionadas": ["cantidad-carne-barbacoa-personas", "cantidad-tapas-por-persona", "canapes-por-persona", "tabla-quesos-embutidos-personas"],
+    },
+    {
+        "slug": "tabla-quesos-embutidos-personas",
+        "titulo": "Cuánto queso y embutido por persona para una tabla",
+        "titulo_seo": "Gramos de queso y embutido por persona para una tabla, un aperitivo o una cena de picoteo",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los gramos de queso, jamón y embutido para una tabla según las personas y si es un aperitivo o la cena, y cuántas variedades poner.",
+        "palabras": ["cuanto queso por persona", "tabla de quesos para 10 personas", "embutido por persona gramos", "cuanto jamon por persona aperitivo", "tabla de embutidos cantidades", "cena de picoteo cantidades"],
+        "intro": "Pon cuántas personas sois, elige si la tabla es un aperitivo antes de comer o la cena principal, y cómo quieres repartir entre queso y embutido.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 8, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Para qué es la tabla", "tipo": "opciones", "valor": "ape", "opciones": [("ape", "Aperitivo antes de una comida"), ("pic", "Picoteo con otros platos"), ("cen", "Cena principal (casi solo la tabla)")]},
+            {"id": "r", "etiqueta": "Reparto", "tipo": "opciones", "valor": "50", "opciones": [("50", "Mitad queso, mitad embutido"), ("70", "Más queso (70 % queso)"), ("30", "Más embutido (70 % embutido)"), ("100", "Solo queso"), ("0", "Solo embutido")]},
+        ],
+        "calculo": r"""
+var n = Math.round(+v.n);
+if (!(n >= 1)) return "Pon cuántas personas sois.";
+var g = { ape: 70, pic: 110, cen: 180 }[v.t] || 70, q = (+v.r) / 100, tot = g * n;
+var red = function (x) { return Math.round(x / 10) * 10; };
+var nv = n <= 4 ? 3 : (n <= 10 ? 4 : 5);
+var r = [["Queso (g)", red(tot * q), "int"], ["Jamón y embutido (g)", red(tot * (1 - q)), "int"], ["Total por persona (g)", g, "int"], ["Pan, picos o regañás (g)", red(n * (v.t === "cen" ? 60 : 30)), "int"], ["Variedades recomendadas", "unas " + nv + (q >= 1 ? " de queso" : (q <= 0 ? " de embutido" : " de cada")), "texto"]];
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Calculamos el total de queso y embutido por persona según para qué sea la tabla, y lo repartimos con el porcentaje que elijas:</p>
+<code class="formula">aperitivo: 70 g por persona · picoteo con otros platos: 110 g · cena principal: 180 g</code>
+<p>Para acompañar contamos unos 30 g de pan, picos o regañás por persona (60 g si la tabla es la cena), y de 3 a 5 variedades de cada cosa según el número de personas: más variedades con poca cantidad de cada una se secan en la tabla.</p>
+<h2>Ejemplo</h2>
+<p>Un aperitivo para 8 personas, mitad y mitad: 8 × 70 = 560 g, es decir, <strong>280 g de queso y 280 g de embutido</strong>, con unos 240 g de picos o pan. Por ejemplo, un queso curado, uno semicurado, uno de cabra y uno azul, y jamón, lomo, chorizo y salchichón.</p>
+<h2>Consejos</h2>
+<p>Saca los quesos de la nevera media hora antes para que tengan todo su sabor, y corta el jamón y el embutido justo antes de servir para que no se seque. Si hay más platos o es una comida larga, quédate en el lado bajo. Acompaña con frutos secos, uvas, membrillo o mermelada, que dan variedad sin aumentar mucho la cantidad.</p>
+""",
+        "faq": [
+            ("¿Cuánto queso por persona para un aperitivo?", "Unos 30-40 g de queso si se combina con embutido, y 60-70 g si solo hay queso."),
+            ("¿Cuánto jamón por persona?", "Como aperitivo, unos 30-50 g de jamón loncheado por persona; como plato principal de una cena de picoteo, unos 80-100 g."),
+            ("¿Cuántos quesos poner en una tabla?", "Entre 3 y 5 variedades, de distinto tipo y curación: un fresco o cremoso, uno semicurado, uno curado y uno azul o de cabra."),
+        ],
+        "relacionadas": ["canapes-por-persona", "cantidad-tapas-por-persona", "cantidad-vino-por-persona", "cantidad-pan-por-persona"],
+    },
 ]

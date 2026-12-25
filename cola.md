@@ -23,17 +23,22 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] coste-agua-riego-jardin — cuánto cuesta el agua de regar el jardín o el huerto al mes y al año según los litros y el precio del m³ (jardin-y-campo)
-- [ ] plantas-tapizantes-por-m2 — cuántas plantas tapizantes o de flor caben en un parterre según la distancia de plantación (jardin-y-campo)
-- [ ] rating-pasador-quarterback — rating de pasador de un quarterback de fútbol americano (NFL) con pases, yardas, touchdowns e intercepciones (deporte-y-entrenamiento)
-- [ ] cantidad-pan-por-persona — cuánto pan comprar para una comida, una barbacoa o una fiesta (cocina-y-recetas)
-- [ ] tabla-quesos-embutidos-personas — gramos de queso y embutido para una tabla o un aperitivo según las personas (cocina-y-recetas)
 - [ ] cuerda-saltar-longitud-altura — largo de la comba de saltar según la altura (deporte-y-entrenamiento)
 - [ ] macetas-tierra-sacos-balcon — sacos de sustrato para llenar varias jardineras de un balcón (jardin-y-campo)
 - [ ] cantidad-castanas-asar-personas — kilos de castañas para asar en un magosto o castañada (cocina-y-recetas)
+- [ ] tiempo-secado-pintura-capas — cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
+- [ ] calorias-correr-ritmo — calorías corriendo según el peso, el ritmo y los minutos, con el Compendio de Actividades Físicas (deporte-y-entrenamiento)
+- [ ] marcador-tenis-puntos-juegos — probabilidad de ganar un juego o un set de tenis según el porcentaje de puntos ganados (deporte-y-entrenamiento)
+- [ ] semillas-huerto-sobres — cuántos sobres o gramos de semillas comprar para sembrar una superficie del huerto (jardin-y-campo)
+- [ ] cantidad-roscon-reyes-personas — tamaño de roscón de Reyes y raciones según las personas (cocina-y-recetas)
 
 ## Hechas
 
+- [x] coste-agua-riego-jardin — publicada el 2026-12-25
+- [x] plantas-tapizantes-por-m2 — publicada el 2026-12-25
+- [x] rating-pasador-quarterback — publicada el 2026-12-25
+- [x] cantidad-pan-por-persona — publicada el 2026-12-25
+- [x] tabla-quesos-embutidos-personas — publicada el 2026-12-25
 - [x] tiempo-por-vuelta-pista — publicada el 2026-12-25
 - [x] valoracion-baloncesto-acb — publicada el 2026-12-25
 - [x] tiempo-bajo-tension-series — publicada el 2026-12-25
