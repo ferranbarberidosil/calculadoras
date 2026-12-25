@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el tracking error y el ratio de información de un fondo frente a su índice | TodoCalcula</title>
+<meta name="description" content="Calcula el tracking error de un fondo frente a su índice de referencia, la rentabilidad diferencial anual y el ratio de información.">
+<link rel="canonical" href="https://todocalcula.es/tracking-error-ratio-informacion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el tracking error y el ratio de información de un fondo frente a su índice | TodoCalcula">
+<meta property="og:description" content="Calcula el tracking error de un fondo frente a su índice de referencia, la rentabilidad diferencial anual y el ratio de información.">
+<meta property="og:url" content="https://todocalcula.es/tracking-error-ratio-informacion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tracking error y ratio de información de un fondo", "url": "https://todocalcula.es/tracking-error-ratio-informacion/", "description": "Calcula el tracking error de un fondo frente a su índice de referencia, la rentabilidad diferencial anual y el ratio de información.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un buen tracking error para un fondo indexado?", "acceptedAnswer": {"@type": "Answer", "text": "Cuanto más bajo, mejor: los buenos fondos indexados y ETF sobre índices grandes suelen estar por debajo del 0,5 % anual."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre tracking error y tracking difference?", "acceptedAnswer": {"@type": "Answer", "text": "La tracking difference es cuánto rinde el fondo de más o de menos que el índice en total; el tracking error, cuánto varía esa diferencia de un periodo a otro."}}, {"@type": "Question", "name": "¿Qué indica el ratio de información?", "acceptedAnswer": {"@type": "Answer", "text": "Cuánta rentabilidad extra consigue el gestor por cada punto que se aparta del índice. Por encima de 0,5 se considera bueno."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Tracking error y ratio de información de un fondo", "item": "https://todocalcula.es/tracking-error-ratio-informacion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Tracking error y ratio de información de un fondo</span></nav>
+  <h1>Tracking error y ratio de información de un fondo</h1>
+  <p class="intro">Escribe las rentabilidades del fondo y las del índice en los mismos periodos, en %, separadas por punto y coma o espacios, y elige cada cuánto son (mensuales, semanales…).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="f"><span class="et">Rentabilidades del fondo (%)</span><input type="text" autocomplete="off" id="f" name="f" value="1,2; -0,5; 2,0; 0,8; -1,4; 1,6; 0,9; -0,2; 2,3; 0,4; -0,7; 1,5" placeholder="1,2; -0,5; 2,0"></label><label class="campo" for="i"><span class="et">Rentabilidades del índice (%)</span><input type="text" autocomplete="off" id="i" name="i" value="1,0; -0,8; 1,9; 0,5; -1,2; 1,4; 1,1; -0,4; 2,0; 0,5; -0,9; 1,2" placeholder="1,0; -0,8; 1,9"></label><label class="campo" for="k"><span class="et">Cada rentabilidad es</span><select id="k" name="k"><option value="12" selected>Mensual</option><option value="52">Semanal</option><option value="252">Diaria (días de bolsa)</option><option value="4">Trimestral</option><option value="1">Anual</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El tracking error (error de seguimiento) mide cuánto se separa un fondo de su índice de un periodo a otro: es la desviación típica de la diferencia entre la rentabilidad del fondo y la del índice. Se anualiza multiplicando por la raíz del número de periodos del año. El ratio de información divide la diferencia media anual entre ese tracking error, y dice si apartarse del índice ha merecido la pena:</p>
+<code class="formula">diferencia = rentabilidad del fondo − rentabilidad del índice (cada periodo)<br>tracking error anual = desviación típica de las diferencias × √periodos al año<br>ratio de información = diferencia media × periodos al año ÷ tracking error anual</code>
+<h2>Ejemplo</h2>
+<p>Con las 12 rentabilidades mensuales de ejemplo, el fondo gana de media 0,133 puntos al mes más que el índice (1,6 al año) y la diferencia varía con una desviación de 0,192 puntos al mes. El tracking error anual es 0,192 × √12 = <strong>0,67 %</strong> y el ratio de información, 1,6 ÷ 0,67 ≈ 2,4.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En un fondo indexado o un ETF, el tracking error debería ser muy bajo (por debajo de 0,5 % suele considerarse bueno) y la diferencia media, cercana a las comisiones con signo negativo. En un fondo de gestión activa se espera más tracking error; un ratio de información por encima de 0,5 se considera bueno, y por encima de 1, excelente. Usa siempre rentabilidades del mismo periodo y del mismo índice que el fondo dice seguir.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un buen tracking error para un fondo indexado?</summary><p>Cuanto más bajo, mejor: los buenos fondos indexados y ETF sobre índices grandes suelen estar por debajo del 0,5 % anual.</p></details><details><summary>¿Qué diferencia hay entre tracking error y tracking difference?</summary><p>La tracking difference es cuánto rinde el fondo de más o de menos que el índice en total; el tracking error, cuánto varía esa diferencia de un periodo a otro.</p></details><details><summary>¿Qué indica el ratio de información?</summary><p>Cuánta rentabilidad extra consigue el gestor por cada punto que se aparta del índice. Por encima de 0,5 se considera bueno.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../fondo-indexado-vs-gestionado/"><strong>Fondo indexado o de gestión activa: diferencia por comisiones</strong><span>Compara un fondo indexado con uno de gestión activa: cuánto dinero tendrás con cada uno según sus comisiones y cuánto tendría que batir el gestor al mercado.</span></a><a class="tarjeta" href="../beta-accion/"><strong>Beta de una acción frente al índice</strong><span>Calcula la beta de una acción o un fondo frente a un índice a partir de sus rentabilidades, con la correlación, el R² y el alfa por periodo.</span></a><a class="tarjeta" href="../ratio-sharpe/"><strong>Ratio de Sharpe de una inversión</strong><span>Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.</span></a><a class="tarjeta" href="../comisiones-fondos-inversion/"><strong>Cuánto te cuestan las comisiones de un fondo de inversión</strong><span>Calcula cuánto dinero pierdes a largo plazo por las comisiones de un fondo de inversión o plan de pensiones, y compáralo con un fondo indexado barato.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "f", "tipo": "texto"}, {"id": "i", "tipo": "texto"}, {"id": "k", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var leer = function (t) { return String(t || "").replace(/%/g, " ").trim().split(/[;\s]+/).filter(Boolean).map(function (x) { return Number(x.replace(",", ".")); }); };
+var f = leer(v.f), ix = leer(v.i), k = +v.k;
+if (f.some(isNaN) || ix.some(isNaN)) return "Escribe solo números separados por punto y coma o espacios (usa la coma para los decimales).";
+if (f.length !== ix.length) return "Hay " + f.length + " rentabilidades del fondo y " + ix.length + " del índice: tienen que ser las mismas.";
+if (f.length < 3) return "Escribe al menos 3 periodos (mejor 12 o más).";
+var n = f.length, d = [], m = 0, s = 0;
+for (var j = 0; j < n; j++) { d.push(f[j] - ix[j]); m += (f[j] - ix[j]) / n; }
+for (j = 0; j < n; j++) s += Math.pow(d[j] - m, 2);
+var sd = Math.sqrt(s / (n - 1)), te = sd * Math.sqrt(k), act = m * k;
+var r = [["Tracking error anualizado", te, "pct"], ["Tracking error por periodo", sd, "pct"], ["Diferencia media por periodo", m, "pct"], ["Diferencia anual aproximada", act, "pct"]];
+if (te > 0) r.push(["Ratio de información", act / te, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

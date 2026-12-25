@@ -6117,4 +6117,163 @@ return [["Cupón corrido", cc, "eur"], ["Precio sucio (lo que pagas)", limpio + 
         ],
         "relacionadas": ["precio-bono-tir", "duracion-bono", "rentabilidad-letras-del-tesoro"],
     },
+{
+        "slug": "ratio-treynor",
+        "titulo": "Ratio de Treynor de un fondo o una cartera",
+        "titulo_seo": "Calcular el ratio de Treynor: rentabilidad extra por unidad de beta",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el ratio de Treynor de un fondo o una cartera con su rentabilidad, la beta y el tipo sin riesgo, y compáralo con el del índice.",
+        "palabras": ["ratio de treynor", "indice de treynor", "calcular treynor", "treynor formula", "treynor fondo de inversion", "rentabilidad ajustada al riesgo beta", "treynor vs sharpe"],
+        "intro": "Pon la rentabilidad anual del fondo o la cartera, su beta frente al índice y la rentabilidad de un activo sin riesgo (por ejemplo, las Letras del Tesoro). Si pones la del índice, te decimos si lo ha batido.",
+        "campos": [
+            {"id": "rp", "etiqueta": "Rentabilidad anual de la cartera", "valor": 10, "paso": "any", "unidad": "%"},
+            {"id": "rf", "etiqueta": "Rentabilidad sin riesgo", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "b", "etiqueta": "Beta de la cartera", "valor": 1.2, "paso": "any"},
+            {"id": "rm", "etiqueta": "Rentabilidad anual del índice (opcional)", "valor": 8, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var rp = +v.rp, rf = +v.rf, b = +v.b, rm = v.rm === "" ? NaN : +v.rm;
+if (!(b > 0)) return "Pon una beta mayor que cero. Con beta cero o negativa el ratio de Treynor no tiene sentido.";
+var t = (rp - rf) / b, r = [["Ratio de Treynor", t, "num"], ["Rentabilidad por encima del activo sin riesgo", rp - rf, "pct"]];
+if (isFinite(rm)) {
+  var tm = rm - rf;
+  r.push(["Ratio de Treynor del índice (beta 1)", tm, "num"]);
+  r.push(["Resultado", t > tm ? "La cartera compensa mejor su riesgo de mercado que el índice" : (t < tm ? "El índice compensa mejor el riesgo de mercado que la cartera" : "Igual que el índice"), "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ratio de Treynor mide cuánta rentabilidad extra (por encima de un activo sin riesgo) consigue una cartera por cada unidad de riesgo de mercado, medido con la beta. Se parece al ratio de Sharpe, pero en lugar de la volatilidad total usa solo la parte del riesgo que no se puede eliminar diversificando:</p>
+<code class="formula">Treynor = (rentabilidad de la cartera − rentabilidad sin riesgo) ÷ beta<br>Treynor del índice = rentabilidad del índice − rentabilidad sin riesgo</code>
+<h2>Ejemplo</h2>
+<p>Un fondo que ha ganado un 10 % con una beta de 1,2, cuando las Letras daban un 3 %, tiene un Treynor de (10 − 3) ÷ 1,2 = <strong>5,83</strong>. Si el índice ganó un 8 %, su Treynor es 5. El fondo ha compensado mejor el riesgo de mercado que ha asumido.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más alto, mejor. Sirve sobre todo para comparar fondos o carteras bien diversificadas, porque ignora el riesgo propio de cada empresa; para una cartera con pocas acciones es mejor el ratio de Sharpe. Usa rentabilidades y betas del mismo periodo y frente al mismo índice, y ten en cuenta que la rentabilidad pasada no garantiza la futura.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre el ratio de Treynor y el de Sharpe?", "Los dos miden la rentabilidad extra por unidad de riesgo, pero Sharpe usa la volatilidad total y Treynor solo la beta, el riesgo de mercado."),
+            ("¿Qué es un buen ratio de Treynor?", "No hay una cifra fija: se compara con el del índice de referencia y con el de otros fondos del mismo tipo y periodo. Mejor cuanto más alto."),
+            ("¿Qué tipo sin riesgo uso?", "Lo habitual es la rentabilidad de las Letras del Tesoro o de un depósito a corto plazo en la misma moneda y periodo."),
+        ],
+        "relacionadas": ["ratio-sharpe", "beta-accion", "rentabilidad-exigida-capm", "ratio-sortino"],
+    },
+    {
+        "slug": "alfa-de-jensen",
+        "titulo": "Alfa de Jensen de un fondo o una acción",
+        "titulo_seo": "Calcular el alfa de Jensen: cuánto bate un fondo a lo que pide el CAPM",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el alfa de Jensen: la rentabilidad de un fondo o una acción por encima de la que le correspondería por su beta según el modelo CAPM.",
+        "palabras": ["alfa de jensen", "alpha de jensen", "calcular alfa fondo", "alfa capm", "alfa de un fondo de inversion", "jensen alpha", "rentabilidad anormal"],
+        "intro": "Pon la rentabilidad anual del fondo, la del índice de referencia, la del activo sin riesgo y la beta del fondo frente a ese índice, todas del mismo periodo.",
+        "campos": [
+            {"id": "rp", "etiqueta": "Rentabilidad anual del fondo", "valor": 10, "paso": "any", "unidad": "%"},
+            {"id": "rm", "etiqueta": "Rentabilidad anual del índice", "valor": 8, "paso": "any", "unidad": "%"},
+            {"id": "rf", "etiqueta": "Rentabilidad sin riesgo", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "b", "etiqueta": "Beta del fondo", "valor": 1.2, "paso": "any"},
+        ],
+        "calculo": r"""
+var rp = +v.rp, rm = +v.rm, rf = +v.rf, b = +v.b;
+if (![rp, rm, rf, b].every(isFinite)) return "Rellena las cuatro casillas.";
+var esp = rf + b * (rm - rf), a = rp - esp;
+return [["Alfa de Jensen", a, "pct"], ["Rentabilidad esperada según el CAPM", esp, "pct"], ["Rentabilidad real del fondo", rp, "pct"],
+        ["Resultado", a > 0 ? "El fondo ha ganado más de lo que le corresponde por su riesgo de mercado" : (a < 0 ? "El fondo ha ganado menos de lo que le corresponde por su riesgo de mercado" : "El fondo ha ganado justo lo que le corresponde"), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El alfa de Jensen compara lo que ha ganado un fondo con lo que debería haber ganado según su riesgo de mercado. Esa rentabilidad «justa» la da el modelo CAPM: la rentabilidad sin riesgo más la beta multiplicada por la prima del mercado. La diferencia es el alfa, lo que el gestor ha aportado (o restado):</p>
+<code class="formula">rentabilidad esperada = sin riesgo + beta × (índice − sin riesgo)<br>alfa = rentabilidad del fondo − rentabilidad esperada</code>
+<h2>Ejemplo</h2>
+<p>Un fondo con beta 1,2 ha ganado un 10 % en un año en el que el índice ganó un 8 % y las Letras, un 3 %. Según el CAPM le correspondía un 3 + 1,2 × (8 − 3) = 9 %. Su alfa es de <strong>+1 punto</strong>: ha ganado un punto más de lo que explica su riesgo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un alfa positivo indica que el fondo ha batido lo que pedía su riesgo; uno negativo, que se ha quedado corto. Usa la rentabilidad del fondo después de comisiones, que es la que recibes tú. Un alfa de un solo año puede ser suerte: es más fiable mirar periodos de 3 a 5 años y compararlo con otros fondos de la misma categoría.</p>
+""",
+        "faq": [
+            ("¿Qué significa un alfa negativo?", "Que el fondo ha ganado menos de lo que le correspondía por el riesgo de mercado que ha asumido. Muchos fondos de gestión activa tienen alfa negativo después de comisiones."),
+            ("¿Qué diferencia hay entre el alfa y la beta?", "La beta mide cuánto se mueve el fondo con el mercado; el alfa, lo que gana o pierde por encima de lo que explica esa beta."),
+            ("¿Se usa la rentabilidad antes o después de comisiones?", "Para saber lo que te aporta el fondo a ti, después de comisiones."),
+        ],
+        "relacionadas": ["rentabilidad-exigida-capm", "beta-accion", "ratio-sharpe", "fondo-indexado-vs-gestionado"],
+    },
+    {
+        "slug": "tracking-error-ratio-informacion",
+        "titulo": "Tracking error y ratio de información de un fondo",
+        "titulo_seo": "Calcular el tracking error y el ratio de información de un fondo frente a su índice",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el tracking error de un fondo frente a su índice de referencia, la rentabilidad diferencial anual y el ratio de información.",
+        "palabras": ["tracking error", "calcular tracking error", "ratio de informacion", "information ratio", "error de seguimiento fondo", "tracking error fondo indexado", "tracking difference"],
+        "intro": "Escribe las rentabilidades del fondo y las del índice en los mismos periodos, en %, separadas por punto y coma o espacios, y elige cada cuánto son (mensuales, semanales…).",
+        "campos": [
+            {"id": "f", "etiqueta": "Rentabilidades del fondo (%)", "tipo": "texto", "valor": "1,2; -0,5; 2,0; 0,8; -1,4; 1,6; 0,9; -0,2; 2,3; 0,4; -0,7; 1,5", "ejemplo": "1,2; -0,5; 2,0"},
+            {"id": "i", "etiqueta": "Rentabilidades del índice (%)", "tipo": "texto", "valor": "1,0; -0,8; 1,9; 0,5; -1,2; 1,4; 1,1; -0,4; 2,0; 0,5; -0,9; 1,2", "ejemplo": "1,0; -0,8; 1,9"},
+            {"id": "k", "etiqueta": "Cada rentabilidad es", "tipo": "opciones", "valor": 12, "opciones": [(12, "Mensual"), (52, "Semanal"), (252, "Diaria (días de bolsa)"), (4, "Trimestral"), (1, "Anual")]},
+        ],
+        "calculo": r"""
+var leer = function (t) { return String(t || "").replace(/%/g, " ").trim().split(/[;\s]+/).filter(Boolean).map(function (x) { return Number(x.replace(",", ".")); }); };
+var f = leer(v.f), ix = leer(v.i), k = +v.k;
+if (f.some(isNaN) || ix.some(isNaN)) return "Escribe solo números separados por punto y coma o espacios (usa la coma para los decimales).";
+if (f.length !== ix.length) return "Hay " + f.length + " rentabilidades del fondo y " + ix.length + " del índice: tienen que ser las mismas.";
+if (f.length < 3) return "Escribe al menos 3 periodos (mejor 12 o más).";
+var n = f.length, d = [], m = 0, s = 0;
+for (var j = 0; j < n; j++) { d.push(f[j] - ix[j]); m += (f[j] - ix[j]) / n; }
+for (j = 0; j < n; j++) s += Math.pow(d[j] - m, 2);
+var sd = Math.sqrt(s / (n - 1)), te = sd * Math.sqrt(k), act = m * k;
+var r = [["Tracking error anualizado", te, "pct"], ["Tracking error por periodo", sd, "pct"], ["Diferencia media por periodo", m, "pct"], ["Diferencia anual aproximada", act, "pct"]];
+if (te > 0) r.push(["Ratio de información", act / te, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tracking error (error de seguimiento) mide cuánto se separa un fondo de su índice de un periodo a otro: es la desviación típica de la diferencia entre la rentabilidad del fondo y la del índice. Se anualiza multiplicando por la raíz del número de periodos del año. El ratio de información divide la diferencia media anual entre ese tracking error, y dice si apartarse del índice ha merecido la pena:</p>
+<code class="formula">diferencia = rentabilidad del fondo − rentabilidad del índice (cada periodo)<br>tracking error anual = desviación típica de las diferencias × √periodos al año<br>ratio de información = diferencia media × periodos al año ÷ tracking error anual</code>
+<h2>Ejemplo</h2>
+<p>Con las 12 rentabilidades mensuales de ejemplo, el fondo gana de media 0,133 puntos al mes más que el índice (1,6 al año) y la diferencia varía con una desviación de 0,192 puntos al mes. El tracking error anual es 0,192 × √12 = <strong>0,67 %</strong> y el ratio de información, 1,6 ÷ 0,67 ≈ 2,4.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En un fondo indexado o un ETF, el tracking error debería ser muy bajo (por debajo de 0,5 % suele considerarse bueno) y la diferencia media, cercana a las comisiones con signo negativo. En un fondo de gestión activa se espera más tracking error; un ratio de información por encima de 0,5 se considera bueno, y por encima de 1, excelente. Usa siempre rentabilidades del mismo periodo y del mismo índice que el fondo dice seguir.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen tracking error para un fondo indexado?", "Cuanto más bajo, mejor: los buenos fondos indexados y ETF sobre índices grandes suelen estar por debajo del 0,5 % anual."),
+            ("¿Qué diferencia hay entre tracking error y tracking difference?", "La tracking difference es cuánto rinde el fondo de más o de menos que el índice en total; el tracking error, cuánto varía esa diferencia de un periodo a otro."),
+            ("¿Qué indica el ratio de información?", "Cuánta rentabilidad extra consigue el gestor por cada punto que se aparta del índice. Por encima de 0,5 se considera bueno."),
+        ],
+        "relacionadas": ["fondo-indexado-vs-gestionado", "beta-accion", "ratio-sharpe", "comisiones-fondos-inversion"],
+    },
+    {
+        "slug": "precio-valor-contable",
+        "titulo": "Precio/valor contable (P/VC) de una acción",
+        "titulo_seo": "Calcular el ratio precio/valor contable (P/VC o P/B) y el valor contable por acción",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el valor contable por acción y el ratio precio/valor contable (P/VC) de una empresa, con su capitalización y, si quieres, el ROE y el PER.",
+        "palabras": ["precio valor contable", "ratio p/vc", "price to book", "p/b ratio", "valor contable por accion", "valor en libros accion", "calcular pvc", "precio sobre valor en libros"],
+        "intro": "Pon la cotización de la acción, el patrimonio neto de la empresa (sus fondos propios, en el balance) y el número de acciones. Si añades el beneficio neto, también te damos el ROE y el PER.",
+        "campos": [
+            {"id": "p", "etiqueta": "Precio de la acción", "valor": 12, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pn", "etiqueta": "Patrimonio neto de la empresa", "valor": 500, "paso": "any", "unidad": "millones de €"},
+            {"id": "n", "etiqueta": "Número de acciones", "valor": 50, "paso": "any", "min": 0, "unidad": "millones"},
+            {"id": "bn", "etiqueta": "Beneficio neto anual (opcional)", "valor": 60, "paso": "any", "unidad": "millones de €"},
+        ],
+        "calculo": r"""
+var p = +v.p, pn = +v.pn, n = +v.n, bn = v.bn === "" ? NaN : +v.bn;
+if (!(p > 0 && n > 0)) return "Pon el precio de la acción y el número de acciones.";
+if (!(pn > 0)) return "Con un patrimonio neto negativo o nulo, el ratio P/VC no tiene sentido.";
+var vc = pn / n, r = [["Ratio precio/valor contable (P/VC)", p / vc, "num"], ["Valor contable por acción", vc, "eur"], ["Capitalización (millones de €)", p * n, "num"]];
+if (isFinite(bn) && bn !== 0) { r.push(["ROE (rentabilidad sobre fondos propios)", bn / pn * 100, "pct"]); if (bn > 0) r.push(["PER", p * n / bn, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El valor contable es lo que vale la empresa según su balance: el patrimonio neto, lo que queda de sus activos después de restar todas sus deudas. El ratio precio/valor contable (P/VC, o P/B en inglés) compara lo que paga la bolsa por cada acción con ese valor:</p>
+<code class="formula">valor contable por acción = patrimonio neto ÷ número de acciones<br>P/VC = precio de la acción ÷ valor contable por acción<br>ROE = beneficio neto ÷ patrimonio neto · PER = capitalización ÷ beneficio neto</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con 500 millones de patrimonio neto y 50 millones de acciones tiene un valor contable de 10 € por acción. Si cotiza a 12 €, su P/VC es <strong>1,2</strong>: la bolsa paga un 20 % más que su valor en libros. Con 60 millones de beneficio, su ROE es del 12 % y su PER, de 10.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un P/VC por debajo de 1 significa que la acción cotiza por menos de su valor en libros: puede ser una oportunidad o una señal de que el mercado duda de sus activos o de su rentabilidad. El ratio es útil para bancos, aseguradoras y empresas con muchos activos físicos, y poco para tecnológicas o empresas cuyo valor está en marcas y patentes que no aparecen en el balance. Compáralo con el ROE: un P/VC alto suele estar justificado si la empresa saca mucha rentabilidad a sus fondos propios.</p>
+""",
+        "faq": [
+            ("¿Qué significa un P/VC menor que 1?", "Que la acción cotiza por debajo de su valor contable. Puede estar barata o el mercado puede pensar que sus activos valen menos de lo que dice el balance."),
+            ("¿Dónde encuentro el patrimonio neto de una empresa?", "En su balance, en las cuentas anuales o los informes trimestrales, como «patrimonio neto» o «fondos propios» atribuidos a la sociedad dominante."),
+            ("¿Qué es un buen ratio P/VC?", "Depende del sector y del ROE. Se compara con empresas parecidas y con el histórico de la propia empresa."),
+        ],
+        "relacionadas": ["per-acciones", "valor-intrinseco-graham", "rentabilidad-total-accion", "valoracion-dcf"],
+    },
 ]

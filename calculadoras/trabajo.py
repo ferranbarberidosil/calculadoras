@@ -5731,4 +5731,43 @@ return [["Horas de trabajo", horas, "horas"], ["Precio del trabajo", base, "eur"
         ],
         "relacionadas": ["tarifa-freelance", "tarifa-transcripcion-audio", "tarifa-fotografo-sesion", "presupuesto-proyecto-freelance"],
     },
+{
+        "slug": "coste-curva-aprendizaje-nuevo-empleado",
+        "titulo": "Coste de la curva de aprendizaje de un empleado nuevo",
+        "titulo_seo": "Cuánto cuesta que un empleado nuevo aprenda el puesto: productividad perdida y tiempo de formación",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el coste de la productividad que se pierde mientras un empleado nuevo aprende el puesto, más las horas que dedica otra persona a formarle.",
+        "palabras": ["curva de aprendizaje empleado", "coste incorporacion empleado", "coste onboarding", "tiempo hasta productividad", "productividad empleado nuevo", "coste formacion nuevo trabajador", "ramp up empleado"],
+        "intro": "Pon lo que cuesta el empleado al mes a la empresa, cuántos meses tarda en rendir al 100 %, a qué porcentaje rinde al empezar y, si quieres, las horas que le dedica un compañero para formarle.",
+        "campos": [
+            {"id": "c", "etiqueta": "Coste mensual del empleado para la empresa", "valor": 3000, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "n", "etiqueta": "Meses hasta rendir al 100 %", "valor": 6, "paso": "any", "min": 0.5, "unidad": "meses"},
+            {"id": "p0", "etiqueta": "Productividad el primer día", "valor": 25, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "hm", "etiqueta": "Horas al mes que dedica otra persona a formarle", "valor": 10, "paso": "any", "min": 0, "unidad": "h/mes"},
+            {"id": "ch", "etiqueta": "Coste por hora de esa persona", "valor": 30, "paso": "any", "min": 0, "unidad": "€/h"},
+        ],
+        "calculo": r"""
+var c = +v.c, n = +v.n, p0 = +v.p0 / 100, hm = +v.hm || 0, ch = +v.ch || 0;
+if (!(c > 0 && n > 0)) return "Pon el coste mensual y los meses hasta rendir al 100 %.";
+if (!(p0 >= 0 && p0 <= 1)) return "La productividad inicial tiene que estar entre 0 y 100 %.";
+var perdida = c * n * (1 - p0) / 2, form = hm * ch * n, total = perdida + form;
+return [["Coste total de la curva de aprendizaje", total, "eur"], ["Productividad perdida", perdida, "eur"], ["Tiempo de formación de otra persona", form, "eur"],
+        ["Productividad media durante la adaptación", (1 + p0) / 2 * 100, "pct"], ["Equivale a meses de sueldo", total / c, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cuando alguien empieza en un puesto nuevo, la empresa le paga el sueldo entero desde el primer día, pero tarda un tiempo en rendir como alguien con experiencia. La calculadora supone que la productividad sube en línea recta desde el porcentaje inicial hasta el 100 %, así que de media se pierde la mitad de lo que falta al empezar. Además suma el tiempo de la persona que le forma:</p>
+<code class="formula">productividad perdida = coste mensual × meses × (1 − productividad inicial) ÷ 2<br>formación = horas al mes × coste por hora × meses<br>total = productividad perdida + formación</code>
+<h2>Ejemplo</h2>
+<p>Un empleado que cuesta 3.000 € al mes, empieza rindiendo al 25 % y tarda 6 meses en llegar al 100 % rinde de media un 62,5 %. Se pierden 3.000 × 6 × 0,75 ÷ 2 = 6.750 €. Si un compañero que cuesta 30 €/h le dedica 10 horas al mes, son 1.800 € más: <strong>8.550 €</strong>, casi tres meses de sueldo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los meses hasta rendir al 100 % cambian mucho según el puesto: unas semanas en tareas sencillas y un año o más en puestos técnicos o comerciales con cartera. Un buen plan de acogida, documentación clara y un tutor asignado acortan la curva. Esta cifra se suma al coste de contratar (anuncios, entrevistas) cuando se calcula lo que cuesta perder a alguien y sustituirle.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda un empleado nuevo en ser productivo?", "Depende del puesto: de unas semanas en tareas sencillas a 6-12 meses o más en puestos técnicos, comerciales o de responsabilidad."),
+            ("¿Por qué se divide entre 2?", "Porque si la productividad sube de forma constante, la media durante la adaptación está a mitad de camino entre el punto de partida y el 100 %."),
+            ("¿Cómo reducir el coste de la curva de aprendizaje?", "Con un plan de acogida, un tutor, tareas reales desde el principio y documentación de los procesos, para que el empleado llegue antes a su rendimiento normal."),
+        ],
+        "relacionadas": ["coste-rotacion-empleado", "coste-por-contratacion", "coste-empleado", "productividad-por-hora"],
+    },
 ]

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el alfa de Jensen: cuánto bate un fondo a lo que pide el CAPM | TodoCalcula</title>
+<meta name="description" content="Calcula el alfa de Jensen: la rentabilidad de un fondo o una acción por encima de la que le correspondería por su beta según el modelo CAPM.">
+<link rel="canonical" href="https://todocalcula.es/alfa-de-jensen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el alfa de Jensen: cuánto bate un fondo a lo que pide el CAPM | TodoCalcula">
+<meta property="og:description" content="Calcula el alfa de Jensen: la rentabilidad de un fondo o una acción por encima de la que le correspondería por su beta según el modelo CAPM.">
+<meta property="og:url" content="https://todocalcula.es/alfa-de-jensen/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Alfa de Jensen de un fondo o una acción", "url": "https://todocalcula.es/alfa-de-jensen/", "description": "Calcula el alfa de Jensen: la rentabilidad de un fondo o una acción por encima de la que le correspondería por su beta según el modelo CAPM.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significa un alfa negativo?", "acceptedAnswer": {"@type": "Answer", "text": "Que el fondo ha ganado menos de lo que le correspondía por el riesgo de mercado que ha asumido. Muchos fondos de gestión activa tienen alfa negativo después de comisiones."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre el alfa y la beta?", "acceptedAnswer": {"@type": "Answer", "text": "La beta mide cuánto se mueve el fondo con el mercado; el alfa, lo que gana o pierde por encima de lo que explica esa beta."}}, {"@type": "Question", "name": "¿Se usa la rentabilidad antes o después de comisiones?", "acceptedAnswer": {"@type": "Answer", "text": "Para saber lo que te aporta el fondo a ti, después de comisiones."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Alfa de Jensen de un fondo o una acción", "item": "https://todocalcula.es/alfa-de-jensen/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Alfa de Jensen de un fondo o una acción</span></nav>
+  <h1>Alfa de Jensen de un fondo o una acción</h1>
+  <p class="intro">Pon la rentabilidad anual del fondo, la del índice de referencia, la del activo sin riesgo y la beta del fondo frente a ese índice, todas del mismo periodo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="rp"><span class="et">Rentabilidad anual del fondo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="rp" name="rp" value="10"><span>%</span></div></label><label class="campo" for="rm"><span class="et">Rentabilidad anual del índice</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="rm" name="rm" value="8"><span>%</span></div></label><label class="campo" for="rf"><span class="et">Rentabilidad sin riesgo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="rf" name="rf" value="3"><span>%</span></div></label><label class="campo" for="b"><span class="et">Beta del fondo</span><input type="number" inputmode="decimal" step="any" id="b" name="b" value="1.2"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El alfa de Jensen compara lo que ha ganado un fondo con lo que debería haber ganado según su riesgo de mercado. Esa rentabilidad «justa» la da el modelo CAPM: la rentabilidad sin riesgo más la beta multiplicada por la prima del mercado. La diferencia es el alfa, lo que el gestor ha aportado (o restado):</p>
+<code class="formula">rentabilidad esperada = sin riesgo + beta × (índice − sin riesgo)<br>alfa = rentabilidad del fondo − rentabilidad esperada</code>
+<h2>Ejemplo</h2>
+<p>Un fondo con beta 1,2 ha ganado un 10 % en un año en el que el índice ganó un 8 % y las Letras, un 3 %. Según el CAPM le correspondía un 3 + 1,2 × (8 − 3) = 9 %. Su alfa es de <strong>+1 punto</strong>: ha ganado un punto más de lo que explica su riesgo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un alfa positivo indica que el fondo ha batido lo que pedía su riesgo; uno negativo, que se ha quedado corto. Usa la rentabilidad del fondo después de comisiones, que es la que recibes tú. Un alfa de un solo año puede ser suerte: es más fiable mirar periodos de 3 a 5 años y compararlo con otros fondos de la misma categoría.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significa un alfa negativo?</summary><p>Que el fondo ha ganado menos de lo que le correspondía por el riesgo de mercado que ha asumido. Muchos fondos de gestión activa tienen alfa negativo después de comisiones.</p></details><details><summary>¿Qué diferencia hay entre el alfa y la beta?</summary><p>La beta mide cuánto se mueve el fondo con el mercado; el alfa, lo que gana o pierde por encima de lo que explica esa beta.</p></details><details><summary>¿Se usa la rentabilidad antes o después de comisiones?</summary><p>Para saber lo que te aporta el fondo a ti, después de comisiones.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rentabilidad-exigida-capm/"><strong>Rentabilidad exigida a una acción con el modelo CAPM</strong><span>Calcula con el modelo CAPM la rentabilidad que se debería exigir a una acción según su beta, el tipo sin riesgo y la prima de mercado, y su valor teórico.</span></a><a class="tarjeta" href="../beta-accion/"><strong>Beta de una acción frente al índice</strong><span>Calcula la beta de una acción o un fondo frente a un índice a partir de sus rentabilidades, con la correlación, el R² y el alfa por periodo.</span></a><a class="tarjeta" href="../ratio-sharpe/"><strong>Ratio de Sharpe de una inversión</strong><span>Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.</span></a><a class="tarjeta" href="../fondo-indexado-vs-gestionado/"><strong>Fondo indexado o de gestión activa: diferencia por comisiones</strong><span>Compara un fondo indexado con uno de gestión activa: cuánto dinero tendrás con cada uno según sus comisiones y cuánto tendría que batir el gestor al mercado.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "rp", "tipo": "numero"}, {"id": "rm", "tipo": "numero"}, {"id": "rf", "tipo": "numero"}, {"id": "b", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var rp = +v.rp, rm = +v.rm, rf = +v.rf, b = +v.b;
+if (![rp, rm, rf, b].every(isFinite)) return "Rellena las cuatro casillas.";
+var esp = rf + b * (rm - rf), a = rp - esp;
+return [["Alfa de Jensen", a, "pct"], ["Rentabilidad esperada según el CAPM", esp, "pct"], ["Rentabilidad real del fondo", rp, "pct"],
+        ["Resultado", a > 0 ? "El fondo ha ganado más de lo que le corresponde por su riesgo de mercado" : (a < 0 ? "El fondo ha ganado menos de lo que le corresponde por su riesgo de mercado" : "El fondo ha ganado justo lo que le corresponde"), "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

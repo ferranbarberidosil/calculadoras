@@ -25,11 +25,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-- [ ] coste-curva-aprendizaje-nuevo-empleado — coste de la productividad perdida mientras un empleado nuevo aprende el puesto (trabajo-y-sueldo)
-- [ ] ratio-treynor — ratio de Treynor de un fondo o una cartera: rentabilidad extra por unidad de beta (ahorro-e-inversion)
-- [ ] alfa-de-jensen — alfa de Jensen: cuánto gana un fondo por encima de lo que pide el CAPM (ahorro-e-inversion)
-- [ ] tracking-error-ratio-informacion — tracking error y ratio de información de un fondo frente a su índice (ahorro-e-inversion)
-- [ ] precio-valor-contable — ratio precio/valor contable (P/VC) de una acción y valor contable por acción (ahorro-e-inversion)
 - [ ] ev-ebitda-valoracion — valor de empresa (EV) y múltiplo EV/EBITDA para valorar una empresa (ahorro-e-inversion)
 - [ ] ratio-peg-acciones — ratio PEG: PER dividido entre el crecimiento del beneficio (ahorro-e-inversion)
 - [ ] criterio-de-kelly — criterio de Kelly: qué parte del capital apostar o invertir según la probabilidad y la ganancia (ahorro-e-inversion)
@@ -38,6 +33,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] coste-curva-aprendizaje-nuevo-empleado — publicada el 2026-12-25
+- [x] ratio-treynor — publicada el 2026-12-25
+- [x] alfa-de-jensen — publicada el 2026-12-25
+- [x] tracking-error-ratio-informacion — publicada el 2026-12-25
+- [x] precio-valor-contable — publicada el 2026-12-25
 - [x] pies-tablares-madera — publicada el 2026-12-25
 - [x] grados-oechsle-densidad — publicada el 2026-12-25
 - [x] galgas-chapa-a-milimetros — publicada el 2026-12-25
