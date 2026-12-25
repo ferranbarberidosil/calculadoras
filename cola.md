@@ -25,15 +25,15 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-- [ ] exposicion-fotografica-ev — valor de exposición (EV) y combinaciones equivalentes de diafragma, velocidad e ISO (tecnologia-e-informatica)
-- [ ] factor-recorte-sensor-focal — focal y diafragma equivalentes en full frame según el factor de recorte del sensor (tecnologia-e-informatica)
-- [ ] regla-500-fotografia-estrellas — tiempo máximo de exposición para fotografiar estrellas sin que salgan movidas (regla del 500 y NPF) (tecnologia-e-informatica)
-- [ ] timelapse-fotos-duracion — fotos, intervalo y duración de un timelapse, y espacio que ocupa (tecnologia-e-informatica)
-- [ ] creatina-dosis-peso — dosis de creatina de carga y de mantenimiento según el peso (deporte-y-entrenamiento)
 - [ ] evapotranspiracion-riego-hargreaves — necesidades de riego de un cultivo con la evapotranspiración de Hargreaves y el coeficiente del cultivo (jardin-y-campo)
 
 ## Hechas
 
+- [x] exposicion-fotografica-ev — publicada el 2026-12-25
+- [x] factor-recorte-sensor-focal — publicada el 2026-12-25
+- [x] regla-500-fotografia-estrellas — publicada el 2026-12-25
+- [x] timelapse-fotos-duracion — publicada el 2026-12-25
+- [x] creatina-dosis-peso — publicada el 2026-12-25
 - [x] prestamo-coste-por-euro — publicada el 2026-12-25
 - [x] prestamo-aportacion-socios — publicada el 2026-12-25
 - [x] coste-financiar-movil-plazos — publicada el 2026-12-25

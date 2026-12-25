@@ -6184,4 +6184,185 @@ return r;
         ],
         "relacionadas": ["lentes-distancia-focal", "tamano-foto-raw-camara", "tamano-impresion-pixeles", "relacion-de-aspecto"],
     },
+    {
+        "slug": "exposicion-fotografica-ev",
+        "titulo": "Valor de exposición (EV) y combinaciones equivalentes",
+        "titulo_seo": "Calculadora de exposición fotográfica: valor EV y combinaciones equivalentes de diafragma, velocidad e ISO",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula el valor de exposición (EV) de una foto a partir del diafragma, la velocidad y el ISO, y las velocidades equivalentes con otros diafragmas.",
+        "palabras": ["valor de exposicion", "calculadora ev fotografia", "exposicion equivalente", "triangulo de exposicion", "diafragma velocidad iso", "regla sunny 16", "ev100"],
+        "intro": "Pon el diafragma, la velocidad de obturación (por ejemplo 1/125 o 2 para dos segundos) y el ISO de una foto bien expuesta. Verás su EV y qué velocidad necesitas con otros diafragmas o con otro ISO para conseguir la misma exposición.",
+        "campos": [
+            {"id": "n", "etiqueta": "Diafragma (número f)", "valor": 8, "paso": "any", "min": 0.5, "unidad": "f/"},
+            {"id": "t", "etiqueta": "Velocidad de obturación (segundos)", "tipo": "texto", "valor": "1/125", "ejemplo": "Por ejemplo: 1/125, 1/30 o 2"},
+            {"id": "iso", "etiqueta": "ISO", "valor": 100, "paso": "any", "min": 1},
+            {"id": "iso2", "etiqueta": "ISO para las combinaciones equivalentes", "valor": 100, "paso": "any", "min": 1},
+        ],
+        "calculo": r"""
+var N = +v.n, iso = +v.iso, iso2 = +v.iso2 || iso, s = String(v.t || "").replace(",", ".").replace(/\s|s$/g, ""), t;
+if (s.indexOf("/") >= 0) { var p = s.split("/"); t = parseFloat(p[0]) / parseFloat(p[1]); } else t = parseFloat(s);
+if (!(N > 0)) return "Pon el número f del diafragma.";
+if (!(t > 0) || !isFinite(t)) return "Pon la velocidad en segundos, por ejemplo 1/125 o 2.";
+if (!(iso > 0)) return "Pon el ISO.";
+var ev = Math.log(N * N / t) / Math.LN2, ev100 = ev - Math.log(iso / 100) / Math.LN2;
+var ft = function (x) { return x >= 1 ? x.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " s" : "1/" + Math.round(1 / x) + " s"; };
+var r = [["Valor de exposición a ISO 100 (EV100)", ev100, "num"],
+         ["Valor de exposición de los ajustes (sin contar el ISO)", ev, "num"]];
+var evIso2 = ev100 + Math.log(iso2 / 100) / Math.LN2;
+[1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22].forEach(function (a) { r.push(["f/" + String(a).replace(".", ",") + " a ISO " + iso2, ft(a * a / Math.pow(2, evIso2)), "texto"]); });
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El valor de exposición (EV) resume en un número la combinación de diafragma y velocidad. Cada punto de EV es un paso de luz: subir un EV deja entrar la mitad de luz. Para comparar fotos hechas con distinto ISO se usa el EV a ISO 100 (EV100), que indica cuánta luz había en la escena:</p>
+<code class="formula">EV = log<sub>2</sub>(N² ÷ t)<br>EV100 = EV − log<sub>2</sub>(ISO ÷ 100)<br>velocidad equivalente con el diafragma N' = N'² ÷ 2<sup>EV</sup></code>
+<p>con N el número f y t la velocidad en segundos.</p>
+<h2>Ejemplo</h2>
+<p>Una foto a f/8, 1/125 s e ISO 100 tiene un EV de log<sub>2</sub>(64 ÷ 0,008) = <strong>12,97</strong>, que se redondea a 13: la luz de un día nublado claro. La misma exposición se consigue a f/5,6 con 1/255 s (en la cámara, 1/250) o a f/11 con 1/66 s (1/60).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como referencia, un día de sol intenso ronda el EV 15 (de ahí la regla «sunny 16»: f/16 con una velocidad de 1 dividido entre el ISO), un interior bien iluminado el EV 7 u 8 y una calle de noche el EV 4 o 5. Al elegir entre combinaciones equivalentes, recuerda que el diafragma cambia la profundidad de campo y la velocidad congela o deja movido el movimiento. Las velocidades de las cámaras van en pasos de un tercio, así que elige la más cercana.</p>
+""",
+        "faq": [
+            ("¿Qué es un paso de exposición?", "Es duplicar o dividir por dos la luz que llega al sensor: pasar de 1/125 a 1/250, de f/8 a f/11 o de ISO 100 a ISO 200 es un paso. Cada paso cambia el EV en un punto."),
+            ("¿Qué es la regla sunny 16?", "Es una regla para días de sol sin fotómetro: a f/16, usa una velocidad de 1 dividido entre el ISO. Con ISO 100, f/16 a 1/100 s (o 1/125)."),
+            ("¿Por qué un EV más alto significa menos luz en la foto?", "Porque un EV alto corresponde a un diafragma más cerrado o a una velocidad más rápida. Se usa en escenas con mucha luz; con poca luz necesitas EV bajos."),
+        ],
+        "relacionadas": ["profundidad-de-campo-fotografia", "tamano-foto-raw-camara", "fps-a-milisegundos", "lentes-distancia-focal"],
+    },
+    {
+        "slug": "factor-recorte-sensor-focal",
+        "titulo": "Factor de recorte: focal y diafragma equivalentes en full frame",
+        "titulo_seo": "Calculadora del factor de recorte del sensor: focal equivalente, diafragma equivalente y ángulo de visión",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la focal equivalente en fotograma completo de un objetivo en un sensor APS-C, Micro Cuatro Tercios o de móvil, el diafragma equivalente y el ángulo de visión.",
+        "palabras": ["factor de recorte", "focal equivalente", "crop factor", "focal equivalente aps-c", "equivalencia full frame", "diafragma equivalente", "angulo de vision objetivo"],
+        "intro": "Pon la focal real del objetivo, su diafragma y el sensor de la cámara. Verás a qué focal de una cámara de fotograma completo (35 mm) equivale y con qué diafragma tendrías la misma profundidad de campo.",
+        "campos": [
+            {"id": "f", "etiqueta": "Focal real del objetivo", "valor": 35, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "n", "etiqueta": "Diafragma (número f)", "valor": 1.8, "paso": "any", "min": 0.5, "unidad": "f/"},
+            {"id": "k", "etiqueta": "Sensor de la cámara", "tipo": "opciones", "valor": "1.5",
+             "opciones": [("1", "Fotograma completo (factor 1)"), ("1.5", "APS-C (factor 1,5: Nikon, Sony, Fujifilm)"), ("1.6", "APS-C de Canon (factor 1,6)"), ("2", "Micro Cuatro Tercios (factor 2)"), ("2.7", "Sensor de 1 pulgada (factor 2,7)"), ("0.79", "Formato medio 44 × 33 mm (factor 0,79)"), ("otro", "Otro factor")]},
+            {"id": "ko", "etiqueta": "Factor de recorte", "valor": 5.6, "paso": "any", "min": 0.1, "segun": {"k": {"1": None, "1.5": None, "1.6": None, "2": None, "2.7": None, "0.79": None, "otro": "Factor de recorte"}}},
+        ],
+        "calculo": r"""
+var f = +v.f, N = +v.n, k = v.k === "otro" ? +v.ko : +v.k;
+if (!(f > 0)) return "Pon la focal real del objetivo.";
+if (!(N > 0)) return "Pon el diafragma.";
+if (!(k > 0)) return "Pon el factor de recorte del sensor.";
+var fe = f * k, ang = function (d) { return 2 * Math.atan(d / (2 * f)) * 180 / Math.PI; };
+var diag = 43.27 / k, ancho = 36 / k, alto = 24 / k;
+return [["Focal equivalente en fotograma completo (mm)", fe, "num"],
+        ["Diafragma equivalente para la profundidad de campo", "f/" + (N * k).toLocaleString("es-ES", { maximumFractionDigits: 1 }), "texto"],
+        ["Ángulo de visión en diagonal (grados)", ang(diag), "num"],
+        ["Ángulo de visión horizontal (grados)", ang(ancho), "num"],
+        ["Ángulo de visión vertical (grados)", ang(alto), "num"],
+        ["Diagonal del sensor (mm)", diag, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un sensor más pequeño que el fotograma completo (36 × 24 mm) solo recoge la parte central de la imagen del objetivo, como si recortaras la foto. El factor de recorte es cuántas veces es más pequeña su diagonal. Para saber qué encuadre da un objetivo, se multiplica su focal por ese factor. Si quieres la misma profundidad de campo con el mismo encuadre, multiplica también el número f:</p>
+<code class="formula">focal equivalente = focal real × factor de recorte<br>diafragma equivalente = número f × factor de recorte<br>ángulo de visión = 2 · arctan(dimensión del sensor ÷ (2 · focal))</code>
+<h2>Ejemplo</h2>
+<p>Un 35 mm f/1,8 en una cámara APS-C de factor 1,5 encuadra como un <strong>52,5 mm</strong> en fotograma completo, casi un 50 mm normal. Su profundidad de campo es como la de un 52,5 mm a f/2,7. El ángulo de visión en diagonal es de 44,8 grados.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El factor de recorte no cambia la exposición: f/1,8 deja pasar la misma luz por unidad de superficie en cualquier sensor, así que la velocidad y el ISO son los mismos. Lo que cambia es el encuadre y la profundidad de campo. Por eso los móviles, con sensores muy pequeños, anuncian focales equivalentes de 24 o 26 mm aunque su focal real sea de unos pocos milímetros.</p>
+""",
+        "faq": [
+            ("¿Un objetivo de 50 mm se convierte en un 75 mm en APS-C?", "No cambia su focal, que es una propiedad del objetivo, sino el encuadre: en APS-C ves lo mismo que verías con un 75 mm en una cámara de fotograma completo."),
+            ("¿El diafragma equivalente cambia la exposición?", "No. Solo sirve para comparar la profundidad de campo y el desenfoque. Para la exposición, f/1,8 es f/1,8 en cualquier cámara."),
+            ("¿Cuál es el factor de recorte de mi móvil?", "Depende del sensor de cada cámara. Si el fabricante da la focal real y la equivalente, divide la equivalente entre la real. Suele estar entre 3 y 7."),
+        ],
+        "relacionadas": ["profundidad-de-campo-fotografia", "lentes-distancia-focal", "tamano-foto-raw-camara", "exposicion-fotografica-ev"],
+    },
+    {
+        "slug": "regla-500-fotografia-estrellas",
+        "titulo": "Regla del 500 y regla NPF: exposición máxima para fotografiar estrellas",
+        "titulo_seo": "Calculadora de la regla del 500 y NPF: tiempo máximo de exposición para fotos de estrellas sin trazas",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos segundos puedes exponer al fotografiar estrellas sin que salgan movidas, con la regla del 500, la del 300 y la regla NPF simplificada.",
+        "palabras": ["regla del 500", "regla 500 estrellas", "regla npf", "fotografia estrellas tiempo exposicion", "via lactea exposicion", "astrofotografia segundos", "estrellas sin trazas"],
+        "intro": "Pon la focal real del objetivo, el diafragma, el sensor y los megapíxeles de la cámara. La regla del 500 es la clásica; la NPF tiene en cuenta el tamaño de los píxeles y es más exigente con las cámaras modernas.",
+        "campos": [
+            {"id": "f", "etiqueta": "Focal real del objetivo", "valor": 24, "paso": "any", "min": 1, "unidad": "mm"},
+            {"id": "n", "etiqueta": "Diafragma (número f)", "valor": 2.8, "paso": "any", "min": 0.5, "unidad": "f/"},
+            {"id": "sen", "etiqueta": "Sensor de la cámara", "tipo": "opciones", "valor": "ff",
+             "opciones": [("ff", "Fotograma completo (36 × 24 mm)"), ("apsc", "APS-C (23,6 × 15,6 mm, factor 1,5)"), ("canon", "APS-C de Canon (22,3 × 14,9 mm, factor 1,6)"), ("m43", "Micro Cuatro Tercios (17,3 × 13 mm)"), ("1p", "Sensor de 1 pulgada (13,2 × 8,8 mm)")]},
+            {"id": "mp", "etiqueta": "Resolución de la cámara", "valor": 24, "paso": "any", "min": 0.1, "unidad": "megapíxeles"},
+        ],
+        "calculo": r"""
+var S = {ff: [36, 24, 1], apsc: [23.6, 15.6, 1.5], canon: [22.3, 14.9, 1.6], m43: [17.3, 13, 2], "1p": [13.2, 8.8, 2.7]}[v.sen];
+var f = +v.f, N = +v.n, mp = +v.mp;
+if (!S) return "Elige el sensor.";
+if (!(f > 0) || !(N > 0)) return "Pon la focal y el diafragma.";
+if (!(mp > 0)) return "Pon los megapíxeles de la cámara.";
+var p = Math.sqrt(S[0] * S[1] / (mp * 1e6)) * 1000;
+var npf = (35 * N + 30 * p) / f;
+return [["Exposición máxima con la regla NPF (s)", npf, "num"],
+        ["Exposición máxima con la regla del 500 (s)", 500 / (f * S[2]), "num"],
+        ["Exposición máxima con la regla del 300 (s)", 300 / (f * S[2]), "num"],
+        ["Tamaño de cada píxel (micras)", p, "num"],
+        ["Focal equivalente (mm)", f * S[2], "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Por la rotación de la Tierra, las estrellas se mueven en el cielo. Si la exposición es demasiado larga, salen como pequeñas rayas en lugar de puntos. La regla del 500 divide 500 entre la focal equivalente; con las cámaras de muchos megapíxeles se nota antes el movimiento, y por eso hay quien usa 300. La regla NPF, propuesta por Frédéric Michaud para la Sociedad Astronómica de Francia, tiene en cuenta el diafragma y el tamaño del píxel. Aquí se usa su versión simplificada, que supone estrellas cerca del ecuador celeste (el caso más exigente):</p>
+<code class="formula">regla del 500: t = 500 ÷ (focal × factor de recorte)<br>regla NPF: t = (35 · N + 30 · p) ÷ focal<br>p (micras) = √(superficie del sensor ÷ número de píxeles)</code>
+<h2>Ejemplo</h2>
+<p>Con un 24 mm a f/2,8 en una cámara de fotograma completo de 24 megapíxeles, el píxel mide 6 micras. La regla NPF da (35 · 2,8 + 30 · 6) ÷ 24 = <strong>11,58 s</strong>. La regla del 500 permite 20,83 s, pero a esa velocidad las estrellas ya se verían alargadas al ampliar la foto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Usa la regla NPF si vas a ver la foto a tamaño completo o imprimirla grande, y la del 500 si solo la vas a ver en el móvil. Las estrellas cercanas a la Estrella Polar se mueven menos, así que en esa zona puedes exponer algo más. Con una montura de seguimiento (<em>star tracker</em>) puedes hacer exposiciones mucho más largas.</p>
+""",
+        "faq": [
+            ("¿Qué focal uso para fotografiar la Vía Láctea?", "Lo habitual es un gran angular luminoso, de 14 a 24 mm en fotograma completo y f/2,8 o más abierto, para captar mucha luz sin que las estrellas se muevan."),
+            ("¿Por qué la regla del 500 ya no funciona bien?", "Se pensó para la película y las primeras cámaras digitales. Con sensores de muchos megapíxeles, cada píxel es más pequeño y el movimiento de las estrellas se nota antes."),
+            ("¿Qué ISO pongo?", "Con un diafragma muy abierto y unos 10 a 20 segundos, se suele trabajar entre ISO 1600 y 6400, según el ruido de tu cámara y la oscuridad del cielo."),
+        ],
+        "relacionadas": ["exposicion-fotografica-ev", "factor-recorte-sensor-focal", "profundidad-de-campo-fotografia", "tamano-foto-raw-camara"],
+    },
+    {
+        "slug": "timelapse-fotos-duracion",
+        "titulo": "Calculadora de timelapse: fotos, intervalo y duración",
+        "titulo_seo": "Calculadora de timelapse: cuántas fotos hacer, cada cuánto y cuánto espacio ocupan",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántas fotos necesitas para un timelapse, cuánto tiempo tienes que estar disparando, cuánto ocupan y a qué velocidad se acelera la escena.",
+        "palabras": ["calculadora timelapse", "intervalo timelapse", "cuantas fotos timelapse", "timelapse fotos por segundo", "duracion timelapse", "espacio timelapse", "intervalometro"],
+        "intro": "Pon cuánto quieres que dure el vídeo final, a cuántos fotogramas por segundo, cada cuántos segundos haces una foto y lo que ocupa cada foto. Si sabes cuánto dura lo que quieres grabar, ponlo para conocer el intervalo ideal.",
+        "campos": [
+            {"id": "d", "etiqueta": "Duración del vídeo final", "valor": 20, "paso": "any", "min": 0, "unidad": "segundos"},
+            {"id": "fps", "etiqueta": "Fotogramas por segundo del vídeo", "tipo": "opciones", "valor": "25", "opciones": [("24", "24 (cine)"), ("25", "25 (Europa, PAL)"), ("30", "30"), ("60", "60")]},
+            {"id": "int", "etiqueta": "Intervalo entre fotos", "valor": 5, "paso": "any", "min": 0, "unidad": "segundos"},
+            {"id": "mb", "etiqueta": "Lo que ocupa cada foto", "valor": 25, "paso": "any", "min": 0, "unidad": "MB"},
+            {"id": "ev", "etiqueta": "Duración de lo que quieres grabar (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "minutos"},
+        ],
+        "calculo": r"""
+var d = +v.d, fps = +v.fps, it = +v.int, mb = +v.mb || 0, ev = +v.ev || 0;
+if (!(d > 0)) return "Pon cuánto quieres que dure el vídeo.";
+if (!(it > 0)) return "Pon cada cuántos segundos haces una foto.";
+var fotos = Math.ceil(d * fps), seg = fotos * it;
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + " h " : "") + (h || m ? m + " min " : "") + x + " s"; };
+var r = [["Fotos necesarias", fotos, "int"],
+         ["Tiempo disparando", hms(seg), "texto"],
+         ["Aceleración de la escena", "× " + (it * fps).toLocaleString("es-ES", { maximumFractionDigits: 1 }), "texto"]];
+if (mb > 0) r.push(["Espacio que ocupan (GB)", fotos * mb / 1000, "num"]);
+if (ev > 0) {
+  r.push(["Intervalo ideal para que todo quepa en el vídeo (segundos)", ev * 60 / fotos, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un timelapse es un vídeo hecho con fotos tomadas a intervalos regulares. Cada foto es un fotograma, así que para un vídeo de una duración concreta necesitas tantas fotos como fotogramas tenga. El tiempo que estás disparando es el número de fotos por el intervalo:</p>
+<code class="formula">fotos = duración del vídeo × fotogramas por segundo<br>tiempo disparando = fotos × intervalo<br>aceleración = intervalo × fotogramas por segundo<br>intervalo ideal = duración de lo grabado ÷ fotos</code>
+<h2>Ejemplo</h2>
+<p>Para un vídeo de 20 segundos a 25 fotogramas por segundo necesitas <strong>500 fotos</strong>. Con una foto cada 5 segundos, estarás disparando 41 min 40 s, y la escena se verá 125 veces más rápida. Si cada foto ocupa 25 MB, necesitas 12,5 GB en la tarjeta. Para que una puesta de sol de 60 minutos quepa en esos 20 segundos, el intervalo ideal es de 7,2 segundos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como orientación, las nubes rápidas quedan bien con intervalos de 1 a 3 segundos, las puestas de sol con 3 a 10 y el movimiento de las estrellas con 20 a 30 (el intervalo tiene que ser más largo que la exposición). Deja siempre margen de batería y de tarjeta, y haz algunas fotos de más para poder recortar el principio y el final.</p>
+""",
+        "faq": [
+            ("¿Cuántas fotos necesito para un timelapse de 10 segundos?", "A 25 fotogramas por segundo, 250 fotos; a 30, 300 fotos; a 24, 240 fotos."),
+            ("¿Qué intervalo pongo en un timelapse?", "Depende de lo rápido que se mueva lo que grabas: de 1 a 3 segundos para gente o nubes rápidas, de 3 a 10 para puestas de sol y de 20 a 30 para las estrellas."),
+            ("¿Es mejor hacer fotos en RAW o en JPEG?", "En RAW tienes más margen para corregir la exposición y el color, pero ocupan el doble o el triple. Para timelapses largos, el JPEG de alta calidad suele bastar."),
+        ],
+        "relacionadas": ["minutos-grabacion-tarjeta-sd", "tamano-foto-raw-camara", "fps-a-milisegundos", "regla-500-fotografia-estrellas"],
+    },
 ]

@@ -5550,4 +5550,55 @@ return [["Potencia anaeróbica (W)", P, "num"], ["Potencia por kilo (W/kg)", P /
         ],
         "relacionadas": ["salto-vertical-potencia", "rast-test-anaerobico", "indice-fatiga-sprint", "vatios-por-kilo"],
     },
+    {
+        "slug": "creatina-dosis-peso",
+        "titulo": "Dosis de creatina según tu peso: carga y mantenimiento",
+        "titulo_seo": "Calculadora de creatina: cuántos gramos tomar al día según el peso, con o sin fase de carga",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuántos gramos de creatina monohidrato tomar al día según tu peso, con fase de carga o sin ella, y cuántos días te dura el bote.",
+        "palabras": ["dosis creatina", "cuanta creatina tomar", "creatina por kilo", "fase de carga creatina", "creatina mantenimiento", "creatina gramos al dia", "cuanto dura un bote de creatina"],
+        "intro": "Pon tu peso, elige si quieres hacer fase de carga y cuántos gramos trae tu bote de creatina monohidrato. Las dosis son las de referencia para adultos sanos.",
+        "campos": [
+            {"id": "kg", "etiqueta": "Peso corporal", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "modo", "etiqueta": "Cómo quieres empezar", "tipo": "opciones", "valor": "carga",
+             "opciones": [("carga", "Con fase de carga (5 días)"), ("sin", "Sin fase de carga (dosis diaria desde el principio)")]},
+            {"id": "bote", "etiqueta": "Gramos que trae el bote", "valor": 300, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+var kg = +v.kg, b = +v.bote || 0;
+if (!(kg >= 30 && kg <= 250)) return "Pon un peso entre 30 y 250 kg.";
+var mant = Math.min(5, Math.max(2, 0.03 * kg)), r = [];
+if (v.modo === "carga") {
+  var carga = 0.3 * kg, total = carga * 5;
+  r.push(["Fase de carga: gramos al día durante 5 días", carga, "num"]);
+  r.push(["Repartidos en 4 tomas de (g)", carga / 4, "num"]);
+  r.push(["Después, mantenimiento al día (g)", mant, "num"]);
+  if (b > 0) {
+    if (b <= total) r.push(["Duración del bote", "No llega para la fase de carga completa", "texto"]);
+    else r.push(["Días que te dura el bote", Math.floor(5 + (b - total) / mant), "dias"]);
+  }
+} else {
+  var d = Math.max(3, mant);
+  r.push(["Dosis diaria (g)", d, "num"]);
+  r.push(["Días hasta llenar los depósitos del músculo (aprox.)", 28, "dias"]);
+  if (b > 0) r.push(["Días que te dura el bote", Math.floor(b / d), "dias"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La creatina monohidrato es uno de los suplementos deportivos más estudiados. Sirve para llenar los depósitos de creatina del músculo, lo que ayuda en esfuerzos cortos e intensos como las series de pesas o los sprints. Según la NSCA (National Strength and Conditioning Association), la fase de carga es de unos 0,3 g por kilo de peso al día (unos 20 g) repartidos en cuatro tomas durante 2 a 7 días, y el mantenimiento, de 0,03 g por kilo (de 2 a 5 g al día). Sin fase de carga, unos 3 g al día llenan los depósitos en unas cuatro semanas, según la posición de la International Society of Sports Nutrition (ISSN) de 2017:</p>
+<code class="formula">carga = 0,3 g × kg al día, 5 días, en 4 tomas<br>mantenimiento = 0,03 g × kg al día (entre 2 y 5 g)<br>sin carga = 3 g al día como mínimo</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 75 kg que hace fase de carga toma <strong>22,5 g al día</strong> durante 5 días, en cuatro tomas de unos 5,6 g. Después pasa a 2,25 g al día. Un bote de 300 g le dura 5 días de carga (112,5 g) más 83 días de mantenimiento: 88 días en total. Sin fase de carga, con 3 g al día, el bote le dura 100 días.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La fase de carga solo sirve para notar el efecto antes; al cabo de un mes el resultado es el mismo. Es normal ganar uno o dos kilos de peso las primeras semanas por el agua que retiene el músculo. Estas dosis son para adultos sanos: si tienes una enfermedad de los riñones, tomas medicación o eres menor de edad, consulta antes con tu médico. Elige productos con certificado de pureza.</p>
+""",
+        "faq": [
+            ("¿Es necesario hacer la fase de carga de creatina?", "No. La carga llena los depósitos en menos de una semana, pero tomando de 3 a 5 g al día se llega al mismo nivel en unas cuatro semanas, con menos molestias de estómago."),
+            ("¿Cuándo es mejor tomar la creatina?", "Lo importante es tomarla todos los días. Muchos la toman después de entrenar con algo de comida, pero el momento influye poco."),
+            ("¿Hay que descansar de la creatina?", "No hace falta hacer ciclos. Si la dejas, los depósitos del músculo vuelven a su nivel normal en unas semanas."),
+        ],
+        "relacionadas": ["proteina-deportistas", "hidratacion-deporte", "una-repeticion-maxima", "cafeina-diaria"],
+    },
 ]
