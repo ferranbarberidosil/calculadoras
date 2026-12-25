@@ -4972,4 +4972,54 @@ return r;
         ],
         "relacionadas": ["consumo-aparatos-en-espera", "consumo-router-wifi-anual", "consumo-camaras-vigilancia-anual", "consumo-standby"],
     },
+    {
+        "slug": "consumo-luces-navidad",
+        "titulo": "Calculadora de consumo de las luces de Navidad",
+        "titulo_seo": "Cuánta luz gastan las luces de Navidad LED o de bombillas en las fiestas",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gastan las guirnaldas y luces de Navidad LED o de bombillas en toda la temporada según las horas al día.",
+        "palabras": ["cuanto gastan las luces de navidad", "consumo luces navidad led", "cuanta luz gasta el arbol de navidad", "coste luces de navidad", "luces navidad incandescentes consumo", "gasto electrico adornos navidad"],
+        "intro": "Elige el tipo de luces, cuántas tiras o metros tienes, las horas al día que están encendidas y cuántos días. Del 1 de diciembre al 6 de enero son 37 días.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de luces", "tipo": "opciones", "valor": "6",
+             "opciones": [("6", "Guirnalda LED de 100 luces (unos 6 W)"), ("40", "Guirnalda de 100 bombillitas incandescentes (unos 40 W)"), ("5", "Manguera o tira LED, por metro (unos 5 W/m)"), ("20", "Figura o cortina LED grande (unos 20 W)"), ("propio", "Mis propios vatios por unidad")]},
+            {"id": "w", "etiqueta": "Vatios por unidad", "valor": 10, "paso": "any", "min": 0, "unidad": "W",
+             "segun": {"t": {"6": None, "40": None, "5": None, "20": None, "propio": "Vatios por unidad (mira la etiqueta o el transformador)"}}},
+            {"id": "n", "etiqueta": "Unidades (guirnaldas, metros o figuras)", "valor": 3, "paso": "any", "min": 0},
+            {"id": "h", "etiqueta": "Horas al día encendidas", "valor": 6, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "d", "etiqueta": "Días de la temporada", "valor": 37, "paso": 1, "min": 0},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = v.t === "propio" ? v.w : Number(v.t);
+if (!(w > 0)) return "Pon los vatios de las luces.";
+if (!(v.n > 0)) return "Pon cuántas unidades tienes.";
+if (!(v.h > 0) || v.h > 24) return "Pon las horas al día, entre 0 y 24.";
+if (!(v.d > 0)) return "Pon los días de la temporada.";
+var wt = w * v.n, k = wt * v.h * v.d / 1000;
+var r = [["Consumo de la temporada (kWh)", k, "num"], ["Potencia total (W)", wt, "num"], ["Consumo al día (kWh)", wt * v.h / 1000, "num"]];
+if (v.p > 0) {
+  r.push(["Coste de la temporada", k * v.p, "eur"]);
+  r.push(["Coste al día", wt * v.h / 1000 * v.p, "eur"]);
+  if (v.t === "6") r.push(["Lo que costarían con bombillas incandescentes", 40 * v.n * v.h * v.d / 1000 * v.p, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El consumo es la potencia de todas las luces por las horas que están encendidas:</p>
+<code class="formula">kWh de la temporada = vatios por unidad × unidades × horas al día × días ÷ 1.000<br>coste = kWh × precio de la luz</code>
+<p>Los vatios son valores medios: una guirnalda LED de 100 luces gasta de 4 a 8 W y una de 100 bombillitas incandescentes de las antiguas, unos 40 W; una manguera LED, de 3 a 6 W por metro, y una figura o una cortina LED grande, de 10 a 30 W. Si las luces tienen transformador, la potencia suele venir en su etiqueta.</p>
+<h2>Ejemplo</h2>
+<p>Tres guirnaldas LED de 100 luces (18 W) encendidas 6 horas al día durante 37 días: 18 × 6 × 37 ÷ 1.000 = <strong>4 kWh</strong>, unos 0,60 € a 0,15 €/kWh. Con guirnaldas incandescentes serían 26,6 kWh, unos 4 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las luces LED gastan muy poco: el árbol de Navidad de casa cuesta céntimos al día. Lo que de verdad dispara el gasto son las decoraciones grandes de fachada o las luces antiguas de bombillas, que además se calientan más. Un enchufe con temporizador evita que se queden encendidas toda la noche. Usa siempre luces de exterior (IP44 o más) fuera de casa.</p>
+""",
+        "faq": [
+            ("¿Cuánto gastan las luces de Navidad LED?", "Muy poco: una guirnalda de 100 luces LED encendida 6 horas al día gasta unos 1,3 kWh en toda la temporada, unos 20 céntimos."),
+            ("¿Gastan mucho las luces de Navidad antiguas?", "Unas 6 o 7 veces más que las LED: una guirnalda de 100 bombillitas gasta unos 40 W."),
+            ("¿Es peligroso dejar las luces de Navidad encendidas toda la noche?", "Las LED apenas se calientan, pero es mejor apagarlas o usar un temporizador, sobre todo si son antiguas o están cerca de cortinas o papel."),
+        ],
+        "relacionadas": ["ahorro-bombillas-led", "consumo-electrodomesticos", "precio-hora-luz", "consumo-aparatos-en-espera"],
+    },
 ]

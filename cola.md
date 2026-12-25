@@ -23,13 +23,23 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] produccion-higo-chumbo-kilos — kilos de higos chumbos por chumbera y por hectárea (jardin-y-campo)
-- [ ] produccion-frambuesa-arandano-kilos — kilos de frambuesas o arándanos por planta y por hectárea según la edad (jardin-y-campo)
-- [ ] produccion-vid-uva-kilos — kilos de uva por cepa y por hectárea según el sistema de cultivo, el riego y la edad de la viña (jardin-y-campo)
-- [ ] consumo-luces-navidad — cuánta luz gastan las luces de Navidad LED o de bombillas en toda la temporada (tecnologia-e-informatica)
+- [ ] consumo-secador-pelo-anual — cuánta luz gasta el secador de pelo o la plancha del pelo al año según los minutos al día (tecnologia-e-informatica)
+- [ ] consumo-robot-aspirador-anual — cuánta luz gasta un robot aspirador o friegasuelos al año según las pasadas y la base (tecnologia-e-informatica)
+- [ ] consumo-cafetera-anual — consumo y coste al año de una cafetera de cápsulas, de goteo o superautomática, con el modo de espera (tecnologia-e-informatica)
+- [ ] calorias-mudanza-cargar-cajas — calorías haciendo una mudanza: cargar cajas, subir escaleras con peso y montar muebles (deporte-y-entrenamiento)
+- [ ] calorias-pintar-casa — calorías pintando paredes, lijando o haciendo bricolaje en casa (deporte-y-entrenamiento)
+- [ ] calorias-tocar-instrumento — calorías tocando la batería, la guitarra, el piano u otros instrumentos (deporte-y-entrenamiento)
+- [ ] calorias-videojuegos-activos — calorías jugando a videojuegos de baile, realidad virtual o de movimiento (deporte-y-entrenamiento)
+- [ ] produccion-tomatera-kilos — kilos de tomates por planta y por metro cuadrado según la variedad y si va al aire libre o en invernadero (jardin-y-campo)
+- [ ] tiempo-luz-llegar-planetas — cuánto tarda la luz o una señal de radio en llegar a la Luna, al Sol o a los planetas (ciencia)
+- [ ] cantidad-potaje-vigilia-personas — cuántos garbanzos, espinacas, bacalao y huevo para un potaje de vigilia según las personas (cocina-y-recetas)
 
 ## Hechas
 
+- [x] produccion-higo-chumbo-kilos — publicada el 2026-12-25
+- [x] produccion-frambuesa-arandano-kilos — publicada el 2026-12-25
+- [x] produccion-vid-uva-kilos — publicada el 2026-12-25
+- [x] consumo-luces-navidad — publicada el 2026-12-25
 - [x] calorias-snorkel-buceo — publicada el 2026-12-25
 - [x] calorias-pesca-caza — publicada el 2026-12-25
 - [x] calorias-jardineria-huerto — publicada el 2026-12-25

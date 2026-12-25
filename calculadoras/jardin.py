@@ -4823,4 +4823,181 @@ return r;
         ],
         "relacionadas": ["produccion-manzano-kilos", "marco-plantacion", "riego-arboles-frutales", "produccion-nispero-kilos"],
     },
+    {
+        "slug": "produccion-higo-chumbo-kilos",
+        "titulo": "Calculadora de producción de chumberas",
+        "titulo_seo": "Cuántos kilos de higos chumbos da una chumbera y una hectárea",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos y el número de higos chumbos por chumbera y por hectárea según la edad de las plantas, el riego y el marco de plantación.",
+        "palabras": ["cuantos higos chumbos da una chumbera", "produccion chumbera por planta", "kilos de higo chumbo por hectarea", "rendimiento nopal tuna", "chumberas por hectarea", "cultivo higo chumbo rentabilidad"],
+        "intro": "Pon cuántas chumberas tienes, su edad, si las riegas y el marco de plantación (la distancia entre filas y entre plantas). Si sabes lo que dan tus plantas, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de chumberas", "valor": 500, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad", "tipo": "opciones", "valor": "30", "opciones": [("4", "2 a 3 años (unos 4 kg por planta)"), ("12", "4 a 5 años (unos 12 kg)"), ("22", "6 a 7 años (unos 22 kg)"), ("30", "Adultas, más de 7 años (unos 30 kg)"), ("propio", "Mis propios kilos por planta")]},
+            {"id": "kp", "etiqueta": "Kilos por planta", "valor": 30, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"4": None, "12": None, "22": None, "30": None, "propio": "Kilos por planta"}}},
+            {"id": "r", "etiqueta": "Riego", "tipo": "opciones", "valor": "1", "opciones": [("1", "Con algún riego de apoyo en verano"), ("0.6", "De secano, sin riego")]},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre plantas de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de chumberas.";
+var kg = v.e === "propio" ? v.kp : Number(v.e) * Number(v.r);
+if (!(kg > 0)) return "Pon los kilos por planta.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por planta", kg, "num"],
+         ["Higos chumbos aproximados (de unos 120 g)", tot / 0.12, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Plantas por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de chumberas por los kilos que da cada una, que dependen sobre todo de la edad y del agua. Como referencia para chumberas de fruto (<em>Opuntia ficus-indica</em>) en plantación, con algún riego de apoyo en verano:</p>
+<ul>
+<li>De 2 a 3 años: unos 4 kg por planta, los primeros frutos.</li>
+<li>De 4 a 5 años: unos 12 kg.</li>
+<li>De 6 a 7 años: unos 22 kg.</li>
+<li>Adultas de más de 7 años: unos 30 kg.</li>
+</ul>
+<p>De secano se cuenta un 40 % menos.</p>
+<code class="formula">cosecha = plantas × kg por planta<br>superficie (ha) = plantas × distancia entre filas × distancia entre plantas ÷ 10.000</code>
+<p>El número de frutos se calcula con un peso medio de 120 g por higo chumbo.</p>
+<h2>Ejemplo</h2>
+<p>500 chumberas adultas con riego de apoyo a 5 × 4 m: 500 × 30 = <strong>15.000 kg</strong> de higos chumbos en 1 hectárea, unos 125.000 frutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La chumbera aguanta la sequía y los suelos pobres, pero da más y mejores frutos con algún riego en verano. En las plantaciones comerciales se quita la primera floración para tener una segunda cosecha más tardía, en otoño, que se paga mejor. La cochinilla del carmín ha secado muchas chumberas en el sureste y en Canarias: revisa las palas a menudo. Si sabes lo que dan tus plantas, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos higos chumbos da una chumbera?", "Una chumbera adulta en plantación da de 20 a 40 kg al año, unos 150 a 300 frutos; una silvestre grande puede dar más."),
+            ("¿Cuántos años tarda una chumbera en dar fruto?", "Plantada de pala, da los primeros frutos al segundo o tercer año y llega a plena producción hacia el séptimo u octavo."),
+            ("¿Cuántos kilos de higo chumbo da una hectárea?", "Una plantación adulta da de 8.000 a 10.000 kg por hectárea de secano y de 15.000 a 25.000 con riego de apoyo."),
+        ],
+        "relacionadas": ["produccion-higuera-higos-kilos", "marco-plantacion", "produccion-granado-kilos", "riego-arboles-frutales"],
+    },
+    {
+        "slug": "produccion-frambuesa-arandano-kilos",
+        "titulo": "Calculadora de producción de frambuesas y arándanos",
+        "titulo_seo": "Cuántos kilos de frambuesas o arándanos da una planta y una hectárea",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de frambuesas o arándanos por planta y por hectárea según la edad de las plantas y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da una planta de arandanos", "produccion arandano por planta", "kilos de frambuesa por planta", "arandanos por hectarea kilos", "rendimiento frambuesa por hectarea", "cuantas frambuesas da una planta"],
+        "intro": "Elige el cultivo y la edad de las plantas, pon cuántas tienes y el marco de plantación (la distancia entre filas y entre plantas). Si sabes lo que dan tus plantas, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "e", "etiqueta": "Cultivo y edad", "tipo": "opciones", "valor": "a4",
+             "opciones": [("a0.5", "Arándano de 2 años (unos 0,5 kg por planta)"), ("a1.5", "Arándano de 3 años (unos 1,5 kg)"), ("a3", "Arándano de 4 a 5 años (unos 3 kg)"), ("a4", "Arándano adulto, 6 años o más (unos 4 kg)"),
+                          ("f0.4", "Frambueso del primer año (unos 0,4 kg por planta)"), ("f1", "Frambueso del segundo año o más (unos 1 kg)"), ("ap", "Arándanos: mis propios kilos por planta"), ("fp", "Frambuesas: mis propios kilos por planta")]},
+            {"id": "kp", "etiqueta": "Kilos por planta", "valor": 2, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"e": {"a0.5": None, "a1.5": None, "a3": None, "a4": None, "f0.4": None, "f1": None, "ap": "Kilos por planta", "fp": "Kilos por planta"}}},
+            {"id": "n", "etiqueta": "Número de plantas", "valor": 3300, "paso": 1, "min": 0},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre plantas de la fila", "valor": 1, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de plantas.";
+var e = String(v.e || ""), cu = e.charAt(0);
+if (cu !== "a" && cu !== "f") return "Elige el cultivo y la edad.";
+var kg = e.charAt(1) === "p" ? v.kp : Number(e.slice(1));
+if (!(kg > 0)) return "Pon los kilos por planta.";
+var tot = v.n * kg, peso = cu === "f" ? 0.004 : 0.002;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por planta", kg, "num"],
+         ["Tarrinas de 125 g", tot / 0.125, "int"], ["Frutos aproximados", tot / peso, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Plantas por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de plantas por los kilos que da cada una. Como referencia, con riego por goteo y bien cuidadas:</p>
+<ul>
+<li><strong>Arándano alto</strong>: unos 0,5 kg a los 2 años, 1,5 kg a los 3, 3 kg a los 4 o 5 años y unos 4 kg de adulto, a partir del sexto año. Se planta a unos 3 × 0,8 a 1 m, de 3.300 a 4.000 plantas por hectárea.</li>
+<li><strong>Frambueso</strong>: unos 0,4 kg el primer año y 1 kg a partir del segundo. Se planta a unos 2,5 a 3 m entre filas y 0,4 a 0,5 m entre plantas.</li>
+</ul>
+<code class="formula">cosecha = plantas × kg por planta<br>superficie (ha) = plantas × distancia entre filas × distancia entre plantas ÷ 10.000</code>
+<p>El número de frutos se calcula con un peso medio de 2 g por arándano y 4 g por frambuesa.</p>
+<h2>Ejemplo</h2>
+<p>3.300 arándanos adultos a 3 × 1 m: 3.300 × 4 = <strong>13.200 kg</strong> en casi 1 hectárea, unas 105.600 tarrinas de 125 g.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El arándano necesita suelo ácido (pH de 4,5 a 5,5), agua de buena calidad y horas de frío según la variedad; en suelos calizos hay que cultivarlo en maceta o con sustrato ácido. El frambueso da más bajo túnel o con malla, y las variedades remontantes dan dos cosechas al año. Las plantaciones comerciales de Huelva bajo túnel superan estas cifras. Si sabes lo que dan tus plantas, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de arándanos da una planta?", "Un arándano alto adulto bien cuidado da de 3 a 6 kg al año; los primeros años, de 0,5 a 1,5 kg."),
+            ("¿Cuántos kilos de frambuesas da una planta?", "De 0,5 a 1,5 kg al año a partir del segundo año, según la variedad y si está bajo túnel."),
+            ("¿Cuántos kilos de arándanos da una hectárea?", "Una plantación adulta da de 10.000 a 20.000 kg por hectárea."),
+        ],
+        "relacionadas": ["plantas-fresas-metro-cuadrado", "marco-plantacion", "produccion-kiwi-kilos", "cal-suelo-ph"],
+    },
+    {
+        "slug": "produccion-vid-uva-kilos",
+        "titulo": "Calculadora de producción de uva por cepa y hectárea",
+        "titulo_seo": "Cuántos kilos de uva da una cepa y una hectárea de viña",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de uva por cepa y por hectárea según el sistema de cultivo, el riego y la edad de la viña, y los litros de vino que salen.",
+        "palabras": ["cuantos kilos de uva da una cepa", "produccion de uva por hectarea", "kilos de uva por hectarea secano", "rendimiento viña regadio", "cepas por hectarea", "cuanto vino da una hectarea de viña"],
+        "intro": "Elige cómo está formada la viña y si es de secano o de regadío, la edad, cuántas cepas tienes y el marco de plantación. Si sabes lo que dan tus cepas, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "s", "etiqueta": "Sistema", "tipo": "opciones", "valor": "1.5",
+             "opciones": [("1.5", "Vaso de secano (unos 1,5 kg por cepa)"), ("3", "Vaso con riego (unos 3 kg)"), ("2", "Espaldera de secano (unos 2 kg)"), ("4", "Espaldera con riego (unos 4 kg)"), ("10", "Parra o emparrado de casa (unos 10 kg)"), ("propio", "Mis propios kilos por cepa")]},
+            {"id": "kp", "etiqueta": "Kilos por cepa", "valor": 3, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"s": {"1.5": None, "3": None, "2": None, "4": None, "10": None, "propio": "Kilos por cepa"}}},
+            {"id": "e", "etiqueta": "Edad de la viña", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.2", "3 años (primera cosecha, un 20 %)"), ("0.6", "4 años (un 60 %)"), ("1", "De 5 a 30 años (plena producción)"), ("0.7", "Viña vieja, más de 30 años (un 70 %)")]},
+            {"id": "n", "etiqueta": "Número de cepas", "valor": 2500, "paso": 1, "min": 0},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre cepas de la fila", "valor": 2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio de la uva (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de cepas.";
+var base = v.s === "propio" ? v.kp : Number(v.s);
+if (!(base > 0)) return "Pon los kilos por cepa.";
+var kg = v.s === "propio" ? base : base * Number(v.e), tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por cepa", kg, "num"],
+         ["Litros de vino tinto aproximados", tot * 0.7, "int"], ["Botellas de 75 cl", tot * 0.7 / 0.75, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la viña (ha)", ha, "num"]);
+  r.push(["Cepas por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de cepas por los kilos que da cada una. Como referencia para viñas de vinificación en plena producción:</p>
+<ul>
+<li>Vaso de secano: unos 1,5 kg por cepa, con marcos amplios de unas 2.500 cepas por hectárea.</li>
+<li>Vaso con riego: unos 3 kg.</li>
+<li>Espaldera de secano: unos 2 kg; con riego, unos 4 kg. Se suelen plantar de 2.500 a 3.500 cepas por hectárea.</li>
+<li>Parra o emparrado de casa, muy desarrollada: unos 10 kg.</li>
+</ul>
+<p>Una viña joven da la primera cosecha al tercer año y llega a plena producción hacia el quinto; las viñas de más de 30 años dan menos uva, pero de más calidad.</p>
+<code class="formula">cosecha = cepas × kg por cepa × factor de edad<br>litros de vino tinto ≈ kg de uva × 0,7</code>
+<h2>Ejemplo</h2>
+<p>2.500 cepas en vaso de secano a 2 × 2 m: 2.500 × 1,5 = <strong>3.750 kg</strong> de uva en 1 hectárea, unos 2.625 litros de vino tinto, 3.500 botellas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La lluvia del año, las heladas de primavera, el granizo y enfermedades como el mildiu o el oídio hacen variar mucho la cosecha de un año a otro. Si la viña está en una denominación de origen, su reglamento fija un máximo de kilos por hectárea que se pueden amparar, y en muchas se poda para no pasarlo. Para el vino blanco salen algo menos de litros por kilo (mira la calculadora de litros de vino por kilos de uva).</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de uva da una cepa?", "De 1 a 2 kg en vaso de secano, de 3 a 5 kg en espaldera con riego y mucho más una parra de casa bien desarrollada."),
+            ("¿Cuántos kilos de uva da una hectárea?", "De 3.000 a 6.000 kg en secano y de 10.000 a 15.000 kg en regadío, según la zona y la variedad."),
+            ("¿Cuánto vino sale de una hectárea de viña?", "Con 5.000 kg de uva salen unos 3.500 litros de tinto, unas 4.700 botellas."),
+        ],
+        "relacionadas": ["litros-vino-kilos-uva", "marco-plantacion", "produccion-olivo-kilos-arbol", "produccion-almendro-kilos"],
+    },
 ]
