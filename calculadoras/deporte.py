@@ -5145,4 +5145,97 @@ return [["Rating NFL", nfl, "num"], ["Rating NCAA (universitario)", ncaa, "num"]
         ],
         "relacionadas": ["valoracion-baloncesto-acb", "expectativa-pitagorica-victorias", "promedio-bateo-beisbol", "efectividad-pitcher-era"],
     },
+{
+        "slug": "cuerda-saltar-longitud-altura",
+        "titulo": "Largo de la comba de saltar según tu altura",
+        "titulo_seo": "Qué largo de comba o cuerda de saltar necesito según mi altura y mi nivel",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el largo de la comba de saltar que te conviene según tu altura y tu nivel: principiante, intermedio, avanzado o cuerda de velocidad.",
+        "palabras": ["largo comba saltar altura", "medida cuerda de saltar", "que largo de comba necesito", "longitud comba crossfit", "comba de velocidad medida", "como medir la comba"],
+        "intro": "Pon tu altura y tu nivel. Cuanto más técnica tienes, más corta puede ser la comba: gira más rápido, pero con una cuerda corta cualquier fallo de técnica hace que tropieces.",
+        "campos": [
+            {"id": "h", "etiqueta": "Tu altura", "valor": 175, "paso": "any", "min": 100, "max": 230, "unidad": "cm"},
+            {"id": "n", "etiqueta": "Tu nivel", "tipo": "opciones", "valor": "pri", "opciones": [("pri", "Principiante (empiezas a saltar)"), ("int", "Intermedio (saltas seguido sin fallar)"), ("ava", "Avanzado (dobles saltos, cruces)"), ("vel", "Comba de velocidad o competición")]},
+        ],
+        "calculo": r"""
+var h = +v.h;
+if (!(h >= 100 && h <= 230)) return "Pon tu altura en centímetros, entre 100 y 230.";
+var extra = {pri: 90, int: 75, ava: 60, vel: 45}[v.n];
+var L = h + extra;
+return [["Largo de la comba", L, "num"], ["Margen de", L - 10, "num"], ["Hasta", L + 10, "num"], ["Centímetros por encima de tu altura", extra, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La regla más usada por fabricantes y entrenadores es sumar a tu altura un margen que depende de tu nivel. Una comba más larga gira más despacio y deja más hueco para pasar los pies; una más corta es más rápida, pero exige saltar bajo y mover solo las muñecas.</p>
+<code class="formula">largo de la comba = altura + margen<br>principiante: +90 cm · intermedio: +75 cm · avanzado: +60 cm · velocidad: +45 cm</code>
+<p>El resultado es el largo total del cable de punta a punta, sin contar los mangos. Las medidas son orientativas: verás un margen de ±10 cm para ajustarla a tu gusto.</p>
+<h2>Ejemplo</h2>
+<p>Si mides 175 cm y empiezas a saltar, tu comba debería medir unos 175 + 90 = <strong>265 cm</strong>. Cuando ya saltes con soltura, puedes acortarla a unos 250 cm, y si haces dobles saltos, a unos 235 cm.</p>
+<h2>Cómo comprobarla</h2>
+<p>Pisa la cuerda por el centro con un pie y estira los mangos hacia arriba, con la cuerda tensa y pegada al cuerpo. Para empezar, los mangos deberían llegar a la altura de las axilas; para combas de velocidad, a la parte baja del pecho. Si sobra cuerda, la mayoría de las combas regulables se acortan desde el mango.</p>
+""",
+        "faq": [
+            ("¿Qué pasa si la comba es demasiado larga?", "Gira más despacio, golpea el suelo delante de ti y te obliga a abrir los brazos. Es más fácil para empezar, pero cansa más los hombros."),
+            ("¿Y si es demasiado corta?", "Tienes que saltar más alto o encoger las piernas para que pase, y tropiezas más. Si te pasa a menudo, alárgala unos 5 o 10 cm."),
+            ("¿El largo depende de cómo salto?", "Sí. Si saltas con los brazos muy separados del cuerpo necesitas algo más de cuerda; con los codos pegados y moviendo solo las muñecas, algo menos."),
+        ],
+        "relacionadas": ["calorias-saltar-comba", "zonas-frecuencia-cardiaca", "calorias-crossfit-hiit"],
+    },
+    {
+        "slug": "marcador-tenis-puntos-juegos",
+        "titulo": "Probabilidad de ganar un juego, un set o un partido de tenis",
+        "titulo_seo": "Probabilidad de ganar un juego, set y partido de tenis según los puntos ganados al saque y al resto",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la probabilidad de ganar un juego al saque, un juego al resto, un set y el partido de tenis a partir del porcentaje de puntos que ganas.",
+        "palabras": ["probabilidad ganar juego tenis", "probabilidad ganar set tenis", "puntos ganados al saque", "modelo tenis probabilidad", "porcentaje puntos tenis partido", "estadistica tenis"],
+        "intro": "Pon el porcentaje de puntos que ganas cuando sacas tú y cuando saca el rival (los ves en las estadísticas del partido o de la temporada). Se supone que cada punto es independiente de los demás.",
+        "campos": [
+            {"id": "ps", "etiqueta": "Puntos ganados con tu saque", "valor": 62, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "pr", "etiqueta": "Puntos ganados al resto", "valor": 40, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "m", "etiqueta": "Tipo de partido", "tipo": "opciones", "valor": "3", "opciones": [("3", "Al mejor de 3 sets"), ("5", "Al mejor de 5 sets")]},
+        ],
+        "calculo": r"""
+var a = +v.ps / 100, b = +v.pr / 100;
+if (!(a >= 0 && a <= 1) || !(b >= 0 && b <= 1)) return "Pon porcentajes entre 0 y 100.";
+function juego(p) { var q = 1 - p; var d = 1 - 2 * p * q; var deuce = d > 1e-12 ? p * p / d : 0.5;
+  return Math.pow(p, 4) * (1 + 4 * q + 10 * q * q) + 20 * Math.pow(p, 3) * Math.pow(q, 3) * deuce; }
+var gs = juego(a), gr = juego(b);
+// tie-break: tu sacas el primer punto; luego cambia cada dos puntos
+function tb() { var memo = {};
+  function sacoYo(n) { return n === 0 || Math.floor((n - 1) / 2) % 2 === 1; }
+  function f(x, y) { if (x >= 7 && x - y >= 2) return 1; if (y >= 7 && y - x >= 2) return 0;
+    if (x >= 6 && y >= 6 && x === y) { // iguales: dos puntos seguidos, uno con cada saque
+      var w = a * b, l = (1 - a) * (1 - b); return w + l > 1e-12 ? w / (w + l) : 0.5; }
+    var k = x + "," + y; if (k in memo) return memo[k];
+    var p = sacoYo(x + y) ? a : b; return memo[k] = p * f(x + 1, y) + (1 - p) * f(x, y + 1); }
+  return f(0, 0); }
+var T = tb();
+function set() { var memo = {};
+  function f(x, y) { if ((x >= 6 && x - y >= 2) || x === 7) return 1; if ((y >= 6 && y - x >= 2) || y === 7) return 0;
+    if (x === 6 && y === 6) return T;
+    var k = x + "," + y; if (k in memo) return memo[k];
+    var g = (x + y) % 2 === 0 ? gs : gr; return memo[k] = g * f(x + 1, y) + (1 - g) * f(x, y + 1); }
+  return f(0, 0); }
+var S = set(), Q = 1 - S;
+var P = v.m === "5" ? Math.pow(S, 3) * (1 + 3 * Q + 6 * Q * Q) : S * S * (1 + 2 * Q);
+return [["Probabilidad de ganar el partido", P * 100, "pct"], ["Probabilidad de ganar un set", S * 100, "pct"], ["Ganar un juego con tu saque", gs * 100, "pct"], ["Ganar un juego al resto (romper)", gr * 100, "pct"], ["Ganar el tie-break", T * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usa el modelo clásico en el que cada punto se gana con una probabilidad fija: <em>p</em> cuando sacas y <em>r</em> cuando restas. Un juego se gana a 4 puntos con 2 de ventaja, así que la probabilidad de ganarlo con tu saque es:</p>
+<code class="formula">juego = p⁴ · (1 + 4q + 10q²) + 20 · p³q³ · p² ÷ (1 − 2pq), con q = 1 − p</code>
+<p>El primer término son los juegos ganados a 0, 15 o 30, y el segundo, los que pasan por el iguales. Con la probabilidad de cada juego (alternando saque y resto) se calcula el set, con tie-break a 6 iguales, y con la del set, el partido:</p>
+<code class="formula">al mejor de 3: S² · (1 + 2(1 − S)) · al mejor de 5: S³ · (1 + 3(1 − S) + 6(1 − S)²)</code>
+<h2>Ejemplo</h2>
+<p>Si ganas el 60 % de los puntos con tu saque, ganas el juego el <strong>73,6 %</strong> de las veces: una pequeña ventaja por punto se agranda en cada juego, en cada set y en el partido. Con un 62 % de puntos al saque y un 40 % al resto (el 51 % de todos los puntos) ganarías aproximadamente el 60 % de los partidos al mejor de 3.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el circuito profesional masculino se ganan de media alrededor del 64 % de los puntos al saque, y en el femenino, alrededor del 56 %. El modelo no tiene en cuenta la presión de los puntos importantes ni el cansancio, pero es el que usan los análisis estadísticos del tenis para explicar por qué ganar algo más de la mitad de los puntos basta para ganar la mayoría de los partidos.</p>
+""",
+        "faq": [
+            ("¿Por qué ganar el 52 % de los puntos da tanta ventaja?", "Porque el tenis se juega por juegos y sets: cada nivel amplifica la ventaja del anterior. Una ventaja pequeña por punto se convierte en una más grande por juego y en otra mayor por partido."),
+            ("¿Quién saca primero en el cálculo?", "Se supone que sacas tú el primer juego. El orden apenas cambia el resultado final del set."),
+            ("¿Se tiene en cuenta el punto de oro?", "No: se calcula con la ventaja clásica. Con punto de oro, el juego en iguales se decide en un solo punto y las probabilidades cambian un poco."),
+        ],
+        "relacionadas": ["calorias-padel-tenis", "velocidad-saque-radar", "probabilidad", "puntuacion-elo"],
+    },
 ]

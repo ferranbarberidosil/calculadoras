@@ -5295,4 +5295,44 @@ return r;
         ],
         "relacionadas": ["canapes-por-persona", "cantidad-tapas-por-persona", "cantidad-vino-por-persona", "cantidad-pan-por-persona"],
     },
+{
+        "slug": "cantidad-castanas-asar-personas",
+        "titulo": "Cuántas castañas asar por persona",
+        "titulo_seo": "Kilos de castañas para asar en una castañada o un magosto según las personas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos kilos de castañas comprar para asar en una castañada o un magosto según las personas, si hay más comida y las que salen malas.",
+        "palabras": ["cuantas castañas por persona", "kilos de castañas para asar", "castañas magosto cantidad", "castañada cuantas castañas", "castañas asadas por persona", "cuantas castañas hay en un kilo"],
+        "intro": "Pon cuántas personas sois, si las castañas son el plato principal o un picoteo y el tamaño de las castañas. Siempre sale alguna vana o agusanada, así que se añade un margen.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 10, "paso": 1, "min": 1},
+            {"id": "r", "etiqueta": "Cómo se comen", "tipo": "opciones", "valor": "250", "opciones": [("150", "De picoteo, con más comida (150 g por persona)"), ("250", "Como merienda principal (250 g)"), ("350", "Magosto o castañada sin más comida (350 g)")]},
+            {"id": "t", "etiqueta": "Tamaño de las castañas", "tipo": "opciones", "valor": "80", "opciones": [("60", "Grandes (unas 60 por kilo)"), ("80", "Medianas (unas 80 por kilo)"), ("110", "Pequeñas (unas 110 por kilo)")]},
+            {"id": "m", "etiqueta": "Margen por castañas malas", "valor": 10, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "p", "etiqueta": "Precio por kilo (opcional)", "valor": 4, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+var n = Math.round(+v.n), r = +v.r, t = +v.t, m = +v.m || 0, p = +v.p || 0;
+if (!(n >= 1)) return "Pon cuántas personas sois.";
+var kg = n * r / 1000 * (1 + m / 100);
+var res = [["Castañas que comprar", kg, "num"], ["Castañas aproximadas", Math.round(kg * t), "int"], ["Castañas por persona", Math.round(r / 1000 * t), "int"], ["Gramos por persona (sin margen)", r, "int"]];
+if (p > 0) res.push(["Coste aproximado", kg * p, "eur"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica el número de personas por la ración, que cambia según si las castañas son lo único que se come o acompañan a otra comida, y se añade un margen por las que salen vanas, agusanadas o se queman al asarlas:</p>
+<code class="formula">kilos = personas × ración ÷ 1.000 × (1 + margen)<br>castañas = kilos × castañas por kilo</code>
+<p>Los kilos son de castaña cruda con cáscara, que es como se compran. Al asarlas pierden algo de agua y la cáscara supone alrededor de una quinta parte del peso.</p>
+<h2>Ejemplo</h2>
+<p>Para 10 personas que meriendan castañas asadas, a 250 g por persona y con un 10 % de margen, hacen falta <strong>2,75 kg</strong>. Si son medianas, unas 80 por kilo, son unas 220 castañas, unas 20 por persona.</p>
+<h2>Consejos para asarlas</h2>
+<p>Haz un corte en la cáscara de cada castaña para que no revienten. Ponlas en remojo media hora antes si están algo secas. En la sartén agujereada, a fuego medio, tardan unos 15 a 20 minutos removiéndolas a menudo; en el horno, unos 20 a 30 minutos a 200 °C. Envuélvelas en un paño unos minutos al sacarlas: se pelan mucho mejor.</p>
+""",
+        "faq": [
+            ("¿Cuántas castañas se comen por persona?", "Como merienda, entre 15 y 25 castañas medianas, unos 250 gramos. Si hay más comida, con 10 o 12 basta."),
+            ("¿Cuántas castañas hay en un kilo?", "Depende del calibre: unas 60 si son grandes, unas 80 si son medianas y más de 100 si son pequeñas."),
+            ("¿Cómo sé si una castaña está mala?", "Si flota al ponerla en agua, está vana o tiene gusano. También descarta las que tienen agujeros o la cáscara blanda."),
+        ],
+        "relacionadas": ["cantidad-comida-fiesta", "produccion-castano-castanas", "cantidad-chocolate-churros-personas", "cantidad-vino-por-persona"],
+    },
 ]

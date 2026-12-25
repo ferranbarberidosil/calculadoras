@@ -5489,4 +5489,101 @@ return [["Plantas necesarias", Math.ceil(n * (1 + x / 100) - 1e-9), "int"], ["Pl
         ],
         "relacionadas": ["marco-plantacion", "plantas-seto-metro", "acolchado-mulching-volumen", "tierra-macetas-litros"],
     },
+{
+        "slug": "macetas-tierra-sacos-balcon",
+        "titulo": "Cuántos sacos de sustrato necesito para las jardineras del balcón",
+        "titulo_seo": "Sacos de sustrato para llenar varias jardineras del balcón o la terraza",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los litros de sustrato y los sacos que necesitas para llenar varias jardineras rectangulares del balcón, con la capa de drenaje de arlita.",
+        "palabras": ["cuantos sacos de sustrato necesito", "sustrato para jardineras", "litros tierra jardinera balcon", "cuanta tierra para jardineras", "sacos de tierra terraza", "arlita drenaje jardinera"],
+        "intro": "Pon cuántas jardineras iguales tienes y sus medidas por dentro. Si pones arlita o grava en el fondo, indica el grosor de la capa: esa parte no se llena de sustrato.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de jardineras iguales", "valor": 4, "paso": 1, "min": 1},
+            {"id": "l", "etiqueta": "Largo de cada jardinera (por dentro)", "valor": 80, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "a", "etiqueta": "Ancho (por dentro)", "valor": 20, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Alto (por dentro)", "valor": 18, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "d", "etiqueta": "Capa de drenaje en el fondo", "valor": 3, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "b", "etiqueta": "Borde que dejas sin llenar", "valor": 2, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "s", "etiqueta": "Litros de cada saco de sustrato", "valor": 50, "paso": "any", "min": 1, "unidad": "L"},
+            {"id": "c", "etiqueta": "Margen por asentamiento", "valor": 10, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var n = Math.round(+v.n), l = +v.l, a = +v.a, h = +v.h, d = +v.d || 0, b = +v.b || 0, s = +v.s, c = +v.c || 0;
+if (!(n >= 1)) return "Pon cuántas jardineras tienes.";
+if (!(l > 0 && a > 0 && h > 0)) return "Pon el largo, el ancho y el alto de las jardineras.";
+if (!(s > 0)) return "Pon los litros que trae cada saco.";
+var hs = h - d - b;
+if (!(hs > 0)) return "La capa de drenaje y el borde no pueden ocupar toda la altura.";
+var lit1 = l * a * hs / 1000, tot = lit1 * n, conm = tot * (1 + c / 100), dren = l * a * d / 1000 * n;
+var res = [["Sacos de sustrato", Math.ceil(conm / s - 1e-9), "int"], ["Litros de sustrato (con margen)", conm, "num"], ["Litros por jardinera", lit1, "num"], ["Litros de sustrato sin margen", tot, "num"]];
+if (d > 0) res.push(["Litros de arlita o grava para el drenaje", dren, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada jardinera rectangular es un prisma: se multiplica el largo por el ancho y por la altura que se llena de sustrato, que es el alto total menos la capa de drenaje y el borde que se deja libre para regar. Como 1.000 cm³ son 1 litro:</p>
+<code class="formula">litros por jardinera = largo × ancho × (alto − drenaje − borde) ÷ 1.000<br>sacos = litros × jardineras × (1 + margen) ÷ litros del saco</code>
+<p>El margen cubre el asentamiento: el sustrato del saco viene suelto y al regarlo se compacta, así que hace falta algo más de lo que da el volumen.</p>
+<h2>Ejemplo</h2>
+<p>Cuatro jardineras de 80 × 20 × 18 cm, con 3 cm de arlita y 2 cm de borde, llevan 80 × 20 × 13 ÷ 1.000 = 20,8 litros cada una, 83,2 litros en total. Con un 10 % de margen son 91,5 litros: <strong>2 sacos de 50 litros</strong>. Para el drenaje necesitas unos 19 litros de arlita.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la jardinera es más estrecha abajo que arriba, mide el ancho a media altura para no pasarte. Las jardineras que tienen agujeros en el fondo y un plato debajo no necesitan capa de drenaje; muchos jardineros hoy prefieren llenarlas solo de sustrato. Lo que sobre del saco se guarda bien cerrado y sirve para trasplantes.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros lleva una jardinera de 60 cm?", "Una jardinera estándar de 60 × 20 × 18 cm lleva unos 15 a 18 litros de sustrato, según el borde y el drenaje que dejes."),
+            ("¿Hace falta poner arlita en el fondo?", "No es imprescindible si la jardinera tiene buenos agujeros de drenaje. Sí ayuda en jardineras sin agujeros o en balcones donde llueve mucho."),
+            ("¿Por qué me falta sustrato si he comprado los litros exactos?", "Porque el sustrato del saco está esponjado y al regarlo baja. Por eso conviene comprar entre un 10 % y un 20 % más."),
+        ],
+        "relacionadas": ["tierra-macetas-litros", "mezcla-sustrato-semilleros", "riego-macetas-frecuencia", "tierra-bancal-elevado"],
+    },
+    {
+        "slug": "semillas-huerto-sobres",
+        "titulo": "Cuántas semillas o sobres comprar para el huerto",
+        "titulo_seo": "Cuántos sobres o gramos de semillas comprar para sembrar el huerto según el marco",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas semillas, gramos y sobres necesitas para sembrar una superficie del huerto según la distancia entre líneas y plantas y la germinación.",
+        "palabras": ["cuantas semillas necesito huerto", "cuantos sobres de semillas comprar", "gramos de semillas por metro cuadrado", "semillas por gramo lechuga", "siembra huerto cantidad semillas", "cuantas semillas por golpe"],
+        "intro": "Pon la superficie que vas a sembrar, el marco (distancia entre líneas y entre plantas), cuántas semillas echas en cada golpe y lo que trae el sobre. La germinación suele venir en el sobre; si no, usa un 80 %.",
+        "campos": [
+            {"id": "s", "etiqueta": "Superficie que vas a sembrar", "valor": 10, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "dl", "etiqueta": "Distancia entre líneas", "valor": 30, "paso": "any", "min": 1, "unidad": "cm"},
+            {"id": "dp", "etiqueta": "Distancia entre plantas en la línea", "valor": 25, "paso": "any", "min": 1, "unidad": "cm"},
+            {"id": "g", "etiqueta": "Semillas por golpe", "valor": 3, "paso": 1, "min": 1},
+            {"id": "ge", "etiqueta": "Germinación", "valor": 80, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "t", "etiqueta": "El sobre indica", "tipo": "opciones", "valor": "g", "opciones": [("g", "Gramos"), ("n", "Número de semillas")]},
+            {"id": "c", "etiqueta": "Gramos que trae el sobre", "valor": 5, "paso": "any", "min": 0, "segun": {"t": {"g": "Gramos que trae el sobre", "n": "Semillas que trae el sobre"}}},
+            {"id": "spg", "etiqueta": "Semillas por gramo", "valor": 800, "paso": "any", "min": 0, "segun": {"t": {"g": "Semillas por gramo", "n": None}}},
+        ],
+        "calculo": r"""
+var s = +v.s, dl = +v.dl / 100, dp = +v.dp / 100, g = Math.round(+v.g), ge = +v.ge / 100, c = +v.c, spg = +v.spg;
+if (!(s > 0)) return "Pon la superficie que vas a sembrar.";
+if (!(dl > 0 && dp > 0)) return "Pon la distancia entre líneas y entre plantas.";
+if (!(g >= 1)) return "Pon cuántas semillas echas en cada golpe.";
+if (!(ge > 0 && ge <= 1)) return "Pon la germinación entre 1 y 100 %.";
+if (!(c > 0)) return "Pon lo que trae el sobre.";
+if (v.t === "g" && !(spg > 0)) return "Pon cuántas semillas hay en un gramo.";
+var golpes = Math.floor(s / (dl * dp) + 1e-9), sem = Math.ceil(golpes * g / ge - 1e-9);
+var porSobre = v.t === "g" ? c * spg : c;
+var res = [["Sobres que necesitas", Math.ceil(sem / porSobre - 1e-9), "int"], ["Plantas (golpes de siembra)", golpes, "int"], ["Semillas necesarias", sem, "int"]];
+if (v.t === "g") res.push(["Gramos de semilla", sem / spg, "num"]);
+res.push(["Semillas por m²", sem / s, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se cuentan los golpes de siembra (los sitios donde irá cada planta) dividiendo la superficie entre lo que ocupa cada planta. Después se multiplican por las semillas de cada golpe y se divide entre la germinación, porque no todas nacen:</p>
+<code class="formula">golpes = superficie ÷ (distancia entre líneas × distancia entre plantas)<br>semillas = golpes × semillas por golpe ÷ germinación<br>sobres = semillas ÷ semillas del sobre</code>
+<h2>Ejemplo</h2>
+<p>Para 10 m² de lechugas a 30 × 25 cm hay 10 ÷ 0,075 = 133 golpes. Con 3 semillas por golpe y un 80 % de germinación necesitas 499 semillas. Si el sobre trae 5 gramos y la lechuga tiene unas 800 semillas por gramo, te basta con <strong>1 sobre</strong> (0,6 gramos), y te sobra para varias siembras escalonadas.</p>
+<h2>Semillas por gramo de algunas hortalizas</h2>
+<p>Son valores aproximados, que cambian con la variedad: lechuga y zanahoria, unas 800; cebolla, unas 250; tomate, unas 300; pimiento, unas 150; espinaca, unas 90; rábano, unas 100; pepino, unas 35; calabacín, unas 7; guisante, unas 4; judía, unas 3. En las semillas grandes (judías, guisantes, habas, calabazas) suele ser más práctico contar semillas que gramos.</p>
+<p>Si siembras en semillero para trasplantar, pon 1 o 2 semillas por alvéolo y cuenta las plantas que quieres; si siembras a chorrillo, como la zanahoria o el rábano, se suele echar mucho más y aclarar después.</p>
+""",
+        "faq": [
+            ("¿Cuántas semillas pongo en cada golpe?", "De 2 a 4 en siembra directa, y después se deja la planta más fuerte. En semillero, 1 o 2 por alvéolo."),
+            ("¿Dónde veo la germinación?", "Muchos sobres indican el porcentaje mínimo de germinación. Si no lo indica o las semillas son de años anteriores, usa un 70 u 80 %."),
+            ("¿Cuánto duran las semillas guardadas?", "Depende de la especie: las de tomate o pepino aguantan varios años en un lugar fresco y seco, y las de cebolla o puerro pierden germinación al año o a los dos años."),
+        ],
+        "relacionadas": ["marco-plantacion", "germinacion-semillas-siembra", "densidad-siembra-cultivos", "calendario-siembra-cosecha"],
+    },
 ]

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilidad de ganar un juego, set y partido de tenis según los puntos ganados al saque y al resto | TodoCalcula</title>
+<meta name="description" content="Calcula la probabilidad de ganar un juego al saque, un juego al resto, un set y el partido de tenis a partir del porcentaje de puntos que ganas.">
+<link rel="canonical" href="https://todocalcula.es/marcador-tenis-puntos-juegos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Probabilidad de ganar un juego, set y partido de tenis según los puntos ganados al saque y al resto | TodoCalcula">
+<meta property="og:description" content="Calcula la probabilidad de ganar un juego al saque, un juego al resto, un set y el partido de tenis a partir del porcentaje de puntos que ganas.">
+<meta property="og:url" content="https://todocalcula.es/marcador-tenis-puntos-juegos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Probabilidad de ganar un juego, un set o un partido de tenis", "url": "https://todocalcula.es/marcador-tenis-puntos-juegos/", "description": "Calcula la probabilidad de ganar un juego al saque, un juego al resto, un set y el partido de tenis a partir del porcentaje de puntos que ganas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué ganar el 52 % de los puntos da tanta ventaja?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el tenis se juega por juegos y sets: cada nivel amplifica la ventaja del anterior. Una ventaja pequeña por punto se convierte en una más grande por juego y en otra mayor por partido."}}, {"@type": "Question", "name": "¿Quién saca primero en el cálculo?", "acceptedAnswer": {"@type": "Answer", "text": "Se supone que sacas tú el primer juego. El orden apenas cambia el resultado final del set."}}, {"@type": "Question", "name": "¿Se tiene en cuenta el punto de oro?", "acceptedAnswer": {"@type": "Answer", "text": "No: se calcula con la ventaja clásica. Con punto de oro, el juego en iguales se decide en un solo punto y las probabilidades cambian un poco."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Deporte y entrenamiento", "item": "https://todocalcula.es/categoria/deporte-y-entrenamiento/"}, {"@type": "ListItem", "position": 3, "name": "Probabilidad de ganar un juego, un set o un partido de tenis", "item": "https://todocalcula.es/marcador-tenis-puntos-juegos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a> › <span>Probabilidad de ganar un juego, un set o un partido de tenis</span></nav>
+  <h1>Probabilidad de ganar un juego, un set o un partido de tenis</h1>
+  <p class="intro">Pon el porcentaje de puntos que ganas cuando sacas tú y cuando saca el rival (los ves en las estadísticas del partido o de la temporada). Se supone que cada punto es independiente de los demás.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ps"><span class="et">Puntos ganados con tu saque</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="ps" name="ps" value="62"><span>%</span></div></label><label class="campo" for="pr"><span class="et">Puntos ganados al resto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="pr" name="pr" value="40"><span>%</span></div></label><label class="campo" for="m"><span class="et">Tipo de partido</span><select id="m" name="m"><option value="3" selected>Al mejor de 3 sets</option><option value="5">Al mejor de 5 sets</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Se usa el modelo clásico en el que cada punto se gana con una probabilidad fija: <em>p</em> cuando sacas y <em>r</em> cuando restas. Un juego se gana a 4 puntos con 2 de ventaja, así que la probabilidad de ganarlo con tu saque es:</p>
+<code class="formula">juego = p⁴ · (1 + 4q + 10q²) + 20 · p³q³ · p² ÷ (1 − 2pq), con q = 1 − p</code>
+<p>El primer término son los juegos ganados a 0, 15 o 30, y el segundo, los que pasan por el iguales. Con la probabilidad de cada juego (alternando saque y resto) se calcula el set, con tie-break a 6 iguales, y con la del set, el partido:</p>
+<code class="formula">al mejor de 3: S² · (1 + 2(1 − S)) · al mejor de 5: S³ · (1 + 3(1 − S) + 6(1 − S)²)</code>
+<h2>Ejemplo</h2>
+<p>Si ganas el 60 % de los puntos con tu saque, ganas el juego el <strong>73,6 %</strong> de las veces: una pequeña ventaja por punto se agranda en cada juego, en cada set y en el partido. Con un 62 % de puntos al saque y un 40 % al resto (el 51 % de todos los puntos) ganarías aproximadamente el 60 % de los partidos al mejor de 3.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el circuito profesional masculino se ganan de media alrededor del 64 % de los puntos al saque, y en el femenino, alrededor del 56 %. El modelo no tiene en cuenta la presión de los puntos importantes ni el cansancio, pero es el que usan los análisis estadísticos del tenis para explicar por qué ganar algo más de la mitad de los puntos basta para ganar la mayoría de los partidos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué ganar el 52 % de los puntos da tanta ventaja?</summary><p>Porque el tenis se juega por juegos y sets: cada nivel amplifica la ventaja del anterior. Una ventaja pequeña por punto se convierte en una más grande por juego y en otra mayor por partido.</p></details><details><summary>¿Quién saca primero en el cálculo?</summary><p>Se supone que sacas tú el primer juego. El orden apenas cambia el resultado final del set.</p></details><details><summary>¿Se tiene en cuenta el punto de oro?</summary><p>No: se calcula con la ventaja clásica. Con punto de oro, el juego en iguales se decide en un solo punto y las probabilidades cambian un poco.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../calorias-padel-tenis/"><strong>Calculadora de calorías jugando al pádel o al tenis</strong><span>Calcula las calorías que gastas en un partido de pádel o de tenis según tu peso, los minutos de juego y si es individual, dobles, recreativo o de competición.</span></a><a class="tarjeta" href="../velocidad-saque-radar/"><strong>Calculadora de velocidad de un saque o lanzamiento con vídeo</strong><span>Calcula a cuántos km/h va un saque de tenis, un lanzamiento de béisbol, un chut o un remate a partir de la distancia recorrida y los fotogramas del vídeo.</span></a><a class="tarjeta" href="../probabilidad/"><strong>Calculadora de probabilidad de dos sucesos</strong><span>Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.</span></a><a class="tarjeta" href="../puntuacion-elo/"><strong>Calculadora de puntuación Elo</strong><span>Calcula cuántos puntos de Elo ganas o pierdes en una partida según tu Elo, el de tu rival, el resultado y el coeficiente K, como en la FIDE.</span></a><a class="tarjeta" href="../una-repeticion-maxima/"><strong>Calculadora de 1RM (repetición máxima) en press de banca, sentadilla o peso muerto</strong><span>Estima tu repetición máxima (1RM) a partir del peso que levantas y las repeticiones que haces, con las fórmulas de Epley, Brzycki y Lombardi.</span></a><a class="tarjeta" href="../porcentajes-1rm/"><strong>Tabla de pesos según los porcentajes de tu 1RM</strong><span>Escribe tu 1RM y obtén los kilos que corresponden a cada porcentaje, del 50 % al 100 %, con las repeticiones aproximadas que puedes hacer con cada uno.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ps", "tipo": "numero"}, {"id": "pr", "tipo": "numero"}, {"id": "m", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var a = +v.ps / 100, b = +v.pr / 100;
+if (!(a >= 0 && a <= 1) || !(b >= 0 && b <= 1)) return "Pon porcentajes entre 0 y 100.";
+function juego(p) { var q = 1 - p; var d = 1 - 2 * p * q; var deuce = d > 1e-12 ? p * p / d : 0.5;
+  return Math.pow(p, 4) * (1 + 4 * q + 10 * q * q) + 20 * Math.pow(p, 3) * Math.pow(q, 3) * deuce; }
+var gs = juego(a), gr = juego(b);
+// tie-break: tu sacas el primer punto; luego cambia cada dos puntos
+function tb() { var memo = {};
+  function sacoYo(n) { return n === 0 || Math.floor((n - 1) / 2) % 2 === 1; }
+  function f(x, y) { if (x >= 7 && x - y >= 2) return 1; if (y >= 7 && y - x >= 2) return 0;
+    if (x >= 6 && y >= 6 && x === y) { // iguales: dos puntos seguidos, uno con cada saque
+      var w = a * b, l = (1 - a) * (1 - b); return w + l > 1e-12 ? w / (w + l) : 0.5; }
+    var k = x + "," + y; if (k in memo) return memo[k];
+    var p = sacoYo(x + y) ? a : b; return memo[k] = p * f(x + 1, y) + (1 - p) * f(x, y + 1); }
+  return f(0, 0); }
+var T = tb();
+function set() { var memo = {};
+  function f(x, y) { if ((x >= 6 && x - y >= 2) || x === 7) return 1; if ((y >= 6 && y - x >= 2) || y === 7) return 0;
+    if (x === 6 && y === 6) return T;
+    var k = x + "," + y; if (k in memo) return memo[k];
+    var g = (x + y) % 2 === 0 ? gs : gr; return memo[k] = g * f(x + 1, y) + (1 - g) * f(x, y + 1); }
+  return f(0, 0); }
+var S = set(), Q = 1 - S;
+var P = v.m === "5" ? Math.pow(S, 3) * (1 + 3 * Q + 6 * Q * Q) : S * S * (1 + 2 * Q);
+return [["Probabilidad de ganar el partido", P * 100, "pct"], ["Probabilidad de ganar un set", S * 100, "pct"], ["Ganar un juego con tu saque", gs * 100, "pct"], ["Ganar un juego al resto (romper)", gr * 100, "pct"], ["Ganar el tie-break", T * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

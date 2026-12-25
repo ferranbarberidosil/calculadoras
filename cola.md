@@ -23,16 +23,34 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] cuerda-saltar-longitud-altura — largo de la comba de saltar según la altura (deporte-y-entrenamiento)
-- [ ] macetas-tierra-sacos-balcon — sacos de sustrato para llenar varias jardineras de un balcón (jardin-y-campo)
-- [ ] cantidad-castanas-asar-personas — kilos de castañas para asar en un magosto o castañada (cocina-y-recetas)
-- [ ] tiempo-secado-pintura-capas — cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
+- [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] calorias-correr-ritmo — calorías corriendo según el peso, el ritmo y los minutos, con el Compendio de Actividades Físicas (deporte-y-entrenamiento)
-- [ ] marcador-tenis-puntos-juegos — probabilidad de ganar un juego o un set de tenis según el porcentaje de puntos ganados (deporte-y-entrenamiento)
-- [ ] semillas-huerto-sobres — cuántos sobres o gramos de semillas comprar para sembrar una superficie del huerto (jardin-y-campo)
+- [ ] impulso-cantidad-movimiento — impulso mecánico y cambio de velocidad: fuerza × tiempo = masa × Δv (ciencia)
+- [ ] espejos-esfericos-imagen — posición, tamaño y tipo de la imagen en un espejo cóncavo o convexo (ciencia)
+- [ ] angulo-limite-reflexion-total — ángulo límite de la reflexión total interna entre dos medios (ciencia)
+- [ ] campo-magnetico-hilo-recto — campo magnético de un cable recto por el que pasa corriente (ciencia)
+- [ ] condensadores-serie-paralelo — capacidad equivalente de condensadores en serie y en paralelo (ciencia)
+- [ ] centro-masas-particulas — centro de masas de varias masas puntuales en el plano (ciencia)
+- [ ] velocidad-agua-tuberia-caudal — velocidad del agua en una tubería según el caudal y el diámetro (ciencia)
+- [ ] aumento-lupa-microscopio — aumentos de una lupa, un microscopio o un telescopio (ciencia)
+- [ ] energia-almacenada-condensador — energía y carga almacenadas en un condensador (ciencia)
+- [ ] radio-schwarzschild-agujero-negro — radio de Schwarzschild de una masa: el tamaño de su horizonte de sucesos (ciencia)
+- [ ] magnitud-aparente-absoluta-estrella — magnitud absoluta, aparente y distancia de una estrella (ciencia)
+- [ ] masa-aire-habitacion — cuántos kilos pesa el aire de una habitación según la temperatura (ciencia)
+- [ ] refraccion-profundidad-aparente — profundidad aparente de una piscina o un estanque vista desde fuera (ciencia)
+- [ ] ley-de-malus-polarizacion — intensidad de la luz tras un polarizador según el ángulo (ciencia)
+- [ ] distancia-ideal-pantalla-tv — a qué distancia ver la tele según las pulgadas y la resolución (tecnologia-e-informatica)
+- [ ] tiempo-subida-archivo-nube — cuánto tarda en subir un archivo o una copia a la nube según la velocidad de subida (tecnologia-e-informatica)
+- [ ] calorias-subir-escaleras — calorías subiendo escaleras según el peso, los pisos o los minutos (deporte-y-entrenamiento)
+- [ ] cantidad-roscon-reyes-personas — tamaño del roscón de Reyes que comprar según las personas (cocina-y-recetas)
 
 ## Hechas
 
+- [x] semillas-huerto-sobres — publicada el 2026-12-25
+- [x] marcador-tenis-puntos-juegos — publicada el 2026-12-25
+- [x] cantidad-castanas-asar-personas — publicada el 2026-12-25
+- [x] macetas-tierra-sacos-balcon — publicada el 2026-12-25
+- [x] cuerda-saltar-longitud-altura — publicada el 2026-12-25
 - [x] coste-agua-riego-jardin — publicada el 2026-12-25
 - [x] plantas-tapizantes-por-m2 — publicada el 2026-12-25
 - [x] rating-pasador-quarterback — publicada el 2026-12-25
