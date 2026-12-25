@@ -6348,4 +6348,127 @@ return [["Harina de trigo (g)", 500 * f, "int"], ["Leche o agua tibia (ml)", 280
         ],
         "relacionadas": ["masa-bagels", "masa-pan-hamburguesa", "levadura-fresca-seca", "masa-pan-de-molde-cantidades"],
     },
+    {
+        "slug": "masa-pan-chapati",
+        "titulo": "Calculadora de masa de chapatis",
+        "titulo_seo": "Cantidades para chapatis caseros: harina integral, agua y sal según las unidades",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina integral (atta), el agua, la sal y el aceite para hacer chapatis caseros según cuántos quieres y su tamaño.",
+        "palabras": ["chapati receta", "como hacer chapatis", "chapati cantidades", "masa chapati", "pan indio sin levadura", "roti casero", "harina atta chapati"],
+        "intro": "Pon cuántos chapatis quieres y su tamaño. El chapati es un pan plano indio sin levadura, hecho con harina integral de trigo, agua y sal, que se cocina en una sartén muy caliente.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de chapatis", "valor": 10, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tamaño", "tipo": "opciones", "valor": "30",
+             "opciones": [("20", "Pequeños (unos 15 cm)"), ("30", "Medianos (unos 18-20 cm)"), ("40", "Grandes (unos 22-24 cm)")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), hp = +v.t;
+if (!(n >= 1)) return "Pon cuántos chapatis quieres.";
+if (!(hp > 0)) return "Elige el tamaño.";
+var H = n * hp;
+return [["Harina integral de trigo o atta (g)", H, "int"], ["Agua tibia (ml)", H * 0.65, "int"],
+        ["Sal (g)", H * 0.01, "num"], ["Aceite o ghee para la masa (g, opcional)", H * 0.03, "num"],
+        ["Harina por chapati (g)", hp, "int"], ["Bola de masa por chapati (g)", hp * 1.69, "int"],
+        ["Harina extra para estirar (g)", n * 5, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La masa de chapati lleva unos <strong>65 ml de agua por cada 100 g de harina integral</strong>, un 1 % de sal y, si quieres, un 3 % de aceite o ghee para que queden más tiernos. Un chapati mediano sale de unos 30 g de harina, que con el agua dan una bola de unos 50 g.</p>
+<code class="formula">harina = chapatis × harina por chapati (20, 30 o 40 g)<br>agua = harina × 0,65<br>sal = harina × 0,01 · aceite = harina × 0,03</code>
+<h2>Ejemplo</h2>
+<p>Para 10 chapatis medianos: <strong>300 g de harina integral, 195 ml de agua tibia y 3 g de sal</strong>, con 9 g de aceite si lo usas.</p>
+<h2>Consejos</h2>
+<p>La harina atta india es integral y muy fina; con harina integral normal la masa absorbe algo menos de agua, así que añádela poco a poco. Amasa 5-8 minutos hasta que quede suave y déjala reposar tapada 20-30 minutos. Haz bolas, estíralas muy finas con un poco de harina y cocínalas en una sartén muy caliente sin aceite: dales la vuelta cuando salgan burbujas y, para que se inflen, apriétalas un poco con un paño o ponlas unos segundos sobre la llama. Guárdalas tapadas con un paño para que no se sequen.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre chapati y naan?", "El chapati es integral, sin levadura y se hace en la sartén; el naan lleva harina blanca, levadura y yogur y tradicionalmente se hace en horno tandoor."),
+            ("¿Se puede hacer chapati con harina normal?", "Sí, pero quedan más blancos y menos sabrosos. Una mezcla mitad integral y mitad normal funciona bien."),
+            ("¿Por qué no se inflan mis chapatis?", "Suele ser porque la sartén no está bastante caliente, la masa está seca o están estirados de forma irregular."),
+        ],
+        "relacionadas": ["masa-pan-naan", "masa-pan-pita", "masa-tortillas-trigo", "hidratacion-masa-pan"],
+    },
+    {
+        "slug": "masa-pan-de-leche-bollos",
+        "titulo": "Calculadora de bollos de pan de leche",
+        "titulo_seo": "Ingredientes para bollos de pan de leche caseros según las unidades",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, el huevo, el azúcar, la mantequilla y la levadura para hacer bollos de pan de leche según cuántos y de qué tamaño.",
+        "palabras": ["pan de leche receta", "bollos de leche caseros", "pan de leche cantidades", "bollitos de leche", "pan de leche esponjoso", "masa pan de leche", "suizos caseros"],
+        "intro": "Pon cuántos bollos quieres y de qué tamaño. Son bollos tiernos y algo dulces, para desayunos, meriendas o bocadillos pequeños.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de bollos", "valor": 12, "paso": 1, "min": 1},
+            {"id": "p", "etiqueta": "Tamaño de cada bollo", "tipo": "opciones", "valor": "60",
+             "opciones": [("40", "Pequeños (40 g de masa)"), ("60", "Medianos (60 g de masa)"), ("80", "Grandes (80 g de masa)")]},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), p = +v.p;
+if (!(n >= 1)) return "Pon cuántos bollos quieres.";
+if (!(p > 0)) return "Elige el tamaño.";
+var H = n * p / 1.87;
+var lv = v.lev === "fresca" ? 0.042 : 0.014;
+return [["Harina de fuerza (g)", H, "int"], ["Leche tibia (ml)", H * 0.5, "int"], ["Huevos para la masa (unidades)", H * 0.1 / 50, "num"],
+        ["Azúcar (g)", H * 0.12, "int"], ["Mantequilla blanda (g)", H * 0.12, "int"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", H * lv, "num"], ["Sal (g)", H * 0.016, "num"],
+        ["Masa total (g)", n * p, "int"], ["Huevo para pintar (unidades)", Math.max(1, Math.ceil(n / 20)), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta se basa en porcentajes sobre la harina: por cada 100 g de harina de fuerza, <strong>50 ml de leche, 10 g de huevo (1 huevo por cada 500 g), 12 g de azúcar, 12 g de mantequilla</strong>, 1,6 g de sal y 1,4 g de levadura seca (o 4,2 g de fresca). Con todo, cada 100 g de harina dan unos 187 g de masa.</p>
+<code class="formula">masa total = bollos × peso de cada bollo<br>harina = masa total ÷ 1,87<br>cada ingrediente = harina × su porcentaje</code>
+<h2>Ejemplo</h2>
+<p>Para 12 bollos medianos de 60 g hacen falta 720 g de masa: <strong>385 g de harina, 193 ml de leche, 46 g de azúcar y 46 g de mantequilla</strong>, con algo menos de un huevo, 5,4 g de levadura seca y 6 g de sal.</p>
+<h2>Consejos</h2>
+<p>Mezcla la harina, la leche, el huevo, el azúcar y la levadura, amasa unos minutos, añade la sal y después la mantequilla blanda poco a poco. Amasa hasta que la masa esté lisa y elástica, déjala doblar de volumen (1-2 horas), divídela en bolas iguales y ponlas en la bandeja. Déjalas subir otra vez, píntalas con huevo batido y hornéalas a 180 °C unos 12-15 minutos, hasta que estén doradas. Si quieres hacer suizos, pon azúcar humedecido por encima antes de hornear.</p>
+""",
+        "faq": [
+            ("¿Por qué mi pan de leche sale duro?", "Suele ser por pasarse de horno o por poca fermentación. Sácalos en cuanto se doren y tápalos con un paño mientras se enfrían."),
+            ("¿Se puede hacer pan de leche sin huevo?", "Sí: sustituye el huevo por la misma cantidad de leche. Quedarán algo menos esponjosos y amarillos."),
+            ("¿Cómo se conservan los bollos de leche?", "En una bolsa cerrada aguantan 2 o 3 días tiernos. También se congelan bien, ya horneados."),
+        ],
+        "relacionadas": ["masa-brioche", "masa-pan-hamburguesa", "levadura-fresca-seca", "masa-pan-de-molde-cantidades"],
+    },
+    {
+        "slug": "masa-pan-cristal",
+        "titulo": "Calculadora de pan de cristal casero",
+        "titulo_seo": "Ingredientes e hidratación para pan de cristal casero según los panes",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua, la sal, la levadura y el aceite para hacer pan de cristal en casa según cuántos panes quieres y la hidratación.",
+        "palabras": ["pan de cristal receta", "pan de cristal casero", "hidratacion pan de cristal", "pan de cristal cantidades", "pan cristal masa", "pan de cristal 100 hidratacion"],
+        "intro": "Pon cuántos panes quieres, lo que pesa cada uno al formarlo y la hidratación. El pan de cristal es un pan de masa muy húmeda, con una corteza finísima y una miga llena de alveolos.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de panes", "valor": 2, "paso": 1, "min": 1},
+            {"id": "p", "etiqueta": "Peso de masa de cada pan", "valor": 400, "paso": "any", "min": 50, "unidad": "g"},
+            {"id": "h", "etiqueta": "Hidratación", "tipo": "opciones", "valor": "100",
+             "opciones": [("90", "90 % (más fácil de manejar)"), ("100", "100 % (la habitual)"), ("110", "110 % (más alveolos, más difícil)")]},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), p = +v.p, h = +v.h / 100;
+if (!(n >= 1 && p > 0)) return "Pon cuántos panes quieres y lo que pesa cada uno.";
+if (!(h > 0)) return "Elige la hidratación.";
+var lv = v.lev === "fresca" ? 0.012 : 0.004;
+var H = n * p / (1 + h + 0.02 + 0.02 + lv);
+return [["Harina de fuerza (g)", H, "int"], ["Agua fría (ml)", H * h, "int"], ["Sal (g)", H * 0.02, "num"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", H * lv, "num"], ["Aceite de oliva (g)", H * 0.02, "num"],
+        ["Agua que se reserva para añadir poco a poco (ml)", H * Math.max(0, h - 0.75), "int"], ["Masa total (g)", n * p, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En panadería todo se da en porcentaje sobre la harina. El pan de cristal lleva <strong>tanta agua como harina o más (90-110 %)</strong>, un 2 % de sal, un 2 % de aceite de oliva y muy poca levadura: un 0,4 % de seca o un 1,2 % de fresca, porque fermenta muchas horas en la nevera.</p>
+<code class="formula">harina = masa total ÷ (1 + hidratación + sal + aceite + levadura)<br>agua = harina × hidratación</code>
+<h2>Ejemplo</h2>
+<p>Para 2 panes de 400 g al 100 % con levadura seca hacen falta 800 g de masa: <strong>391 g de harina de fuerza, 391 ml de agua, 7,8 g de sal</strong>, 1,6 g de levadura seca y 7,8 g de aceite.</p>
+<h2>Consejos</h2>
+<p>Usa harina de fuerza con mucha proteína (W 300 o más, unos 13-14 %): una harina floja no aguanta tanta agua. Mezcla la harina con el 75 % del agua y la levadura, amasa hasta que la masa empiece a despegarse y añade el resto del agua poco a poco, la sal y al final el aceite. Haz varias tandas de pliegues cada 30 minutos con las manos mojadas y deja la masa en la nevera 12-24 horas. Vuélcala con cuidado sobre mucha harina o sémola, córtala en piezas sin desgasificarla y hornéala a 250 °C con vapor unos 20-25 minutos.</p>
+""",
+        "faq": [
+            ("¿Qué hidratación tiene el pan de cristal?", "Entre el 90 y el 110 %: lleva tanta agua como harina o más. Es una de las masas más húmedas que se hacen en panadería."),
+            ("¿Qué harina usar para pan de cristal?", "Una harina de fuerza con mucha proteína, de W 300 o más. Con harina normal la masa queda líquida y no se forma."),
+            ("¿Por qué el pan de cristal lleva tan poca levadura?", "Porque fermenta lentamente durante muchas horas en frío. Así gana sabor y una miga con alveolos grandes."),
+        ],
+        "relacionadas": ["hidratacion-masa-pan", "masa-pan-chapata", "fermentacion-masa-tiempo", "masa-focaccia-bandeja"],
+    },
 ]

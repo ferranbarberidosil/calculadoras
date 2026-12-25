@@ -5719,4 +5719,91 @@ return [["Kilos", kg, "num"], ["Gramos", kg * 1000, "num"], ["Arrobas", kg / m.a
         ],
         "relacionadas": ["medidas-antiguas-castellanas", "kg-libras", "onzas-gramos", "fanegas-a-hectareas"],
     },
+    {
+        "slug": "azumbres-cantaras-a-litros",
+        "titulo": "Azumbres, cántaras y cuartillos a litros (vino y aceite)",
+        "titulo_seo": "Conversor de medidas antiguas de líquidos: azumbre, cántara, cuartillo y arroba de aceite a litros",
+        "categoria": "conversores",
+        "descripcion": "Pasa cántaras, azumbres, cuartillos y copas de vino, y arrobas y libras de aceite, a litros, con las equivalencias oficiales castellanas de 1852.",
+        "palabras": ["azumbre en litros", "cuantos litros tiene una cantara", "cuartillo de vino litros", "arroba de aceite litros", "cantara de vino", "medidas antiguas de liquidos", "cuanto es un azumbre", "arroba de vino litros"],
+        "intro": "Elige la medida antigua y pon la cantidad. El vino y los demás líquidos se medían en cántaras (o arrobas de vino) y sus divisiones; el aceite tenía su propia arroba, más pequeña. Se usan las medidas de Castilla.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 1, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Medida", "tipo": "opciones", "valor": "azumbre",
+             "opciones": [("cantara", "Cántara o arroba de vino (8 azumbres)"), ("azumbre", "Azumbre (4 cuartillos)"), ("cuartillo", "Cuartillo de vino"),
+                          ("copa", "Copa (1/4 de cuartillo)"), ("arrobaac", "Arroba de aceite (25 libras)"), ("libraac", "Libra de aceite"),
+                          ("panilla", "Panilla (1/4 de libra de aceite)"), ("l", "Litros (de litros a medidas antiguas)")]},
+        ],
+        "calculo": r"""
+var x = +v.x;
+if (!(x >= 0)) return "Pon una cantidad positiva.";
+var c = 16.133, a = 12.563;
+var m = {cantara: c, azumbre: c / 8, cuartillo: c / 32, copa: c / 128, arrobaac: a, libraac: a / 25, panilla: a / 100, l: 1};
+var f = m[v.u]; if (!f) return "Elige una medida.";
+var l = x * f;
+return [["Litros", l, "num"], ["Cántaras o arrobas de vino", l / c, "num"], ["Azumbres", l / m.azumbre, "num"],
+        ["Cuartillos de vino", l / m.cuartillo, "num"], ["Arrobas de aceite", l / a, "num"], ["Libras de aceite", l / m.libraac, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan las equivalencias de las tablas oficiales publicadas en España en 1852, tras la ley de pesas y medidas de 1849. Para el vino y los líquidos en general la base es la <strong>cántara o arroba de vino, de 16,133 litros</strong>, que se divide en 8 azumbres; para el aceite, la <strong>arroba de aceite, de 12,563 litros</strong>, que se divide en 25 libras:</p>
+<code class="formula">1 cántara = 8 azumbres = 32 cuartillos = 128 copas = 16,133 l<br>1 azumbre = 2,017 l · 1 cuartillo = 0,504 l · 1 copa = 0,126 l<br>1 arroba de aceite = 25 libras = 100 panillas = 12,563 l<br>1 libra de aceite = 0,503 l · 1 panilla = 0,126 l</code>
+<h2>Ejemplo</h2>
+<p>Una tinaja de 40 cántaras de vino tiene 40 × 16,133 = <strong>645 litros</strong>. Un azumbre de vino son algo más de 2 litros, y un cuartillo, medio litro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las arrobas de líquidos son medidas de volumen, no de peso: la arroba de peso (11,5 kg) es otra cosa. Cada región tenía sus medidas: en Cataluña, Aragón, Valencia o Andalucía la cántara y el cántaro podían ser bastante distintos, y en muchos pueblos se usaban cántaros locales. Si lees un documento de otra zona, comprueba qué medida se usaba allí.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros tiene un azumbre?", "Un azumbre castellano son unos 2,02 litros: la octava parte de una cántara de vino."),
+            ("¿Cuántos litros tiene una cántara?", "La cántara o arroba de vino castellana tiene 16,133 litros. En otras regiones había cántaras de otros tamaños."),
+            ("¿Cuántos litros tiene una arroba de aceite?", "La arroba de aceite castellana tiene 12,563 litros, que pesan unos 11,5 kg, más o menos lo mismo que una arroba de peso."),
+        ],
+        "relacionadas": ["arrobas-a-kilos", "medidas-antiguas-castellanas", "litros-galones", "pintas-a-litros"],
+    },
+    {
+        "slug": "celemines-fanegas-grano-a-litros",
+        "titulo": "Fanegas y celemines de grano a litros y kilos",
+        "titulo_seo": "Conversor de fanegas, celemines y cuartillos de grano a litros y kilos de trigo, cebada o avena",
+        "categoria": "conversores",
+        "descripcion": "Pasa cahíces, fanegas, celemines y cuartillos de grano a litros y a kilos aproximados de trigo, cebada, centeno, avena o maíz.",
+        "palabras": ["fanega de trigo kilos", "cuantos kilos tiene una fanega", "celemin en litros", "fanega en litros", "cuartillo de grano", "fanega de cebada kilos", "medidas antiguas de grano", "cahiz en litros"],
+        "intro": "Elige la medida y el grano y pon la cantidad. La fanega castellana es una medida de volumen para el grano, así que los kilos cambian según el cereal. Si buscas la fanega como medida de tierra, usa el conversor de fanegas a hectáreas.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 1, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Medida", "tipo": "opciones", "valor": "fanega",
+             "opciones": [("cahiz", "Cahíz (12 fanegas)"), ("fanega", "Fanega (12 celemines)"), ("cuartilla", "Cuartilla (1/4 de fanega)"),
+                          ("celemin", "Celemín (4 cuartillos)"), ("cuartillo", "Cuartillo de grano"), ("l", "Litros (de litros a medidas antiguas)")]},
+            {"id": "g", "etiqueta": "Grano", "tipo": "opciones", "valor": "trigo",
+             "opciones": [("trigo", "Trigo"), ("centeno", "Centeno"), ("maiz", "Maíz"), ("cebada", "Cebada"), ("avena", "Avena")]},
+        ],
+        "calculo": r"""
+var x = +v.x;
+if (!(x >= 0)) return "Pon una cantidad positiva.";
+var fa = 55.501, BU = 35.2391, LB = 0.45359237;
+var lb = {trigo: 60, centeno: 56, maiz: 56, cebada: 48, avena: 32}[v.g];
+if (!lb) return "Elige el grano.";
+var dens = lb * LB / BU;
+var m = {cahiz: fa * 12, fanega: fa, cuartilla: fa / 4, celemin: fa / 12, cuartillo: fa / 48, l: 1};
+var f = m[v.u]; if (!f) return "Elige una medida.";
+var l = x * f;
+return [["Litros", l, "num"], ["Kilos aproximados de grano", l * dens, "num"], ["Fanegas", l / fa, "num"],
+        ["Celemines", l / m.celemin, "num"], ["Cuartillos de grano", l / m.cuartillo, "num"], ["Kilos por fanega de este grano", fa * dens, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La base es la <strong>fanega castellana de grano, de 55,501 litros</strong>, según las tablas oficiales de equivalencias publicadas en España en 1852. Sus múltiplos y divisiones son:</p>
+<code class="formula">1 cahíz = 12 fanegas = 666,01 l<br>1 fanega = 4 cuartillas = 12 celemines = 48 cuartillos = 55,501 l<br>1 celemín = 4,625 l · 1 cuartillo = 1,156 l<br>kilos = litros × densidad del grano</code>
+<p>Para pasar a kilos se usa la densidad que sale de los pesos estándar por bushel del USDA: unos 0,77 kg por litro el trigo, 0,72 el centeno y el maíz, 0,62 la cebada y 0,41 la avena.</p>
+<h2>Ejemplo</h2>
+<p>Una fanega de trigo son 55,5 litros, que pesan unos 55,5 × 0,772 = <strong>42,9 kg</strong>. Una fanega de cebada pesa unos 34 kg, y una de avena, unos 23 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los kilos son aproximados: el peso real depende de la humedad, la variedad y lo limpio que esté el grano. En el campo se solía contar la fanega de trigo como unos 43-44 kg. Había fanegas locales distintas de la castellana (en Aragón, Cataluña o Galicia) y en América la fanega variaba mucho de un país a otro.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos tiene una fanega de trigo?", "Unos 43 kg. La fanega castellana es un volumen de 55,5 litros, y el trigo pesa unos 0,77 kg por litro."),
+            ("¿Cuántos litros tiene un celemín?", "Un celemín castellano son unos 4,6 litros: la doceava parte de una fanega."),
+            ("¿Es lo mismo la fanega de grano que la fanega de tierra?", "No. La fanega de tierra es una superficie: la que se sembraba con una fanega de grano. La de marco real de Castilla son unos 6.440 m²."),
+        ],
+        "relacionadas": ["fanegas-a-hectareas", "bushels-a-kilos", "arrobas-a-kilos", "azumbres-cantaras-a-litros"],
+    },
 ]
