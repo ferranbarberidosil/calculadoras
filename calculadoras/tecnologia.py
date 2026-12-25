@@ -6130,4 +6130,58 @@ return [["Probabilidad de que falle al menos uno (%)", pa * 100, "pct"], ["Tasa 
         ],
         "relacionadas": ["raid-capacidad", "copia-seguridad-tiempo", "coste-por-tb-disco", "uptime-disponibilidad"],
     },
+    {
+        "slug": "profundidad-de-campo-fotografia",
+        "titulo": "Profundidad de campo y distancia hiperfocal",
+        "titulo_seo": "Calculadora de profundidad de campo e hiperfocal según la focal, el diafragma y el sensor",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la profundidad de campo de una foto, desde dónde y hasta dónde sale nítida, y la distancia hiperfocal según la focal, el diafragma y el sensor.",
+        "palabras": ["profundidad de campo", "calculadora profundidad de campo", "distancia hiperfocal", "hiperfocal calculadora", "dof fotografia", "zona nitida foto diafragma", "circulo de confusion"],
+        "intro": "Pon la focal real del objetivo (la que pone en él, sin convertir), el número f del diafragma, la distancia a la que enfocas y el tamaño del sensor de tu cámara.",
+        "campos": [
+            {"id": "f", "etiqueta": "Distancia focal del objetivo", "valor": 50, "paso": "any", "min": 1, "unidad": "mm"},
+            {"id": "n", "etiqueta": "Diafragma (número f)", "valor": 8, "paso": "any", "min": 0.5, "unidad": "f/"},
+            {"id": "s", "etiqueta": "Distancia de enfoque al sujeto", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "sen", "etiqueta": "Sensor de la cámara", "tipo": "opciones", "valor": "0.03",
+             "opciones": [("0.03", "Fotograma completo (full frame, 36 × 24 mm)"), ("0.02", "APS-C (factor 1,5: Nikon, Sony, Fujifilm)"), ("0.019", "APS-C de Canon (factor 1,6)"), ("0.015", "Micro Cuatro Tercios (factor 2)"), ("0.011", "Sensor de 1 pulgada (factor 2,7)"), ("0.05", "Formato medio 6 × 4,5")]},
+        ],
+        "calculo": r"""
+var f = +v.f, N = +v.n, s = +v.s * 1000, c = +v.sen;
+if (!(f > 0) || !(N > 0)) return "Pon la focal y el diafragma.";
+if (!(s > f)) return "La distancia de enfoque tiene que ser mayor que la focal.";
+var H = f * f / (N * c) + f;
+var cerca = s * (H - f) / (H + s - 2 * f);
+var m = function (x) { return x / 1000; };
+var r = [];
+if (s >= H) {
+  r.push(["Profundidad de campo", "Infinita: todo sale nítido desde " + m(cerca).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m hasta el infinito", "texto"]);
+} else {
+  var lejos = s * (H - f) / (H - s);
+  r.push(["Profundidad de campo (m)", m(lejos - cerca), "num"]);
+  r.push(["Nítido hasta (m)", m(lejos), "num"]);
+  r.push(["Zona nítida delante del sujeto (m)", m(s - cerca), "num"]);
+  r.push(["Zona nítida detrás del sujeto (m)", m(lejos - s), "num"]);
+}
+r.splice(1, 0, ["Nítido desde (m)", m(cerca), "num"]);
+r.push(["Distancia hiperfocal (m)", m(H), "num"]);
+r.push(["Si enfocas a la hiperfocal, nítido desde (m)", m(H) / 2, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La profundidad de campo es la zona de la foto que se ve nítida por delante y por detrás del punto enfocado. Depende de la focal, del diafragma, de la distancia y del círculo de confusión, que es el tamaño máximo que puede tener un punto borroso para que todavía se vea nítido. Cuanto más pequeño es el sensor, más pequeño es el círculo de confusión. Las fórmulas son las de la óptica clásica:</p>
+<code class="formula">hiperfocal H = f² ÷ (N · c) + f<br>nítido desde = s · (H − f) ÷ (H + s − 2f)<br>nítido hasta = s · (H − f) ÷ (H − s), o infinito si s ≥ H</code>
+<p>con f la focal, N el número f, s la distancia de enfoque y c el círculo de confusión (0,03 mm en fotograma completo).</p>
+<h2>Ejemplo</h2>
+<p>Con un 50 mm a f/8 en una cámara de fotograma completo, enfocando a 5 m, la hiperfocal es de 10,47 m. La zona nítida va de 3,39 m a 9,53 m: una profundidad de campo de <strong>6,14 m</strong>. Si enfocas a 10,47 m, todo sale nítido desde 5,23 m hasta el infinito.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para retratos con el fondo desenfocado, busca poca profundidad de campo: focal larga, diafragma abierto (número f bajo) y sujeto cerca. Para paisajes, enfoca a la distancia hiperfocal con un diafragma cerrado y conseguirás la mayor zona nítida posible. El círculo de confusión es un convenio para una copia de unos 20 × 25 cm vista a unos 25 cm; si vas a ampliar mucho la foto, la zona nítida real es algo menor.</p>
+""",
+        "faq": [
+            ("¿Qué es la distancia hiperfocal?", "Es la distancia de enfoque que da la mayor profundidad de campo posible: si enfocas ahí, todo sale nítido desde la mitad de esa distancia hasta el infinito. Se usa mucho en paisaje y en fotografía de calle."),
+            ("¿Pongo la focal equivalente o la real?", "La real, la que pone en el objetivo. El tamaño del sensor ya se tiene en cuenta al elegir el círculo de confusión."),
+            ("¿Por qué el móvil saca todo nítido?", "Porque su sensor es muy pequeño y su focal real es muy corta (unos pocos milímetros), así que la profundidad de campo es enorme. El modo retrato desenfoca el fondo por software."),
+        ],
+        "relacionadas": ["lentes-distancia-focal", "tamano-foto-raw-camara", "tamano-impresion-pixeles", "relacion-de-aspecto"],
+    },
 ]

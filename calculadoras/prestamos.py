@@ -6073,4 +6073,204 @@ return [["TIN", tin * 100, "pct"], ["Interés de cada periodo", ip * 100, "pct"]
         ],
         "relacionadas": ["tae", "interes-equivalente-periodos", "interes-anual-a-mensual", "tae-prestamo-comisiones"],
     },
+    {
+        "slug": "prestamo-coste-por-euro",
+        "titulo": "Cuánto pagas por cada euro prestado",
+        "titulo_seo": "Calculadora de cuánto cuesta cada euro prestado según el interés y el plazo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto devuelves en total por cada euro que te prestan según el TIN, el plazo y la comisión de apertura, y compáralo con otros plazos.",
+        "palabras": ["cuanto pago por cada euro prestado", "coste por euro prestado", "cuanto devuelvo de un prestamo", "coste total prestamo por euro", "intereses por cada euro", "cuanto me cuesta pedir prestado"],
+        "intro": "Pon el importe, el tipo de interés nominal (TIN), el plazo y la comisión de apertura si la hay. Verás cuánto devuelves por cada euro y cómo cambia con plazos más cortos o más largos.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 10000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Tipo de interés nominal (TIN)", "valor": 7, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 5, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "com", "etiqueta": "Comisión de apertura", "valor": 0, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var c = +v.imp, a = +v.anios, i = (+v.tin || 0) / 1200, com = (+v.com || 0) / 100;
+if (!(c > 0)) return "Pon el importe del préstamo.";
+if (!(a > 0) || a > 50) return "Pon un plazo entre 1 mes y 50 años.";
+var cuota = function (n) { return i > 0 ? c * i / (1 - Math.pow(1 + i, -n)) : c / n; };
+var n = Math.round(a * 12), q = cuota(n), tot = q * n + c * com;
+var r = [["Devuelves por cada euro prestado", tot / c, "eur"],
+         ["Intereses y comisiones por cada euro", tot / c - 1, "eur"],
+         ["Cuota mensual", q, "eur"],
+         ["Total que devuelves", tot, "eur"],
+         ["Intereses totales", q * n - c, "eur"]];
+var otros = [Math.max(1, Math.round(a / 2)), a * 2].filter(function (x) { return x !== a && x <= 50; });
+otros.forEach(function (x) { var m = Math.round(x * 12); r.push(["Por cada euro a " + x + (x === 1 ? " año" : " años"), (cuota(m) * m + c * com) / c, "eur"]); });
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cuota se calcula con el sistema francés, el habitual en España, con cuotas mensuales iguales. Después se suma todo lo que pagas (las cuotas y la comisión de apertura) y se divide entre lo que te prestan:</p>
+<code class="formula">cuota = C · i ÷ (1 − (1 + i)<sup>−n</sup>), con i = TIN ÷ 12 y n = meses<br>coste por euro = (cuota · n + comisión) ÷ C</code>
+<h2>Ejemplo</h2>
+<p>Un préstamo de 10.000 € al 7 % a 5 años tiene una cuota de 198,01 €. En total devuelves 11.880,72 €: <strong>1,19 € por cada euro</strong> prestado, es decir, casi 19 céntimos de intereses por euro. A 10 años la cuota baja a 116,11 €, pero devuelves 1,39 € por euro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Esta cifra ayuda a ver de un vistazo lo caro que es un préstamo, algo que la cuota mensual esconde. Alargar el plazo baja la cuota pero dispara lo que pagas por cada euro. Para comparar ofertas con comisiones distintas, mira también la TAE, que reparte el coste de las comisiones a lo largo del plazo.</p>
+""",
+        "faq": [
+            ("¿Por qué pago más por cada euro si alargo el plazo?", "Porque los intereses se cobran sobre lo que debes cada mes, y con un plazo largo tardas más en devolver el capital, así que generas intereses durante más tiempo."),
+            ("¿Incluye los seguros vinculados?", "No. Si el banco te obliga a contratar un seguro, súmalo aparte: puede subir bastante lo que pagas por cada euro prestado."),
+            ("¿Es lo mismo que la TAE?", "No. La TAE es un tipo de interés anual que permite comparar préstamos; el coste por euro dice cuánto devuelves en total por cada euro, y depende mucho del plazo."),
+        ],
+        "relacionadas": ["prestamo-personal", "coste-total-hipoteca", "tae-prestamo-comisiones", "comparar-prestamos"],
+    },
+    {
+        "slug": "prestamo-aportacion-socios",
+        "titulo": "Préstamo de un socio a su empresa: cuota, intereses y calendario",
+        "titulo_seo": "Calculadora de préstamo de socio a la sociedad: cuota, intereses y calendario de pagos",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota, los intereses y el calendario anual de un préstamo de un socio a su sociedad, con cuotas iguales o con el capital al vencimiento.",
+        "palabras": ["prestamo socio empresa", "prestamo socio sociedad", "calendario prestamo socio", "intereses prestamo socio", "prestamo participativo socio", "cuadro amortizacion prestamo socio", "prestar dinero a mi empresa"],
+        "intro": "Pon lo que presta el socio, el tipo de interés pactado, el plazo y cómo se devuelve. Verás la cuota mensual y un resumen de cada año con los intereses, el capital devuelto y lo que queda pendiente.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe que presta el socio", "valor": 30000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Tipo de interés anual pactado", "valor": 4, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 3, "paso": 1, "min": 1, "max": 30, "unidad": "años"},
+            {"id": "sis", "etiqueta": "Cómo se devuelve", "tipo": "opciones", "valor": "fr",
+             "opciones": [("fr", "Cuotas mensuales iguales (sistema francés)"), ("ve", "Intereses cada mes y el capital al final")]},
+        ],
+        "calculo": r"""
+var c = +v.imp, i = (+v.tin || 0) / 1200, a = Math.round(+v.anios), n = a * 12;
+if (!(c > 0)) return "Pon el importe que presta el socio.";
+if (!(a >= 1 && a <= 30)) return "Pon un plazo de 1 a 30 años.";
+var f = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
+var q = v.sis === "ve" ? c * i : (i > 0 ? c * i / (1 - Math.pow(1 + i, -n)) : c / n);
+var pend = c, totInt = 0, filas = [];
+for (var y = 1; y <= a; y++) {
+  var ia = 0, ka = 0;
+  for (var m = 1; m <= 12; m++) {
+    var im = pend * i, k = v.sis === "ve" ? (y === a && m === 12 ? pend : 0) : q - im;
+    ia += im; ka += k; pend -= k;
+  }
+  if (Math.abs(pend) < 0.005) pend = 0;
+  totInt += ia;
+  filas.push(["Año " + y, "intereses " + f(ia) + " · capital " + f(ka) + " · pendiente " + f(pend), "texto"]);
+}
+var r = [[v.sis === "ve" ? "Intereses que paga la empresa cada mes" : "Cuota mensual", q, "eur"],
+         ["Intereses totales que cobra el socio", totInt, "eur"],
+         ["Total que devuelve la empresa", c + totInt, "eur"]];
+if (v.sis === "ve") r.push(["Pago final (último mes, con los intereses)", c + q, "eur"]);
+return r.concat(filas);
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un socio puede prestar dinero a su sociedad en lugar de ampliar capital. Con cuotas iguales (sistema francés), cada mes la empresa paga intereses sobre lo que debe y devuelve una parte del capital. Si se pacta devolver el capital al final, la empresa solo paga intereses cada mes y el último mes devuelve todo el importe:</p>
+<code class="formula">cuota (sistema francés) = C · i ÷ (1 − (1 + i)<sup>−n</sup>), con i = tipo anual ÷ 12<br>intereses mensuales (capital al final) = C · i</code>
+<h2>Ejemplo</h2>
+<p>Un socio presta 30.000 € a su sociedad al 4 % a 3 años. Con cuotas iguales, la empresa paga <strong>885,72 € al mes</strong> y en total 1.885,90 € de intereses. Si se pacta devolver el capital al final, paga 100 € de intereses al mes y 30.100 € el último mes: 3.600 € de intereses en total.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pon el préstamo por escrito, con el importe, el tipo, el plazo y el calendario, para que conste en la contabilidad y no se confunda con una aportación de capital. Si el socio y la sociedad son partes vinculadas, Hacienda considera que el interés pactado es el que acordarían dos partes independientes (el valor de mercado) y puede corregirlo si no lo es, según el capítulo de operaciones vinculadas del Manual práctico de Sociedades 2025 de la Agencia Tributaria. Los intereses que cobra el socio tributan en su IRPF como rendimientos del capital mobiliario; consulta a tu asesor el tratamiento de tu caso.</p>
+""",
+        "faq": [
+            ("¿Puede un socio prestar dinero a su empresa sin intereses?", "Se puede pactar, pero si son partes vinculadas Hacienda puede considerar que el préstamo debía tener el interés de mercado y ajustarlo. Consulta a un asesor antes de firmarlo."),
+            ("¿Qué es mejor, prestar o ampliar capital?", "El préstamo se recupera según el calendario y genera intereses que la empresa puede deducir; la ampliación de capital es más permanente y no obliga a devolver nada. Depende de para qué necesite el dinero la empresa."),
+            ("¿Qué pasa si la empresa no puede pagar a tiempo?", "Se puede firmar una novación con un plazo nuevo. Recalcula el calendario con el capital pendiente y el plazo que quede."),
+        ],
+        "relacionadas": ["prestamo-familiar", "cuadro-amortizacion-prestamo", "prestamo-americano", "intereses-prestamo-por-dias"],
+    },
+    {
+        "slug": "coste-financiar-movil-plazos",
+        "titulo": "Comprar el móvil a plazos o al contado: cuánto pagas de más",
+        "titulo_seo": "Calculadora de móvil a plazos con la operadora: sobrecoste y TAE frente a pagarlo al contado",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara el precio al contado de un móvil con lo que pagas a plazos con la operadora o la tienda: sobrecoste total, porcentaje y TAE que equivale.",
+        "palabras": ["movil a plazos", "comprar movil a plazos o al contado", "financiar movil operadora", "cuanto pago de mas movil a plazos", "tae movil a plazos", "movil financiado coste"],
+        "intro": "Pon el precio al contado del móvil (por ejemplo, el de la tienda oficial), la entrada que pagas, la cuota mensual y el número de meses. Si te cobran algo al principio por financiarlo, ponlo en la comisión.",
+        "campos": [
+            {"id": "pc", "etiqueta": "Precio al contado", "valor": 900, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ent", "etiqueta": "Entrada o pago inicial", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "cuota", "etiqueta": "Cuota mensual", "valor": 40, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "n", "etiqueta": "Número de cuotas", "valor": 24, "paso": 1, "min": 1, "unidad": "meses"},
+            {"id": "com", "etiqueta": "Comisión o gastos de la financiación", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var pc = +v.pc, e = +v.ent || 0, q = +v.cuota, n = Math.round(+v.n), com = +v.com || 0;
+if (!(pc > 0)) return "Pon el precio al contado del móvil.";
+if (!(q > 0) || !(n >= 1)) return "Pon la cuota mensual y el número de cuotas.";
+var tot = e + com + q * n, dif = tot - pc, fin = pc - e - com;
+var r = [["Pagas de más a plazos", dif, "eur"],
+         ["Total a plazos", tot, "eur"],
+         ["Sobrecoste sobre el precio al contado", dif / pc * 100, "pct"]];
+if (!(fin > 0)) { r.push(["Aviso", "Lo que pagas al principio cubre todo el precio: no hay financiación", "texto"]); return r; }
+if (q * n <= fin) { r.push(["TAE equivalente", 0, "pct"]); r.push(["Lectura", "La financiación no te cuesta intereses: puede compensar si no te ata a una permanencia", "texto"]); return r; }
+var lo = 0, hi = 1;
+for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2, va = q * (1 - Math.pow(1 + mid, -n)) / mid; if (va > fin) lo = mid; else hi = mid; }
+var im = (lo + hi) / 2;
+r.push(["TAE equivalente", (Math.pow(1 + im, 12) - 1) * 100, "pct"]);
+r.push(["Lectura", "Pagar al contado te ahorra " + dif.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las operadoras y las tiendas suelen anunciar el móvil a plazos «sin intereses», pero muchas veces el total de las cuotas es más alto que el precio al contado en otra tienda. La calculadora suma todo lo que pagas a plazos y lo compara con el precio al contado. Después busca el tipo de interés mensual que iguala lo financiado con las cuotas y lo pasa a TAE:</p>
+<code class="formula">total a plazos = entrada + comisión + cuota × meses<br>precio al contado − entrada − comisión = cuota · (1 − (1 + i)<sup>−n</sup>) ÷ i<br>TAE = (1 + i)<sup>12</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Un móvil que cuesta 900 € al contado y se paga en 24 cuotas de 40 €, sin entrada, sale por 960 €: <strong>60 € más</strong>, un 6,67 % de sobrecoste. Eso equivale a una TAE del 6,46 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el total a plazos es igual al precio al contado, la financiación no te cuesta nada y puede interesarte para repartir el gasto. Fíjate también en las condiciones: muchas ofertas te obligan a mantener la tarifa durante todo el plazo, y si la cambias o te vas, tienes que pagar de golpe lo que queda. Compara siempre con el precio al contado más bajo que encuentres del mismo modelo.</p>
+""",
+        "faq": [
+            ("¿Es verdad que el móvil a plazos no tiene intereses?", "A veces sí: si las cuotas suman lo mismo que el precio al contado, no pagas intereses. Pero si el precio de referencia es más alto que en otras tiendas, el sobrecoste está escondido en el precio."),
+            ("¿Qué pasa si me cambio de operadora antes de terminar de pagar?", "Normalmente tienes que pagar de una vez las cuotas pendientes del móvil, y a veces una penalización por la permanencia de la tarifa. Mira las condiciones del contrato."),
+            ("¿Qué precio al contado pongo?", "El más bajo que encuentres del mismo modelo y capacidad, por ejemplo en la tienda oficial del fabricante o en una gran tienda. Así sabrás lo que te cuesta de verdad financiarlo."),
+        ],
+        "relacionadas": ["financiacion-sin-intereses-tae", "financiar-compra-a-plazos", "compra-ahora-paga-despues", "precio-por-gb-tarifa-movil"],
+    },
+    {
+        "slug": "tabla-amortizacion-hipoteca-variable",
+        "titulo": "Cuadro de amortización de una hipoteca variable con un euríbor distinto cada año",
+        "titulo_seo": "Tabla de amortización de hipoteca variable: cuota, intereses y capital pendiente año a año con el euríbor que elijas",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula año a año la cuota, los intereses y el capital pendiente de una hipoteca variable que se revisa cada año con el euríbor que tú pongas.",
+        "palabras": ["cuadro amortizacion hipoteca variable", "tabla amortizacion euribor", "simulador hipoteca variable año a año", "hipoteca variable revision anual", "cuota hipoteca euribor cada año", "amortizacion hipoteca variable excel"],
+        "intro": "Pon el capital pendiente, los años que quedan, el diferencial y el euríbor que esperas para cada año, separado por punto y coma. El último valor se mantiene para el resto de años. La revisión es anual.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital pendiente", "valor": 150000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "anios", "etiqueta": "Años que quedan", "valor": 25, "paso": 1, "min": 1, "max": 40, "unidad": "años"},
+            {"id": "dif", "etiqueta": "Diferencial sobre el euríbor", "valor": 0.9, "paso": "any", "unidad": "puntos"},
+            {"id": "eur", "etiqueta": "Euríbor de cada año (%), separados por punto y coma", "tipo": "texto", "valor": "2,5; 2,2; 2", "ejemplo": "Por ejemplo: 2,5; 2,2; 2"},
+        ],
+        "calculo": r"""
+var c = +v.cap, a = Math.round(+v.anios), d = +v.dif || 0;
+if (!(c > 0)) return "Pon el capital pendiente de la hipoteca.";
+if (!(a >= 1 && a <= 40)) return "Pon entre 1 y 40 años.";
+var lista = String(v.eur || "").split(";").map(function (x) { return parseFloat(x.trim().replace(",", ".")); }).filter(function (x) { return isFinite(x); });
+if (!lista.length) return "Pon al menos un valor del euríbor, por ejemplo 2,5.";
+var f = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
+var pend = c, totInt = 0, filas = [], cuotas = [];
+for (var y = 1; y <= a; y++) {
+  var tipo = Math.max(0, lista[Math.min(y, lista.length) - 1] + d), i = tipo / 1200, n = (a - y + 1) * 12;
+  var q = i > 0 ? pend * i / (1 - Math.pow(1 + i, -n)) : pend / n, ia = 0;
+  for (var m = 0; m < 12; m++) { var im = pend * i; ia += im; pend -= q - im; }
+  if (pend < 0.005) pend = 0;
+  totInt += ia; cuotas.push(q);
+  filas.push(["Año " + y + " (" + tipo.toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " %)", "cuota " + f(q) + " · intereses " + f(ia) + " · pendiente " + f(pend), "texto"]);
+}
+return [["Cuota del primer año", cuotas[0], "eur"],
+        ["Intereses totales", totInt, "eur"],
+        ["Total que pagas", c + totInt, "eur"],
+        ["Cuota más alta", Math.max.apply(null, cuotas), "eur"],
+        ["Cuota más baja", Math.min.apply(null, cuotas), "eur"]].concat(filas);
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una hipoteca variable, el banco revisa el tipo de interés cada cierto tiempo (normalmente cada año) sumando el diferencial al último euríbor publicado. En cada revisión, la cuota se calcula de nuevo con el sistema francés sobre el capital que queda y los meses que faltan:</p>
+<code class="formula">tipo del año = euríbor + diferencial<br>cuota = capital pendiente · i ÷ (1 − (1 + i)<sup>−n</sup>), con i = tipo ÷ 12 y n = meses que faltan</code>
+<p>Si el euríbor más el diferencial queda por debajo de cero, la calculadora usa un tipo del 0 %.</p>
+<h2>Ejemplo</h2>
+<p>Con 150.000 € pendientes a 25 años, un diferencial de 0,9 puntos y un euríbor del 2,5 % el primer año, el tipo es del 3,4 % y la cuota, de <strong>742,91 €</strong>. Si el euríbor baja al 2,2 % el segundo año (tipo del 3,1 %), la cuota baja a 719,94 €, y con el 2 % a partir del tercero (tipo del 2,9 %), a 705,39 €. En total pagarías unos 62.243 € de intereses.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Nadie sabe cuál será el euríbor dentro de unos años, así que prueba varios escenarios: uno parecido al actual, uno con subidas y otro con bajadas. Así sabrás qué cuota podrías llegar a pagar. Si tu hipoteca se revisa cada seis meses, el resultado es una aproximación. Consulta el euríbor publicado en la web del Banco de España.</p>
+""",
+        "faq": [
+            ("¿Qué euríbor se usa en cada revisión?", "Normalmente el euríbor a un año publicado uno o dos meses antes de la fecha de revisión, según diga tu escritura. El Banco de España publica el valor oficial cada mes."),
+            ("¿Por qué la cuota cambia aunque el euríbor sea el mismo?", "Si el tipo es igual, la cuota no cambia. Si ves pequeñas diferencias, es por el redondeo o porque tu banco revisa cada seis meses."),
+            ("¿Puedo poner un euríbor negativo?", "Sí, pon el valor con el signo menos. Si con el diferencial el tipo sale negativo, se usa el 0 %, porque el banco no te paga intereses."),
+        ],
+        "relacionadas": ["hipoteca-variable-escenarios-euribor", "euribor-revision-hipoteca", "cuadro-amortizacion-prestamo", "hipoteca-fija-vs-variable"],
+    },
 ]
