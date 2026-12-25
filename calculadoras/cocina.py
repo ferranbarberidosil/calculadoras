@@ -5619,4 +5619,126 @@ return res;
         ],
         "relacionadas": ["cantidad-tapas-por-persona", "canapes-por-persona", "escalar-receta"],
     },
+    {
+        "slug": "cantidad-patatas-bravas-personas",
+        "titulo": "Cuántas patatas y cuánta salsa brava para X personas",
+        "titulo_seo": "Patatas bravas para X personas: kilos de patata, salsa brava y aceite",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos kilos de patatas y cuánta salsa brava preparar para unas tapas o una comida según las personas, con los ingredientes de la salsa.",
+        "palabras": ["patatas bravas para 10 personas", "cuantas patatas por persona", "patatas bravas cantidades", "salsa brava cantidades", "kilos de patatas para tapas", "patatas bravas receta ingredientes"],
+        "intro": "Pon cuántas personas sois y si las bravas serán una tapa más entre otras, una ración para compartir o el acompañamiento principal. Te dice los kilos de patata que comprar y lo que necesitas para la salsa.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 8, "paso": 1, "min": 1},
+            {"id": "uso", "etiqueta": "Cómo se van a comer", "tipo": "opciones", "valor": "tapa",
+             "opciones": [("tapa", "Una tapa más, entre otras"), ("racion", "Ración para compartir, con poco más"), ("guar", "Acompañamiento de un plato principal")]},
+        ],
+        "calculo": r"""
+var p = Math.round(+v.p);
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var g = {tapa: 120, racion: 220, guar: 180}[v.uso] || 120;
+var limpio = p * g, bruto = limpio / 0.85, salsa = p * (v.uso === "guar" ? 30 : 40);
+return [["Patatas a comprar (kg, con piel)", bruto / 1000, "num"], ["Patata pelada y cortada (g)", limpio, "int"],
+        ["Salsa brava (ml)", salsa, "int"], ["Aceite de oliva para la salsa (ml)", salsa * 0.2, "int"],
+        ["Harina para la salsa (g)", salsa * 0.12, "int"], ["Pimentón (g; mitad dulce y mitad picante)", salsa * 0.056, "num"],
+        ["Caldo de pollo o de verduras para la salsa (ml)", salsa, "int"],
+        ["Aceite para freír (litros, en una sartén honda o freidora)", Math.max(1, Math.ceil(bruto / 1000 / 1.5)), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuenta la patata ya pelada y cortada por persona: unos <strong>120 g</strong> si las bravas son una tapa más entre otras, <strong>220 g</strong> si son una ración para compartir sin mucho más, y <strong>180 g</strong> si acompañan un plato principal. Al pelar se pierde alrededor de un 15 % del peso, así que la patata a comprar es:</p>
+<code class="formula">patata a comprar = personas × gramos por persona ÷ 0,85<br>salsa brava = 40 ml por persona (30 ml como acompañamiento)</code>
+<p>La salsa se hace con un sofrito de aceite y harina, el pimentón y el caldo, en esta proporción por cada 250 ml de salsa: 50 ml de aceite, 30 g de harina, 14 g de pimentón (unas 2 cucharadas) y 250 ml de caldo, que reducen al cocer.</p>
+<h2>Ejemplo</h2>
+<p>Para 8 personas como tapa salen 960 g de patata limpia: hay que comprar <strong>1,13 kg de patatas</strong>. De salsa, 320 ml: 64 ml de aceite, 38 g de harina, 18 g de pimentón y 320 ml de caldo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las patatas más adecuadas son las de freír, con poca agua (tipo agria o monalisa). Quedan más crujientes si se confitan primero en aceite templado y se terminan a fuego fuerte. El aceite para freír es orientativo: se calcula para freír por tandas en una sartén honda o en una freidora, sin llenarla de más.</p>
+""",
+        "faq": [
+            ("¿Cuántas patatas hacen falta para 10 personas?", "Como tapa, unos 1,4 kg de patatas con piel; si son una ración para compartir sin mucho más, unos 2,6 kg."),
+            ("¿Cuánta salsa brava sale por persona?", "Con unos 40 ml por persona hay de sobra para cubrir una tapa; si se pone también alioli, puede bastar con menos."),
+            ("¿Qué pimentón se usa para la salsa brava?", "Normalmente una mezcla de pimentón dulce y picante, a partes iguales o al gusto. El pimentón de la Vera ahumado le da un sabor más intenso."),
+        ],
+        "relacionadas": ["cantidad-tapas-por-persona", "cantidad-comida-fiesta", "escalar-receta"],
+    },
+    {
+        "slug": "cantidad-hummus-garbanzos",
+        "titulo": "Cuántos garbanzos para hacer hummus según las personas",
+        "titulo_seo": "Hummus para X personas: garbanzos, tahini, limón, ajo y aceite",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos garbanzos cocidos o secos, tahini, limón, ajo y aceite necesitas para hacer hummus casero según las personas.",
+        "palabras": ["hummus cantidades", "hummus para 10 personas", "cuantos garbanzos para hummus", "hummus casero ingredientes", "cuanto tahini lleva el hummus", "hummus por persona"],
+        "intro": "Pon cuántas personas sois y cómo se va a comer el hummus. Te dice los garbanzos que necesitas, en bote o secos, y el resto de ingredientes.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "uso", "etiqueta": "Cómo se va a comer", "tipo": "opciones", "valor": "ape",
+             "opciones": [("ape", "Aperitivo para untar"), ("plato", "Plato o parte importante de la comida"), ("mucho", "Fiesta con mucho picoteo (poco por persona)")]},
+        ],
+        "calculo": r"""
+var p = Math.round(+v.p);
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var g = {ape: 80, plato: 120, mucho: 50}[v.uso] || 80, h = p * g, k = h / 580, coc = 400 * k;
+return [["Garbanzos cocidos y escurridos (g)", coc, "int"], ["Botes de garbanzos de 400 g (unos 250 g escurridos)", Math.max(1, Math.ceil(coc / 250)), "int"],
+        ["O garbanzos secos (g)", coc / 2.2, "int"], ["Tahini (g)", 60 * k, "int"],
+        ["Zumo de limón (ml)", 40 * k, "int"], ["Limones", Math.max(1, Math.ceil(k)), "int"],
+        ["Dientes de ajo", Math.max(1, Math.round(k)), "int"], ["Aceite de oliva (ml)", 30 * k, "int"],
+        ["Agua fría o del cocido (ml)", 50 * k, "int"], ["Comino molido (g)", 2 * k, "num"], ["Hummus total (g, aprox.)", h, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuentan unos <strong>80 g de hummus por persona</strong> como aperitivo para untar, 120 g si es un plato de la comida y 50 g en una fiesta con mucho más picoteo. La receta base da unos 580 g de hummus y se escala según lo que haga falta:</p>
+<code class="formula">receta base: 400 g de garbanzos cocidos, 60 g de tahini, 40 ml de zumo de limón (1 limón), 1 diente de ajo, 30 ml de aceite, 50 ml de agua y 2 g de comino<br>factor = personas × gramos por persona ÷ 580</code>
+<p>Los garbanzos secos multiplican su peso por unas 2,2 veces al cocerlos, así que se necesita menos de la mitad en seco.</p>
+<h2>Ejemplo</h2>
+<p>Para 6 personas como aperitivo salen 480 g de hummus (factor 0,83): <strong>331 g de garbanzos cocidos</strong> (2 botes) o 150 g secos, 50 g de tahini, 33 ml de zumo de limón, 1 diente de ajo y 25 ml de aceite.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para que quede muy fino, tritura bien primero el tahini con el limón y luego añade los garbanzos y el agua poco a poco hasta la textura que te guste. Si quitas la piel a los garbanzos queda más cremoso. Ajusta de sal, limón y ajo al final, probando. En la nevera, bien tapado, aguanta 3 o 4 días.</p>
+""",
+        "faq": [
+            ("¿Cuántos garbanzos hacen falta para 10 personas?", "Como aperitivo, unos 550 g de garbanzos cocidos (3 botes) o unos 250 g de garbanzos secos."),
+            ("¿Se puede hacer hummus sin tahini?", "Sí, aunque no sabe igual. Puedes poner un poco más de aceite de oliva o un poco de crema de sésamo tostado o de yogur griego."),
+            ("¿Cuánto hummus sale de un bote de garbanzos?", "De un bote de 400 g (unos 250 g escurridos) salen unos 360 g de hummus con esta receta, para 4 o 5 personas como aperitivo."),
+        ],
+        "relacionadas": ["cantidad-legumbres-por-persona", "coccion-legumbres", "cantidad-tapas-por-persona", "escalar-receta"],
+    },
+    {
+        "slug": "quiche-molde-cantidades",
+        "titulo": "Ingredientes de una quiche según el tamaño del molde",
+        "titulo_seo": "Quiche: masa quebrada, huevos, nata, queso y relleno según el molde",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta masa quebrada, huevos, nata, leche, queso y relleno necesitas para una quiche según el diámetro o las medidas de tu molde.",
+        "palabras": ["quiche cantidades molde", "quiche lorraine ingredientes", "cuantos huevos lleva una quiche", "quiche molde 24 cm", "quiche molde 28 cm", "masa quebrada quiche cantidad"],
+        "intro": "Elige si el molde es redondo o rectangular y pon sus medidas. Las cantidades son para una quiche de 3 a 4 cm de alto, tipo quiche lorraine o de verduras.",
+        "campos": [
+            {"id": "f", "etiqueta": "Forma del molde", "tipo": "opciones", "valor": "red", "opciones": [("red", "Redondo"), ("rec", "Rectangular o cuadrado")]},
+            {"id": "d", "etiqueta": "Diámetro del molde", "valor": 24, "paso": "any", "min": 0, "unidad": "cm", "segun": {"f": {"red": "Diámetro del molde", "rec": "Largo del molde"}}},
+            {"id": "a", "etiqueta": "Ancho del molde", "valor": 20, "paso": "any", "min": 0, "unidad": "cm", "segun": {"f": {"red": None}}},
+        ],
+        "calculo": r"""
+var d = +v.d, a = +v.a, area, per;
+if (v.f === "rec") { if (!(d > 0 && a > 0)) return "Pon el largo y el ancho del molde."; area = d * a; per = 2 * (d + a); }
+else { if (!(d > 0)) return "Pon el diámetro del molde."; area = Math.PI * d * d / 4; per = Math.PI * d; }
+var k = area / 452.4, masa = area + per * 3, hu = 3 * k;
+return [["Láminas de masa quebrada (redondas, de unos 30 cm)", Math.max(1, Math.ceil(masa / 707)), "int"],
+        ["O masa quebrada casera (g)", masa * 0.33, "int"], ["Huevos", hu, "num"], ["Huevos redondeando", Math.max(1, Math.round(hu)), "int"],
+        ["Nata para cocinar (ml)", 200 * k, "int"], ["Leche (ml)", 100 * k, "int"], ["Queso rallado (g)", 100 * k, "int"],
+        ["Relleno: beicon, jamón o verduras ya hechas (g)", 200 * k, "int"], ["Raciones (aprox.)", Math.max(1, Math.round(8 * k)), "int"],
+        ["Horno", "Precalentado a 180-190 °C, unos " + (k < 0.7 ? "25-30" : (k < 1.3 ? "30-40" : "40-50")) + " minutos, hasta que el centro esté cuajado", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de una quiche para un molde redondo de 24 cm (452 cm² de base) y se escalan las cantidades según la superficie de tu molde, para que tenga la misma altura:</p>
+<code class="formula">factor = superficie de tu molde ÷ 452 cm²<br>receta base: 3 huevos, 200 ml de nata, 100 ml de leche, 100 g de queso rallado y 200 g de relleno</code>
+<p>La masa tiene que cubrir la base y subir unos 3 cm por las paredes, así que se calcula con la superficie de la base más el perímetro × 3 cm. Una lámina de masa quebrada redonda de unos 30 cm cubre unos 707 cm², y se cuentan 0,33 g de masa casera por cm².</p>
+<h2>Ejemplo</h2>
+<p>Para un molde de 28 cm, el factor es 28² ÷ 24² = 1,36: <strong>4 huevos</strong> (4,1), 272 ml de nata, 136 ml de leche, 136 g de queso y 272 g de relleno. La masa necesaria cubre 880 cm², así que hacen falta 2 láminas o unos 290 g de masa casera.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para que la base no quede blanda, hornea la masa sola unos 10-15 minutos con peso encima (garbanzos o bolas de cerámica sobre papel de horno) antes de echar el relleno. El relleno debe ir ya cocinado y escurrido, sobre todo si son verduras con mucha agua. Está hecha cuando el centro ya no tiembla al mover el molde. El tiempo es orientativo: cada horno es distinto.</p>
+""",
+        "faq": [
+            ("¿Cuántos huevos lleva una quiche de 26 cm?", "Unos 3 o 4 huevos (3,5 con esta receta), con 235 ml de nata y 117 ml de leche."),
+            ("¿Se puede hacer la quiche sin nata?", "Sí: puedes usar solo leche entera, aunque queda menos cremosa. También se puede cambiar parte de la nata por queso crema o yogur natural."),
+            ("¿Hay que precocinar la masa de la quiche?", "Es lo más recomendable: hornearla sola unos minutos (horneado en blanco) evita que la base quede cruda o húmeda con el relleno."),
+        ],
+        "relacionadas": ["tarta-de-queso-molde-cantidades", "cambiar-molde-receta", "escalar-receta"],
+    },
 ]

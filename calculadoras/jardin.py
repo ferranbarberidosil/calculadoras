@@ -5632,4 +5632,97 @@ return [["Rollos", rollos, "int"], ["Tiras", n, "int"], ["Metros de malla", m, "
         ],
         "relacionadas": ["acolchado-mulching-volumen", "grava-arena-m3-toneladas", "cesped-artificial-rollos-arena", "plastico-invernadero-tunel"],
     },
+    {
+        "slug": "plantas-jardinera-separacion",
+        "titulo": "Cuántas plantas caben en una jardinera o un bancal",
+        "titulo_seo": "Cuántas plantas caben en una jardinera o bancal según la separación",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas plantas caben en una jardinera o un bancal según la separación, en cuadrícula o al tresbolillo, y la tierra que necesita.",
+        "palabras": ["cuantas plantas caben en una jardinera", "separacion entre plantas jardinera", "plantas por bancal", "cuantas lechugas en un bancal", "plantar al tresbolillo", "plantas por metro jardinera"],
+        "intro": "Pon el largo y el ancho interior de la jardinera o el bancal, la separación que necesita cada planta (viene en el sobre de semillas o en la etiqueta) y cómo las vas a colocar.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo interior", "valor": 200, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "a", "etiqueta": "Ancho interior", "valor": 120, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "s", "etiqueta": "Separación entre plantas", "valor": 25, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "m", "etiqueta": "Cómo se colocan", "tipo": "opciones", "valor": "cua", "opciones": [("cua", "En cuadrícula (filas alineadas)"), ("tre", "Al tresbolillo (filas alternas desplazadas)")]},
+            {"id": "h", "etiqueta": "Profundidad de tierra", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+var L = +v.l, A = +v.a, s = +v.s, h = +v.h;
+if (!(L > 0 && A > 0)) return "Pon el largo y el ancho de la jardinera.";
+if (!(s > 0)) return "Pon la separación entre plantas.";
+if (s > L) return "La separación es mayor que el largo: solo cabe 1 planta.";
+var n1 = Math.max(1, Math.floor(L / s)), filas, total, n2 = 0;
+if (v.m === "tre") {
+  filas = A < s ? 1 : Math.floor((A - s) / (0.866 * s)) + 1;
+  n2 = Math.floor(L / s - 0.5);
+  total = Math.ceil(filas / 2) * n1 + Math.floor(filas / 2) * n2;
+} else { filas = Math.max(1, Math.floor(A / s)); total = filas * n1; }
+var res = [["Plantas que caben", total, "int"], ["Filas", filas, "int"], ["Plantas por fila", n1, "int"]];
+if (v.m === "tre" && filas > 1) res.push(["Plantas en las filas desplazadas", n2, "int"]);
+res.push(["Superficie (m²)", L * A / 10000, "num"], ["Plantas por m²", total / (L * A / 10000), "num"]);
+if (h > 0) res.push(["Tierra o sustrato (litros)", L * A * h / 1000, "int"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada planta necesita a su alrededor la separación indicada, y entre la última planta y el borde se deja media separación. Así, en cada fila caben:</p>
+<code class="formula">plantas por fila = parte entera de (largo ÷ separación)<br>filas en cuadrícula = parte entera de (ancho ÷ separación), como mínimo 1</code>
+<p>Al tresbolillo, cada fila se desplaza media separación respecto a la anterior y las filas se acercan: la distancia entre filas es 0,866 × separación, con lo que cada planta queda a la misma distancia de sus vecinas. Las filas desplazadas pueden tener una planta menos. La tierra es largo × ancho × profundidad.</p>
+<h2>Ejemplo</h2>
+<p>En un bancal de 200 × 120 cm con plantas a 25 cm, en cuadrícula caben 8 plantas por fila y 4 filas: <strong>32 plantas</strong>. Al tresbolillo caben 5 filas (tres de 8 y dos de 7): <strong>38 plantas</strong>. Con 30 cm de tierra hacen falta 720 litros de sustrato. En una jardinera estrecha de 100 × 40 cm a la misma separación solo cabe una fila de 4 plantas, se pongan como se pongan.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las separaciones habituales son orientativas: unos 15-20 cm para flores de temporada, rabanitos o cebollas; 25-30 cm para lechugas, fresas y aromáticas; 40-50 cm para pimientos y berenjenas, y 50-60 cm para tomateras. El tresbolillo aprovecha mejor el espacio en bancales grandes; en jardineras estrechas o bancales pequeños puede caber lo mismo o menos, porque las filas desplazadas pierden una planta. Si las plantas quedan muy juntas, compiten por la luz, el agua y los nutrientes y enferman más.</p>
+""",
+        "faq": [
+            ("¿Cuántas lechugas caben en un bancal de 1 × 1 metro?", "A 25 cm de separación, 16 en cuadrícula (4 filas de 4). Al tresbolillo caben 14, porque en un bancal tan pequeño las filas desplazadas pierden una planta: el tresbolillo compensa en bancales más grandes."),
+            ("¿Qué es plantar al tresbolillo?", "Colocar las plantas en filas alternas desplazadas media separación, formando triángulos. Así caben más plantas en el mismo espacio y todas quedan a la misma distancia."),
+            ("¿Qué profundidad debe tener una jardinera?", "Unos 15-20 cm bastan para flores, lechugas y aromáticas; para tomateras, pimientos o arbustos pequeños conviene que tenga 30-40 cm."),
+        ],
+        "relacionadas": ["marco-plantacion", "densidad-siembra-cultivos", "tierra-macetas-litros", "tierra-bancal-elevado"],
+    },
+    {
+        "slug": "riego-goteo-goteros-arbol",
+        "titulo": "Cuántos goteros poner a un árbol y cuánto tiempo regarlo",
+        "titulo_seo": "Goteros por árbol según el tamaño de la copa y el suelo, y tiempo de riego",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos goteros poner a un árbol según su copa y el tipo de suelo, y cuánto tiempo regar para darle los litros que necesita.",
+        "palabras": ["cuantos goteros por arbol", "goteros arbol frutal", "riego goteo arboles", "goteros olivo", "cuanto tiempo regar arbol goteo", "caudal por arbol goteo"],
+        "intro": "Pon el diámetro de la copa del árbol, el tipo de suelo, el caudal de los goteros y los litros que quieres darle cada día de riego (si no los sabes, calcúlalos con la calculadora de riego de árboles frutales).",
+        "campos": [
+            {"id": "d", "etiqueta": "Diámetro de la copa", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "su", "etiqueta": "Tipo de suelo", "tipo": "opciones", "valor": "0.64",
+             "opciones": [("0.2", "Arenoso (se moja un círculo de unos 50 cm por gotero)"), ("0.64", "Franco (unos 90 cm por gotero)"), ("1.13", "Arcilloso (unos 120 cm por gotero)")]},
+            {"id": "pm", "etiqueta": "Parte de la copa que se quiere mojar", "valor": 33, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "q", "etiqueta": "Caudal de cada gotero", "valor": 4, "paso": "any", "min": 0, "unidad": "l/h"},
+            {"id": "lit", "etiqueta": "Litros por árbol en cada riego", "valor": 30, "paso": "any", "min": 0, "unidad": "l"},
+        ],
+        "calculo": r"""
+var d = +v.d, am = parseFloat(v.su), pm = +v.pm, q = +v.q, lit = +v.lit;
+if (!(d > 0)) return "Pon el diámetro de la copa.";
+if (!(pm > 0 && pm <= 100)) return "La parte de la copa a mojar tiene que estar entre 1 y 100 %.";
+if (!(q > 0)) return "Pon el caudal de los goteros.";
+var copa = Math.PI * d * d / 4, n = Math.max(2, Math.ceil(copa * pm / 100 / am)), caudal = n * q;
+var res = [["Goteros por árbol", n, "int"], ["Caudal por árbol (l/h)", caudal, "num"],
+           ["Superficie de la copa (m²)", copa, "num"], ["Superficie mojada (m²)", Math.min(copa, n * am), "num"]];
+if (lit > 0) res.push(["Tiempo de riego (horas)", lit / caudal, "horas"], ["Tiempo de riego (minutos)", lit / caudal * 60, "int"]);
+res.push(["Colocación", n <= 4 ? "En un anillo alrededor del tronco, a 50-100 cm de él" : "En un anillo o en dos tuberías a cada lado del tronco, hacia el borde de la copa", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En riego por goteo no hace falta mojar toda la superficie bajo la copa: para árboles se recomienda mojar al menos un tercio, y más en zonas muy secas. Cada gotero moja un círculo de suelo que depende sobre todo de la textura: pequeño en suelos arenosos, donde el agua baja recta, y más ancho en suelos arcillosos. Con un gotero de unos 4 l/h se toman como orientativos 0,2 m² en suelo arenoso, 0,64 m² en franco y 1,13 m² en arcilloso.</p>
+<code class="formula">superficie de la copa = π × diámetro² ÷ 4<br>goteros = superficie de la copa × % a mojar ÷ superficie mojada por gotero (redondeando hacia arriba, mínimo 2)<br>tiempo de riego = litros ÷ (goteros × caudal de cada gotero)</code>
+<h2>Ejemplo</h2>
+<p>Un árbol con una copa de 3 m de diámetro tiene 7,07 m² de copa. Para mojar un 33 % en suelo franco hacen falta 7,07 × 0,33 ÷ 0,64 = 3,6, es decir, <strong>4 goteros</strong>. Con goteros de 4 l/h el árbol recibe 16 l/h, y para darle 30 litros hay que regar <strong>1 hora y 53 minutos</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las superficies mojadas son orientativas y cambian con el caudal del gotero y con el suelo de cada finca: la mejor comprobación es regar y cavar a las pocas horas para ver hasta dónde ha llegado la humedad. Los goteros deben ir alejados del tronco, porque las raíces que absorben están hacia el borde de la copa. A medida que el árbol crece, añade goteros para que la zona mojada crezca con él.</p>
+""",
+        "faq": [
+            ("¿Cuántos goteros necesita un olivo?", "Depende de la copa y del suelo. Un olivo adulto con 4 m de copa en suelo franco necesita unos 7 goteros de 4 l/h para mojar un tercio de la copa; en muchos olivares se ponen 4-6 goteros por árbol con riego deficitario."),
+            ("¿Es mejor poner más goteros o goteros de más caudal?", "Más goteros reparten mejor el agua y mojan más raíces. Un gotero de mucho caudal en suelo arenoso solo moja en profundidad y se pierde agua."),
+            ("¿Cuánto tiempo hay que regar un árbol por goteo?", "Los litros que necesita divididos entre el caudal total de sus goteros. Por ejemplo, 30 litros con 4 goteros de 4 l/h son casi 2 horas."),
+        ],
+        "relacionadas": ["riego-arboles-frutales", "goteo-tiempo-riego", "necesidades-riego-eto", "diametro-tuberia-riego"],
+    },
 ]

@@ -24,19 +24,20 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
-- [ ] cantidad-patatas-bravas-personas — patatas y salsa brava para una comida o unas tapas según las personas (cocina-y-recetas)
-- [ ] cantidad-hummus-garbanzos — garbanzos, tahini, limón y ajo para hacer hummus según las personas (cocina-y-recetas)
-- [ ] quiche-molde-cantidades — masa quebrada, huevos, nata y relleno de una quiche según el molde (cocina-y-recetas)
 - [ ] sobrecarga-progresiva-pesas — plan de subida de peso semana a semana en un ejercicio del gimnasio (deporte-y-entrenamiento)
 - [ ] frecuencia-cardiaca-recuperacion — cuánto baja el pulso en el primer minuto tras el esfuerzo y qué indica (deporte-y-entrenamiento)
 - [ ] cinta-correr-equivalencia-aire-libre — inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-- [ ] plantas-jardinera-separacion — cuántas plantas caben en una jardinera o un bancal según la separación (jardin-y-campo)
-- [ ] riego-goteo-goteros-arbol — goteros y caudal para regar un árbol según el tamaño de su copa (jardin-y-campo)
-- [ ] potencial-electrico-carga-puntual — campo y potencial eléctrico de una carga puntual a una distancia (ciencia)
-- [ ] pies-y-pulgadas-a-centimetros — altura en pies y pulgadas (5'10") a centímetros y al revés (conversores)
-- [ ] presion-mca-a-bar — metros de columna de agua (m.c.a.) a bar, kPa y kg/cm² (conversores)
 
 ## Hechas
+
+- [x] cantidad-patatas-bravas-personas — publicada el 2026-12-25
+- [x] cantidad-hummus-garbanzos — publicada el 2026-12-25
+- [x] quiche-molde-cantidades — publicada el 2026-12-25
+- [x] plantas-jardinera-separacion — publicada el 2026-12-25
+- [x] riego-goteo-goteros-arbol — publicada el 2026-12-25
+- [x] potencial-electrico-carga-puntual — descartada (repetida con una que ya existe)
+- [x] presion-mca-a-bar — descartada (repetida con una que ya existe)
+- [x] pies-y-pulgadas-a-centimetros — descartada (repetida con una que ya existe)
 
 - [x] ley-de-hubble-distancia — publicada el 2026-12-25
 - [x] fuerza-arrastre-aerodinamico — publicada el 2026-12-25
