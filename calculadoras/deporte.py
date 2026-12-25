@@ -5243,7 +5243,7 @@ return [["Probabilidad de ganar el partido", P * 100, "pct"], ["Probabilidad de 
         "titulo": "Calorías quemadas corriendo según tu ritmo",
         "titulo_seo": "Calorías al correr según el peso, el ritmo por kilómetro y los minutos (MET del Compendio 2024)",
         "categoria": "deporte-y-entrenamiento",
-        "descripcion": "Calcula las calorías que gastas corriendo según tu peso, tu ritmo en minutos por kilómetro y el tiempo, con los MET del Compendio de Actividades Físicas de 2024.",
+        "descripcion": "Calcula las calorías que gastas corriendo según tu peso, tu ritmo por kilómetro y el tiempo, con los MET del Compendio de Actividades Físicas de 2024.",
         "palabras": ["calorias correr", "cuantas calorias quemo corriendo", "calorias por ritmo", "calorias correr 5 min km", "calorias 10 km corriendo", "gasto calorico running"],
         "intro": "Pon tu peso, tu ritmo medio por kilómetro y cuántos minutos corres. Sirve para correr en llano, por asfalto o pista; con cuestas gastas algo más.",
         "campos": [

@@ -5377,7 +5377,7 @@ return res;
         "titulo": "Calculadora del ángulo límite y la reflexión total interna",
         "titulo_seo": "Ángulo límite o crítico de la reflexión total interna entre dos medios",
         "categoria": "ciencia",
-        "descripcion": "Calcula el ángulo límite de la reflexión total interna entre dos medios a partir de sus índices de refracción, y si un rayo con un ángulo dado se refleja o sale.",
+        "descripcion": "Calcula el ángulo límite de la reflexión total interna entre dos medios con sus índices de refracción, y si un rayo dado se refleja o sale.",
         "palabras": ["angulo limite", "angulo critico reflexion total", "reflexion total interna", "angulo limite agua aire", "fibra optica angulo critico", "indice de refraccion angulo limite"],
         "intro": "Elige los dos medios o escribe sus índices de refracción. El rayo va del medio 1 (más denso) al medio 2. Si quieres, pon el ángulo con el que llega el rayo, medido desde la normal.",
         "campos": [

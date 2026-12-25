@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espejos esféricos: posición, tamaño y tipo de la imagen en un espejo cóncavo o convexo | TodoCalcula</title>
+<meta name="description" content="Calcula dónde se forma la imagen en un espejo cóncavo o convexo, su tamaño y si es real o virtual, derecha o invertida, con la ecuación de los espejos.">
+<link rel="canonical" href="https://todocalcula.es/espejos-esfericos-imagen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Espejos esféricos: posición, tamaño y tipo de la imagen en un espejo cóncavo o convexo | TodoCalcula">
+<meta property="og:description" content="Calcula dónde se forma la imagen en un espejo cóncavo o convexo, su tamaño y si es real o virtual, derecha o invertida, con la ecuación de los espejos.">
+<meta property="og:url" content="https://todocalcula.es/espejos-esfericos-imagen/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de espejos cóncavos y convexos", "url": "https://todocalcula.es/espejos-esfericos-imagen/", "description": "Calcula dónde se forma la imagen en un espejo cóncavo o convexo, su tamaño y si es real o virtual, derecha o invertida, con la ecuación de los espejos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué relación hay entre el radio y la distancia focal?", "acceptedAnswer": {"@type": "Answer", "text": "En un espejo esférico, la distancia focal es la mitad del radio de curvatura: f = R ÷ 2."}}, {"@type": "Question", "name": "¿Por qué los retrovisores dicen que los objetos están más cerca de lo que parecen?", "acceptedAnswer": {"@type": "Answer", "text": "Porque son convexos: la imagen es más pequeña que el objeto, y el cerebro la interpreta como más lejana."}}, {"@type": "Question", "name": "¿Qué pasa si el objeto está en el foco de un espejo cóncavo?", "acceptedAnswer": {"@type": "Answer", "text": "Los rayos reflejados salen paralelos y no se forma imagen. Así funcionan los faros y las linternas, con la bombilla en el foco."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de espejos cóncavos y convexos", "item": "https://todocalcula.es/espejos-esfericos-imagen/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de espejos cóncavos y convexos</span></nav>
+  <h1>Calculadora de espejos cóncavos y convexos</h1>
+  <p class="intro">Pon el tipo de espejo, su radio de curvatura (o el doble de la distancia focal), la distancia del objeto al espejo y su altura. Las distancias se miden desde el espejo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="t"><span class="et">Tipo de espejo</span><select id="t" name="t"><option value="cc" selected>Cóncavo (como el interior de una cuchara)</option><option value="cx">Convexo (como un retrovisor o un espejo de garaje)</option></select></label><label class="campo" for="r"><span class="et">Radio de curvatura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="40"><span>cm</span></div></label><label class="campo" for="d"><span class="et">Distancia del objeto al espejo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="30"><span>cm</span></div></label><label class="campo" for="h"><span class="et">Altura del objeto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="5"><span>cm</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ecuación de los espejos</h2>
+<p>En un espejo esférico, la distancia focal es la mitad del radio de curvatura. La posición de la imagen y su aumento salen de:</p>
+<code class="formula">f = R ÷ 2 (positiva en el cóncavo, negativa en el convexo)<br>1/f = 1/d<sub>objeto</sub> + 1/d<sub>imagen</sub><br>aumento = −d<sub>imagen</sub> ÷ d<sub>objeto</sub> · altura de la imagen = aumento × altura del objeto</code>
+<p>Se usa el criterio de signos habitual: una distancia de imagen positiva es una imagen real, delante del espejo; una negativa, una imagen virtual, detrás. Un aumento negativo significa imagen invertida.</p>
+<h2>Ejemplo</h2>
+<p>Un espejo cóncavo de 40 cm de radio tiene el foco a 20 cm. Un objeto de 5 cm a 30 cm del espejo da una imagen a 1 ÷ (1/20 − 1/30) = <strong>60 cm</strong>, real, invertida y del doble de tamaño (aumento −2): 10 cm de alto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En un espejo cóncavo, si el objeto está más lejos que el foco la imagen es real e invertida; si está más cerca, virtual, derecha y aumentada, como en un espejo de maquillaje. Un espejo convexo siempre da imágenes virtuales, derechas y más pequeñas, y por eso amplía el campo de visión en retrovisores y cruces.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué relación hay entre el radio y la distancia focal?</summary><p>En un espejo esférico, la distancia focal es la mitad del radio de curvatura: f = R ÷ 2.</p></details><details><summary>¿Por qué los retrovisores dicen que los objetos están más cerca de lo que parecen?</summary><p>Porque son convexos: la imagen es más pequeña que el objeto, y el cerebro la interpreta como más lejana.</p></details><details><summary>¿Qué pasa si el objeto está en el foco de un espejo cóncavo?</summary><p>Los rayos reflejados salen paralelos y no se forma imagen. Así funcionan los faros y las linternas, con la bombilla en el foco.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../lentes-distancia-focal/"><strong>Calculadora de lentes delgadas: imagen y aumento</strong><span>Calcula dónde se forma la imagen de una lente convergente o divergente, su aumento, su tamaño y si es real o virtual, con la ecuación de las lentes delgadas.</span></a><a class="tarjeta" href="../ley-de-snell/"><strong>Calculadora de la ley de Snell (refracción de la luz)</strong><span>Calcula el ángulo de refracción de la luz al pasar de un medio a otro con la ley de Snell, el ángulo límite y si hay reflexión total.</span></a><a class="tarjeta" href="../poder-resolucion-telescopio/"><strong>Calculadora de telescopio: resolución, aumentos y magnitud límite</strong><span>Calcula la resolución (Dawes y Rayleigh), los aumentos con tu ocular, el aumento máximo útil, la luz que recoge y la magnitud límite de tu telescopio.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "t", "tipo": "opciones"}, {"id": "r", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "h", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var R = +v.r, d = +v.d, h = +v.h;
+if (!(R > 0)) return "Pon el radio de curvatura del espejo.";
+if (!(d > 0)) return "Pon la distancia del objeto al espejo.";
+var f = v.t === "cc" ? R / 2 : -R / 2;
+if (Math.abs(d - f) < 1e-9) return [["Imagen", "El objeto está en el foco: los rayos salen paralelos y no se forma imagen.", "texto"], ["Distancia focal (cm)", f, "num"]];
+var di = 1 / (1 / f - 1 / d), A = -di / d;
+var tipo = (di > 0 ? "Real (delante del espejo, se puede proyectar)" : "Virtual (detrás del espejo)") + ", " + (A > 0 ? "derecha" : "invertida") + " y " + (Math.abs(A) > 1 ? "más grande" : (Math.abs(A) < 1 ? "más pequeña" : "del mismo tamaño"));
+var res = [["Distancia de la imagen al espejo (cm)", Math.abs(di), "num"], ["Tipo de imagen", tipo, "texto"], ["Aumento", A, "num"], ["Distancia focal (cm)", f, "num"]];
+if (h > 0) res.push(["Altura de la imagen (cm)", Math.abs(A * h), "num"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
