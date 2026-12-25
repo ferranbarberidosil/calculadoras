@@ -27,17 +27,27 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] coste-encender-chimenea-lena — coste de calentar la casa con leña frente al gas o la luz por kWh útil (dia-a-dia)
-- [ ] masa-pan-pita — ingredientes para pan de pita casero según las unidades (cocina-y-recetas)
-- [ ] masa-bao-al-vapor — ingredientes para panecillos bao al vapor según las unidades (cocina-y-recetas)
-- [ ] cantidad-palomitas-maiz — maíz, aceite y sal para hacer palomitas según las personas o los litros (cocina-y-recetas)
-- [ ] hipoteca-cuota-tras-revision-euribor-12-meses — cuota nueva de la hipoteca variable con el euríbor del último mes publicado (prestamos-e-hipotecas)
 - [ ] coste-lavar-coche-casa-o-lavadero — coste de lavar el coche en casa, en un túnel o en un lavadero a presión al año (dia-a-dia)
-- [ ] tiempo-calentar-agua-termo — cuánto tarda un termo eléctrico en calentar el agua según los litros y la potencia (dia-a-dia)
-- [ ] masa-pan-chapata — ingredientes y hidratación para una chapata casera según los panes (cocina-y-recetas)
+- [ ] ganancias-paseador-perros — cuánto gana un paseador de perros al mes según los paseos y la tarifa (trabajo-y-sueldo)
+- [ ] ingresos-entrenador-personal — ingresos de un entrenador personal según los clientes, las sesiones y los gastos (trabajo-y-sueldo)
+- [ ] tarifa-community-manager — tarifa mensual de un community manager según las redes y las publicaciones (trabajo-y-sueldo)
+- [ ] medidas-antiguas-castellanas — varas, pies, pulgadas, leguas y brazas castellanas a metros (conversores)
+- [ ] arrobas-a-kilos — arrobas, quintales, libras y onzas castellanas a kilos (conversores)
+- [ ] masa-bagels — ingredientes para bagels caseros según las unidades (cocina-y-recetas)
+- [ ] masa-brioche — ingredientes para un brioche casero según el molde o los bollos (cocina-y-recetas)
+- [ ] masa-arepas — harina de maíz precocida, agua y sal para arepas según las unidades (cocina-y-recetas)
+- [ ] masa-pretzels — ingredientes y baño de bicarbonato para pretzels caseros (cocina-y-recetas)
 
 ## Hechas
 
+- [x] masa-pan-pita — publicada el 2026-12-25
+- [x] masa-bao-al-vapor — publicada el 2026-12-25
+- [x] cantidad-palomitas-maiz — publicada el 2026-12-25
+- [x] masa-pan-chapata — publicada el 2026-12-25
+- [x] masa-focaccia-bandeja — publicada el 2026-12-25
+- [x] hipoteca-cuota-tras-revision-euribor-12-meses — descartada (repetida: ya está euribor-revision-hipoteca)
+- [x] tiempo-calentar-agua-termo — descartada (repetida: ya está consumo-termo-electrico)
+- [x] coste-encender-chimenea-lena — descartada (repetida: ya está coste-calefaccion-pellets)
 - [x] masa-tortillas-trigo — publicada el 2026-12-25
 - [x] limonada-casera-cantidades — publicada el 2026-12-25
 - [x] masa-pan-naan — publicada el 2026-12-25

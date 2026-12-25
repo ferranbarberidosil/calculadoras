@@ -304,3 +304,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Jardín y campo y Cocina: volumen de caldo por hectárea con el método TRV, horas frío de los frutales, agua para el cuscús y la quinoa, masa de gofres y masa de donuts caseros; descartadas 2 ideas repetidas) | 1536 |
 | 2026-12-25 | 5 (publicadas directamente, Cocina y Día a día: masa de tortillas de trigo, limonada casera, masa de pan naan, ahorro con un reductor de caudal en la ducha y agua que pierde un grifo que gotea; añadidas 8 ideas nuevas a cola.md) | 1541 |
 | 2026-12-25 | 0 (fin de la tanda: 15 publicadas en total; descartadas 2 ideas repetidas y añadidas 15 ideas nuevas a cola.md) | 1541 |
+| 2026-12-25 | 5 (publicadas directamente, Cocina: masa de pan de pita, panecillos bao al vapor, palomitas de maíz, chapata y focaccia según la bandeja; descartadas 3 ideas repetidas y añadidas 9 ideas nuevas a cola.md) | 1546 |

@@ -5983,4 +5983,210 @@ return [["Harina de trigo (g)", 300 * f, "int"], ["Yogur natural (g)", 120 * f, 
         ],
         "relacionadas": ["masa-pan-hamburguesa", "levadura-fresca-seca", "hidratacion-masa-pan", "masa-tortillas-trigo"],
     },
+{
+        "slug": "masa-pan-pita",
+        "titulo": "Calculadora de masa de pan de pita",
+        "titulo_seo": "Cantidades para pan de pita casero: harina, agua, levadura y sal",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua, la levadura, la sal y el aceite para hacer pan de pita casero en el horno o en la sartén según cuántos quieres.",
+        "palabras": ["pan de pita casero", "receta pan pita cantidades", "masa pita", "pan pita sarten", "pan arabe casero", "cuanta harina para pan pita", "pita para kebab"],
+        "intro": "Pon cuántos panes de pita quieres. La receta es para pitas de unos 16 cm de diámetro, de unos 85 g de masa cada una, que se hinchan y quedan huecas por dentro.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de panes de pita", "valor": 6, "paso": 1, "min": 1},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos panes de pita quieres.";
+var f = n / 6;
+return [["Harina de trigo (g)", 300 * f, "int"], ["Agua tibia (ml)", 180 * f, "int"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", (v.lev === "fresca" ? 12 : 4) * f, "num"],
+        ["Sal (g)", 6 * f, "num"], ["Aceite de oliva (ml)", 15 * f, "int"], ["Azúcar (g)", 4 * f, "num"],
+        ["Masa total (g)", (505 + (v.lev === "fresca" ? 12 : 4)) * f, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base da para <strong>6 panes de pita</strong>: 300 g de harina de trigo, 180 ml de agua tibia (una hidratación del 60 %), 4 g de levadura seca (o 12 g de fresca), 6 g de sal, 15 ml de aceite de oliva y 4 g de azúcar. Salen unos 510 g de masa, unos 85 g por pita.</p>
+<code class="formula">factor = pitas ÷ 6<br>cada ingrediente = receta base × factor</code>
+<h2>Ejemplo</h2>
+<p>Para 10 pitas el factor es 1,67: <strong>500 g de harina, 300 ml de agua</strong>, 6,7 g de levadura seca, 10 g de sal y 25 ml de aceite.</p>
+<h2>Consejos</h2>
+<p>Amasa unos 10 minutos, deja que doble su volumen (1 hora, más o menos) y haz bolas iguales. Estíralas a unos 4-5 mm de grosor y déjalas reposar 10 minutos tapadas. El secreto para que se hinchen es el calor fuerte: horno a 250 °C con la bandeja precalentada, 4-5 minutos, o sartén de hierro muy caliente, 1 minuto por un lado y 1-2 por el otro. Envuélvelas en un paño al sacarlas para que queden blandas.</p>
+""",
+        "faq": [
+            ("¿Por qué mi pan de pita no se hincha?", "Casi siempre por falta de calor, por estirarlo demasiado fino o porque la masa se ha secado por fuera. Precalienta bien la bandeja o la sartén y tapa las bolas mientras reposan."),
+            ("¿Se puede hacer pan de pita integral?", "Sí: cambia hasta la mitad de la harina por integral y añade un 5 % más de agua. Se hinchan algo menos."),
+            ("¿Cómo se conservan las pitas?", "Bien cerradas en una bolsa, 2 días a temperatura ambiente. Se congelan muy bien y se recuperan en la tostadora o la sartén."),
+        ],
+        "relacionadas": ["masa-pan-naan", "masa-tortillas-trigo", "levadura-fresca-seca", "hidratacion-masa-pan"],
+    },
+    {
+        "slug": "masa-bao-al-vapor",
+        "titulo": "Calculadora de masa de pan bao al vapor",
+        "titulo_seo": "Cantidades para panecillos bao al vapor: harina, leche, azúcar y levadura",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, el azúcar, las levaduras y el aceite para hacer panecillos bao al vapor caseros según cuántos quieres.",
+        "palabras": ["pan bao casero", "receta bao cantidades", "masa bao", "bao al vapor", "gua bao", "panecillos al vapor", "cuanta harina para bao"],
+        "intro": "Pon cuántos baos quieres. La receta es para panecillos de unos 40 g de masa, del tamaño de los gua bao que se doblan y se rellenan. Se suelen calcular 2 o 3 por persona.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de baos", "valor": 12, "paso": 1, "min": 1},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos baos quieres.";
+var f = n / 12;
+return [["Harina floja o de repostería (g)", 300 * f, "int"], ["Leche tibia (ml)", 160 * f, "int"], ["Azúcar (g)", 30 * f, "int"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", (v.lev === "fresca" ? 12 : 4) * f, "num"],
+        ["Levadura química (impulsor) (g)", 4 * f, "num"], ["Aceite de girasol (ml)", 15 * f, "int"], ["Sal (g)", 2 * f, "num"],
+        ["Masa por bao (g)", (511 + (v.lev === "fresca" ? 12 : 4)) / 12, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base da para <strong>12 baos</strong>: 300 g de harina floja, 160 ml de leche tibia, 30 g de azúcar, 4 g de levadura seca (o 12 g de fresca), 4 g de levadura química, 15 ml de aceite de girasol y 2 g de sal. Son unos 515 g de masa, unos 43 g por bao.</p>
+<code class="formula">factor = baos ÷ 12<br>cada ingrediente = receta base × factor</code>
+<h2>Ejemplo</h2>
+<p>Para 4 personas a 3 baos cada una (12 baos) vale la receta base. Para 18 baos el factor es 1,5: <strong>450 g de harina, 240 ml de leche y 45 g de azúcar</strong>.</p>
+<h2>Consejos</h2>
+<p>Usa harina floja: con harina de fuerza quedan más duros. Amasa hasta que la masa esté muy lisa, deja que doble su volumen y estírala a unos 5 mm. Corta círculos de 9-10 cm, píntalos con un poco de aceite y dóblalos sobre un palillo para que no se peguen. Ponlos sobre papel de horno en la vaporera, déjalos subir 20-30 minutos y cuécelos al vapor 10-12 minutos con el agua hirviendo suave. No abras la tapa de golpe al acabar: espera 2-3 minutos para que no se arruguen.</p>
+""",
+        "faq": [
+            ("¿Cuántos baos salen con 300 g de harina?", "Unos 12 baos medianos, de unos 43 g de masa cada uno."),
+            ("¿Por qué se arrugan los baos al sacarlos?", "Por el cambio brusco de temperatura. Apaga el fuego y deja la vaporera tapada 2 o 3 minutos antes de abrirla."),
+            ("¿Se pueden congelar los baos?", "Sí, ya cocidos. Se recalientan al vapor 5-6 minutos directamente desde el congelador."),
+        ],
+        "relacionadas": ["masa-pan-hamburguesa", "levadura-fresca-seca", "masa-pan-pita", "cantidad-sushi-personas"],
+    },
+    {
+        "slug": "cantidad-palomitas-maiz",
+        "titulo": "Calculadora de palomitas de maíz: maíz, aceite y sal",
+        "titulo_seo": "Cuánto maíz para palomitas por persona o por litros, con el aceite y la sal",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto maíz, aceite y sal necesitas para hacer palomitas caseras en la olla según las personas o los litros de palomitas que quieres.",
+        "palabras": ["cuanto maiz para palomitas", "palomitas por persona", "palomitas caseras cantidades", "maiz palomero gramos", "aceite para palomitas", "palomitas en olla", "cuantas palomitas salen"],
+        "intro": "Elige si lo calculas por personas o por litros de palomitas (el volumen del bol). Una ración mediana de cine en casa son unos 30 g de maíz, que dan cerca de 1 litro de palomitas.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Calcular por", "tipo": "opciones", "valor": "p", "opciones": [("p", "Personas"), ("l", "Litros de palomitas")]},
+            {"id": "c", "etiqueta": "Personas", "valor": 4, "paso": "any", "min": 0,
+             "segun": {"modo": {"p": "Personas", "l": "Litros de palomitas que quieres"}}},
+            {"id": "r", "etiqueta": "Ración por persona", "tipo": "opciones", "valor": "m",
+             "opciones": [("s", "Pequeña (20 g de maíz)"), ("m", "Mediana (30 g de maíz)"), ("g", "Grande (45 g de maíz)")],
+             "segun": {"modo": {"p": "Ración por persona", "l": None}}},
+            {"id": "dulce", "etiqueta": "Sabor", "tipo": "opciones", "valor": "sal", "opciones": [("sal", "Saladas"), ("dulce", "Dulces (con azúcar)")]},
+        ],
+        "calculo": r"""
+var c = +v.c;
+if (!(c > 0)) return v.modo === "l" ? "Pon cuántos litros de palomitas quieres." : "Pon cuántas personas sois.";
+var g = v.modo === "l" ? c * 30 : c * ({s: 20, m: 30, g: 45}[v.r] || 30);
+var r = [["Maíz para palomitas (g)", g, "int"], ["Aceite de girasol o de coco (ml)", g * 0.3, "int"]];
+if (v.dulce === "dulce") r.push(["Azúcar (g)", g * 0.25, "int"]);
+r.push(["Sal fina (g)", g * (v.dulce === "dulce" ? 0.01 : 0.03), "num"]);
+r.push(["Palomitas que salen (litros, aprox.)", g / 30, "num"]);
+r.push(["Tandas en una olla de 4 litros", Math.ceil(g / 100), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El maíz palomero se expande unas 30-35 veces su volumen: <strong>100 g de maíz dan unos 3,3 litros de palomitas</strong>, así que cada litro necesita unos 30 g. Por persona se calculan 20 g (ración pequeña), 30 g (mediana) o 45 g (grande, como un cubo de cine mediano).</p>
+<code class="formula">maíz (g) = personas × ración, o litros × 30<br>aceite (ml) = maíz × 0,30<br>sal (g) = maíz × 0,03 (saladas) · azúcar = maíz × 0,25 (dulces)</code>
+<p>En una olla de 4 litros caben unos 100 g de maíz por tanda; si haces más, se reparte en varias tandas.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 personas con ración mediana: <strong>120 g de maíz, 36 ml de aceite y 3,6 g de sal</strong>. Salen unos 4 litros de palomitas, en 2 tandas en una olla de 4 litros.</p>
+<h2>Consejos</h2>
+<p>Calienta el aceite con 3 granos; cuando estallen, echa el resto en una sola capa, tapa y aparta la olla del fuego 30 segundos para que todos los granos se calienten igual. Vuelve al fuego medio-alto y mueve la olla de vez en cuando. Apaga cuando pasen 2-3 segundos entre estallido y estallido. La sal fina se pega mejor si la echas en el aceite o justo al sacarlas.</p>
+""",
+        "faq": [
+            ("¿Cuántas palomitas salen de 100 g de maíz?", "Unos 3 a 3,5 litros, según la variedad y lo seco que esté el maíz."),
+            ("¿Cuánto maíz se pone por persona?", "Entre 20 y 45 g. Con 30 g por persona sale una ración mediana, de cerca de 1 litro."),
+            ("¿Por qué quedan muchos granos sin abrir?", "Porque el maíz está viejo y ha perdido humedad, o porque el fuego era bajo. Guárdalo en un bote cerrado y usa fuego medio-alto."),
+        ],
+        "relacionadas": ["cantidad-comida-fiesta", "cantidad-pizzas-personas", "cantidad-hielo-fiesta", "gramos-tazas-cocina"],
+    },
+    {
+        "slug": "masa-pan-chapata",
+        "titulo": "Calculadora de masa de chapata (ciabatta)",
+        "titulo_seo": "Cantidades e hidratación para chapata casera: harina, agua, sal y levadura",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua, la sal, la levadura y el aceite para hacer chapatas caseras según cuántos panes quieres, su peso y la hidratación.",
+        "palabras": ["chapata casera", "receta ciabatta cantidades", "hidratacion chapata", "masa chapata", "pan chapata casero", "ciabatta casera gramos", "cuanta agua para chapata"],
+        "intro": "Pon cuántas chapatas quieres, el peso de masa de cada una y la hidratación (el agua en porcentaje de la harina). La chapata es una masa muy húmeda: entre el 70 % y el 85 %.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de chapatas", "valor": 3, "paso": 1, "min": 1},
+            {"id": "p", "etiqueta": "Masa de cada chapata", "valor": 300, "paso": "any", "min": 50, "unidad": "g"},
+            {"id": "h", "etiqueta": "Hidratación", "valor": 78, "paso": "any", "min": 55, "max": 95, "unidad": "%"},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), p = +v.p, h = +v.h / 100;
+if (!(n >= 1) || !(p > 0)) return "Pon cuántas chapatas quieres y el peso de cada una.";
+if (!(h >= 0.55 && h <= 0.95)) return "Pon una hidratación entre el 55 % y el 95 %.";
+var lv = v.lev === "fresca" ? 0.018 : 0.006;
+var F = n * p / (1 + h + 0.02 + lv + 0.02);
+return [["Harina de fuerza (g)", F, "int"], ["Agua (ml)", F * h, "int"], ["Sal (g)", F * 0.02, "num"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", F * lv, "num"],
+        ["Aceite de oliva (ml)", F * 0.02, "num"], ["Masa total (g)", n * p, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los porcentajes de panadero: todo se expresa en relación con la harina (100 %). La receta lleva el agua de la hidratación elegida, un 2 % de sal, un 0,6 % de levadura seca (o un 1,8 % de fresca) y un 2 % de aceite de oliva. Se parte del peso total de masa y se despeja la harina:</p>
+<code class="formula">harina = (chapatas × peso) ÷ (1 + hidratación + 0,02 + levadura + 0,02)<br>agua = harina × hidratación</code>
+<h2>Ejemplo</h2>
+<p>Para 3 chapatas de 300 g al 78 % con levadura seca: 900 ÷ 1,826 = <strong>493 g de harina, 384 ml de agua</strong>, 9,9 g de sal, 3 g de levadura y 10 ml de aceite.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con un 70-75 % la masa se maneja mejor y la miga es más cerrada; con un 80-85 % salen los alveolos grandes típicos, pero la masa es muy pegajosa: en lugar de amasar, haz series de pliegues cada 30 minutos con las manos mojadas. Para más sabor, deja la masa en la nevera de 12 a 24 horas. Hornea a 240 °C con vapor unos 20-25 minutos. Si tu harina es floja, baja la hidratación unos puntos.</p>
+""",
+        "faq": [
+            ("¿Qué hidratación lleva la chapata?", "Normalmente entre el 75 % y el 85 %. Para empezar, un 75-78 % es fácil de manejar y ya da buena miga."),
+            ("¿Qué harina es mejor para la chapata?", "Una harina de fuerza, con un 12-13 % de proteína, que aguante tanta agua sin deshacerse."),
+            ("¿Cuánto pesa una chapata?", "Una chapata individual pesa unos 100-150 g de masa, y una grande para cortar, unos 300-400 g."),
+        ],
+        "relacionadas": ["hidratacion-masa-pan", "masa-madre-proporciones", "levadura-fresca-seca", "masa-pan-de-molde-cantidades"],
+    },
+    {
+        "slug": "masa-focaccia-bandeja",
+        "titulo": "Calculadora de masa de focaccia según la bandeja",
+        "titulo_seo": "Cantidades para focaccia casera según el tamaño de la bandeja o el molde",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua, la sal, la levadura y el aceite de oliva para una focaccia casera según el tamaño de tu bandeja o molde.",
+        "palabras": ["focaccia casera", "receta focaccia cantidades", "focaccia bandeja horno", "masa focaccia", "focaccia genovesa", "cuanta harina para focaccia", "focaccia molde 30x40"],
+        "intro": "Elige la forma de la bandeja y sus medidas. La receta calcula una focaccia de unos 2 cm de alto, con una masa húmeda (80 % de hidratación) y mucho aceite de oliva.",
+        "campos": [
+            {"id": "forma", "etiqueta": "Forma de la bandeja", "tipo": "opciones", "valor": "rect", "opciones": [("rect", "Rectangular o cuadrada"), ("red", "Redonda")]},
+            {"id": "a", "etiqueta": "Largo de la bandeja", "valor": 40, "paso": "any", "min": 0, "unidad": "cm",
+             "segun": {"forma": {"rect": "Largo de la bandeja", "red": "Diámetro del molde"}}},
+            {"id": "b", "etiqueta": "Ancho de la bandeja", "valor": 30, "paso": "any", "min": 0, "unidad": "cm",
+             "segun": {"forma": {"rect": "Ancho de la bandeja", "red": None}}},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var a = +v.a, b = +v.b;
+var area = v.forma === "red" ? Math.PI * a * a / 4 : a * b;
+if (!(area > 0)) return "Pon las medidas de la bandeja.";
+var lv = v.lev === "fresca" ? 0.021 : 0.007;
+var masa = area * 0.75, F = masa / (1 + 0.8 + 0.022 + lv + 0.04);
+return [["Harina de fuerza (g)", F, "int"], ["Agua (ml)", F * 0.8, "int"], ["Sal fina (g)", F * 0.022, "num"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", F * lv, "num"],
+        ["Aceite de oliva en la masa (ml)", F * 0.04, "int"], ["Aceite de oliva para la bandeja y por encima (ml)", area * 0.04, "int"],
+        ["Superficie de la bandeja (cm²)", area, "int"], ["Masa total (g)", masa, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para una focaccia de unos 2 cm de alto se calculan <strong>0,75 g de masa por cm²</strong> de bandeja. La masa lleva, en porcentaje de la harina, un 80 % de agua, un 2,2 % de sal, un 0,7 % de levadura seca (2,1 % de fresca) y un 4 % de aceite de oliva. Además, se ponen unos 0,04 ml de aceite por cm² para engrasar la bandeja y regar la superficie.</p>
+<code class="formula">superficie = largo × ancho (o π × diámetro² ÷ 4)<br>masa = superficie × 0,75<br>harina = masa ÷ 1,869 (con levadura seca)</code>
+<h2>Ejemplo</h2>
+<p>Una bandeja de 30 × 40 cm tiene 1.200 cm²: 900 g de masa, que salen de <strong>482 g de harina, 385 ml de agua</strong>, 10,6 g de sal, 3,4 g de levadura seca y 19 ml de aceite, más unos 48 ml de aceite para la bandeja y por encima.</p>
+<h2>Consejos</h2>
+<p>Mezcla, deja reposar 30 minutos y haz 3 o 4 series de pliegues. Para una focaccia muy aireada, deja la masa en la nevera de 12 a 24 horas. Pásala a la bandeja bien aceitada, estírala con los dedos y deja que suba hasta que esté llena de burbujas. Hunde los dedos hasta el fondo, riega con aceite (y si quieres, con un poco de agua con sal), añade sal en escamas y romero, y hornea a 230 °C unos 20-25 minutos.</p>
+""",
+        "faq": [
+            ("¿Cuánta harina lleva una focaccia de 30 × 40 cm?", "Unos 480-500 g de harina, para una focaccia de unos 2 cm de alto."),
+            ("¿Qué hidratación lleva la focaccia?", "Entre el 75 % y el 85 %. Con un 80 % queda esponjosa y con alveolos grandes."),
+            ("¿Puedo hacerla más gruesa o más fina?", "Sí: para una focaccia más alta, multiplica las cantidades por 1,3; para una más fina y crujiente, por 0,75."),
+        ],
+        "relacionadas": ["masa-pizza-bolas", "hidratacion-masa-pan", "masa-pan-chapata", "cambiar-molde-receta"],
+    },
 ]
