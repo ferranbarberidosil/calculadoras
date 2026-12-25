@@ -4832,4 +4832,51 @@ return [["Centímetros cúbicos (cc)", cc, "num"], ["Litros", cc / 1000, "num"],
         ],
         "relacionadas": ["kw-a-cv", "par-motor-nm-kgm", "cm-pulgadas", "metros-cubicos-litros"],
     },
+    {
+        "slug": "m3-gas-a-kwh",
+        "titulo": "Conversor de m³ de gas natural a kWh",
+        "titulo_seo": "Convertir los m³ de gas natural de la factura a kWh con el factor de conversión",
+        "categoria": "conversores",
+        "descripcion": "Convierte los metros cúbicos de gas natural del contador a kWh con el factor de conversión de tu factura, y calcula el coste de la energía consumida.",
+        "palabras": ["m3 gas a kwh", "metros cubicos de gas a kwh", "factor de conversion gas natural", "como pasar m3 de gas a kwh", "lectura contador gas kwh", "kwh a m3 gas natural"],
+        "intro": "Pon las lecturas del contador de gas (o directamente los m³ consumidos) y el factor de conversión que aparece en tu factura, en kWh/m³. Si quieres el coste, pon también el precio del kWh de gas de tu tarifa, sin impuestos ni término fijo.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Lo que tengo", "tipo": "opciones", "valor": "lect",
+             "opciones": [("lect", "Las dos lecturas del contador"), ("m3", "Los m³ consumidos"), ("kwh", "Los kWh (para pasar a m³)")]},
+            {"id": "l1", "etiqueta": "Lectura anterior", "valor": 1520, "paso": "any", "min": 0, "unidad": "m³",
+             "segun": {"modo": {"m3": None, "kwh": None}}},
+            {"id": "l2", "etiqueta": "Lectura actual", "valor": 1585, "paso": "any", "min": 0, "unidad": "m³",
+             "segun": {"modo": {"m3": None, "kwh": None}}},
+            {"id": "x", "etiqueta": "Cantidad", "valor": 65, "paso": "any", "min": 0,
+             "segun": {"modo": {"lect": None, "m3": "Metros cúbicos consumidos", "kwh": "kWh consumidos"}}},
+            {"id": "f", "etiqueta": "Factor de conversión de la factura", "valor": 11, "paso": "any", "min": 0, "unidad": "kWh/m³"},
+            {"id": "p", "etiqueta": "Precio del kWh de gas (opcional)", "valor": 0.07, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.f > 0)) return "Pon el factor de conversión de tu factura, en kWh/m³.";
+var m3;
+if (v.modo == "lect") { if (!(v.l2 > v.l1)) return "La lectura actual tiene que ser mayor que la anterior."; m3 = v.l2 - v.l1; }
+else { if (!(v.x > 0)) return "Pon la cantidad consumida."; m3 = v.modo == "kwh" ? v.x / v.f : v.x; }
+var kwh = m3 * v.f;
+var r = [["Energía consumida (kWh)", kwh, "num"], ["Metros cúbicos (m³)", m3, "num"]];
+if (v.p > 0) r.push(["Coste de la energía (sin término fijo ni impuestos)", kwh * v.p, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El contador de gas mide volumen, en metros cúbicos, pero el gas se factura por la energía que contiene, en kWh. Para pasar de uno a otro, la distribuidora aplica un factor de conversión que figura en la factura:</p>
+<code class="formula">kWh = (lectura actual − lectura anterior) × factor de conversión<br>m³ = kWh ÷ factor de conversión</code>
+<p>El factor combina el poder calorífico superior del gas que ha llegado por la red en ese periodo y una corrección por la presión y la altitud de tu zona, porque el mismo metro cúbico contiene menos gas en un pueblo de montaña que a nivel del mar. Por eso cambia un poco de una factura a otra; suele estar entre 10 y 12 kWh/m³.</p>
+<h2>Ejemplo</h2>
+<p>Si el contador pasa de 1.520 a 1.585 m³, has consumido 65 m³. Con un factor de 11 kWh/m³ son 65 × 11 = <strong>715 kWh</strong>, que a 0,07 €/kWh cuestan unos 50 € de energía, antes del término fijo, el impuesto especial, el alquiler del contador y el IVA.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con los kWh puedes comparar tarifas de gas entre compañías, que dan el precio por kWh, o comparar el gas con la calefacción eléctrica. Usa el factor de tu propia factura: un error de un 5 % en el factor es un 5 % de error en el resultado.</p>
+""",
+        "faq": [
+            ("¿Cuántos kWh tiene un m³ de gas natural?", "En torno a 10 a 12 kWh según la composición del gas y la altitud. El valor exacto de cada periodo está en tu factura como factor de conversión."),
+            ("¿Dónde encuentro el factor de conversión del gas?", "En el detalle del consumo de la factura, junto a las lecturas del contador, expresado en kWh/m³."),
+            ("¿Por qué no me cobran por metros cúbicos?", "Porque lo que pagas es la energía. El gas no tiene siempre la misma energía por metro cúbico y facturar en kWh lo hace comparable."),
+        ],
+        "relacionadas": ["metros-cubicos-litros", "julios-a-calorias-kwh", "gasto-calefaccion", "coste-cocinar-induccion-gas"],
+    },
 ]

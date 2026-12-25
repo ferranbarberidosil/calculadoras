@@ -5203,4 +5203,53 @@ return r;
         ],
         "relacionadas": ["lastre-plomos-buceo", "presion-hidrostatica", "ley-de-dalton-presiones-parciales", "ley-de-henry-solubilidad"],
     },
+    {
+        "slug": "potencia-aerogenerador-viento",
+        "titulo": "Calculadora de potencia de un aerogenerador según el viento",
+        "titulo_seo": "Potencia y energía al año de un aerogenerador según el viento y el diámetro del rotor",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la potencia de un aerogenerador o un molino de viento según la velocidad del viento y el diámetro del rotor, y los kWh al año con el viento medio.",
+        "palabras": ["potencia aerogenerador", "potencia del viento formula", "cuanta energia produce un aerogenerador", "aerogenerador domestico kwh al año", "limite de betz", "potencia eolica diametro rotor"],
+        "intro": "Pon el diámetro del rotor (el doble de lo que mide una pala), la velocidad del viento y el coeficiente de potencia, la parte de la energía del viento que el aparato aprovecha: entre 0,25 y 0,45 en los aerogeneradores reales. Para la energía anual, pon la velocidad media del viento del sitio y, si la conoces, la potencia nominal del aparato.",
+        "campos": [
+            {"id": "D", "etiqueta": "Diámetro del rotor", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "vel", "etiqueta": "Velocidad del viento", "valor": 10, "paso": "any", "min": 0, "unidad": "m/s"},
+            {"id": "cp", "etiqueta": "Coeficiente de potencia (Cp)", "valor": 0.35, "paso": "any", "min": 0, "max": 0.593},
+            {"id": "vm", "etiqueta": "Velocidad media anual del viento en el sitio", "valor": 5, "paso": "any", "min": 0, "unidad": "m/s"},
+            {"id": "pn", "etiqueta": "Potencia nominal del aerogenerador (opcional)", "valor": 1500, "paso": "any", "min": 0, "unidad": "W"},
+        ],
+        "calculo": r"""
+if (!(v.D > 0)) return "Pon el diámetro del rotor en metros.";
+if (!(v.cp > 0) || v.cp > 0.593) return "El coeficiente de potencia tiene que estar entre 0 y 0,593 (el límite de Betz).";
+var rho = 1.225, A = Math.PI * v.D * v.D / 4;
+var P = function (u) { var p = 0.5 * rho * A * u * u * u * v.cp; return v.pn > 0 ? Math.min(p, v.pn) : p; };
+var r = [];
+if (v.vel > 0) r.push(["Potencia con ese viento (W)", P(v.vel), "num"], ["Potencia total del viento que atraviesa el rotor (W)", 0.5 * rho * A * Math.pow(v.vel, 3), "num"]);
+if (v.vm > 0) {
+  var e = 0, du = 0.05;
+  for (var u = 3; u <= 25; u += du) e += P(u) * Math.PI * u / (2 * v.vm * v.vm) * Math.exp(-Math.PI * u * u / (4 * v.vm * v.vm)) * du;
+  r.push(["Energía estimada al año (kWh)", e * 8760 / 1000, "num"], ["Potencia media (W)", e, "num"]);
+  if (v.pn > 0) r.push(["Factor de capacidad", e / v.pn * 100, "pct"]);
+}
+r.push(["Área barrida por el rotor (m²)", A, "num"]);
+if (r.length == 1) return "Pon la velocidad del viento o la velocidad media anual.";
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La potencia del viento que atraviesa el rotor crece con el área barrida y con el cubo de la velocidad. El aerogenerador solo aprovecha una parte, el coeficiente de potencia Cp, que nunca puede pasar del límite de Betz (16/27 ≈ 0,593):</p>
+<code class="formula">P = ½ × ρ × A × v³ × Cp, con A = π × D² ÷ 4 y ρ = 1,225 kg/m³ (aire al nivel del mar a 15 °C)</code>
+<p>Para la energía anual, el viento no sopla siempre igual: la calculadora reparte las velocidades con una distribución de Rayleigh a partir de la media, cuenta solo entre 3 y 25 m/s (arranque y parada habituales) y limita la potencia a la nominal si la has puesto.</p>
+<h2>Ejemplo</h2>
+<p>Un rotor de 3 m de diámetro barre 7,07 m². Con viento de 10 m/s y Cp = 0,35: P = 0,5 × 1,225 × 7,07 × 1.000 × 0,35 = <strong>1.516 W</strong>, que con el tope de 1.500 W de potencia nominal se quedan en 1.500 W. En un sitio con 5 m/s de media produciría unos 2.800 kWh al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como la potencia va con el cubo de la velocidad, el sitio lo es todo: con el doble de viento hay ocho veces más energía. Los datos de viento medio de un lugar se pueden consultar en el Atlas Eólico del IDAE. Entre tejados y árboles el viento es flojo y turbulento, y un aerogenerador pequeño suele producir mucho menos de lo esperado; también influyen la altura de la torre y las pérdidas del inversor.</p>
+""",
+        "faq": [
+            ("¿Cuánta energía produce un aerogenerador doméstico?", "Depende sobre todo del viento: uno de 3 m de diámetro puede dar unos 2.800 kWh al año con 5 m/s de media, pero menos de la mitad con 3,5 m/s."),
+            ("¿Qué es el límite de Betz?", "La máxima fracción de la energía del viento que puede aprovechar un rotor ideal: 16/27, un 59,3 %. Los aerogeneradores reales se quedan entre el 25 y el 45 %."),
+            ("¿Por qué importa tanto la velocidad del viento?", "Porque la potencia depende del cubo de la velocidad: con viento de 6 m/s hay 1,7 veces más potencia que con 5 m/s."),
+        ],
+        "relacionadas": ["fuerza-viento-superficie-toldo", "potencia-salto-agua-hidraulica", "densidad-aire-temperatura-humedad", "potencia-electrica-energia"],
+    },
 ]

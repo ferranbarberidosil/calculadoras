@@ -258,3 +258,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Cocina: caldereta de cordero, crema catalana o natillas, torrijas, flan casero y fabada asturiana por personas) | 1316 |
 | 2026-12-25 | 5 (publicadas directamente, Tecnología, Deporte, Ciencia y Conversores: consumo de un congelador o arcón, estadísticas de voleibol, reactivo según la riqueza, longitud y velocidad de las olas y quilates a gramos; añadidas 15 ideas nuevas a cola.md) | 1321 |
 | 2026-12-25 | 5 (publicadas directamente, Conversores, Jardín y campo, Ciencia y Compras: pulgadas cúbicas a cc, litros de un estanque y su lámina, velocidad máxima en una curva con peralte, profundidad máxima con nitrox y coste total de propiedad) | 1326 |
+| 2026-12-25 | 5 (publicadas directamente, Ciencia, Jardín y campo, Compras y Conversores: potencia de un aerogenerador, cuántos aspersores necesito, presión del agua según la altura del depósito, alquilar o comprar una máquina y m³ de gas a kWh) | 1331 |

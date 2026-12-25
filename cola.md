@@ -23,11 +23,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] potencia-aerogenerador-viento — potencia y energía de un aerogenerador según el viento y el diámetro del rotor (ciencia)
-- [ ] numero-aspersores-jardin — cuántos aspersores hacen falta para regar una superficie según el alcance (jardin-y-campo)
-- [ ] presion-riego-deposito-elevado — presión del agua por gravedad según la altura del depósito (jardin-y-campo)
-- [ ] alquilar-o-comprar-maquina — a partir de cuántos días de uso compensa comprar una máquina en vez de alquilarla (compras-y-negocio)
-- [ ] m3-gas-a-kwh — convertir los m³ de gas natural de la factura a kWh con el factor de conversión (conversores)
 - [ ] coste-energia-motor-electrico — coste de la luz de un motor eléctrico según la potencia, el rendimiento y las horas (compras-y-negocio)
 - [ ] semillas-pradera-mezcla — kilos de cada semilla para sembrar una pradera o un prado con una mezcla de especies (jardin-y-campo)
 - [ ] aceleracion-0-100-coche — aceleración media y fuerza g de un coche según el tiempo de 0 a 100 km/h (ciencia)
@@ -36,6 +31,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] potencia-aerogenerador-viento — publicada el 2026-12-25
+- [x] numero-aspersores-jardin — publicada el 2026-12-25
+- [x] presion-riego-deposito-elevado — publicada el 2026-12-25
+- [x] alquilar-o-comprar-maquina — publicada el 2026-12-25
+- [x] m3-gas-a-kwh — publicada el 2026-12-25
 - [x] pulgadas-cubicas-a-cc — publicada el 2026-12-25
 - [x] litros-estanque-jardin — publicada el 2026-12-25
 - [x] velocidad-maxima-curva-peralte — publicada el 2026-12-25

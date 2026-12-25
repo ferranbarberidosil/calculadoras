@@ -5193,4 +5193,93 @@ return [["Litros de agua", m3 * 1000, "num"], ["Volumen (m³)", m3, "num"], ["Su
         ],
         "relacionadas": ["estanque-bomba-caudal", "litros-piscina", "deposito-agua-lluvia", "metros-cubicos-litros"],
     },
+    {
+        "slug": "numero-aspersores-jardin",
+        "titulo": "Calculadora de cuántos aspersores necesito",
+        "titulo_seo": "Cuántos aspersores necesito para regar el jardín y en cuántos sectores dividirlo",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos aspersores hacen falta para regar un césped rectangular según su alcance, cuántos van en esquinas y bordes, el caudal y los sectores de riego.",
+        "palabras": ["cuantos aspersores necesito", "distancia entre aspersores", "calcular aspersores jardin", "aspersores cesped cuantos poner", "sectores de riego aspersores", "aspersores cabeza a cabeza"],
+        "intro": "Pon el largo y el ancho de la zona de césped, el alcance (radio) de los aspersores que vas a usar y el caudal de uno girando el círculo completo, que viene en la ficha. Si sabes cuántos litros por minuto da tu toma de agua, la calculadora te dice en cuántos sectores dividir el riego.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo de la zona", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho de la zona", "valor": 8, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "r", "etiqueta": "Alcance (radio) del aspersor", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "q", "etiqueta": "Caudal de un aspersor a 360°", "valor": 10, "paso": "any", "min": 0, "unidad": "L/min"},
+            {"id": "qd", "etiqueta": "Caudal disponible en la toma de agua (opcional)", "valor": 30, "paso": "any", "min": 0, "unidad": "L/min"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0) || !(v.a > 0)) return "Pon el largo y el ancho de la zona.";
+if (!(v.r > 0)) return "Pon el alcance del aspersor.";
+var nl = Math.ceil(v.l / v.r - 1e-9) + 1, na = Math.ceil(v.a / v.r - 1e-9) + 1;
+var tot = nl * na, esq = 4, bor = 2 * (nl - 2) + 2 * (na - 2), inn = (nl - 2) * (na - 2);
+var eq = esq / 4 + bor / 2 + inn;
+var r = [["Aspersores en total", tot, "int"], ["En las esquinas (giro de 90°)", esq, "int"], ["En los bordes (giro de 180°)", bor, "int"], ["En el interior (giro de 360°)", inn, "int"], ["Separación a lo largo (m)", v.l / (nl - 1), "num"], ["Separación a lo ancho (m)", v.a / (na - 1), "num"]];
+if (v.q > 0) {
+  r.push(["Caudal total si riegan a la vez (L/min)", eq * v.q, "num"]);
+  if (v.qd > 0) r.push(["Sectores de riego necesarios", Math.ceil(eq * v.q / v.qd - 1e-9), "int"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para que el riego sea uniforme, los aspersores se colocan «cabeza a cabeza»: cada uno llega hasta el siguiente, así que la separación no puede ser mayor que el alcance. En un rectángulo se ponen en cuadrícula, con uno en cada esquina:</p>
+<code class="formula">aspersores a lo largo = redondeo hacia arriba (largo ÷ alcance) + 1<br>total = aspersores a lo largo × aspersores a lo ancho</code>
+<p>Los de las esquinas riegan un cuarto de círculo, los de los bordes medio y los del interior el círculo completo. Con aspersores de precipitación compensada, el caudal es proporcional al ángulo que riegan: un aspersor a 90° gasta la cuarta parte que uno a 360°.</p>
+<h2>Ejemplo</h2>
+<p>Un césped de 10 × 8 m con aspersores de 4 m de alcance necesita 4 × 3 = <strong>12 aspersores</strong>: 4 en las esquinas, 6 en los bordes y 2 en el interior. Equivalen a 6 círculos completos, 60 L/min con 10 L/min cada uno. Si la toma da 30 L/min, hay que dividir el riego en 2 sectores.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el viento sopla a menudo, reduce la separación a un 50 o 60 % del alcance. El caudal y el alcance dependen de la presión: compruébalos en la tabla del fabricante para la presión de tu instalación. No mezcles en el mismo sector aspersores y difusores, ni zonas de sol y de sombra, porque necesitan tiempos de riego distintos.</p>
+""",
+        "faq": [
+            ("¿A qué distancia se ponen los aspersores?", "A una distancia igual a su alcance (riego cabeza a cabeza), para que cada aspersor moje hasta el siguiente y no queden zonas secas."),
+            ("¿Cuántos aspersores puedo poner en un sector?", "Los que sumen menos caudal que el que da la toma de agua a la presión de trabajo. Mide el caudal llenando un cubo de volumen conocido y cronometrando."),
+            ("¿Por qué los aspersores de las esquinas gastan menos?", "Porque solo riegan un cuarto de círculo. Si las boquillas están bien elegidas, echan la cuarta parte de agua y la lluvia es igual en todo el césped."),
+        ],
+        "relacionadas": ["riego-cesped-minutos-aspersor", "pluviometria-aspersion", "riego-jardin-litros", "presion-riego-deposito-elevado"],
+    },
+    {
+        "slug": "presion-riego-deposito-elevado",
+        "titulo": "Calculadora de presión del agua según la altura del depósito",
+        "titulo_seo": "Presión del agua por gravedad según la altura del depósito: bar para el riego",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula la presión en bar que da un depósito de agua elevado según su altura, o qué altura necesitas para regar por gravedad con goteo.",
+        "palabras": ["presion deposito elevado", "cuantos bar da un deposito a 5 metros", "riego por gravedad presion", "altura deposito para goteo", "metros columna de agua a bar", "presion por altura de agua"],
+        "intro": "Pon la diferencia de altura entre el nivel del agua del depósito y el punto donde la usas (el gotero o el grifo), o elige calcular la altura que necesitas para una presión. El resultado es la presión estática, con el agua parada.",
+        "campos": [
+            {"id": "que", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "presion",
+             "opciones": [("presion", "La presión que da el depósito"), ("altura", "La altura que necesito")]},
+            {"id": "h", "etiqueta": "Altura del agua sobre el punto de uso", "valor": 5, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"que": {"altura": None}}},
+            {"id": "p", "etiqueta": "Presión que necesito", "valor": 1, "paso": "any", "min": 0, "unidad": "bar",
+             "segun": {"que": {"presion": None}}},
+        ],
+        "calculo": r"""
+var k = 1000 * 9.81 / 100000;
+if (v.que == "altura") {
+  if (!(v.p > 0)) return "Pon la presión que necesitas en bar.";
+  var h = v.p / k;
+  return [["Altura necesaria (m)", h, "num"], ["Presión (bar)", v.p, "num"], ["Presión (kPa)", v.p * 100, "num"]];
+}
+if (!(v.h > 0)) return "Pon la altura del agua en metros.";
+var b = v.h * k;
+return [["Presión (bar)", b, "num"], ["Presión (kPa)", b * 100, "num"], ["Presión (psi)", b * 14.5038, "num"], ["Metros de columna de agua", v.h, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El peso del agua que hay por encima de un punto crea una presión que solo depende de la altura, no de la forma ni del tamaño del depósito:</p>
+<code class="formula">presión (Pa) = densidad × g × altura = 1.000 × 9,81 × h<br>presión (bar) ≈ 0,0981 × h, unos 0,1 bar por cada metro</code>
+<p>Se mide la altura desde la superficie del agua dentro del depósito, así que la presión baja a medida que se vacía.</p>
+<h2>Ejemplo</h2>
+<p>Un depósito con el agua a 5 m por encima de los goteros da 5 × 0,0981 = <strong>0,49 bar</strong>. Para tener 1 bar hacen falta unos 10,2 m de altura.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es la presión estática: cuando el agua circula se pierde algo de presión por el rozamiento en tuberías, filtros y codos, más cuanto más largas y estrechas son. Muchos goteros autocompensantes necesitan como mínimo entre 0,5 y 1 bar para funcionar bien (mira la ficha del tuyo); con menos presión, usa goteros normales o cintas de exudación pensadas para baja presión, o una pequeña bomba.</p>
+""",
+        "faq": [
+            ("¿Cuántos bar da un depósito a 2 metros de altura?", "Unos 0,2 bar: cada metro de altura de agua da aproximadamente 0,1 bar."),
+            ("¿Influye el tamaño del depósito en la presión?", "No. La presión depende solo de la altura del agua; el tamaño decide cuánto tiempo puedes regar."),
+            ("¿Se puede regar por goteo con un depósito elevado?", "Sí, si la altura da la presión que piden los goteros. Con 1 a 2 m conviene usar goteros o cintas de baja presión."),
+        ],
+        "relacionadas": ["presion-hidrostatica", "caudal-bomba-riego-altura", "goteo-tiempo-riego", "deposito-agua-lluvia"],
+    },
 ]

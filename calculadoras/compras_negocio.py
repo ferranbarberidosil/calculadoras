@@ -4717,4 +4717,45 @@ return r;
         ],
         "relacionadas": ["coste-unitario-produccion", "precio-hora-maquina", "periodo-recuperacion-payback", "coste-por-uso"],
     },
+    {
+        "slug": "alquilar-o-comprar-maquina",
+        "titulo": "¿Alquilar o comprar una máquina o una herramienta?",
+        "titulo_seo": "Alquilar o comprar una máquina: a partir de cuántos días de uso compensa comprarla",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula si te sale mejor alquilar o comprar una máquina, una herramienta o un equipo, y a partir de cuántos días de uso al año compensa comprarlo.",
+        "palabras": ["alquilar o comprar maquina", "compensa comprar herramienta o alquilar", "alquiler maquinaria o compra", "cuantos dias compensa alquilar", "alquilar o comprar equipo empresa", "alquiler herramientas vs comprar"],
+        "intro": "Pon lo que cuesta comprar la máquina, cuántos años la usarías, lo que sacarías al venderla y lo que gasta de mantenimiento al año. Después, el precio del alquiler por día y cuántos días al año la necesitas.",
+        "campos": [
+            {"id": "c", "etiqueta": "Precio de compra", "valor": 900, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "n", "etiqueta": "Años que la usarías", "valor": 5, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "res", "etiqueta": "Valor de reventa al final", "valor": 300, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "m", "etiqueta": "Mantenimiento, seguro y almacenaje al año", "valor": 40, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pd", "etiqueta": "Precio del alquiler por día", "valor": 45, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "d", "etiqueta": "Días de uso al año", "valor": 4, "paso": "any", "min": 0, "unidad": "días"},
+        ],
+        "calculo": r"""
+if (!(v.c > 0)) return "Pon el precio de compra.";
+if (!(v.n > 0)) return "Pon los años que usarías la máquina.";
+if (!(v.pd > 0)) return "Pon el precio del alquiler por día.";
+var res = v.res > 0 ? v.res : 0, m = v.m > 0 ? v.m : 0, d = v.d > 0 ? v.d : 0;
+var ca = (v.c - res) / v.n + m, aa = d * v.pd, eq = ca / v.pd;
+var dec = d == 0 ? "Pon los días de uso para comparar" : (ca < aa ? "Te sale mejor comprarla" : (ca > aa ? "Te sale mejor alquilarla" : "Sale lo mismo"));
+return [["Conclusión", dec, "texto"], ["Coste de comprar, por año", ca, "eur"], ["Coste de alquilar, por año", aa, "eur"], ["Diferencia al año", Math.abs(ca - aa), "eur"], ["Diferencia en todos los años", Math.abs(ca - aa) * v.n, "eur"], ["Días al año a partir de los que compensa comprar", eq, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Comprar tiene un coste fijo al año, la pérdida de valor de la máquina repartida en los años de uso más el mantenimiento, la uses mucho o poco. Alquilar cuesta solo los días que la usas:</p>
+<code class="formula">coste de comprar al año = (precio − reventa) ÷ años + mantenimiento anual<br>coste de alquilar al año = días de uso × precio por día<br>días para que compense comprar = coste de comprar al año ÷ precio por día</code>
+<h2>Ejemplo</h2>
+<p>Una máquina de 900 € que se revende por 300 € a los 5 años y gasta 40 € al año cuesta 600 ÷ 5 + 40 = 160 € al año. Alquilarla a 45 € el día durante 4 días son 180 €: <strong>sale mejor comprarla</strong>, por 20 € al año. Compensa comprar a partir de 160 ÷ 45 ≈ 3,6 días de uso al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si estás cerca del punto de equilibrio, piensa en lo que no sale en las cuentas: el alquiler suele incluir el transporte, el mantenimiento y máquinas más nuevas, y no ocupa espacio; tener la máquina propia te da disponibilidad inmediata. Si la vas a financiar, suma los intereses al precio de compra.</p>
+""",
+        "faq": [
+            ("¿Cuándo compensa comprar una herramienta en vez de alquilarla?", "Cuando los días que la usas al año, multiplicados por el precio del alquiler, superan lo que pierde de valor cada año más su mantenimiento."),
+            ("¿Qué gastos olvidamos al comprar una máquina?", "El mantenimiento, las piezas de desgaste, el seguro, el almacenaje y lo que pierde de valor con los años."),
+            ("¿Y si solo la necesito una vez?", "Casi siempre compensa alquilarla, salvo que sea muy barata o que la puedas revender enseguida por casi lo mismo."),
+        ],
+        "relacionadas": ["coste-total-propiedad", "precio-hora-maquina", "periodo-recuperacion-payback", "plan-anual-o-mensual"],
+    },
 ]
