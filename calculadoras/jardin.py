@@ -5061,4 +5061,90 @@ return r;
         ],
         "relacionadas": ["produccion-huerto", "marco-plantacion", "riego-jardin-litros", "calorias-jardineria-huerto"],
     },
+    {
+        "slug": "tiempo-cortar-cesped",
+        "titulo": "¿Cuánto se tarda en cortar el césped?",
+        "titulo_seo": "Cuánto tiempo se tarda en segar el césped según los metros y el cortacésped",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuánto tardas en cortar el césped según los metros cuadrados, el ancho de corte del cortacésped, tu paso y el tiempo de vaciar la bolsa y maniobrar.",
+        "palabras": ["cuanto se tarda en cortar el cesped", "tiempo segar cesped", "ancho de corte cortacesped", "metros cuadrados por hora cortacesped", "cortacesped para 1000 m2", "rendimiento cortacesped"],
+        "intro": "Pon la superficie de césped, el ancho de corte de tu cortacésped (viene en el nombre del modelo o en la ficha, en cm), a qué velocidad andas y cuánto se solapa cada pasada con la anterior.",
+        "campos": [
+            {"id": "a", "etiqueta": "Superficie de césped", "valor": 500, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "an", "etiqueta": "Ancho de corte", "valor": 46, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "vel", "etiqueta": "Velocidad al cortar", "valor": 3.5, "paso": "any", "min": 0, "unidad": "km/h",
+             "ayuda": "Andando con un cortacésped de empuje, de 3 a 4 km/h; con un tractor cortacésped, de 5 a 8 km/h."},
+            {"id": "so", "etiqueta": "Solape entre pasadas", "valor": 10, "paso": "any", "min": 0, "max": 90, "unidad": "%"},
+            {"id": "ef", "etiqueta": "Tiempo útil cortando (sin vaciar la bolsa ni girar)", "valor": 70, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.a > 0)) return "Pon la superficie de césped.";
+if (!(v.an > 0)) return "Pon el ancho de corte en centímetros.";
+if (!(v.vel > 0)) return "Pon la velocidad al cortar.";
+if (!(v.so >= 0 && v.so < 100)) return "El solape tiene que estar entre 0 y 90 %.";
+if (!(v.ef > 0 && v.ef <= 100)) return "El tiempo útil tiene que estar entre 1 y 100 %.";
+var anE = v.an / 100 * (1 - v.so / 100), rend = anE * v.vel * 1000, horas = v.a / rend / (v.ef / 100);
+var mins = Math.round(horas * 60);
+return [["Tiempo total", Math.floor(mins / 60) + " h " + (mins % 60) + " min", "texto"], ["Tiempo total (horas)", horas, "horas"],
+        ["Superficie por hora cortando (m²/h)", rend, "int"], ["Superficie por hora con paradas (m²/h)", rend * v.ef / 100, "int"],
+        ["Distancia que recorres (km)", v.a / anE / 1000, "num"], ["Ancho útil de cada pasada (cm)", anE * 100, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En cada pasada, el cortacésped corta una franja igual a su ancho de corte menos lo que se solapa con la pasada anterior. Multiplicando ese ancho útil por la velocidad a la que avanzas sale la superficie que cortas por hora. Después se divide entre el porcentaje de tiempo que estás realmente cortando, porque una parte se va en girar, en vaciar la bolsa y en repasar los bordes.</p>
+<code class="formula">m² por hora = ancho de corte (m) × (1 − solape) × velocidad (km/h) × 1.000<br>horas = superficie ÷ m² por hora ÷ tiempo útil</code>
+<h2>Ejemplo</h2>
+<p>500 m² con un cortacésped de 46 cm, andando a 3,5 km/h y con un 10 % de solape: el ancho útil es 41,4 cm y cortas 0,414 × 3.500 = 1.449 m² por hora. Con un 70 % de tiempo útil, tardas 500 ÷ 1.449 ÷ 0,7 = 0,49 horas, <strong>unos 30 minutos</strong>, y andas unos 1,2 km.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un jardín con muchos árboles, parterres o curvas tiene menos tiempo útil (del 50 al 60 %), y uno rectangular y despejado, más (del 75 al 85 %). Si la hierba está alta o mojada hay que ir más despacio y vaciar la bolsa más a menudo. Los cortacéspedes con función mulching no tienen que vaciar bolsa, lo que ahorra bastante tiempo en superficies grandes.</p>
+""",
+        "faq": [
+            ("¿Cuánto se tarda en cortar 1.000 m² de césped?", "Con un cortacésped de empuje de 46 cm, alrededor de 1 hora. Con un tractor cortacésped de 100 cm, unos 15-20 minutos."),
+            ("¿Qué ancho de corte necesito para mi jardín?", "Como orientación, de 32 a 40 cm para menos de 300 m², de 42 a 46 cm hasta unos 800 m², de 48 a 53 cm hasta unos 1.500 m², y para más superficie suele compensar un tractor cortacésped o un robot."),
+        ],
+        "relacionadas": ["semillas-cesped", "riego-cesped-minutos-aspersor", "potencia-motosierra-cortacesped", "abono-cesped-dosis"],
+    },
+    {
+        "slug": "horas-tractor-labrar-hectarea",
+        "titulo": "¿Cuántas horas de tractor hacen falta para labrar una finca?",
+        "titulo_seo": "Horas de tractor por hectárea según el ancho del apero y la velocidad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula las hectáreas por hora y las horas de tractor para labrar, gradear, sembrar o tratar una finca según el ancho del apero, la velocidad y el gasóleo.",
+        "palabras": ["horas de tractor por hectarea", "capacidad de trabajo tractor", "hectareas por hora", "cuanto se tarda en labrar una hectarea", "rendimiento apero ancho velocidad", "consumo gasoil por hectarea"],
+        "intro": "Pon la superficie de la finca, el ancho de trabajo del apero, la velocidad a la que trabajas y el porcentaje de tiempo útil (sin contar giros en las cabeceras, llenados ni paradas). Si pones el consumo del tractor, también sale el gasóleo.",
+        "campos": [
+            {"id": "s", "etiqueta": "Superficie", "valor": 10, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "an", "etiqueta": "Ancho de trabajo del apero", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "vel", "etiqueta": "Velocidad de trabajo", "valor": 6, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "ef", "etiqueta": "Eficiencia (tiempo útil)", "valor": 80, "paso": "any", "min": 1, "max": 100, "unidad": "%",
+             "ayuda": "Suele estar entre el 65 y el 90 %: menos en parcelas pequeñas o irregulares y con aperos que hay que llenar."},
+            {"id": "c", "etiqueta": "Consumo de gasóleo del tractor (opcional)", "valor": 12, "paso": "any", "min": 0, "unidad": "L/h"},
+            {"id": "p", "etiqueta": "Precio del gasóleo (opcional)", "valor": 1.1, "paso": "any", "min": 0, "unidad": "€/L"},
+        ],
+        "calculo": r"""
+if (!(v.s > 0)) return "Pon la superficie en hectáreas.";
+if (!(v.an > 0)) return "Pon el ancho de trabajo del apero en metros.";
+if (!(v.vel > 0)) return "Pon la velocidad de trabajo.";
+if (!(v.ef > 0 && v.ef <= 100)) return "La eficiencia tiene que estar entre 1 y 100 %.";
+var teo = v.an * v.vel / 10, ef = teo * v.ef / 100, h = v.s / ef;
+var r = [["Horas de trabajo", h, "horas"], ["Hectáreas por hora (efectivas)", ef, "num"], ["Hectáreas por hora (teóricas, sin paradas)", teo, "num"], ["Horas por hectárea", 1 / ef, "horas"]];
+if (v.c > 0) { r.push(["Gasóleo total (L)", h * v.c, "num"]); r.push(["Gasóleo por hectárea (L/ha)", v.c / ef, "num"]); if (v.p > 0) { r.push(["Coste del gasóleo", h * v.c * v.p, "eur"]); r.push(["Coste del gasóleo por hectárea", v.c / ef * v.p, "eur"]); } }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La capacidad de trabajo de un tractor con un apero es la superficie que cubre en una hora. La teórica es el ancho de trabajo por la velocidad; la efectiva descuenta el tiempo que se pierde girando en las cabeceras, solapando pasadas, llenando la sembradora o la cuba y en pequeñas paradas:</p>
+<code class="formula">ha por hora = ancho (m) × velocidad (km/h) × eficiencia ÷ 10<br>horas = superficie (ha) ÷ ha por hora</code>
+<p>Se divide entre 10 porque 1 m × 1 km = 1.000 m² = 0,1 ha. La eficiencia en el campo suele estar entre el 65 y el 90 % según el tipo de apero y la forma y el tamaño de la parcela.</p>
+<h2>Ejemplo</h2>
+<p>Un cultivador de 3 m a 6 km/h con una eficiencia del 80 %: 3 × 6 × 0,8 ÷ 10 = 1,44 ha por hora. Para 10 ha hacen falta 10 ÷ 1,44 = <strong>6,9 horas</strong>. Si el tractor gasta 12 litros a la hora, son unos 83 litros, 8,3 litros por hectárea.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las velocidades de trabajo son muy distintas según la labor: un arado de vertedera o un subsolador van despacio (de 4 a 7 km/h), una grada de discos o un cultivador algo más rápido, y una pulverizadora o una abonadora mucho más (de 8 a 15 km/h). El consumo de gasóleo también sube mucho con las labores profundas; para saber el del tuyo, llena el depósito antes y después de una jornada y divide entre las horas.</p>
+""",
+        "faq": [
+            ("¿Cuánto se tarda en labrar una hectárea?", "Con un apero de 3 m a 6 km/h y un 80 % de eficiencia, unos 42 minutos. Con un arado de vertedera de 3 cuerpos (1,2 m) a 6 km/h, casi 2 horas."),
+            ("¿Cuánto gasóleo gasta un tractor por hectárea?", "Depende mucho de la labor: las labores ligeras, como abonar o tratar, gastan pocos litros por hectárea, y las profundas, como arar o subsolar, bastantes más. Divide el consumo por hora entre las hectáreas por hora."),
+        ],
+        "relacionadas": ["hectareas-metros", "rendimiento-cosecha-hectarea", "densidad-siembra-cultivos", "purin-dosis-hectarea"],
+    },
 ]

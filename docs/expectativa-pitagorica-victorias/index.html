@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expectativa pitagórica: victorias esperadas por puntos a favor y en contra | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas victorias debería tener un equipo según los puntos, carreras o goles a favor y en contra, y si ha tenido más o menos suerte de la esperada.">
+<link rel="canonical" href="https://todocalcula.es/expectativa-pitagorica-victorias/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Expectativa pitagórica: victorias esperadas por puntos a favor y en contra | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas victorias debería tener un equipo según los puntos, carreras o goles a favor y en contra, y si ha tenido más o menos suerte de la esperada.">
+<meta property="og:url" content="https://todocalcula.es/expectativa-pitagorica-victorias/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de victorias esperadas (expectativa pitagórica)", "url": "https://todocalcula.es/expectativa-pitagorica-victorias/", "description": "Calcula cuántas victorias debería tener un equipo según los puntos, carreras o goles a favor y en contra, y si ha tenido más o menos suerte de la esperada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la expectativa pitagórica?", "acceptedAnswer": {"@type": "Answer", "text": "Una fórmula que estima el porcentaje de victorias de un equipo a partir de los puntos que anota y recibe: PF^x ÷ (PF^x + PC^x)."}}, {"@type": "Question", "name": "¿Qué exponente se usa en baloncesto?", "acceptedAnswer": {"@type": "Answer", "text": "Alrededor de 14, mucho mayor que en béisbol, porque en baloncesto hay muchos puntos y una pequeña diferencia de puntos pesa mucho en el resultado."}}, {"@type": "Question", "name": "¿Para qué sirve?", "acceptedAnswer": {"@type": "Answer", "text": "Para saber si un equipo es tan bueno como dice su clasificación o si ha tenido suerte en los partidos ajustados, y predecir mejor cómo le irá el resto de la temporada."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Deporte y entrenamiento", "item": "https://todocalcula.es/categoria/deporte-y-entrenamiento/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de victorias esperadas (expectativa pitagórica)", "item": "https://todocalcula.es/expectativa-pitagorica-victorias/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a> › <span>Calculadora de victorias esperadas (expectativa pitagórica)</span></nav>
+  <h1>Calculadora de victorias esperadas (expectativa pitagórica)</h1>
+  <p class="intro">Elige el deporte, pon los puntos (o carreras o goles) a favor y en contra y los partidos jugados. Si pones también las victorias reales, sale la diferencia con las esperadas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="dep"><span class="et">Deporte</span><select id="dep" name="dep"><option value="bei" selected>Béisbol (exponente 1,83)</option><option value="bal">Baloncesto (exponente 14)</option><option value="ame">Fútbol americano (exponente 2,37)</option><option value="hoc">Hockey sobre hielo (exponente 2)</option><option value="otro">Otro (pon el exponente)</option></select></label><label class="campo" for="x" data-segun="{&quot;dep&quot;: {&quot;bei&quot;: null, &quot;bal&quot;: null, &quot;ame&quot;: null, &quot;hoc&quot;: null}}"><span class="et">Exponente</span><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="2"></label><label class="campo" for="pf"><span class="et">Puntos, carreras o goles a favor</span><input type="number" inputmode="decimal" step="any" min="0" id="pf" name="pf" value="800"></label><label class="campo" for="pc"><span class="et">Puntos, carreras o goles en contra</span><input type="number" inputmode="decimal" step="any" min="0" id="pc" name="pc" value="700"></label><label class="campo" for="pj"><span class="et">Partidos jugados</span><input type="number" inputmode="decimal" step="1" min="0" id="pj" name="pj" value="162"></label><label class="campo" for="vr"><span class="et">Victorias reales (opcional)</span><input type="number" inputmode="decimal" step="1" min="0" id="vr" name="vr" value="95"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La expectativa pitagórica la ideó Bill James para el béisbol: un equipo debería ganar una proporción de partidos que depende de lo que anota y de lo que recibe. Se llama así porque la fórmula original, con exponente 2, recuerda al teorema de Pitágoras:</p>
+<code class="formula">% de victorias esperado = PF^x ÷ (PF^x + PC^x)</code>
+<p>PF son los puntos (o carreras, o goles) a favor, PC los puntos en contra y x un exponente que se ajusta para cada deporte con los datos históricos. Se usan los valores más habituales en los análisis estadísticos: 1,83 en béisbol, 14 en baloncesto (el de Daryl Morey es 13,91), 2,37 en fútbol americano y 2 en hockey sobre hielo. Para otros deportes puedes poner el tuyo.</p>
+<h2>Ejemplo</h2>
+<p>Un equipo de béisbol que anota 800 carreras y recibe 700 en 162 partidos: 800^1,83 ÷ (800^1,83 + 700^1,83) = 56,1 %, es decir, <strong>unas 91 victorias esperadas</strong>. Si en realidad ganó 95, tiene unas 4 victorias más de las esperadas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un equipo que gana bastantes más partidos de los esperados suele haber ganado muchos partidos ajustados, algo que depende en buena parte de la suerte y que no suele repetirse: al año siguiente tiende a acercarse a lo esperado. En deportes con muchos empates, como el fútbol, la fórmula funciona peor, porque no tiene en cuenta los empates.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es la expectativa pitagórica?</summary><p>Una fórmula que estima el porcentaje de victorias de un equipo a partir de los puntos que anota y recibe: PF^x ÷ (PF^x + PC^x).</p></details><details><summary>¿Qué exponente se usa en baloncesto?</summary><p>Alrededor de 14, mucho mayor que en béisbol, porque en baloncesto hay muchos puntos y una pequeña diferencia de puntos pesa mucho en el resultado.</p></details><details><summary>¿Para qué sirve?</summary><p>Para saber si un equipo es tan bueno como dice su clasificación o si ha tenido suerte en los partidos ajustados, y predecir mejor cómo le irá el resto de la temporada.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../clasificacion-liga-puntos/"><strong>Calculadora de puntos para ganar la liga o salvarse</strong><span>Calcula cuántos puntos y victorias necesita tu equipo para asegurar el título o la salvación frente a un rival, según los partidos que quedan.</span></a><a class="tarjeta" href="../puntuacion-elo/"><strong>Calculadora de puntuación Elo</strong><span>Calcula cuántos puntos de Elo ganas o pierdes en una partida según tu Elo, el de tu rival, el resultado y el coeficiente K, como en la FIDE.</span></a><a class="tarjeta" href="../porcentaje-tiro-real-baloncesto/"><strong>Calculadora de porcentaje de tiro real (TS%) y efectivo (eFG%)</strong><span>Calcula el porcentaje de tiro real (TS%), el de tiro de campo efectivo (eFG%) y los puntos por tiro de un jugador o un equipo de baloncesto.</span></a><a class="tarjeta" href="../calorias-futbol-baloncesto/"><strong>Calculadora de calorías jugando al fútbol, baloncesto, balonmano o vóley</strong><span>Calcula las calorías que gastas en un partido de fútbol, baloncesto, balonmano, voleibol, rugby o waterpolo según tu peso, los minutos y la intensidad.</span></a><a class="tarjeta" href="../una-repeticion-maxima/"><strong>Calculadora de 1RM (repetición máxima) en press de banca, sentadilla o peso muerto</strong><span>Estima tu repetición máxima (1RM) a partir del peso que levantas y las repeticiones que haces, con las fórmulas de Epley, Brzycki y Lombardi.</span></a><a class="tarjeta" href="../porcentajes-1rm/"><strong>Tabla de pesos según los porcentajes de tu 1RM</strong><span>Escribe tu 1RM y obtén los kilos que corresponden a cada porcentaje, del 50 % al 100 %, con las repeticiones aproximadas que puedes hacer con cada uno.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "dep", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}, {"id": "pf", "tipo": "numero"}, {"id": "pc", "tipo": "numero"}, {"id": "pj", "tipo": "numero"}, {"id": "vr", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var x = {bei: 1.83, bal: 14, ame: 2.37, hoc: 2}[v.dep];
+if (v.dep === "otro") x = v.x;
+if (!(x > 0)) return "Pon el exponente (mayor que cero).";
+if (!(v.pf > 0) || !(v.pc > 0)) return "Pon los puntos a favor y en contra.";
+var p = 1 / (1 + Math.pow(v.pc / v.pf, x));
+var r = [["Porcentaje de victorias esperado", p * 100, "pct"]];
+if (v.pj > 0) {
+  r.push(["Victorias esperadas", p * v.pj, "num"], ["Derrotas esperadas", (1 - p) * v.pj, "num"]);
+  if (v.vr >= 0 && isFinite(v.vr) && v.vr <= v.pj) { r.push(["Porcentaje de victorias real", v.vr / v.pj * 100, "pct"]); r.push(["Victorias de más (+) o de menos (−) que las esperadas", v.vr - p * v.pj, "num"]); }
+}
+r.push(["Diferencia de puntos por partido", v.pj > 0 ? (v.pf - v.pc) / v.pj : v.pf - v.pc, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

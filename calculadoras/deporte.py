@@ -4634,4 +4634,151 @@ return r;
         ],
         "relacionadas": ["calorias-baile-zumba", "calorias-crossfit-hiit", "calorias-diarias", "calorias-quemadas"],
     },
+    {
+        "slug": "porcentaje-tiro-real-baloncesto",
+        "titulo": "Calculadora de porcentaje de tiro real (TS%) y efectivo (eFG%)",
+        "titulo_seo": "Porcentaje de tiro real (TS%) y tiro efectivo (eFG%) en baloncesto",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el porcentaje de tiro real (TS%), el de tiro de campo efectivo (eFG%) y los puntos por tiro de un jugador o un equipo de baloncesto.",
+        "palabras": ["porcentaje de tiro real", "true shooting baloncesto", "ts% formula", "efg% baloncesto", "tiro de campo efectivo", "eficiencia de tiro baloncesto"],
+        "intro": "Pon los puntos, los tiros de campo (de 2 y de 3 juntos) intentados y anotados, los triples anotados y los tiros libres intentados de un partido o de toda la temporada.",
+        "campos": [
+            {"id": "pts", "etiqueta": "Puntos", "valor": 25, "paso": 1, "min": 0},
+            {"id": "tci", "etiqueta": "Tiros de campo intentados (de 2 y de 3)", "valor": 18, "paso": 1, "min": 0},
+            {"id": "tca", "etiqueta": "Tiros de campo anotados (de 2 y de 3)", "valor": 9, "paso": 1, "min": 0},
+            {"id": "t3", "etiqueta": "Triples anotados", "valor": 3, "paso": 1, "min": 0},
+            {"id": "tli", "etiqueta": "Tiros libres intentados", "valor": 6, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.pts >= 0)) return "Pon los puntos.";
+if (!(v.tci >= 0) || !(v.tli >= 0)) return "Pon los tiros intentados.";
+if (v.tca > v.tci) return "Los tiros de campo anotados no pueden ser más que los intentados.";
+if (v.t3 > v.tca) return "Los triples anotados no pueden ser más que los tiros de campo anotados.";
+var pos = v.tci + 0.44 * v.tli;
+if (!(pos > 0)) return "Pon al menos un tiro intentado.";
+var r = [["Porcentaje de tiro real (TS%)", v.pts / (2 * pos) * 100, "pct"]];
+if (v.tci > 0) { r.push(["Tiro de campo efectivo (eFG%)", (v.tca + 0.5 * v.t3) / v.tci * 100, "pct"]); r.push(["Porcentaje de tiros de campo (TC%)", v.tca / v.tci * 100, "pct"]); }
+r.push(["Intentos de tiro equivalentes", pos, "num"], ["Puntos por intento de tiro", v.pts / pos, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El porcentaje de tiros de campo normal trata igual un triple que una canasta de 2 y no cuenta los tiros libres. Las dos medidas avanzadas más usadas lo corrigen:</p>
+<code class="formula">TS% = puntos ÷ (2 × (tiros de campo intentados + 0,44 × tiros libres intentados))<br>eFG% = (tiros de campo anotados + 0,5 × triples anotados) ÷ tiros de campo intentados</code>
+<p>El <strong>TS%</strong> (true shooting, tiro real) mide cuántos puntos saca un jugador de cada tiro, incluidos los libres. El 0,44 es el factor que usan las estadísticas avanzadas para convertir los tiros libres en «posesiones de tiro»: no todas las series de tiros libres son de dos (hay de uno tras canasta y falta, y de tres en un triple). El <strong>eFG%</strong> (tiro de campo efectivo) da a cada triple anotado un 50 % más de valor, porque vale 3 puntos y no 2.</p>
+<h2>Ejemplo</h2>
+<p>Un jugador mete 25 puntos con 9 de 18 en tiros de campo (3 triples) y 6 tiros libres intentados. Su TS% es 25 ÷ (2 × (18 + 0,44 × 6)) = 25 ÷ 41,28 = <strong>60,6 %</strong>, y su eFG% es (9 + 0,5 × 3) ÷ 18 = 58,3 %, aunque su porcentaje de tiros de campo es solo del 50 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el baloncesto profesional actual, un TS% alrededor del 57-58 % es la media de la liga y por encima del 60 % es muy eficiente. Con pocos tiros (un solo partido) el porcentaje varía mucho; es más fiable con los datos de muchos partidos.</p>
+""",
+        "faq": [
+            ("¿Qué es el porcentaje de tiro real (TS%)?", "Los puntos que consigue un jugador por cada tiro, contando triples y tiros libres. Se calcula como puntos ÷ (2 × (tiros de campo + 0,44 × tiros libres intentados))."),
+            ("¿Qué diferencia hay entre TS% y eFG%?", "El eFG% da más valor a los triples pero no cuenta los tiros libres. El TS% cuenta también los tiros libres, así que es la medida más completa de eficiencia de tiro."),
+            ("¿Por qué se usa 0,44 en el TS%?", "Porque es una estimación de cuántas posesiones gasta cada tiro libre: no todas las faltas dan dos tiros libres."),
+        ],
+        "relacionadas": ["calorias-futbol-baloncesto", "clasificacion-liga-puntos", "puntuacion-elo", "velocidad-saque-radar"],
+    },
+    {
+        "slug": "expectativa-pitagorica-victorias",
+        "titulo": "Calculadora de victorias esperadas (expectativa pitagórica)",
+        "titulo_seo": "Expectativa pitagórica: victorias esperadas por puntos a favor y en contra",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuántas victorias debería tener un equipo según los puntos, carreras o goles a favor y en contra, y si ha tenido más o menos suerte de la esperada.",
+        "palabras": ["expectativa pitagorica", "pythagorean expectation", "victorias esperadas", "formula pitagorica beisbol", "puntos a favor y en contra victorias", "suerte equipo estadistica"],
+        "intro": "Elige el deporte, pon los puntos (o carreras o goles) a favor y en contra y los partidos jugados. Si pones también las victorias reales, sale la diferencia con las esperadas.",
+        "campos": [
+            {"id": "dep", "etiqueta": "Deporte", "tipo": "opciones", "valor": "bei",
+             "opciones": [("bei", "Béisbol (exponente 1,83)"), ("bal", "Baloncesto (exponente 14)"), ("ame", "Fútbol americano (exponente 2,37)"), ("hoc", "Hockey sobre hielo (exponente 2)"), ("otro", "Otro (pon el exponente)")]},
+            {"id": "x", "etiqueta": "Exponente", "valor": 2, "paso": "any", "min": 0,
+             "segun": {"dep": {"bei": None, "bal": None, "ame": None, "hoc": None}}},
+            {"id": "pf", "etiqueta": "Puntos, carreras o goles a favor", "valor": 800, "paso": "any", "min": 0},
+            {"id": "pc", "etiqueta": "Puntos, carreras o goles en contra", "valor": 700, "paso": "any", "min": 0},
+            {"id": "pj", "etiqueta": "Partidos jugados", "valor": 162, "paso": 1, "min": 0},
+            {"id": "vr", "etiqueta": "Victorias reales (opcional)", "valor": 95, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+var x = {bei: 1.83, bal: 14, ame: 2.37, hoc: 2}[v.dep];
+if (v.dep === "otro") x = v.x;
+if (!(x > 0)) return "Pon el exponente (mayor que cero).";
+if (!(v.pf > 0) || !(v.pc > 0)) return "Pon los puntos a favor y en contra.";
+var p = 1 / (1 + Math.pow(v.pc / v.pf, x));
+var r = [["Porcentaje de victorias esperado", p * 100, "pct"]];
+if (v.pj > 0) {
+  r.push(["Victorias esperadas", p * v.pj, "num"], ["Derrotas esperadas", (1 - p) * v.pj, "num"]);
+  if (v.vr >= 0 && isFinite(v.vr) && v.vr <= v.pj) { r.push(["Porcentaje de victorias real", v.vr / v.pj * 100, "pct"]); r.push(["Victorias de más (+) o de menos (−) que las esperadas", v.vr - p * v.pj, "num"]); }
+}
+r.push(["Diferencia de puntos por partido", v.pj > 0 ? (v.pf - v.pc) / v.pj : v.pf - v.pc, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La expectativa pitagórica la ideó Bill James para el béisbol: un equipo debería ganar una proporción de partidos que depende de lo que anota y de lo que recibe. Se llama así porque la fórmula original, con exponente 2, recuerda al teorema de Pitágoras:</p>
+<code class="formula">% de victorias esperado = PF^x ÷ (PF^x + PC^x)</code>
+<p>PF son los puntos (o carreras, o goles) a favor, PC los puntos en contra y x un exponente que se ajusta para cada deporte con los datos históricos. Se usan los valores más habituales en los análisis estadísticos: 1,83 en béisbol, 14 en baloncesto (el de Daryl Morey es 13,91), 2,37 en fútbol americano y 2 en hockey sobre hielo. Para otros deportes puedes poner el tuyo.</p>
+<h2>Ejemplo</h2>
+<p>Un equipo de béisbol que anota 800 carreras y recibe 700 en 162 partidos: 800^1,83 ÷ (800^1,83 + 700^1,83) = 56,1 %, es decir, <strong>unas 91 victorias esperadas</strong>. Si en realidad ganó 95, tiene unas 4 victorias más de las esperadas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un equipo que gana bastantes más partidos de los esperados suele haber ganado muchos partidos ajustados, algo que depende en buena parte de la suerte y que no suele repetirse: al año siguiente tiende a acercarse a lo esperado. En deportes con muchos empates, como el fútbol, la fórmula funciona peor, porque no tiene en cuenta los empates.</p>
+""",
+        "faq": [
+            ("¿Qué es la expectativa pitagórica?", "Una fórmula que estima el porcentaje de victorias de un equipo a partir de los puntos que anota y recibe: PF^x ÷ (PF^x + PC^x)."),
+            ("¿Qué exponente se usa en baloncesto?", "Alrededor de 14, mucho mayor que en béisbol, porque en baloncesto hay muchos puntos y una pequeña diferencia de puntos pesa mucho en el resultado."),
+            ("¿Para qué sirve?", "Para saber si un equipo es tan bueno como dice su clasificación o si ha tenido suerte en los partidos ajustados, y predecir mejor cómo le irá el resto de la temporada."),
+        ],
+        "relacionadas": ["clasificacion-liga-puntos", "puntuacion-elo", "porcentaje-tiro-real-baloncesto", "calorias-futbol-baloncesto"],
+    },
+    {
+        "slug": "ritmo-necesario-remontar-carrera",
+        "titulo": "¿A qué ritmo tengo que ir para alcanzar a otro corredor?",
+        "titulo_seo": "Ritmo necesario para alcanzar a un corredor antes de la meta",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula a qué ritmo por kilómetro tienes que correr para alcanzar a otro corredor antes de la meta según la ventaja que te lleva y su ritmo.",
+        "palabras": ["ritmo para alcanzar a otro corredor", "remontar en carrera", "cuanto tengo que acelerar para alcanzarle", "ventaja en metros carrera", "alcanzar corredor antes de meta", "calculadora persecución carrera"],
+        "intro": "Pon cuántos kilómetros le quedan al corredor que va delante hasta la meta, su ritmo y la ventaja que te lleva, en metros o en segundos. Se calcula el ritmo al que tienes que ir para llegar a la vez.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia que le queda al de delante hasta la meta", "valor": 3, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "m", "etiqueta": "Su ritmo: minutos por km", "valor": 5, "paso": 1, "min": 0},
+            {"id": "s", "etiqueta": "Su ritmo: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59},
+            {"id": "tv", "etiqueta": "La ventaja que te lleva está en", "tipo": "opciones", "valor": "m",
+             "opciones": [("m", "Metros"), ("s", "Segundos")]},
+            {"id": "ve", "etiqueta": "Ventaja", "valor": 200, "paso": "any", "min": 0,
+             "segun": {"tv": {"m": "Ventaja en metros", "s": "Ventaja en segundos"}}},
+            {"id": "mi", "etiqueta": "Tu ritmo actual: minutos por km (opcional)", "valor": 5, "paso": 1, "min": 0},
+            {"id": "si", "etiqueta": "Tu ritmo actual: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59},
+        ],
+        "calculo": r"""
+var rr = v.m * 60 + (v.s || 0);
+if (!(v.d > 0)) return "Pon la distancia que le queda al otro corredor.";
+if (!(rr > 0)) return "Pon el ritmo del otro corredor.";
+if (!(v.ve >= 0)) return "Pon la ventaja que te lleva.";
+var gap = v.tv === "s" ? v.ve / rr : v.ve / 1000;
+var t = v.d * rr, dTu = v.d + gap, ritmo = t / dTu;
+function mmss(x) { x = Math.round(x); var m = Math.floor(x / 60), s = x % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+var r = [["Ritmo que necesitas (min/km)", mmss(ritmo), "texto"], ["Velocidad que necesitas (km/h)", 3600 / ritmo, "num"],
+         ["Tiempo que le queda al otro", mmss(t), "texto"], ["Distancia que tienes que recorrer (km)", dTu, "num"],
+         ["Ventaja en metros", gap * 1000, "num"], ["Ventaja en segundos", gap * rr, "num"],
+         ["Tienes que ir más rápido que él (segundos por km)", rr - ritmo, "num"]];
+var ri = (v.mi || 0) * 60 + (v.si || 0);
+if (ri > 0) {
+  if (ri <= ritmo) r.push(["Con tu ritmo actual", "Le alcanzas antes de la meta", "texto"]);
+  else { var dif = dTu * ri - t; r.push(["Con tu ritmo actual", "No le alcanzas: llegas unos " + Math.round(dif) + " s detrás", "texto"]); }
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para alcanzar al corredor de delante justo en la meta tienes que recorrer su distancia más la ventaja que te lleva en el mismo tiempo que él tarda en llegar:</p>
+<code class="formula">tiempo que le queda = km que le quedan × su ritmo<br>tu ritmo = tiempo que le queda ÷ (km que le quedan + ventaja en km)</code>
+<p>Si la ventaja está en segundos (por ejemplo, la que te canta alguien en el recorrido), se pasa a metros con su ritmo: a 5:00 min/km, 30 segundos son 100 metros. Se supone que el de delante mantiene su ritmo hasta la meta.</p>
+<h2>Ejemplo</h2>
+<p>El de delante va a 5:00 min/km, le quedan 3 km y te lleva 200 m. Llegará en 15:00. Tú tienes que recorrer 3,2 km en 15:00, así que necesitas ir a 900 ÷ 3,2 = 281 segundos por km, es decir, a <strong>4:41 min/km</strong>, 19 segundos por kilómetro más rápido que él.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Recuperar distancia cuesta mucho: 200 metros en los últimos 3 km piden casi 20 segundos por kilómetro más. Si el ritmo necesario es más rápido que tu ritmo de 5 km, probablemente no le alcances salvo que él se venga abajo.</p>
+""",
+        "faq": [
+            ("¿Cuánto tengo que acelerar para recuperar 100 metros en 1 km?", "Si el otro va a 5:00 min/km, tienes que hacer 1,1 km en 5:00: un ritmo de 4:33 min/km, 27 segundos por kilómetro más rápido."),
+            ("¿Cómo paso la ventaja de segundos a metros?", "Divide los segundos entre el ritmo del corredor en segundos por km y multiplica por 1.000. A 5:00 min/km (300 s), 30 segundos son 100 metros."),
+        ],
+        "relacionadas": ["ritmo-carrera", "velocidad-a-ritmo", "ritmo-10k-objetivo", "ritmo-series-entrenamiento"],
+    },
 ]
