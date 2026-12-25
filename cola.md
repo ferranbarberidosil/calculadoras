@@ -28,6 +28,16 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] area-superficie-cilindro — área lateral, área total y volumen de un cilindro (matematicas)
 - [ ] coste-inventario-obsoleto — pérdida por stock obsoleto y provisión necesaria (compras-y-negocio)
 - [ ] coste-transporte-por-palet — coste de transporte por palet, por kilo y por unidad (compras-y-negocio)
+- [ ] circuncentro-incentro-triangulo — circuncentro, incentro y radios de las circunferencias inscrita y circunscrita de un triángulo (matematicas)
+- [ ] poliedros-regulares — área y volumen del tetraedro, octaedro, dodecaedro e icosaedro regulares (matematicas)
+- [ ] volumen-ortoedro-diagonal — volumen, área y diagonal de un ortoedro (caja rectangular) (matematicas)
+- [ ] toro-volumen-superficie — volumen y superficie de un toro (donut) (matematicas)
+- [ ] area-cuadrilatero-cuatro-lados — área de un cuadrilátero con sus cuatro lados y un ángulo o diagonal (matematicas)
+- [ ] clasificacion-abc-inventario — clasificación ABC del inventario con la regla del 80/20 (compras-y-negocio)
+- [ ] dias-cobertura-stock — días de cobertura del stock según las ventas diarias (compras-y-negocio)
+- [ ] nivel-servicio-pedidos-otif — porcentaje de pedidos entregados completos y a tiempo (OTIF) y fill rate (compras-y-negocio)
+- [ ] coste-total-compra-proveedor — coste total de comprar a un proveedor con precio, transporte, otros gastos y plazo de pago (compras-y-negocio)
+- [ ] precio-medio-ponderado-compras — precio medio de compra de varias partidas a distintos precios (compras-y-negocio)
 
 ## Hechas
 
