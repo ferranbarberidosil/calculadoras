@@ -24,11 +24,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
-- [ ] calorias-subir-escaleras — calorías subiendo escaleras según el peso, los pisos o los minutos (deporte-y-entrenamiento)
-- [ ] dbm-a-milivatios — pasar dBm a milivatios y al revés (potencia de wifi y radio) (tecnologia-e-informatica)
-- [ ] gb-a-gib-capacidad-real-disco — por qué un disco de 1 TB marca 931 GB: GB frente a GiB (tecnologia-e-informatica)
-- [ ] perdida-senal-espacio-libre — pérdida de señal de wifi o radio en el espacio libre según la distancia y la frecuencia (tecnologia-e-informatica)
-- [ ] consumo-aerotermia-bomba-calor — consumo de luz y coste de la calefacción con aerotermia según el SCOP (tecnologia-e-informatica)
 - [ ] ley-de-hubble-distancia — velocidad de alejamiento y distancia de una galaxia con la ley de Hubble (ciencia)
 - [ ] equivalencia-masa-energia — energía de una masa con E = mc² (ciencia)
 - [ ] fuerza-arrastre-aerodinamico — resistencia del aire y potencia necesaria según la velocidad (ciencia)
@@ -37,6 +32,13 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] dbm-a-milivatios — publicada el 2026-12-25
+- [x] gb-a-gib-capacidad-real-disco — publicada el 2026-12-25
+- [x] perdida-senal-espacio-libre — publicada el 2026-12-25
+- [x] longitud-antena-dipolo — publicada el 2026-12-25
+- [x] capacidad-shannon-relacion-senal-ruido — publicada el 2026-12-25
+- [x] calorias-subir-escaleras — descartada: repetida, ya existe indice-esfuerzo-escalera
+- [x] consumo-aerotermia-bomba-calor — descartada: repetida, la cubre gasto-calefaccion
 - [x] radio-schwarzschild-agujero-negro — publicada el 2026-12-25
 - [x] magnitud-aparente-absoluta-estrella — publicada el 2026-12-25
 - [x] masa-aire-habitacion — publicada el 2026-12-25

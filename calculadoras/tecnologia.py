@@ -5742,4 +5742,211 @@ return r;
         ],
         "relacionadas": ["velocidad-angular-rpm", "relacion-transmision-engranajes", "poleas-polipasto-fuerza", "par-motor-nm-kgm"],
     },
+{
+        "slug": "dbm-a-milivatios",
+        "titulo": "Conversor de dBm a milivatios (y de mW a dBm)",
+        "titulo_seo": "dBm a mW y mW a dBm: conversor de potencia de wifi y radio",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Pasa una potencia de dBm a milivatios y vatios, o de milivatios a dBm. Útil para la potencia de un router wifi, una antena o la señal que recibe el móvil.",
+        "palabras": ["dbm a mw", "mw a dbm", "dbm a vatios", "convertir dbm", "potencia wifi dbm", "que es un dbm", "dbw a dbm"],
+        "intro": "Elige en qué unidad tienes la potencia y escribe el valor. Los dBm pueden ser negativos: la señal que recibe un móvil o un ordenador suele estar entre −30 y −90 dBm.",
+        "campos": [
+            {"id": "u", "etiqueta": "Tengo la potencia en", "tipo": "opciones", "valor": "dbm", "opciones": [("dbm", "dBm"), ("mw", "milivatios (mW)"), ("w", "vatios (W)"), ("dbw", "dBW")]},
+            {"id": "x", "etiqueta": "Potencia", "valor": 20, "paso": "any"},
+        ],
+        "calculo": r"""
+var x = +v.x, mw;
+if (!isFinite(x)) return "Escribe la potencia.";
+if (v.u === "dbm") mw = Math.pow(10, x / 10);
+else if (v.u === "dbw") mw = Math.pow(10, (x + 30) / 10);
+else { if (!(x > 0)) return "En milivatios o vatios la potencia tiene que ser mayor que cero."; mw = v.u === "w" ? x * 1000 : x; }
+var dbm = 10 * Math.log10(mw);
+var f = function (y) { if (y >= 0.01 && y < 1e7) return y.toLocaleString("es-ES", {maximumSignificantDigits: 4}); var e = Math.floor(Math.log10(y)), b = y / Math.pow(10, e); return b.toLocaleString("es-ES", {maximumSignificantDigits: 4}) + " × 10^" + e; };
+return [["Potencia en dBm", dbm, "num"], ["Potencia en milivatios (mW)", f(mw), "texto"], ["Potencia en vatios (W)", f(mw / 1000), "texto"], ["Potencia en dBW", dbm - 30, "num"]];
+""",
+        "explicacion": """
+<h2>Qué es un dBm</h2>
+<p>El dBm expresa una potencia en decibelios respecto a 1 milivatio. Es una escala logarítmica: cada 10 dBm más, la potencia se multiplica por 10, y cada 3 dBm, casi por 2.</p>
+<code class="formula">P (mW) = 10<sup>dBm ÷ 10</sup><br>dBm = 10 · log₁₀(P en mW)<br>dBW = dBm − 30</code>
+<h2>Ejemplo</h2>
+<p>20 dBm son 10<sup>2</sup> = <strong>100 mW</strong>, 0,1 W. 0 dBm es 1 mW, 30 dBm es 1 W y −70 dBm son 0,0000001 mW (10⁻⁷ mW), una señal wifi débil pero todavía usable.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las potencias de emisión se dan en valores positivos (un router wifi suele emitir entre 15 y 23 dBm) y las de recepción en negativos. Una señal wifi de −30 a −50 dBm es excelente, de −50 a −67 dBm es buena para vídeo y llamadas, hacia −70 dBm empieza a fallar y por debajo de −80 dBm apenas conecta. Al trabajar en dBm, las ganancias y las pérdidas de un enlace se suman y se restan, en lugar de multiplicarse.</p>
+""",
+        "faq": [
+            ("¿Cuántos mW son 20 dBm?", "100 mW. Y 23 dBm son unos 200 mW, 17 dBm unos 50 mW."),
+            ("¿Por qué la señal del móvil sale en negativo?", "Porque es muchísimo menor que 1 mW. −90 dBm son una milmillonésima de milivatio: el número negativo indica cuántas veces más pequeña es que 1 mW."),
+            ("¿Qué diferencia hay entre dB y dBm?", "El dB solo compara dos potencias (una ganancia o una pérdida). El dBm es una potencia concreta, porque se compara siempre con 1 mW."),
+        ],
+        "relacionadas": ["alcance-wifi-paredes", "balance-perdidas-fibra-optica", "velocidad-wifi-real-estandar"],
+    },
+    {
+        "slug": "gb-a-gib-capacidad-real-disco",
+        "titulo": "Capacidad real de un disco: GB frente a GiB",
+        "titulo_seo": "Por qué un disco de 1 TB marca 931 GB: conversor de GB a GiB y de TB a TiB",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto marcará en el ordenador un disco, un pendrive o una tarjeta según la capacidad anunciada, pasando de GB y TB decimales a GiB y TiB.",
+        "palabras": ["gb a gib", "1 tb cuantos gb reales", "capacidad real disco duro", "por que mi disco tiene menos capacidad", "tb a tib", "gibibyte", "931 gb"],
+        "intro": "Pon la capacidad que anuncia el fabricante (en GB o TB, potencias de 1.000) para ver lo que marcará el sistema (en potencias de 1.024), o al revés.",
+        "campos": [
+            {"id": "dir", "etiqueta": "Qué tengo", "tipo": "opciones", "valor": "dec", "opciones": [("dec", "La capacidad anunciada (GB, TB)"), ("bin", "Lo que marca el ordenador (GiB, TiB)")]},
+            {"id": "x", "etiqueta": "Capacidad", "valor": 1, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "t", "opciones": [("m", "MB / MiB"), ("g", "GB / GiB"), ("t", "TB / TiB")]},
+        ],
+        "calculo": r"""
+var x = +v.x, e = {m: 2, g: 3, t: 4}[v.u];
+if (!(x > 0)) return "Pon la capacidad.";
+var bytes = v.dir === "dec" ? x * Math.pow(1000, e) : x * Math.pow(1024, e);
+var res = [["Bytes", Math.round(bytes).toLocaleString("es-ES"), "texto"]];
+if (v.dir === "dec") {
+  res.push(["En el ordenador (GiB, que Windows llama GB)", bytes / Math.pow(1024, 3), "num"]);
+  res.push(["En el ordenador (TiB)", bytes / Math.pow(1024, 4), "num"]);
+  res.push(["En el ordenador (MiB)", bytes / Math.pow(1024, 2), "num"]);
+} else {
+  res.push(["Capacidad anunciada (GB)", bytes / 1e9, "num"]);
+  res.push(["Capacidad anunciada (TB)", bytes / 1e12, "num"]);
+  res.push(["Capacidad anunciada (MB)", bytes / 1e6, "num"]);
+}
+res.push(["Diferencia entre las dos cifras", (1 - Math.pow(1000 / 1024, e)) * 100, "pct"]);
+return res;
+""",
+        "explicacion": """
+<h2>Dos formas de contar</h2>
+<p>Los fabricantes de discos, pendrives y tarjetas usan el sistema internacional: 1 GB son 1.000.000.000 bytes y 1 TB, un billón. Windows y muchos programas cuentan en potencias de 1.024: lo que muestran como «GB» son en realidad gibibytes (GiB).</p>
+<code class="formula">1 GB = 1.000³ bytes &nbsp;·&nbsp; 1 GiB = 1.024³ = 1.073.741.824 bytes<br>GiB = GB × 1.000³ ÷ 1.024³ = GB × 0,9313</code>
+<h2>Ejemplo</h2>
+<p>Un disco de 1 TB tiene 1.000.000.000.000 bytes. Dividido entre 1.024³, son <strong>931,32 GiB</strong>, que Windows enseña como «931 GB». Nadie se ha quedado con 69 GB: es la misma cantidad contada con otra unidad.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La diferencia crece con el tamaño de la unidad: un 4,6 % en MB, un 6,9 % en GB y un 9,1 % en TB. Además, el sistema, la partición de recuperación y el formato ocupan algo de espacio, así que lo que queda libre es todavía un poco menos. macOS, desde 2009, cuenta en potencias de 1.000 y muestra la misma cifra que el fabricante.</p>
+""",
+        "faq": [
+            ("¿Por qué mi disco de 1 TB marca 931 GB?", "Porque el fabricante cuenta 1 TB como un billón de bytes y Windows divide entre 1.024 en lugar de entre 1.000. Son 931 GiB, que Windows escribe «GB»."),
+            ("¿Cuántos GB reales tiene un pendrive de 64 GB?", "Unos 59,6 GiB, que es lo que verás en Windows, menos el pequeño espacio que ocupa el formato."),
+            ("¿Qué es un GiB?", "Un gibibyte: 1.024 × 1.024 × 1.024 bytes. El prefijo «gibi» lo creó la Comisión Electrotécnica Internacional para distinguirlo del gigabyte decimal."),
+        ],
+        "relacionadas": ["megabits-a-megabytes", "coste-por-tb-disco", "raid-capacidad", "vida-util-ssd"],
+    },
+    {
+        "slug": "perdida-senal-espacio-libre",
+        "titulo": "Pérdida de señal en el espacio libre (wifi y radio)",
+        "titulo_seo": "Pérdida de trayecto en el espacio libre (FSPL): señal de wifi o radio según la distancia",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos decibelios pierde una señal de wifi o radio con la distancia y la frecuencia, y la potencia que llega al receptor sin obstáculos.",
+        "palabras": ["perdida espacio libre", "fspl", "atenuacion señal distancia", "perdida señal wifi distancia", "balance de enlace radio", "señal recibida dbm"],
+        "intro": "Pon la distancia y la frecuencia. Si sabes la potencia del emisor y la ganancia de las antenas, verás la señal que llega. El cálculo supone visión directa, sin paredes ni obstáculos.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia", "valor": 10, "paso": "any", "min": 0},
+            {"id": "ud", "etiqueta": "Unidad de la distancia", "tipo": "opciones", "valor": "m", "opciones": [("m", "metros"), ("km", "kilómetros")]},
+            {"id": "f", "etiqueta": "Frecuencia", "valor": 2.4, "paso": "any", "min": 0},
+            {"id": "uf", "etiqueta": "Unidad de la frecuencia", "tipo": "opciones", "valor": "ghz", "opciones": [("ghz", "GHz"), ("mhz", "MHz")]},
+            {"id": "pt", "etiqueta": "Potencia del emisor", "valor": 20, "paso": "any", "unidad": "dBm"},
+            {"id": "gt", "etiqueta": "Ganancia de la antena del emisor", "valor": 2, "paso": "any", "unidad": "dBi"},
+            {"id": "gr", "etiqueta": "Ganancia de la antena del receptor", "valor": 2, "paso": "any", "unidad": "dBi"},
+        ],
+        "calculo": r"""
+var d = +v.d * (v.ud === "km" ? 1000 : 1), f = +v.f * (v.uf === "ghz" ? 1e9 : 1e6);
+if (!(d > 0)) return "Pon la distancia.";
+if (!(f > 0)) return "Pon la frecuencia.";
+var L = 20 * Math.log10(d) + 20 * Math.log10(f) - 147.55;
+var res = [["Pérdida en el espacio libre (dB)", L, "num"], ["Longitud de onda (cm)", 299792458 / f * 100, "num"]];
+var pt = +v.pt, gt = +v.gt || 0, gr = +v.gr || 0;
+if (isFinite(pt)) {
+  var pr = pt + gt + gr - L, q;
+  if (pr > -50) q = "Excelente"; else if (pr > -67) q = "Buena (vídeo y llamadas sin problema)"; else if (pr > -70) q = "Aceptable"; else if (pr > -80) q = "Débil: conexión inestable"; else q = "Muy débil: casi no conecta";
+  res.push(["Señal recibida sin obstáculos (dBm)", pr, "num"]);
+  res.push(["Calidad para wifi", q, "texto"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>La fórmula de Friis</h2>
+<p>Una onda de radio se reparte sobre una esfera cada vez mayor, así que la potencia que recoge una antena baja con el cuadrado de la distancia. Expresada en decibelios, la pérdida en el espacio libre (FSPL) es:</p>
+<code class="formula">FSPL (dB) = 20 · log₁₀(d en m) + 20 · log₁₀(f en Hz) − 147,55<br>señal recibida (dBm) = potencia emitida + ganancia de las antenas − FSPL</code>
+<h2>Ejemplo</h2>
+<p>A 10 metros y 2,4 GHz la pérdida es de 20 + 187,6 − 147,55 = <strong>60 dB</strong>. Con un router de 20 dBm y antenas de 2 dBi en los dos lados llegan 20 + 2 + 2 − 60 = −36 dBm, una señal excelente.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada vez que se dobla la distancia se pierden 6 dB, y a 5 GHz se pierden unos 6,4 dB más que a 2,4 GHz a la misma distancia. Es el mejor caso posible: dentro de casa, cada pared puede restar entre 3 y 15 dB, y el cuerpo humano, los muebles y los reflejos también cuentan. Para estimar el alcance en casa, usa la calculadora de alcance del wifi con paredes.</p>
+""",
+        "faq": [
+            ("¿Cuánto se pierde al doblar la distancia?", "Unos 6 dB, que es la cuarta parte de la potencia."),
+            ("¿Por qué el wifi de 5 GHz llega menos lejos?", "Por dos motivos: con la misma antena, la pérdida en el espacio libre es mayor a más frecuencia, y además las paredes atenúan más la señal de 5 GHz."),
+            ("¿Qué señal wifi necesito?", "Para navegar basta con unos −70 dBm; para vídeo en directo y videollamadas conviene −67 dBm o más, y para la máxima velocidad, más de −50 dBm."),
+        ],
+        "relacionadas": ["dbm-a-milivatios", "alcance-wifi-paredes", "velocidad-wifi-real-estandar", "frecuencia-longitud-onda"],
+    },
+    {
+        "slug": "longitud-antena-dipolo",
+        "titulo": "Longitud de una antena dipolo o de cuarto de onda",
+        "titulo_seo": "Longitud de una antena dipolo de media onda o de cuarto de onda según la frecuencia",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto debe medir una antena dipolo de media onda, una de cuarto de onda o una de 5/8 según la frecuencia, con el factor de velocidad del hilo.",
+        "palabras": ["longitud antena dipolo", "calcular antena cuarto de onda", "antena media onda", "medida antena frecuencia", "antena 433 mhz longitud", "antena radioaficionado calculo"],
+        "intro": "Pon la frecuencia a la que vas a emitir o recibir. El factor de velocidad corrige que en un hilo real la onda va algo más despacio que en el vacío: 0,95 es un valor típico para un hilo fino.",
+        "campos": [
+            {"id": "f", "etiqueta": "Frecuencia", "valor": 144, "paso": "any", "min": 0, "unidad": "MHz"},
+            {"id": "k", "etiqueta": "Factor de velocidad", "valor": 0.95, "paso": "any", "min": 0.5, "max": 1},
+        ],
+        "calculo": r"""
+var f = +v.f, k = +v.k;
+if (!(f > 0)) return "Pon la frecuencia en MHz.";
+if (!(k > 0 && k <= 1)) return "El factor de velocidad tiene que estar entre 0 y 1 (0,95 es lo normal).";
+var l = 299.792458 / f, cm = function (x) { return x * 100; };
+return [["Dipolo de media onda: largo total (cm)", cm(l / 2 * k), "num"], ["Cada brazo del dipolo (cm)", cm(l / 4 * k), "num"],
+        ["Antena de cuarto de onda (cm)", cm(l / 4 * k), "num"], ["Antena de 5/8 de onda (cm)", cm(l * 5 / 8 * k), "num"],
+        ["Longitud de onda en el vacío (cm)", cm(l), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La longitud de onda es la velocidad de la luz entre la frecuencia. Un dipolo resuena cuando mide media longitud de onda, y una antena vertical con plano de tierra, un cuarto. En un conductor real la onda va algo más despacio, por eso se multiplica por el factor de velocidad:</p>
+<code class="formula">λ (m) = 299,79 ÷ f (MHz)<br>dipolo = λ ÷ 2 × k &nbsp;·&nbsp; cuarto de onda = λ ÷ 4 × k &nbsp;·&nbsp; 5/8 = λ × 5 ÷ 8 × k</code>
+<h2>Ejemplo</h2>
+<p>A 144 MHz, la longitud de onda es de 2,08 m. Un dipolo de media onda con k = 0,95 mide 2,08 ÷ 2 × 0,95 = <strong>98,9 cm</strong> en total, unos 49,5 cm por brazo. Es la conocida regla de 142,5 ÷ f para el dipolo en metros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Corta siempre la antena algo más larga y recórtala poco a poco midiendo la relación de ondas estacionarias (ROE): la altura, los objetos cercanos y el grosor del hilo cambian un poco el punto de resonancia. Un hilo más grueso necesita un factor algo menor. La antena de 5/8 necesita una bobina de adaptación en la base.</p>
+""",
+        "faq": [
+            ("¿Cuánto mide una antena de 433 MHz?", "Una de cuarto de onda mide unos 16,4 cm con factor 0,95 (17,3 cm en el vacío). Es la que se usa en muchos mandos y módulos de radio."),
+            ("¿Qué es el factor de velocidad?", "La fracción de la velocidad de la luz a la que viaja la onda por el conductor. En un hilo fino al aire es de 0,95 a 0,98; en un cable coaxial, de 0,66 a 0,85."),
+            ("¿Para wifi también sirve?", "Sí: a 2,4 GHz un cuarto de onda mide unos 3 cm. Pero en esas frecuencias las medidas son tan pequeñas que conviene usar antenas fabricadas."),
+        ],
+        "relacionadas": ["frecuencia-longitud-onda", "perdida-senal-espacio-libre", "dbm-a-milivatios"],
+    },
+    {
+        "slug": "capacidad-shannon-relacion-senal-ruido",
+        "titulo": "Velocidad máxima de un canal según la relación señal/ruido",
+        "titulo_seo": "Capacidad de Shannon: velocidad máxima de un canal según el ancho de banda y la relación señal/ruido",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la velocidad máxima teórica de un canal de wifi, 4G o cable según el ancho de banda y la relación señal/ruido (SNR), con el teorema de Shannon.",
+        "palabras": ["capacidad de shannon", "relacion señal ruido", "snr db", "velocidad maxima canal", "shannon hartley", "snr wifi velocidad"],
+        "intro": "Pon el ancho de banda del canal y la relación señal/ruido en dB. Si no la conoces, elige la otra opción y pon la señal y el ruido en dBm, que es lo que muestran muchos routers y programas de wifi.",
+        "campos": [
+            {"id": "b", "etiqueta": "Ancho de banda del canal", "valor": 20, "paso": "any", "min": 0, "unidad": "MHz"},
+            {"id": "modo", "etiqueta": "Cómo pongo la señal", "tipo": "opciones", "valor": "snr", "opciones": [("snr", "Relación señal/ruido en dB"), ("dbm", "Señal y ruido en dBm")]},
+            {"id": "snr", "etiqueta": "Relación señal/ruido (SNR)", "valor": 25, "paso": "any", "unidad": "dB", "segun": {"modo": {"snr": "Relación señal/ruido (SNR)", "dbm": "Señal recibida (dBm)"}}},
+            {"id": "ru", "etiqueta": "Ruido de fondo", "valor": -90, "paso": "any", "unidad": "dBm", "segun": {"modo": {"snr": None, "dbm": "Ruido de fondo"}}},
+        ],
+        "calculo": r"""
+var B = +v.b * 1e6, snrdb = v.modo === "dbm" ? (+v.snr) - (+v.ru) : +v.snr;
+if (!(B > 0)) return "Pon el ancho de banda del canal en MHz.";
+if (!isFinite(snrdb)) return "Pon la relación señal/ruido.";
+var snr = Math.pow(10, snrdb / 10), C = B * Math.log2(1 + snr);
+return [["Velocidad máxima teórica (Mbit/s)", C / 1e6, "num"], ["Bits por hercio (bit/s/Hz)", Math.log2(1 + snr), "num"],
+        ["Relación señal/ruido (dB)", snrdb, "num"], ["Relación señal/ruido (veces)", snr, "num"]];
+""",
+        "explicacion": """
+<h2>El teorema de Shannon-Hartley</h2>
+<p>Ningún sistema puede mandar datos sin errores más deprisa que la capacidad del canal, que depende del ancho de banda B y de cuánto más fuerte es la señal que el ruido:</p>
+<code class="formula">C = B · log₂(1 + S/N)<br>S/N (veces) = 10<sup>SNR en dB ÷ 10</sup> &nbsp;·&nbsp; SNR (dB) = señal (dBm) − ruido (dBm)</code>
+<h2>Ejemplo</h2>
+<p>Un canal wifi de 20 MHz con 25 dB de relación señal/ruido (316 veces): C = 20 × log₂(317) = 20 × 8,31 = <strong>166 Mbit/s</strong> como máximo teórico.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es un límite que ningún equipo alcanza: los sistemas reales se quedan por debajo por la codificación, las cabeceras y las retransmisiones, y el wifi además reparte el tiempo entre todos los aparatos. Doblar el ancho de banda dobla la capacidad; en cambio, mejorar la señal rinde cada vez menos: cada 3 dB más de SNR solo añaden 1 bit por hercio cuando la señal ya es buena. Con varias antenas (MIMO) se pueden mandar varios flujos a la vez y superar este límite por antena.</p>
+""",
+        "faq": [
+            ("¿Qué relación señal/ruido es buena en wifi?", "Por encima de 25 dB es buena y por encima de 40 dB, excelente. Por debajo de 15 dB la conexión será lenta e inestable."),
+            ("¿Por qué mi wifi no llega a la velocidad que sale?", "Porque es un máximo teórico. En la práctica se pierde por la codificación de errores, los protocolos y los demás aparatos que comparten el canal."),
+            ("¿Qué pasa si el ruido es más fuerte que la señal?", "La SNR sale negativa, pero aún se pueden mandar datos, muy despacio. Es lo que hace el GPS, que recibe señales por debajo del ruido."),
+        ],
+        "relacionadas": ["perdida-senal-espacio-libre", "dbm-a-milivatios", "velocidad-wifi-real-estandar", "megabits-a-megabytes"],
+    },
 ]
