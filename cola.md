@@ -21,15 +21,31 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] calorias-cama-elastica-trampolin — calorías saltando en cama elástica o en un trampolín según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] produccion-ciruelo-kilos — kilos de ciruelas por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] produccion-albaricoquero-kilos — kilos de albaricoques por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] produccion-granado-kilos — kilos de granadas por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] produccion-kiwi-kilos — kilos de kiwis por planta y por hectárea según la edad y el emparrado (jardin-y-campo)
 - [ ] produccion-caqui-kilos — kilos de caquis por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] consumo-proyector-anual — consumo eléctrico y coste al año de un proyector según las horas de uso y el modo de la lámpara (tecnologia-e-informatica)
+- [ ] consumo-camaras-vigilancia-anual — consumo y coste al año de las cámaras IP y el grabador encendidos todo el día (tecnologia-e-informatica)
+- [ ] consumo-acuario-anual — consumo del calentador, el filtro y la luz de un acuario según los litros y la temperatura de la casa (tecnologia-e-informatica)
+- [ ] consumo-impresora-laser-tinta — consumo eléctrico de una impresora láser o de tinta según las páginas al mes (tecnologia-e-informatica)
+- [ ] altura-base-nubes — altura de la base de las nubes a partir de la temperatura y el punto de rocío (ciencia)
+- [ ] tiempo-hielo-derretirse — cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
+- [ ] tiempo-hervir-agua-potencia — cuánto tarda en hervir el agua según los litros y la potencia del hervidor o la placa (ciencia)
+- [ ] cantidad-canelones-personas — placas, carne y bechamel para canelones según los comensales (cocina-y-recetas)
+- [ ] cantidad-migas-personas — pan, chorizo, panceta y ajos para unas migas según las personas (cocina-y-recetas)
+- [ ] cantidad-lasana-personas — placas, carne, tomate y bechamel para una lasaña según la fuente y los comensales (cocina-y-recetas)
+- [ ] calorias-tiro-con-arco-tiro — calorías haciendo tiro con arco o tiro al plato según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] calorias-pasear-perro — calorías paseando al perro según el peso, los minutos y el ritmo (deporte-y-entrenamiento)
+- [ ] calorias-frisbee-ultimate — calorías jugando al frisbee o al ultimate según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] produccion-mandarino-kilos — kilos de mandarinas por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] produccion-nispero-kilos — kilos de nísperos por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] produccion-membrillero-kilos — kilos de membrillos por árbol y por hectárea según la edad (jardin-y-campo)
 
 ## Hechas
 
+- [x] calorias-cama-elastica-trampolin — publicada el 2026-12-25
+- [x] produccion-ciruelo-kilos — publicada el 2026-12-25
+- [x] produccion-albaricoquero-kilos — publicada el 2026-12-25
+- [x] produccion-granado-kilos — publicada el 2026-12-25
+- [x] produccion-kiwi-kilos — publicada el 2026-12-25
 - [x] secado-ropa-tendedero-tiempo — publicada el 2026-12-25
 - [x] cantidad-ensaladilla-rusa-personas — publicada el 2026-12-25
 - [x] cantidad-chocolate-churros-personas — publicada el 2026-12-25

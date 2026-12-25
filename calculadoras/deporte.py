@@ -4109,4 +4109,41 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-golf-campo", "calorias-tenis-mesa-badminton", "calorias-quemadas", "calorias-caminar-pendiente"],
     },
+    {
+        "slug": "calorias-cama-elastica-trampolin",
+        "titulo": "Calorías saltando en cama elástica o trampolín",
+        "titulo_seo": "Calorías que se queman saltando en una cama elástica o un trampolín",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas saltando en una cama elástica o un trampolín, de forma recreativa o en entrenamiento, según tu peso y los minutos.",
+        "palabras": ["calorias cama elastica", "cuantas calorias se queman saltando en la cama elastica", "calorias trampolin", "calorias saltar trampolin 30 minutos", "cama elastica ejercicio adelgazar", "calorias parque de trampolines"],
+        "intro": "Pon tu peso, los minutos que estás saltando (sin contar los descansos) y si es un rato de juego o un entrenamiento de saltos.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos saltando", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Tipo de salto", "tipo": "opciones", "valor": "6.3",
+             "opciones": [("6.3", "Recreativo: saltar por diversión, en el jardín o en un parque de trampolines"), ("10.3", "Entrenamiento o competición: saltos seguidos con figuras")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos saltando.";
+var met = Number(v.act), kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+        ["Equivale a caminar a paso ligero durante (min)", kcal / (4.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos, en su actualización de 2024: saltar en una <strong>cama elástica de forma recreativa</strong> vale 6,3 METs, y el <strong>trampolín de competición</strong>, con saltos seguidos y figuras, 10,3. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que salta 30 minutos en una cama elástica por diversión: 6,3 × 70 × 0,5 = <strong>221 kcal</strong>, lo mismo que unos 44 minutos caminando a paso ligero.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Saltar es un ejercicio intenso aunque parezca un juego: sube rápido las pulsaciones y trabaja piernas, abdomen y equilibrio con menos impacto en las rodillas que correr. Cuenta solo el tiempo saltando: en un parque de trampolines se para bastante entre saltos. Por seguridad, salta de uno en uno, con red de protección y sin volteretas si no has aprendido a hacerlas.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman saltando en la cama elástica?", "Una persona de 70 kg quema unas 440 kcal por hora saltando por diversión, unas 220 kcal en 30 minutos."),
+            ("¿Saltar en cama elástica sirve para adelgazar?", "Ayuda, porque es una actividad intensa que gasta casi como correr despacio. Para perder peso hay que combinarla con la alimentación y hacerla con regularidad."),
+            ("¿Es mejor la cama elástica que correr?", "Gasta algo menos que correr a ritmo medio, pero el impacto en las articulaciones es menor y se aguanta bien en sesiones cortas."),
+        ],
+        "relacionadas": ["calorias-saltar-comba", "calorias-crossfit-hiit", "calorias-baile-zumba", "calorias-quemadas"],
+    },
 ]

@@ -4374,4 +4374,229 @@ return r;
         ],
         "relacionadas": ["produccion-naranjo-kilos", "riego-arboles-frutales", "marco-plantacion", "helada-proteccion-cultivos"],
     },
+    {
+        "slug": "produccion-ciruelo-kilos",
+        "titulo": "Calculadora de producción de ciruelos",
+        "titulo_seo": "Cuántos kilos de ciruelas da un ciruelo y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de ciruelas por árbol y por hectárea según la edad de los ciruelos y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un ciruelo", "produccion ciruelo por arbol", "kilos de ciruelas por hectarea", "ciruelos por hectarea", "rendimiento ciruelo japones", "ciruelo cuando da fruto"],
+        "intro": "Pon cuántos ciruelos tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 500, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad", "tipo": "opciones", "valor": "45", "opciones": [("5", "3 a 4 años (unos 5 kg por árbol)"), ("20", "5 a 6 años (unos 20 kg)"), ("35", "7 a 10 años (unos 35 kg)"), ("45", "Adultos, más de 10 años (unos 45 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 40, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"5": None, "20": None, "35": None, "45": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"],
+         ["Ciruelas aproximadas (de unos 50 g)", tot / 0.05, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de árboles por los kilos que da cada uno, que dependen sobre todo de la edad. Como referencia para ciruelos en regadío y bien cuidados (sobre todo ciruelo japonés, el más plantado en España):</p>
+<ul>
+<li>De 3 a 4 años: unos 5 kg por árbol, las primeras cosechas.</li>
+<li>De 5 a 6 años: unos 20 kg.</li>
+<li>De 7 a 10 años: unos 35 kg.</li>
+<li>Adultos de más de 10 años: unos 45 kg.</li>
+</ul>
+<code class="formula">cosecha = árboles × kg por árbol<br>superficie (ha) = árboles × distancia entre filas × distancia entre árboles ÷ 10.000</code>
+<p>El número de ciruelas se calcula con un peso medio de 50 g por pieza: las japonesas grandes pesan más y las europeas pequeñas, como la claudia, menos.</p>
+<h2>Ejemplo</h2>
+<p>500 ciruelos adultos a 5 × 4 m: 500 × 45 = <strong>22.500 kg</strong> de ciruelas en 1 hectárea, con 500 árboles por hectárea.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ciruelo florece pronto y las heladas de primavera pueden llevarse buena parte de la cosecha. Muchas variedades necesitan otra cercana que las polinice, y sin aclareo de frutos dan muchas ciruelas pequeñas. En secano la producción baja mucho. Si sabes lo que dan tus árboles, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da un ciruelo?", "Un ciruelo adulto en regadío da de 30 a 60 kg al año. Uno joven, de 3 o 4 años, unos 5 kg."),
+            ("¿Cuántos años tarda un ciruelo en dar fruto?", "Un ciruelo injertado da las primeras ciruelas al tercer o cuarto año y llega a plena producción hacia los 8 o 10 años."),
+            ("¿Cuántos kilos de ciruelas da una hectárea?", "Una plantación adulta bien llevada da de 20.000 a 30.000 kg por hectárea."),
+        ],
+        "relacionadas": ["produccion-melocotonero-kilos", "produccion-cerezo-kilos", "marco-plantacion", "riego-arboles-frutales"],
+    },
+    {
+        "slug": "produccion-albaricoquero-kilos",
+        "titulo": "Calculadora de producción de albaricoqueros",
+        "titulo_seo": "Cuántos kilos de albaricoques da un albaricoquero y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de albaricoques por árbol y por hectárea según la edad de los albaricoqueros y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un albaricoquero", "produccion albaricoquero por arbol", "kilos de albaricoques por hectarea", "albaricoqueros por hectarea", "rendimiento albaricoquero", "albaricoquero cuando da fruto"],
+        "intro": "Pon cuántos albaricoqueros tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 330, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad", "tipo": "opciones", "valor": "60", "opciones": [("5", "3 a 4 años (unos 5 kg por árbol)"), ("25", "5 a 6 años (unos 25 kg)"), ("45", "7 a 12 años (unos 45 kg)"), ("60", "Adultos, más de 12 años (unos 60 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 50, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"5": None, "25": None, "45": None, "60": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"],
+         ["Albaricoques aproximados (de unos 50 g)", tot / 0.05, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de árboles por los kilos que da cada uno, que dependen sobre todo de la edad. Como referencia para albaricoqueros en regadío y bien cuidados:</p>
+<ul>
+<li>De 3 a 4 años: unos 5 kg por árbol, las primeras cosechas.</li>
+<li>De 5 a 6 años: unos 25 kg.</li>
+<li>De 7 a 12 años: unos 45 kg.</li>
+<li>Adultos de más de 12 años: unos 60 kg.</li>
+</ul>
+<code class="formula">cosecha = árboles × kg por árbol<br>superficie (ha) = árboles × distancia entre filas × distancia entre árboles ÷ 10.000</code>
+<p>El número de albaricoques se calcula con un peso medio de 50 g por pieza.</p>
+<h2>Ejemplo</h2>
+<p>330 albaricoqueros adultos a 6 × 5 m: 330 × 60 = <strong>19.800 kg</strong> de albaricoques en 0,99 hectáreas, unos 20.000 kg por hectárea con 333 árboles por hectárea.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El albaricoquero es de los frutales que antes florecen, en febrero o marzo, y una helada en la floración puede dejarlo casi sin fruta: por eso la cosecha varía mucho de un año a otro. También es sensible a las lluvias en la maduración, que rajan la fruta. En secano produce bastante menos. Si sabes lo que dan tus árboles, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da un albaricoquero?", "Un albaricoquero adulto en regadío da de 40 a 80 kg en un año normal. Uno joven, de 3 o 4 años, unos 5 kg."),
+            ("¿Cuántos años tarda un albaricoquero en dar fruto?", "Empieza a dar algo al tercer o cuarto año y llega a plena producción hacia los 7 u 8 años."),
+            ("¿Cuántos kilos de albaricoques da una hectárea?", "Una plantación adulta de regadío da de 15.000 a 25.000 kg por hectárea, según la variedad y las heladas del año."),
+        ],
+        "relacionadas": ["produccion-melocotonero-kilos", "produccion-almendro-kilos", "marco-plantacion", "helada-proteccion-cultivos"],
+    },
+    {
+        "slug": "produccion-granado-kilos",
+        "titulo": "Calculadora de producción de granados",
+        "titulo_seo": "Cuántos kilos de granadas da un granado y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos y el número de granadas por árbol y por hectárea según la edad de los granados y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un granado", "produccion granado por arbol", "kilos de granadas por hectarea", "granados por hectarea", "rendimiento granado mollar", "granado cuando da fruto"],
+        "intro": "Pon cuántos granados tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 500, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad", "tipo": "opciones", "valor": "40", "opciones": [("5", "2 a 3 años (unos 5 kg por árbol)"), ("15", "4 a 5 años (unos 15 kg)"), ("30", "6 a 8 años (unos 30 kg)"), ("40", "Adultos, más de 8 años (unos 40 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 40, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"5": None, "15": None, "30": None, "40": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"],
+         ["Granadas aproximadas (de unos 350 g)", tot / 0.35, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de árboles por los kilos que da cada uno, que dependen sobre todo de la edad. Como referencia para granados en regadío y bien cuidados (como la Mollar de Elche):</p>
+<ul>
+<li>De 2 a 3 años: unos 5 kg por árbol, las primeras granadas.</li>
+<li>De 4 a 5 años: unos 15 kg.</li>
+<li>De 6 a 8 años: unos 30 kg.</li>
+<li>Adultos de más de 8 años: unos 40 kg.</li>
+</ul>
+<code class="formula">cosecha = árboles × kg por árbol<br>superficie (ha) = árboles × distancia entre filas × distancia entre árboles ÷ 10.000</code>
+<p>El número de granadas se calcula con un peso medio de 350 g por pieza.</p>
+<h2>Ejemplo</h2>
+<p>500 granados adultos a 5 × 4 m: 500 × 40 = <strong>20.000 kg</strong> de granadas en 1 hectárea, unas 57.000 granadas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El granado aguanta bien el calor y la sequía, pero para dar buena fruta necesita riego regular: los cambios bruscos de humedad al final del verano rajan las granadas. La poda para formar el árbol y quitar los chupones del pie mejora el tamaño. Si sabes lo que dan tus árboles, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da un granado?", "Un granado adulto en regadío da de 30 a 50 kg al año, unas 85 a 140 granadas."),
+            ("¿Cuántos años tarda un granado en dar fruto?", "Da las primeras granadas al segundo o tercer año y llega a plena producción hacia los 7 u 8 años."),
+            ("¿Cuántos kilos de granadas da una hectárea?", "Una plantación adulta bien llevada da de 15.000 a 30.000 kg por hectárea."),
+        ],
+        "relacionadas": ["produccion-higuera-higos-kilos", "marco-plantacion", "riego-arboles-frutales", "produccion-ciruelo-kilos"],
+    },
+    {
+        "slug": "produccion-kiwi-kilos",
+        "titulo": "Calculadora de producción de kiwis",
+        "titulo_seo": "Cuántos kilos de kiwis da una planta y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de kiwis por planta y por hectárea según la edad, las plantas macho y el marco del emparrado, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da una planta de kiwi", "produccion kiwi por planta", "kilos de kiwi por hectarea", "plantas de kiwi por hectarea", "kiwi macho y hembra cuantos", "kiwi cuando da fruto"],
+        "intro": "Pon cuántas plantas de kiwi tienes en total, qué parte son machos (solo sirven para polinizar), la edad de las hembras y el marco del emparrado. Si sabes lo que dan tus plantas, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de plantas (machos y hembras)", "valor": 500, "paso": 1, "min": 0},
+            {"id": "pm", "etiqueta": "Plantas macho (polinizadoras, no dan fruta)", "valor": 11, "paso": "any", "min": 0, "max": 90, "unidad": "%"},
+            {"id": "e", "etiqueta": "Edad", "tipo": "opciones", "valor": "50", "opciones": [("3", "3 años (unos 3 kg por planta hembra)"), ("15", "4 a 5 años (unos 15 kg)"), ("35", "6 a 7 años (unos 35 kg)"), ("50", "Adultas, más de 7 años (unos 50 kg)"), ("propio", "Mis propios kilos por planta hembra")]},
+            {"id": "kp", "etiqueta": "Kilos por planta hembra", "valor": 50, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"3": None, "15": None, "35": None, "50": None, "propio": "Kilos por planta hembra"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre plantas de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de plantas.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por planta hembra.";
+var nh = v.n * (1 - (v.pm >= 0 && v.pm < 100 ? v.pm : 0) / 100), tot = nh * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por planta hembra", kg, "num"], ["Plantas hembra que producen", nh, "int"],
+         ["Kiwis aproximados (de unos 100 g)", tot / 0.1, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Plantas por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Solo dan fruta las plantas hembra, así que primero se quitan los machos, que se ponen para polinizar (lo normal es uno por cada 6 a 8 hembras, un 11 a 14 % de las plantas). Después se multiplican las hembras por lo que da cada una según la edad, en emparrado o en T, con riego:</p>
+<ul>
+<li>A los 3 años: unos 3 kg por planta hembra, las primeras cosechas.</li>
+<li>De 4 a 5 años: unos 15 kg.</li>
+<li>De 6 a 7 años: unos 35 kg.</li>
+<li>Adultas de más de 7 años: unos 50 kg.</li>
+</ul>
+<code class="formula">hembras = plantas × (1 − % de machos ÷ 100)<br>cosecha = hembras × kg por planta hembra<br>superficie (ha) = plantas × distancia entre filas × distancia entre plantas ÷ 10.000</code>
+<p>El número de kiwis se calcula con un peso medio de 100 g por pieza, lo normal en la variedad Hayward.</p>
+<h2>Ejemplo</h2>
+<p>500 plantas adultas a 5 × 4 m con un 11 % de machos: 445 hembras × 50 = <strong>22.250 kg</strong> de kiwis en 1 hectárea, unos 222.500 kiwis.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El kiwi necesita mucha agua, suelos sueltos sin encharcamiento y protección del viento, por eso en España se cultiva sobre todo en Galicia, Asturias y Cantabria. Las heladas tardías dañan los brotes y la falta de abejas en la floración da frutos pequeños. Si sabes lo que dan tus plantas, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da una planta de kiwi?", "Una planta hembra adulta bien cuidada da de 40 a 70 kg al año, unos 400 a 700 kiwis. Los machos no dan fruta."),
+            ("¿Cuántos años tarda un kiwi en dar fruto?", "Da las primeras cosechas al tercer año y llega a plena producción hacia los 7 u 8 años."),
+            ("¿Cuántos kiwis macho hacen falta?", "Uno por cada 6 a 8 hembras, repartidos por la plantación para que el polen llegue a todas."),
+        ],
+        "relacionadas": ["marco-plantacion", "riego-arboles-frutales", "helada-proteccion-cultivos", "produccion-aguacate-kilos"],
+    },
 ]
