@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocidad del agua en una tubería según el caudal y el diámetro (ecuación de continuidad) | TodoCalcula</title>
+<meta name="description" content="Calcula la velocidad del agua en una tubería a partir del caudal y el diámetro interior, o el diámetro necesario para no pasar de una velocidad.">
+<link rel="canonical" href="https://todocalcula.es/velocidad-agua-tuberia-caudal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Velocidad del agua en una tubería según el caudal y el diámetro (ecuación de continuidad) | TodoCalcula">
+<meta property="og:description" content="Calcula la velocidad del agua en una tubería a partir del caudal y el diámetro interior, o el diámetro necesario para no pasar de una velocidad.">
+<meta property="og:url" content="https://todocalcula.es/velocidad-agua-tuberia-caudal/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Velocidad del agua en una tubería según el caudal", "url": "https://todocalcula.es/velocidad-agua-tuberia-caudal/", "description": "Calcula la velocidad del agua en una tubería a partir del caudal y el diámetro interior, o el diámetro necesario para no pasar de una velocidad.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diámetro uso, el interior o el exterior?", "acceptedAnswer": {"@type": "Answer", "text": "El interior. Las tuberías de plástico se venden por el diámetro exterior y la pared puede ocupar varios milímetros: un tubo de 25 mm puede tener unos 20 mm por dentro."}}, {"@type": "Question", "name": "¿A qué velocidad debe ir el agua en una tubería?", "acceptedAnswer": {"@type": "Answer", "text": "En fontanería doméstica, normalmente entre 0,5 y 2 m/s. En riego y en tuberías largas se suele buscar menos de 1,5 m/s para limitar las pérdidas."}}, {"@type": "Question", "name": "¿Vale para otros líquidos o para aire?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, para cualquier fluido que llene la tubería y no se comprima mucho. En gases a alta velocidad hay que tener en cuenta la compresión."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Velocidad del agua en una tubería según el caudal", "item": "https://todocalcula.es/velocidad-agua-tuberia-caudal/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Velocidad del agua en una tubería según el caudal</span></nav>
+  <h1>Velocidad del agua en una tubería según el caudal</h1>
+  <p class="intro">Pon el caudal y el diámetro interior de la tubería (no el exterior, que es el que suele dar la medida comercial). También verás el diámetro mínimo para una velocidad máxima.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="q"><span class="et">Caudal</span><input type="number" inputmode="decimal" step="any" min="0" id="q" name="q" value="30"></label><label class="campo" for="u"><span class="et">Unidad del caudal</span><select id="u" name="u"><option value="lmin" selected>litros por minuto</option><option value="ls">litros por segundo</option><option value="m3h">m³ por hora</option></select></label><label class="campo" for="d"><span class="et">Diámetro interior</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="20"><span>mm</span></div></label><label class="campo" for="vm"><span class="et">Velocidad máxima deseada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vm" name="vm" value="2"><span>m/s</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ecuación de continuidad</h2>
+<p>En una tubería llena, el agua que entra por un extremo tiene que salir por el otro. El caudal es la sección por la velocidad, así que:</p>
+<code class="formula">v = Q ÷ A, con A = π · d² ÷ 4<br>diámetro mínimo = √(4 · Q ÷ (π · v<sub>máx</sub>))</code>
+<p>El caudal va en m³/s y el diámetro en metros: 1 L/s son 0,001 m³/s y 1 m³/h son 1/3.600 m³/s.</p>
+<h2>Ejemplo</h2>
+<p>30 litros por minuto (0,5 L/s) por una tubería de 20 mm de diámetro interior, con una sección de 3,14 cm², van a 0,0005 ÷ 0,000314 = <strong>1,59 m/s</strong>. Para no pasar de 1 m/s haría falta un diámetro interior de unos 25 mm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En instalaciones de agua de una vivienda se suelen buscar velocidades de entre 0,5 y 2 m/s: con más velocidad aumentan las pérdidas de presión, el ruido y los golpes de ariete; con muy poca, se acumulan sedimentos. Al estrechar la tubería a la mitad de diámetro, la velocidad se multiplica por cuatro.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diámetro uso, el interior o el exterior?</summary><p>El interior. Las tuberías de plástico se venden por el diámetro exterior y la pared puede ocupar varios milímetros: un tubo de 25 mm puede tener unos 20 mm por dentro.</p></details><details><summary>¿A qué velocidad debe ir el agua en una tubería?</summary><p>En fontanería doméstica, normalmente entre 0,5 y 2 m/s. En riego y en tuberías largas se suele buscar menos de 1,5 m/s para limitar las pérdidas.</p></details><details><summary>¿Vale para otros líquidos o para aire?</summary><p>Sí, para cualquier fluido que llene la tubería y no se comprima mucho. En gases a alta velocidad hay que tener en cuenta la compresión.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-poiseuille-caudal/"><strong>Calculadora de la ley de Poiseuille: caudal por un tubo</strong><span>Calcula el caudal de agua, sangre, aceite o aire por un tubo según su radio, su longitud, la diferencia de presión y la viscosidad (ley de Poiseuille).</span></a><a class="tarjeta" href="../ecuacion-bernoulli/"><strong>Calculadora de la ecuación de Bernoulli en una tubería</strong><span>Calcula la velocidad y la presión de un fluido en otro punto de una tubería cuando cambia el diámetro o la altura, con la ecuación de Bernoulli.</span></a><a class="tarjeta" href="../diametro-tuberia-riego/"><strong>Calculadora de diámetro de tubería de riego y pérdida de carga</strong><span>Calcula el diámetro interior mínimo de una tubería de riego según el caudal y la velocidad del agua, y la pérdida de presión de tu tubería con Hazen-Williams.</span></a><a class="tarjeta" href="../numero-reynolds-flujo/"><strong>Calculadora del número de Reynolds en una tubería</strong><span>Calcula el número de Reynolds de un fluido en una tubería según el diámetro, el caudal o la velocidad y la viscosidad, y si el flujo es laminar o turbulento.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "q", "tipo": "numero"}, {"id": "u", "tipo": "opciones"}, {"id": "d", "tipo": "numero"}, {"id": "vm", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var Q = +v.q * {lmin: 1 / 60000, ls: 1 / 1000, m3h: 1 / 3600}[v.u], d = +v.d / 1000, vm = +v.vm;
+if (!(Q > 0)) return "Pon el caudal.";
+if (!(d > 0)) return "Pon el diámetro interior de la tubería en milímetros.";
+var A = Math.PI * d * d / 4, vel = Q / A;
+var res = [["Velocidad del agua (m/s)", vel, "num"], ["Sección interior (cm²)", A * 1e4, "num"], ["Caudal (L/s)", Q * 1000, "num"]];
+if (vm > 0) res.push(["Diámetro interior mínimo para " + String(vm).replace(".", ",") + " m/s (mm)", Math.sqrt(4 * Q / (Math.PI * vm)) * 1000, "num"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

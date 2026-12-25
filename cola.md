@@ -24,11 +24,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
-- [ ] condensadores-serie-paralelo — capacidad equivalente de condensadores en serie y en paralelo (ciencia)
-- [ ] centro-masas-particulas — centro de masas de varias masas puntuales en el plano (ciencia)
-- [ ] velocidad-agua-tuberia-caudal — velocidad del agua en una tubería según el caudal y el diámetro (ciencia)
-- [ ] aumento-lupa-microscopio — aumentos de una lupa, un microscopio o un telescopio (ciencia)
-- [ ] energia-almacenada-condensador — energía y carga almacenadas en un condensador (ciencia)
 - [ ] radio-schwarzschild-agujero-negro — radio de Schwarzschild de una masa: el tamaño de su horizonte de sucesos (ciencia)
 - [ ] magnitud-aparente-absoluta-estrella — magnitud absoluta, aparente y distancia de una estrella (ciencia)
 - [ ] masa-aire-habitacion — cuántos kilos pesa el aire de una habitación según la temperatura (ciencia)
@@ -41,6 +36,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] aumento-lupa-microscopio — publicada el 2026-12-25
+- [x] velocidad-agua-tuberia-caudal — publicada el 2026-12-25
+- [x] centro-masas-particulas — publicada el 2026-12-25
+- [x] energia-almacenada-condensador — publicada el 2026-12-25
+- [x] condensadores-serie-paralelo — publicada el 2026-12-25
 - [x] campo-magnetico-hilo-recto — publicada el 2026-12-25
 - [x] angulo-limite-reflexion-total — publicada el 2026-12-25
 - [x] espejos-esfericos-imagen — publicada el 2026-12-25

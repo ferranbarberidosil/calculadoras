@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro de masas de varias masas puntuales en el plano (x, y) | TodoCalcula</title>
+<meta name="description" content="Calcula el centro de masas o centro de gravedad de varias masas puntuales en el plano a partir de la masa y las coordenadas x e y de cada una.">
+<link rel="canonical" href="https://todocalcula.es/centro-masas-particulas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Centro de masas de varias masas puntuales en el plano (x, y) | TodoCalcula">
+<meta property="og:description" content="Calcula el centro de masas o centro de gravedad de varias masas puntuales en el plano a partir de la masa y las coordenadas x e y de cada una.">
+<meta property="og:url" content="https://todocalcula.es/centro-masas-particulas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del centro de masas de varias masas", "url": "https://todocalcula.es/centro-masas-particulas/", "description": "Calcula el centro de masas o centro de gravedad de varias masas puntuales en el plano a partir de la masa y las coordenadas x e y de cada una.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es lo mismo centro de masas que centro de gravedad?", "acceptedAnswer": {"@type": "Answer", "text": "Casi siempre: coinciden cuando la gravedad es igual en todo el objeto, que es lo normal en objetos de tamaño cotidiano."}}, {"@type": "Question", "name": "¿Puede quedar fuera del objeto?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En un anillo o una herradura, el centro de masas está en el hueco, donde no hay material."}}, {"@type": "Question", "name": "¿Y en tres dimensiones?", "acceptedAnswer": {"@type": "Answer", "text": "Se calcula igual con una tercera coordenada z: z = Σ(m · z) ÷ Σm."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del centro de masas de varias masas", "item": "https://todocalcula.es/centro-masas-particulas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora del centro de masas de varias masas</span></nav>
+  <h1>Calculadora del centro de masas de varias masas</h1>
+  <p class="intro">Escribe cada masa con sus coordenadas como «masa, x, y» y separa las masas con punto y coma. Usa la misma unidad para todas las masas y para todas las distancias.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="p"><span class="et">Masas y coordenadas (masa, x, y)</span><input type="text" autocomplete="off" id="p" name="p" value="2, 0, 0; 3, 4, 0; 5, 2, 3" placeholder="Por ejemplo: 2, 0, 0; 3, 4, 0; 5, 2, 3"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El centro de masas es la media de las posiciones ponderada por la masa: las masas grandes tiran más del resultado hacia ellas.</p>
+<code class="formula">x<sub>cm</sub> = Σ(m<sub>i</sub> · x<sub>i</sub>) ÷ Σm<sub>i</sub><br>y<sub>cm</sub> = Σ(m<sub>i</sub> · y<sub>i</sub>) ÷ Σm<sub>i</sub></code>
+<p>Los decimales de las coordenadas se escriben con punto, porque la coma separa la masa de cada coordenada.</p>
+<h2>Ejemplo</h2>
+<p>Con 2 kg en (0, 0), 3 kg en (4, 0) y 5 kg en (2, 3), la masa total es 10 kg y el centro de masas está en x = (0 + 12 + 10) ÷ 10 = <strong>2,2</strong> e y = (0 + 0 + 15) ÷ 10 = <strong>1,5</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el objeto se apoya en un solo punto justo debajo del centro de masas, queda en equilibrio. En un campo de gravedad uniforme, como cerca del suelo, el centro de masas coincide con el centro de gravedad. Para una sola recta, pon y = 0 en todas las masas.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Es lo mismo centro de masas que centro de gravedad?</summary><p>Casi siempre: coinciden cuando la gravedad es igual en todo el objeto, que es lo normal en objetos de tamaño cotidiano.</p></details><details><summary>¿Puede quedar fuera del objeto?</summary><p>Sí. En un anillo o una herradura, el centro de masas está en el hueco, donde no hay material.</p></details><details><summary>¿Y en tres dimensiones?</summary><p>Se calcula igual con una tercera coordenada z: z = Σ(m · z) ÷ Σm.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../momento-de-fuerza/"><strong>Calculadora del momento de una fuerza (par de apriete)</strong><span>Calcula el momento o par de una fuerza (en N·m y kgf·m) según la fuerza, la longitud de la palanca y el ángulo, o la fuerza que hace falta para un par dado.</span></a><a class="tarjeta" href="../momento-inercia-figuras/"><strong>Calculadora del momento de inercia de un disco, cilindro, esfera o barra</strong><span>Calcula el momento de inercia de un disco, un cilindro macizo o hueco, una esfera, una barra o una placa, con el teorema de Steiner y la energía al girar.</span></a><a class="tarjeta" href="../baricentro-triangulo/"><strong>Calculadora del baricentro, el área y el perímetro de un triángulo por sus vértices</strong><span>Calcula el baricentro o centroide de un triángulo, su área, sus lados y su perímetro a partir de las coordenadas de sus tres vértices.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "p", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var grupos = String(v.p || "").split(";").map(function (x) { return x.trim(); }).filter(function (x) { return x !== ""; });
+if (grupos.length < 1) return "Escribe al menos una masa con sus coordenadas.";
+var M = 0, sx = 0, sy = 0;
+for (var i = 0; i < grupos.length; i++) {
+  var n = grupos[i].split(",").map(function (x) { return Number(x.trim()); });
+  if (n.length === 2) n.push(0);
+  if (n.length !== 3 || n.some(function (x) { return !isFinite(x); })) return "Escribe cada masa como «masa, x, y», con los decimales con punto (por ejemplo 2.5, 1, 0).";
+  if (!(n[0] > 0)) return "Las masas tienen que ser mayores que cero.";
+  M += n[0]; sx += n[0] * n[1]; sy += n[0] * n[2];
+}
+return [["Coordenada x del centro de masas", sx / M, "num"], ["Coordenada y del centro de masas", sy / M, "num"], ["Masa total", M, "num"], ["Número de masas", grupos.length, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

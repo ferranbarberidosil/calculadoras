@@ -5451,4 +5451,208 @@ return [["Campo magnético (µT)", B * 1e6, "num"], ["Campo magnético (T)", B, 
         ],
         "relacionadas": ["campo-magnetico-solenoide", "fuerza-lorentz-carga", "fem-inducida-faraday", "ley-de-ohm"],
     },
+{
+        "slug": "condensadores-serie-paralelo",
+        "titulo": "Condensadores en serie y en paralelo: capacidad equivalente",
+        "titulo_seo": "Capacidad equivalente de condensadores en serie y en paralelo",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la capacidad equivalente de varios condensadores conectados en serie o en paralelo, y la carga y la energía que almacenan con una tensión dada.",
+        "palabras": ["condensadores en serie", "condensadores en paralelo", "capacidad equivalente", "asociacion de condensadores", "calculadora condensadores", "microfaradios serie paralelo"],
+        "intro": "Escribe las capacidades separadas por punto y coma, todas en la misma unidad, y elige cómo están conectadas. Si pones la tensión, verás también la carga y la energía del conjunto.",
+        "campos": [
+            {"id": "c", "etiqueta": "Capacidades de los condensadores", "tipo": "texto", "valor": "10; 22; 47", "ejemplo": "Por ejemplo: 10; 22; 47"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "uF", "opciones": [("pF", "picofaradios (pF)"), ("nF", "nanofaradios (nF)"), ("uF", "microfaradios (µF)"), ("mF", "milifaradios (mF)"), ("F", "faradios (F)")]},
+            {"id": "t", "etiqueta": "Conexión", "tipo": "opciones", "valor": "s", "opciones": [("s", "En serie"), ("p", "En paralelo")]},
+            {"id": "v", "etiqueta": "Tensión aplicada al conjunto (opcional)", "valor": 12, "paso": "any", "min": 0, "unidad": "V"},
+        ],
+        "calculo": r"""
+var partes = String(v.c || "").split(/[;\s]+/).map(function (x) { return x.replace(/,$/, "").replace(",", "."); }).filter(function (x) { return x !== ""; });
+if (partes.length < 1) return "Escribe al menos una capacidad.";
+var cs = partes.map(Number);
+for (var i = 0; i < cs.length; i++) if (!(cs[i] > 0)) return "Cada capacidad tiene que ser un número mayor que cero, separado por punto y coma.";
+var k = {pF: 1e-12, nF: 1e-9, uF: 1e-6, mF: 1e-3, F: 1}[v.u], eq;
+if (v.t === "s") { var inv = 0; cs.forEach(function (x) { inv += 1 / x; }); eq = 1 / inv; }
+else { eq = 0; cs.forEach(function (x) { eq += x; }); }
+var nombre = {pF: "pF", nF: "nF", uF: "µF", mF: "mF", F: "F"}[v.u];
+var res = [["Capacidad equivalente (" + nombre + ")", eq, "num"], ["Número de condensadores", cs.length, "int"]];
+var U = +v.v;
+if (U > 0) { var C = eq * k, Q = C * U; res.push(["Carga almacenada (µC)", Q * 1e6, "num"]); res.push(["Energía almacenada (mJ)", 0.5 * C * U * U * 1000, "num"]);
+  if (v.t === "s") res.push(["Tensión en cada condensador (V)", cs.map(function (x) { return (Q / (x * k)).toFixed(2).replace(".", ","); }).join("; "), "texto"]); }
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los condensadores se asocian al revés que las resistencias. En paralelo, las capacidades se suman; en serie, se suman sus inversas:</p>
+<code class="formula">paralelo: C = C<sub>1</sub> + C<sub>2</sub> + C<sub>3</sub> + …<br>serie: 1/C = 1/C<sub>1</sub> + 1/C<sub>2</sub> + 1/C<sub>3</sub> + …<br>carga Q = C · V · energía E = ½ · C · V²</code>
+<h2>Ejemplo</h2>
+<p>Tres condensadores de 10, 22 y 47 µF en serie dan 1 ÷ (1/10 + 1/22 + 1/47) = <strong>6,0 µF</strong>, menos que el más pequeño. En paralelo darían 79 µF. A 12 V, el conjunto en serie guarda unos 72 µC y 0,43 mJ.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En serie, todos los condensadores tienen la misma carga y la tensión se reparte al revés que su capacidad: el más pequeño soporta más voltios, así que comprueba que ninguno supera su tensión máxima. En paralelo, todos tienen la misma tensión y el conjunto aguanta como mucho la tensión del condensador más débil.</p>
+""",
+        "faq": [
+            ("¿Por qué en serie la capacidad baja?", "Porque es como separar más las placas: la carga de cada placa tiene que atravesar todos los condensadores y el conjunto guarda menos carga por voltio."),
+            ("¿Para qué se ponen condensadores en serie?", "Sobre todo para aguantar más tensión de la que soporta uno solo, a cambio de perder capacidad."),
+            ("¿Se pueden mezclar unidades?", "No en el mismo cálculo: pasa todas las capacidades a la misma unidad. 1 µF = 1.000 nF = 1.000.000 pF."),
+        ],
+        "relacionadas": ["energia-almacenada-condensador", "carga-condensador-rc", "resistencias-serie-paralelo", "circuito-lc-resonancia"],
+    },
+    {
+        "slug": "energia-almacenada-condensador",
+        "titulo": "Energía y carga almacenadas en un condensador",
+        "titulo_seo": "Energía de un condensador: E = ½ · C · V² y carga Q = C · V",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la carga y la energía que guarda un condensador a partir de su capacidad y la tensión, en julios, milijulios y vatios hora.",
+        "palabras": ["energia condensador", "energia almacenada condensador", "carga condensador formula", "julios condensador", "supercondensador energia", "1/2 c v2"],
+        "intro": "Pon la capacidad del condensador y la tensión a la que está cargado. Sirve también para supercondensadores, con capacidades de varios faradios.",
+        "campos": [
+            {"id": "c", "etiqueta": "Capacidad", "valor": 470, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de la capacidad", "tipo": "opciones", "valor": "uF", "opciones": [("nF", "nanofaradios (nF)"), ("uF", "microfaradios (µF)"), ("mF", "milifaradios (mF)"), ("F", "faradios (F)")]},
+            {"id": "v", "etiqueta": "Tensión", "valor": 25, "paso": "any", "min": 0, "unidad": "V"},
+        ],
+        "calculo": r"""
+var k = {nF: 1e-9, uF: 1e-6, mF: 1e-3, F: 1}[v.u], C = +v.c * k, U = +v.v;
+if (!(C > 0)) return "Pon la capacidad del condensador.";
+if (!(U > 0)) return "Pon la tensión en voltios.";
+var Q = C * U, E = 0.5 * C * U * U;
+return [["Energía (J)", E, "num"], ["Energía (mJ)", E * 1000, "num"], ["Energía (Wh)", E / 3600, "num"], ["Carga (C)", Q, "num"], ["Carga (mAh)", Q / 3.6, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un condensador cargado a una tensión V guarda una carga proporcional a su capacidad, y la energía crece con el cuadrado de la tensión:</p>
+<code class="formula">Q = C · V<br>E = ½ · C · V² = ½ · Q · V</code>
+<p>1 julio es 1 vatio durante 1 segundo; 1 Wh son 3.600 J. 1 mAh son 3,6 culombios.</p>
+<h2>Ejemplo</h2>
+<p>Un condensador de 470 µF cargado a 25 V guarda 470·10⁻⁶ × 25 = 0,01175 C y una energía de ½ × 470·10⁻⁶ × 25² ≈ <strong>0,147 J</strong>. Un supercondensador de 100 F a 2,7 V guarda 364,5 J, unos 0,1 Wh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Al duplicar la tensión, la energía se multiplica por cuatro: por eso los condensadores de alta tensión, como los de los flashes o las fuentes de alimentación, pueden dar descargas peligrosas aunque estén desenchufados. Comparados con una batería, los condensadores guardan poca energía, pero la pueden soltar en muy poco tiempo.</p>
+""",
+        "faq": [
+            ("¿Por qué la energía es la mitad de Q · V?", "Porque la tensión del condensador crece desde 0 hasta V mientras se carga: la carga entra, de media, a la mitad de la tensión final."),
+            ("¿Cuánta energía guarda un supercondensador?", "Mucho más que uno normal, pero menos que una batería: un supercondensador de 3.000 F a 2,7 V guarda unos 3 Wh."),
+            ("¿Es peligroso un condensador cargado?", "Los de alta tensión, sí, incluso tiempo después de desconectar el aparato. Hay que descargarlos con una resistencia adecuada antes de tocarlos."),
+        ],
+        "relacionadas": ["condensadores-serie-paralelo", "carga-condensador-rc", "potencia-electrica-energia", "julios-a-calorias-kwh"],
+    },
+    {
+        "slug": "centro-masas-particulas",
+        "titulo": "Calculadora del centro de masas de varias masas",
+        "titulo_seo": "Centro de masas de varias masas puntuales en el plano (x, y)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el centro de masas o centro de gravedad de varias masas puntuales en el plano a partir de la masa y las coordenadas x e y de cada una.",
+        "palabras": ["centro de masas", "calculadora centro de masas", "centro de gravedad masas", "centro de masas formula", "centro de masas coordenadas", "centro de masas sistema de particulas"],
+        "intro": "Escribe cada masa con sus coordenadas como «masa, x, y» y separa las masas con punto y coma. Usa la misma unidad para todas las masas y para todas las distancias.",
+        "campos": [
+            {"id": "p", "etiqueta": "Masas y coordenadas (masa, x, y)", "tipo": "texto", "valor": "2, 0, 0; 3, 4, 0; 5, 2, 3", "ejemplo": "Por ejemplo: 2, 0, 0; 3, 4, 0; 5, 2, 3"},
+        ],
+        "calculo": r"""
+var grupos = String(v.p || "").split(";").map(function (x) { return x.trim(); }).filter(function (x) { return x !== ""; });
+if (grupos.length < 1) return "Escribe al menos una masa con sus coordenadas.";
+var M = 0, sx = 0, sy = 0;
+for (var i = 0; i < grupos.length; i++) {
+  var n = grupos[i].split(",").map(function (x) { return Number(x.trim()); });
+  if (n.length === 2) n.push(0);
+  if (n.length !== 3 || n.some(function (x) { return !isFinite(x); })) return "Escribe cada masa como «masa, x, y», con los decimales con punto (por ejemplo 2.5, 1, 0).";
+  if (!(n[0] > 0)) return "Las masas tienen que ser mayores que cero.";
+  M += n[0]; sx += n[0] * n[1]; sy += n[0] * n[2];
+}
+return [["Coordenada x del centro de masas", sx / M, "num"], ["Coordenada y del centro de masas", sy / M, "num"], ["Masa total", M, "num"], ["Número de masas", grupos.length, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El centro de masas es la media de las posiciones ponderada por la masa: las masas grandes tiran más del resultado hacia ellas.</p>
+<code class="formula">x<sub>cm</sub> = Σ(m<sub>i</sub> · x<sub>i</sub>) ÷ Σm<sub>i</sub><br>y<sub>cm</sub> = Σ(m<sub>i</sub> · y<sub>i</sub>) ÷ Σm<sub>i</sub></code>
+<p>Los decimales de las coordenadas se escriben con punto, porque la coma separa la masa de cada coordenada.</p>
+<h2>Ejemplo</h2>
+<p>Con 2 kg en (0, 0), 3 kg en (4, 0) y 5 kg en (2, 3), la masa total es 10 kg y el centro de masas está en x = (0 + 12 + 10) ÷ 10 = <strong>2,2</strong> e y = (0 + 0 + 15) ÷ 10 = <strong>1,5</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el objeto se apoya en un solo punto justo debajo del centro de masas, queda en equilibrio. En un campo de gravedad uniforme, como cerca del suelo, el centro de masas coincide con el centro de gravedad. Para una sola recta, pon y = 0 en todas las masas.</p>
+""",
+        "faq": [
+            ("¿Es lo mismo centro de masas que centro de gravedad?", "Casi siempre: coinciden cuando la gravedad es igual en todo el objeto, que es lo normal en objetos de tamaño cotidiano."),
+            ("¿Puede quedar fuera del objeto?", "Sí. En un anillo o una herradura, el centro de masas está en el hueco, donde no hay material."),
+            ("¿Y en tres dimensiones?", "Se calcula igual con una tercera coordenada z: z = Σ(m · z) ÷ Σm."),
+        ],
+        "relacionadas": ["momento-de-fuerza", "momento-inercia-figuras", "baricentro-triangulo"],
+    },
+    {
+        "slug": "velocidad-agua-tuberia-caudal",
+        "titulo": "Velocidad del agua en una tubería según el caudal",
+        "titulo_seo": "Velocidad del agua en una tubería según el caudal y el diámetro (ecuación de continuidad)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la velocidad del agua en una tubería a partir del caudal y el diámetro interior, o el diámetro necesario para no pasar de una velocidad.",
+        "palabras": ["velocidad agua tuberia", "velocidad del agua segun caudal", "ecuacion de continuidad", "caudal diametro velocidad", "diametro tuberia caudal", "velocidad fluido tubo"],
+        "intro": "Pon el caudal y el diámetro interior de la tubería (no el exterior, que es el que suele dar la medida comercial). También verás el diámetro mínimo para una velocidad máxima.",
+        "campos": [
+            {"id": "q", "etiqueta": "Caudal", "valor": 30, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad del caudal", "tipo": "opciones", "valor": "lmin", "opciones": [("lmin", "litros por minuto"), ("ls", "litros por segundo"), ("m3h", "m³ por hora")]},
+            {"id": "d", "etiqueta": "Diámetro interior", "valor": 20, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "vm", "etiqueta": "Velocidad máxima deseada", "valor": 2, "paso": "any", "min": 0, "unidad": "m/s"},
+        ],
+        "calculo": r"""
+var Q = +v.q * {lmin: 1 / 60000, ls: 1 / 1000, m3h: 1 / 3600}[v.u], d = +v.d / 1000, vm = +v.vm;
+if (!(Q > 0)) return "Pon el caudal.";
+if (!(d > 0)) return "Pon el diámetro interior de la tubería en milímetros.";
+var A = Math.PI * d * d / 4, vel = Q / A;
+var res = [["Velocidad del agua (m/s)", vel, "num"], ["Sección interior (cm²)", A * 1e4, "num"], ["Caudal (L/s)", Q * 1000, "num"]];
+if (vm > 0) res.push(["Diámetro interior mínimo para " + String(vm).replace(".", ",") + " m/s (mm)", Math.sqrt(4 * Q / (Math.PI * vm)) * 1000, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>La ecuación de continuidad</h2>
+<p>En una tubería llena, el agua que entra por un extremo tiene que salir por el otro. El caudal es la sección por la velocidad, así que:</p>
+<code class="formula">v = Q ÷ A, con A = π · d² ÷ 4<br>diámetro mínimo = √(4 · Q ÷ (π · v<sub>máx</sub>))</code>
+<p>El caudal va en m³/s y el diámetro en metros: 1 L/s son 0,001 m³/s y 1 m³/h son 1/3.600 m³/s.</p>
+<h2>Ejemplo</h2>
+<p>30 litros por minuto (0,5 L/s) por una tubería de 20 mm de diámetro interior, con una sección de 3,14 cm², van a 0,0005 ÷ 0,000314 = <strong>1,59 m/s</strong>. Para no pasar de 1 m/s haría falta un diámetro interior de unos 25 mm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En instalaciones de agua de una vivienda se suelen buscar velocidades de entre 0,5 y 2 m/s: con más velocidad aumentan las pérdidas de presión, el ruido y los golpes de ariete; con muy poca, se acumulan sedimentos. Al estrechar la tubería a la mitad de diámetro, la velocidad se multiplica por cuatro.</p>
+""",
+        "faq": [
+            ("¿Qué diámetro uso, el interior o el exterior?", "El interior. Las tuberías de plástico se venden por el diámetro exterior y la pared puede ocupar varios milímetros: un tubo de 25 mm puede tener unos 20 mm por dentro."),
+            ("¿A qué velocidad debe ir el agua en una tubería?", "En fontanería doméstica, normalmente entre 0,5 y 2 m/s. En riego y en tuberías largas se suele buscar menos de 1,5 m/s para limitar las pérdidas."),
+            ("¿Vale para otros líquidos o para aire?", "Sí, para cualquier fluido que llene la tubería y no se comprima mucho. En gases a alta velocidad hay que tener en cuenta la compresión."),
+        ],
+        "relacionadas": ["ley-de-poiseuille-caudal", "ecuacion-bernoulli", "diametro-tuberia-riego", "numero-reynolds-flujo"],
+    },
+    {
+        "slug": "aumento-lupa-microscopio",
+        "titulo": "Aumentos de una lupa, un microscopio o un telescopio",
+        "titulo_seo": "Cuántos aumentos tiene una lupa, un microscopio o un telescopio",
+        "categoria": "ciencia",
+        "descripcion": "Calcula los aumentos de una lupa según su distancia focal o dioptrías, de un microscopio con el objetivo y el ocular, o de un telescopio con sus focales.",
+        "palabras": ["aumentos lupa", "aumento microscopio", "aumentos telescopio", "dioptrias lupa aumentos", "calcular aumentos ocular", "aumento total microscopio"],
+        "intro": "Elige el instrumento. Para una lupa, pon su distancia focal; para un microscopio, los aumentos del objetivo y del ocular (vienen grabados, como 40x y 10x); para un telescopio, la focal del tubo y la del ocular.",
+        "campos": [
+            {"id": "t", "etiqueta": "Instrumento", "tipo": "opciones", "valor": "lupa", "opciones": [("lupa", "Lupa"), ("mic", "Microscopio"), ("tel", "Telescopio")]},
+            {"id": "a", "etiqueta": "Distancia focal de la lupa (mm)", "valor": 50, "paso": "any", "min": 0, "segun": {"t": {"lupa": "Distancia focal de la lupa (mm)", "mic": "Aumentos del objetivo", "tel": "Distancia focal del telescopio (mm)"}}},
+            {"id": "b", "etiqueta": "Aumentos del ocular", "valor": 10, "paso": "any", "min": 0, "segun": {"t": {"lupa": None, "mic": "Aumentos del ocular", "tel": "Distancia focal del ocular (mm)"}}},
+            {"id": "ap", "etiqueta": "Apertura (diámetro) del telescopio (mm)", "valor": 114, "paso": "any", "min": 0, "segun": {"t": {"lupa": None, "mic": None, "tel": "Apertura (diámetro) del telescopio (mm)"}}},
+        ],
+        "calculo": r"""
+var a = +v.a, b = +v.b, ap = +v.ap;
+if (!(a > 0)) return v.t === "lupa" ? "Pon la distancia focal de la lupa." : (v.t === "mic" ? "Pon los aumentos del objetivo." : "Pon la distancia focal del telescopio.");
+if (v.t === "lupa") return [["Aumentos (ojo relajado)", 250 / a, "num"], ["Aumentos máximos (imagen a 25 cm)", 250 / a + 1, "num"], ["Dioptrías de la lente", 1000 / a, "num"]];
+if (!(b > 0)) return v.t === "mic" ? "Pon los aumentos del ocular." : "Pon la distancia focal del ocular.";
+if (v.t === "mic") return [["Aumento total", a * b, "num"], ["Tamaño aparente de 1 µm", a * b / 1000, "num"]];
+var A = a / b, res = [["Aumentos", A, "num"]];
+if (ap > 0) { res.push(["Aumento máximo útil (unas 2 veces la apertura en mm)", 2 * ap, "num"]); res.push(["Pupila de salida (mm)", ap / A, "num"]); res.push(["Relación focal f/", a / ap, "num"]);
+  if (A > 2 * ap) res.push(["Aviso", "Pasas del aumento máximo útil: la imagen será más grande pero borrosa y oscura.", "texto"]); }
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una lupa se compara con lo que se ve a simple vista a 25 cm, la distancia mínima de visión cómoda. En el microscopio se multiplican los aumentos de sus dos lentes, y en el telescopio se dividen las distancias focales:</p>
+<code class="formula">lupa: aumentos = 250 ÷ f (mm), o 250 ÷ f + 1 con la imagen a 25 cm · dioptrías = 1.000 ÷ f (mm)<br>microscopio: aumento total = objetivo × ocular<br>telescopio: aumentos = focal del telescopio ÷ focal del ocular</code>
+<h2>Ejemplo</h2>
+<p>Una lupa de 50 mm de focal (20 dioptrías) da 250 ÷ 50 = <strong>5 aumentos</strong>, y hasta 6 si acercas el ojo y miras la imagen a 25 cm. Un microscopio con objetivo de 40x y ocular de 10x da 400 aumentos. Un telescopio de 900 mm de focal con un ocular de 10 mm da 90 aumentos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Más aumentos no siempre es mejor. En un telescopio, el aumento máximo útil es de unas 2 veces la apertura en milímetros, y depende también de la turbulencia del aire. En un microscopio óptico, por encima de unos 1.000 a 1.500 aumentos no se ven más detalles: la luz no da más resolución.</p>
+""",
+        "faq": [
+            ("¿Cuántos aumentos tiene una lupa de 10 dioptrías?", "Unos 2,5 aumentos: su focal es de 100 mm y 250 ÷ 100 = 2,5."),
+            ("¿Cómo sé los aumentos de mi microscopio?", "Multiplica el número grabado en el objetivo que estés usando (4x, 10x, 40x, 100x) por el del ocular (normalmente 10x)."),
+            ("¿Por qué el telescopio con más aumentos se ve peor?", "Porque la apertura limita los detalles que llega a captar. Si pasas del aumento útil, la imagen se agranda, pero se oscurece y se ve borrosa."),
+        ],
+        "relacionadas": ["lentes-distancia-focal", "poder-resolucion-telescopio", "espejos-esfericos-imagen"],
+    },
 ]
