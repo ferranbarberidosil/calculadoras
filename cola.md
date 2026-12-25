@@ -30,7 +30,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-correr-ritmo — calorías corriendo según el peso, el ritmo y los minutos, con el Compendio de Actividades Físicas (deporte-y-entrenamiento)
 - [ ] marcador-tenis-puntos-juegos — probabilidad de ganar un juego o un set de tenis según el porcentaje de puntos ganados (deporte-y-entrenamiento)
 - [ ] semillas-huerto-sobres — cuántos sobres o gramos de semillas comprar para sembrar una superficie del huerto (jardin-y-campo)
-- [ ] cantidad-roscon-reyes-personas — tamaño de roscón de Reyes y raciones según las personas (cocina-y-recetas)
 
 ## Hechas
 

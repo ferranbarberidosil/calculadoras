@@ -5105,7 +5105,7 @@ return [["Tiempo bajo tensión por serie (s)", tut, "num"], ["Tiempo bajo tensi�
         "titulo": "Calculadora del rating de pasador (quarterback)",
         "titulo_seo": "Rating de pasador de un quarterback en la NFL y en el fútbol americano universitario",
         "categoria": "deporte-y-entrenamiento",
-        "descripcion": "Calcula el rating de pasador (passer rating) de un quarterback de fútbol americano con la fórmula de la NFL y la de la NCAA, con pases, yardas, touchdowns e intercepciones.",
+        "descripcion": "Calcula el rating de pasador (passer rating) de un quarterback con la fórmula de la NFL y la de la NCAA: pases, yardas, touchdowns e intercepciones.",
         "palabras": ["passer rating", "rating de pasador nfl", "como se calcula el rating de un quarterback", "qb rating formula", "rating quarterback calcular", "passer rating ncaa"],
         "intro": "Escribe la estadística de pase del quarterback en el partido o en la temporada: pases intentados, completados, yardas, touchdowns de pase e intercepciones.",
         "campos": [
