@@ -306,3 +306,4 @@
 | 2026-12-25 | 0 (fin de la tanda: 15 publicadas en total; descartadas 2 ideas repetidas y añadidas 15 ideas nuevas a cola.md) | 1541 |
 | 2026-12-25 | 5 (publicadas directamente, Cocina: masa de pan de pita, panecillos bao al vapor, palomitas de maíz, chapata y focaccia según la bandeja; descartadas 3 ideas repetidas y añadidas 9 ideas nuevas a cola.md) | 1546 |
 | 2026-12-25 | 5 (publicadas directamente, Día a día, Trabajo y Conversores: coste de lavar el coche en casa o en el lavadero, ganancias de un paseador de perros, ingresos de un entrenador personal, tarifa de community manager y medidas antiguas castellanas a metros) | 1551 |
+| 2026-12-25 | 5 (publicadas directamente, Cocina y Conversores: arrobas y pesos antiguos castellanos a kilos, masa de bagels, brioche, arepas y pretzels; añadidas 10 ideas nuevas a cola.md) | 1556 |

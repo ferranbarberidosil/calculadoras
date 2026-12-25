@@ -6189,4 +6189,163 @@ return [["Harina de fuerza (g)", F, "int"], ["Agua (ml)", F * 0.8, "int"], ["Sal
         ],
         "relacionadas": ["masa-pizza-bolas", "hidratacion-masa-pan", "masa-pan-chapata", "cambiar-molde-receta"],
     },
+{
+        "slug": "masa-bagels",
+        "titulo": "Calculadora de masa de bagels caseros",
+        "titulo_seo": "Cantidades para bagels caseros: harina, agua, levadura, sal y el baño de cocción",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua, la levadura, la sal y la miel para hacer bagels caseros según cuántos quieres, con el baño de agua antes del horno.",
+        "palabras": ["bagels caseros", "receta bagel cantidades", "masa bagel", "como hacer bagels", "bagel hervido", "cuanta harina para bagels", "pan bagel casero"],
+        "intro": "Pon cuántos bagels quieres. La receta es para bagels de unos 100 g de masa, que se hierven un momento antes de hornearlos para que queden brillantes y densos.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de bagels", "valor": 8, "paso": 1, "min": 1},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos bagels quieres.";
+var f = n / 8, lv = v.lev === "fresca" ? 15 : 5;
+return [["Harina de fuerza (g)", 500 * f, "int"], ["Agua tibia (ml)", 290 * f, "int"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", lv * f, "num"],
+        ["Sal (g)", 10 * f, "num"], ["Miel, malta o azúcar para la masa (g)", 15 * f, "int"],
+        ["Masa por bagel (g)", (815 + lv) / 8, "int"],
+        ["Baño: agua (litros)", 2, "num"], ["Baño: miel o azúcar (g)", 20, "int"], ["Baño: bicarbonato (g)", 5, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base da para <strong>8 bagels</strong>: 500 g de harina de fuerza, 290 ml de agua (una masa firme, del 58 % de hidratación), 5 g de levadura seca (o 15 g de fresca), 10 g de sal y 15 g de miel o extracto de malta. Salen unos 820 g de masa, unos 100 g por bagel.</p>
+<code class="formula">factor = bagels ÷ 8<br>cada ingrediente = receta base × factor</code>
+<p>El baño no cambia con la cantidad: es una olla con 2 litros de agua, 20 g de miel o azúcar y 5 g de bicarbonato, donde se cuecen de 2 o 3 en 2 o 3.</p>
+<h2>Ejemplo</h2>
+<p>Para 12 bagels el factor es 1,5: <strong>750 g de harina, 435 ml de agua</strong>, 7,5 g de levadura seca, 15 g de sal y 22 g de miel.</p>
+<h2>Consejos</h2>
+<p>Amasa 10 minutos hasta que la masa esté lisa y firme. Divídela, haz bolas y ábreles un agujero con el dedo, estirando hasta unos 4 cm de hueco. Déjalos subir 30-45 minutos (o toda la noche en la nevera, que da más sabor). Hiérvelos 1 minuto por cada lado, escúrrelos, añade semillas si quieres y hornea a 220 °C unos 18-20 minutos, hasta que estén dorados.</p>
+""",
+        "faq": [
+            ("¿Por qué se hierven los bagels?", "El agua caliente cuece la superficie antes del horno: así la corteza queda brillante y algo elástica, y la miga, densa."),
+            ("¿Se puede hacer bagels sin malta?", "Sí: usa miel o azúcar moreno en la masa y en el agua del baño. La malta solo da un sabor y un color algo más intensos."),
+            ("¿Cuánto tiempo se hierven los bagels?", "Entre 30 segundos y 1 minuto por cada lado. Cuanto más tiempo, más gruesa y masticable queda la corteza."),
+        ],
+        "relacionadas": ["masa-pan-hamburguesa", "levadura-fresca-seca", "masa-pan-pita", "masa-pretzels"],
+    },
+    {
+        "slug": "masa-brioche",
+        "titulo": "Calculadora de masa de brioche casero",
+        "titulo_seo": "Cantidades para brioche casero: harina, huevos, mantequilla y azúcar según el molde o los bollos",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, los huevos, la mantequilla, la leche, el azúcar y la levadura para un brioche casero en molde o en bollos, según cuánta masa necesitas.",
+        "palabras": ["brioche casero", "receta brioche cantidades", "masa brioche", "brioche en molde", "bollos brioche", "pan brioche", "cuanta mantequilla lleva el brioche"],
+        "intro": "Elige si haces el brioche en moldes alargados (de unos 25 cm, tipo plum cake) o en bollos individuales, y cuántos. Un molde lleva unos 600 g de masa y un bollo, unos 60 g.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Cómo lo haces", "tipo": "opciones", "valor": "molde",
+             "opciones": [("molde", "En molde alargado de unos 25 cm"), ("bollo", "En bollos individuales")]},
+            {"id": "n", "etiqueta": "Número de moldes", "valor": 1, "paso": 1, "min": 1,
+             "segun": {"tipo": {"molde": "Número de moldes", "bollo": "Número de bollos"}}},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos moldes o bollos quieres.";
+var lv = v.lev === "fresca" ? 21 : 7;
+var masa = n * (v.tipo === "bollo" ? 60 : 600), F = 500 * masa / (1119 + lv);
+return [["Harina de fuerza (g)", F, "int"], ["Huevos (L)", F / 100, "num"], ["Mantequilla blanda (g)", F * 0.4, "int"],
+        ["Leche (ml)", F * 0.2, "int"], ["Azúcar (g)", F * 0.12, "int"], ["Sal (g)", F * 0.018, "num"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", F * lv / 500, "num"],
+        ["Huevos para pintar", Math.max(1, Math.round(masa / 1200)), "int"], ["Masa total (g)", masa, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base lleva, por cada 500 g de harina de fuerza: 5 huevos L (unos 250 g), 200 g de mantequilla (el 40 % de la harina), 100 ml de leche, 60 g de azúcar, 9 g de sal y 7 g de levadura seca (o 21 g de fresca). Salen unos 1.126 g de masa, que dan para casi 2 moldes. Se parte de la masa que necesitas y se despeja la harina:</p>
+<code class="formula">masa = moldes × 600 g, o bollos × 60 g<br>harina = masa × 500 ÷ 1.126 (con levadura seca)<br>huevos = harina ÷ 100</code>
+<h2>Ejemplo</h2>
+<p>Para un molde de 25 cm (600 g de masa): <strong>266 g de harina, 2,7 huevos, 107 g de mantequilla</strong>, 53 ml de leche, 32 g de azúcar, 4,8 g de sal y 3,7 g de levadura seca. Si te sale un número de huevos con decimales, bate los huevos y pésalos: cada huevo L son unos 50 g sin cáscara.</p>
+<h2>Consejos</h2>
+<p>Amasa primero la harina con los huevos, la leche, el azúcar y la levadura hasta que la masa esté elástica, y añade la mantequilla blanda poco a poco al final, sin que se caliente. Lo mejor es dejarla fermentar en la nevera toda la noche: así se maneja mucho mejor. Forma el brioche, déjalo subir hasta que doble, píntalo con huevo batido y hornea a 180 °C: unos 30-35 minutos el molde y 12-15 minutos los bollos.</p>
+""",
+        "faq": [
+            ("¿Cuánta mantequilla lleva el brioche?", "En esta receta, el 40 % del peso de la harina. Los brioches más ricos llegan al 50-60 %, pero cuestan más de amasar."),
+            ("¿Se puede hacer brioche sin amasadora?", "Sí, aunque cuesta más. Amasa a mano antes de añadir la mantequilla y luego incorpórala poco a poco, con pliegues y descansos en la nevera."),
+            ("¿Cuántos bollos de brioche salen con 500 g de harina?", "Unos 18 bollos de 60 g de masa."),
+        ],
+        "relacionadas": ["roscon-de-reyes-masa", "masa-croissant-hojaldre", "masa-pan-de-molde-cantidades", "levadura-fresca-seca"],
+    },
+    {
+        "slug": "masa-arepas",
+        "titulo": "Calculadora de masa de arepas",
+        "titulo_seo": "Cantidades para arepas: harina de maíz precocida, agua y sal según las arepas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta harina de maíz precocida, agua y sal necesitas para hacer arepas venezolanas o colombianas según cuántas quieres y su tamaño.",
+        "palabras": ["masa de arepas", "arepas cantidades", "cuanta agua para arepas", "harina de maiz precocida arepas", "receta arepas venezolanas", "arepas por persona", "cuantas arepas salen de un kilo de harina"],
+        "intro": "Pon cuántas arepas quieres y elige el tamaño. Se usa harina de maíz blanco o amarillo precocida; con harina de maíz normal no salen.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de arepas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tamaño", "tipo": "opciones", "valor": "m",
+             "opciones": [("p", "Pequeñas o para picar (unos 60 g de masa)"), ("m", "Medianas (unos 118 g de masa)"), ("g", "Grandes para rellenar (unos 158 g de masa)")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántas arepas quieres.";
+var h = {p: 26, m: 50, g: 67}[v.t] || 50, H = n * h;
+return [["Harina de maíz precocida (g)", H, "int"], ["Agua tibia (ml)", H * 4 / 3, "int"], ["Sal (g)", H * 0.02, "num"],
+        ["Aceite o mantequilla para la masa (opcional, g)", H * 0.03, "num"], ["Masa total (g)", H * (1 + 4 / 3 + 0.02), "int"],
+        ["Paquetes de 1 kg de harina", H / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La masa de arepas lleva unos <strong>4 partes de agua por cada 3 de harina de maíz precocida</strong> (en peso), y un 2 % de sal sobre la harina. Una arepa mediana sale de unos 50 g de harina y 67 ml de agua.</p>
+<code class="formula">harina = arepas × harina por arepa (26, 50 o 67 g)<br>agua = harina × 4 ÷ 3<br>sal = harina × 0,02</code>
+<h2>Ejemplo</h2>
+<p>Para 6 arepas medianas: <strong>300 g de harina, 400 ml de agua tibia y 6 g de sal</strong>. Con un paquete de 1 kg salen unas 20 arepas medianas.</p>
+<h2>Consejos</h2>
+<p>Echa la sal en el agua, añade la harina poco a poco mientras mezclas con la mano y amasa 2 o 3 minutos. Deja reposar la masa 5 minutos tapada: tiene que quedar suave y no pegarse a las manos. Si al aplanar las bolas se agrietan los bordes, le falta agua; si se pega, le falta harina. Haz discos de 1,5 cm de grosor y cocínalos en una plancha o sartén a fuego medio, 6-8 minutos por lado, hasta que suenen huecos al golpearlos. Para terminarlas, puedes darles 10 minutos en el horno a 180 °C.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua lleva una taza de harina para arepas?", "Algo más de una taza y cuarto de agua por cada taza de harina precocida. En peso, unos 4 de agua por cada 3 de harina."),
+            ("¿Cuántas arepas salen de 1 kg de harina?", "Unas 20 arepas medianas, o unas 15 grandes para rellenar."),
+            ("¿Por qué se rompen mis arepas?", "Casi siempre porque a la masa le falta agua. Añade un poco más, amasa y déjala reposar unos minutos antes de formar las arepas."),
+        ],
+        "relacionadas": ["masa-tortillas-trigo", "cantidad-guacamole-personas", "masa-pan-pita", "cantidad-comida-fiesta"],
+    },
+    {
+        "slug": "masa-pretzels",
+        "titulo": "Calculadora de masa de pretzels caseros",
+        "titulo_seo": "Cantidades para pretzels caseros: masa y baño de bicarbonato",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, la mantequilla, la levadura y la sal para hacer pretzels caseros según cuántos quieres, con el baño de bicarbonato.",
+        "palabras": ["pretzels caseros", "receta pretzel cantidades", "masa pretzel", "brezel casero", "pretzel bicarbonato", "como hacer pretzels", "laugenbrezel"],
+        "intro": "Pon cuántos pretzels quieres. La receta es para pretzels de unos 100 g de masa. Antes del horno se bañan en agua con bicarbonato, que les da su color marrón y su sabor.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de pretzels", "valor": 8, "paso": 1, "min": 1},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos pretzels quieres.";
+var f = n / 8, lv = v.lev === "fresca" ? 21 : 7;
+return [["Harina de trigo (g)", 500 * f, "int"], ["Leche o agua tibia (ml)", 280 * f, "int"], ["Mantequilla (g)", 30 * f, "int"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", lv * f, "num"],
+        ["Sal fina (g)", 10 * f, "num"], ["Azúcar (g)", 10 * f, "num"], ["Sal gruesa para decorar (g)", 2 * n, "int"],
+        ["Masa por pretzel (g)", (830 + lv) / 8, "int"],
+        ["Baño: agua (litros)", 2, "num"], ["Baño: bicarbonato (g)", 120, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base da para <strong>8 pretzels</strong>: 500 g de harina de trigo, 280 ml de leche o agua tibia, 30 g de mantequilla, 7 g de levadura seca (o 21 g de fresca), 10 g de sal y 10 g de azúcar. Son unos 837 g de masa, unos 105 g por pretzel, y se decoran con unos 2 g de sal gruesa cada uno.</p>
+<code class="formula">factor = pretzels ÷ 8<br>cada ingrediente = receta base × factor</code>
+<p>El baño es una olla con 2 litros de agua y 120 g de bicarbonato (60 g por litro), donde se cuecen de pocos en pocos, sea cual sea la cantidad.</p>
+<h2>Ejemplo</h2>
+<p>Para 12 pretzels el factor es 1,5: <strong>750 g de harina, 420 ml de leche y 45 g de mantequilla</strong>, con 10,5 g de levadura seca y 15 g de sal.</p>
+<h2>Consejos</h2>
+<p>Amasa hasta que la masa esté lisa y firme, déjala subir 1 hora y divídela. Estira cada trozo en un churro de unos 50-60 cm, más grueso en el centro, y haz el lazo. Déjalos reposar en la nevera 30 minutos sin tapar: la piel se seca un poco y se manejan mejor. Cuécelos 20-30 segundos en el agua con bicarbonato hirviendo suave, escúrrelos, pon sal gruesa, haz un corte en la parte gruesa y hornea a 220 °C unos 12-15 minutos. Usa guantes y una espumadera: el agua con bicarbonato irrita la piel y no conviene usar ollas de aluminio.</p>
+""",
+        "faq": [
+            ("¿Por qué los pretzels se bañan en bicarbonato?", "El baño alcalino hace que la superficie se tueste mucho en el horno y dé el color marrón oscuro y el sabor típicos. Las panaderías usan sosa diluida, pero en casa es más seguro el bicarbonato."),
+            ("¿Cuánto bicarbonato se pone por litro de agua?", "Unos 60 g por litro. Si antes horneas el bicarbonato 1 hora a 120 °C, el efecto es más parecido al de la sosa."),
+            ("¿Cuánto duran los pretzels caseros?", "Están mejor el mismo día. Al día siguiente se recuperan con unos minutos de horno, y se pueden congelar ya horneados."),
+        ],
+        "relacionadas": ["masa-bagels", "masa-pan-hamburguesa", "levadura-fresca-seca", "masa-pan-de-molde-cantidades"],
+    },
 ]

@@ -27,14 +27,24 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] arrobas-a-kilos — arrobas, quintales, libras y onzas castellanas a kilos (conversores)
-- [ ] masa-bagels — ingredientes para bagels caseros según las unidades (cocina-y-recetas)
-- [ ] masa-brioche — ingredientes para un brioche casero según el molde o los bollos (cocina-y-recetas)
-- [ ] masa-arepas — harina de maíz precocida, agua y sal para arepas según las unidades (cocina-y-recetas)
-- [ ] masa-pretzels — ingredientes y baño de bicarbonato para pretzels caseros (cocina-y-recetas)
+- [ ] azumbres-cantaras-a-litros — azumbres, cuartillos, cántaras y arrobas de vino y aceite a litros (conversores)
+- [ ] celemines-fanegas-grano-a-litros — fanegas, celemines y cuartillos de grano a litros y kilos (conversores)
+- [ ] masa-pan-chapati — harina integral, agua y sal para chapatis según las unidades (cocina-y-recetas)
+- [ ] masa-pan-de-leche-bollos — ingredientes para bollos de pan de leche según las unidades (cocina-y-recetas)
+- [ ] masa-pan-cristal — ingredientes e hidratación para pan de cristal casero (cocina-y-recetas)
+- [ ] masa-ensaimada — ingredientes para ensaimadas caseras según el tamaño y las unidades (cocina-y-recetas)
+- [ ] masa-panettone — ingredientes para un panettone casero según el molde (cocina-y-recetas)
+- [ ] masa-pan-centeno — ingredientes para pan de centeno según el porcentaje de centeno (cocina-y-recetas)
+- [ ] ganancias-cuidador-mascotas-domicilio — cuánto gana un cuidador de mascotas a domicilio según las visitas y la tarifa (trabajo-y-sueldo)
+- [ ] tarifa-mantenimiento-web — cuánto cobrar al mes por mantener una web según las horas y las tareas (trabajo-y-sueldo)
 
 ## Hechas
 
+- [x] arrobas-a-kilos — publicada el 2026-12-25
+- [x] masa-bagels — publicada el 2026-12-25
+- [x] masa-brioche — publicada el 2026-12-25
+- [x] masa-arepas — publicada el 2026-12-25
+- [x] masa-pretzels — publicada el 2026-12-25
 - [x] coste-lavar-coche-casa-o-lavadero — publicada el 2026-12-25
 - [x] ganancias-paseador-perros — publicada el 2026-12-25
 - [x] ingresos-entrenador-personal — publicada el 2026-12-25

@@ -5679,4 +5679,44 @@ return [["Metros", met, "num"], ["Centímetros", met * 100, "num"], ["Kilómetro
         ],
         "relacionadas": ["fanegas-a-hectareas", "yardas-a-metros", "pulgadas-a-milimetros", "km-millas"],
     },
+{
+        "slug": "arrobas-a-kilos",
+        "titulo": "Arrobas a kilos: arrobas, quintales, libras y onzas castellanas",
+        "titulo_seo": "Conversor de arrobas a kilos y de pesos antiguos castellanos: quintal, libra, onza y adarme",
+        "categoria": "conversores",
+        "descripcion": "Pasa arrobas, quintales, libras, onzas y adarmes castellanos a kilos y gramos, y entre ellos, con las equivalencias oficiales de 1852.",
+        "palabras": ["arroba en kilos", "cuantos kilos tiene una arroba", "arrobas a kg", "quintal castellano kilos", "libra castellana gramos", "onza castellana gramos", "pesos antiguos españoles", "arroba de aceitunas"],
+        "intro": "Elige la medida antigua de peso y pon la cantidad. Se usa la libra castellana, la oficial en Castilla antes del sistema métrico, y sus múltiplos y divisiones.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 1, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Medida", "tipo": "opciones", "valor": "arroba",
+             "opciones": [("arroba", "Arroba (25 libras)"), ("quintal", "Quintal (4 arrobas)"), ("libra", "Libra castellana"),
+                          ("onza", "Onza (1/16 de libra)"), ("adarme", "Adarme (1/16 de onza)"), ("kg", "Kilos (de kilos a medidas antiguas)")]},
+        ],
+        "calculo": r"""
+var x = +v.x;
+if (!(x >= 0)) return "Pon una cantidad positiva.";
+var lb = 0.4600930;
+var m = {arroba: lb * 25, quintal: lb * 100, libra: lb, onza: lb / 16, adarme: lb / 256, kg: 1};
+var f = m[v.u]; if (!f) return "Elige una medida.";
+var kg = x * f;
+return [["Kilos", kg, "num"], ["Gramos", kg * 1000, "num"], ["Arrobas", kg / m.arroba, "num"],
+        ["Quintales", kg / m.quintal, "num"], ["Libras castellanas", kg / lb, "num"], ["Onzas castellanas", kg / m.onza, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La base es la <strong>libra castellana, de 460,093 gramos</strong>, según las tablas oficiales de equivalencias con el sistema métrico publicadas en España en 1852. Las demás medidas son múltiplos o fracciones de la libra:</p>
+<code class="formula">1 quintal = 4 arrobas = 100 libras = 46,009 kg<br>1 arroba = 25 libras = 11,502 kg<br>1 libra = 16 onzas = 460,093 g<br>1 onza = 16 adarmes = 28,756 g · 1 adarme = 1,797 g</code>
+<h2>Ejemplo</h2>
+<p>Una cosecha de 40 arrobas de aceitunas son 40 × 11,502 = <strong>460 kg</strong>. Y 100 kg son unas 8,7 arrobas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el campo todavía se habla de arrobas, a menudo redondeadas a 11,5 kg (en algunas zonas, a 12,5 kg). Ojo: para los líquidos había arrobas de volumen distintas, que no son de peso: la arroba de vino de unos 16,1 litros y la de aceite de unos 12,6 litros. La onza castellana (28,76 g) tampoco es la onza inglesa (28,35 g) ni la onza troy de los metales preciosos (31,10 g).</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos tiene una arroba?", "La arroba castellana pesa 11,502 kg. En el campo se suele redondear a 11,5 kg."),
+            ("¿Cuántos kilos tiene un quintal?", "El quintal castellano son 4 arrobas, unos 46 kg. No es el quintal métrico, que son 100 kg."),
+            ("¿Cuántos gramos tiene una libra castellana?", "460,093 gramos, algo más que la libra inglesa actual, de 453,59 gramos."),
+        ],
+        "relacionadas": ["medidas-antiguas-castellanas", "kg-libras", "onzas-gramos", "fanegas-a-hectareas"],
+    },
 ]
