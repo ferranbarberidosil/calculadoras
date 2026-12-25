@@ -243,3 +243,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Deporte y Jardín y campo: calorías en cama elástica o trampolín, producción de ciruelos, albaricoqueros, granados y kiwis; añadidas 16 ideas nuevas a cola.md) | 1241 |
 | 2026-12-25 | 5 (publicadas directamente, Jardín y campo y Tecnología: producción de caquis, mandarinos y nísperos, consumo de un proyector y de las cámaras de vigilancia) | 1246 |
 | 2026-12-25 | 5 (publicadas directamente, Tecnología, Ciencia, Deporte y Jardín y campo: consumo de un acuario y de una impresora, altura de la base de las nubes, calorías jugando al frisbee o al ultimate y producción de membrilleros) | 1251 |
+| 2026-12-25 | 5 (publicadas directamente, Cocina y Deporte: canelones, lasaña y migas por personas, calorías en tiro con arco o tiro al plato y paseando al perro; descartada tiempo-hervir-agua-potencia por repetida y aplazada tiempo-hielo-derretirse; añadidas 10 ideas nuevas a cola.md) | 1256 |

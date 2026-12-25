@@ -22,14 +22,24 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
-- [ ] cantidad-canelones-personas — placas, carne y bechamel para canelones según los comensales (cocina-y-recetas)
-- [ ] cantidad-migas-personas — pan, chorizo, panceta y ajos para unas migas según las personas (cocina-y-recetas)
-- [ ] cantidad-lasana-personas — placas, carne, tomate y bechamel para una lasaña según la fuente y los comensales (cocina-y-recetas)
-- [ ] calorias-tiro-con-arco-tiro — calorías haciendo tiro con arco o tiro al plato según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] calorias-pasear-perro — calorías paseando al perro según el peso, los minutos y el ritmo (deporte-y-entrenamiento)
+- [ ] consumo-monitor-anual — consumo y coste al año de un monitor de ordenador según las pulgadas, el brillo y las horas de uso (tecnologia-e-informatica)
+- [ ] consumo-cargador-movil-anual — cuánta luz gasta cargar el móvil, la tableta o el reloj cada día al año (tecnologia-e-informatica)
+- [ ] consumo-altavoz-inteligente-anual — consumo al año de los altavoces inteligentes y los asistentes de voz siempre enchufados (tecnologia-e-informatica)
+- [ ] distancia-horizonte-altura — hasta dónde se ve el horizonte según la altura a la que estás (ciencia)
+- [ ] tiempo-vaciado-deposito — cuánto tarda en vaciarse un depósito o una piscina por un agujero o un grifo del fondo (ley de Torricelli) (ciencia)
+- [ ] calorias-paintball-airsoft — calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] calorias-snorkel-buceo — calorías haciendo snorkel o buceo con botella según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] calorias-pesca-caza — calorías pescando desde la orilla, en barca o cazando a pie según el peso y las horas (deporte-y-entrenamiento)
+- [ ] produccion-higo-chumbo-kilos — kilos de higos chumbos por chumbera y por hectárea (jardin-y-campo)
+- [ ] produccion-frambuesa-arandano-kilos — kilos de frambuesas o arándanos por planta y por hectárea según la edad (jardin-y-campo)
 
 ## Hechas
 
+- [x] cantidad-canelones-personas — publicada el 2026-12-25
+- [x] cantidad-lasana-personas — publicada el 2026-12-25
+- [x] cantidad-migas-personas — publicada el 2026-12-25
+- [x] calorias-tiro-con-arco-tiro — publicada el 2026-12-25
+- [x] calorias-pasear-perro — publicada el 2026-12-25
 - [x] tiempo-hervir-agua-potencia — descartada el 2026-12-25 (ya existe tiempo-hervir-agua, que calcula lo mismo)
 - [x] consumo-acuario-anual — publicada el 2026-12-25
 - [x] consumo-impresora-laser-tinta — publicada el 2026-12-25

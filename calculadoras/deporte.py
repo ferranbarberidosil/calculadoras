@@ -4183,4 +4183,82 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-futbol-baloncesto", "calorias-golf-campo", "calorias-petanca-bolos", "calorias-quemadas"],
     },
+    {
+        "slug": "calorias-tiro-con-arco-tiro",
+        "titulo": "Calorías haciendo tiro con arco o tiro al plato",
+        "titulo_seo": "Calorías que se queman con el tiro con arco, el tiro al plato o el tiro con pistola",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas haciendo tiro con arco, tiro al plato o tiro con pistola de pie según tu peso y los minutos de la sesión.",
+        "palabras": ["calorias tiro con arco", "cuantas calorias se queman con el tiro con arco", "calorias tiro al plato", "tiro con arco ejercicio", "calorias tiro olimpico", "tiro deportivo calorias"],
+        "intro": "Pon tu peso, los minutos de la sesión y la modalidad.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos de la sesión", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Modalidad", "tipo": "opciones", "valor": "4.3",
+             "opciones": [("4.3", "Tiro con arco (no de caza), yendo a recoger las flechas"), ("2.5", "Tiro al plato o con pistola, de pie")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de la sesión.";
+var met = Number(v.act), kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+        ["Equivale a caminar a paso ligero durante (min)", kcal / (4.8 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos, en su actualización de 2024: el <strong>tiro con arco</strong> que no es de caza vale 4,3 METs, y el <strong>tiro al plato o con pistola</strong> de pie, 2,5. Caminar a paso ligero (de 5,6 a 6,3 km/h) vale 4,8. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que pasa una hora en el campo de tiro con arco: 4,3 × 70 × 1 = <strong>301 kcal</strong>, lo mismo que unos 54 minutos caminando a paso ligero. Una hora de tiro al plato le supone 175 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el tiro con arco gasta tensar el arco una y otra vez, estar de pie y, sobre todo, caminar hasta la diana a recoger las flechas. En el tiro al plato se está casi todo el tiempo de pie y quieto, así que el gasto es ligero. Son deportes de precisión que trabajan la espalda, los hombros y la concentración más que la resistencia.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman con el tiro con arco?", "Una persona de 70 kg quema unas 300 kcal por hora, contando que va a recoger las flechas."),
+            ("¿El tiro con arco es un buen ejercicio?", "Es una actividad moderada que fortalece la espalda, los hombros y los brazos y mejora la postura y la concentración."),
+            ("¿Cuántas calorías se queman en el tiro al plato?", "Unas 175 kcal por hora en una persona de 70 kg, porque se está casi todo el rato de pie y quieto."),
+        ],
+        "relacionadas": ["calorias-golf-campo", "calorias-petanca-bolos", "calorias-quemadas", "calorias-equitacion"],
+    },
+    {
+        "slug": "calorias-pasear-perro",
+        "titulo": "Calorías paseando al perro",
+        "titulo_seo": "Calorías que se queman paseando al perro según el ritmo y los minutos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas paseando al perro según tu peso, los minutos y el ritmo del paseo, y la distancia aproximada que recorres.",
+        "palabras": ["calorias pasear al perro", "cuantas calorias se queman paseando al perro", "pasear al perro adelgaza", "calorias paseo 30 minutos", "pasear perro ejercicio", "calorias sacar al perro"],
+        "intro": "Pon tu peso, los minutos de paseo y el ritmo. Si vais parando a cada farola, elige el paseo tranquilo con paradas.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos de paseo", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "r", "etiqueta": "Ritmo del paseo", "tipo": "opciones", "valor": "t",
+             "opciones": [("t", "Tranquilo, con paradas para que huela"), ("n", "Normal, de 4,5 a 5,5 km/h"), ("l", "Ligero, de 5,6 a 6,3 km/h")]},
+            {"id": "s", "etiqueta": "Paseos al día", "valor": 2, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de paseo.";
+var d = {t: [3.0, 3.5], n: [3.8, 5], l: [4.8, 6]}[v.r];
+if (!d) return "Elige el ritmo del paseo.";
+var kcal = d[0] * v.peso * v.min / 60, s = v.s > 0 ? v.s : 1;
+return [["Calorías por paseo (kcal)", kcal, "int"], ["Calorías al día (kcal)", kcal * s, "int"], ["Calorías a la semana (kcal)", kcal * s * 7, "int"],
+        ["Distancia aproximada por paseo (km)", d[1] * v.min / 60, "num"], ["Intensidad (METs)", d[0], "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos, en su actualización de 2024: <strong>pasear al perro</strong>, con sus paradas, vale 3,0 METs; caminar a ritmo normal en llano (de 4,5 a 5,5 km/h), 3,8, y a paso ligero (de 5,6 a 6,3 km/h), 4,8. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<p>La distancia se estima con una velocidad media de 3,5 km/h en el paseo con paradas, 5 km/h a ritmo normal y 6 km/h a paso ligero.</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que pasea al perro 45 minutos con paradas: 3 × 70 × 0,75 = <strong>158 kcal</strong> por paseo y unos 2,6 km. Con dos paseos al día, 315 kcal al día y unas 2.200 a la semana.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pasear al perro dos veces al día suma, sin darte cuenta, el ejercicio moderado que recomiendan las guías de salud para adultos (de 150 a 300 minutos a la semana), sobre todo si en parte del paseo vas a buen ritmo. Si tu perro necesita correr, aprovecha esos ratos para caminar más rápido o hacer cuestas.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman paseando al perro?", "Una persona de 70 kg quema unas 210 kcal por hora con un paseo tranquilo con paradas, y unas 336 kcal a paso ligero."),
+            ("¿Pasear al perro cuenta como ejercicio?", "Sí: es actividad física moderada. Dos paseos de 30 a 45 minutos al día cubren lo que se recomienda a la semana."),
+            ("¿Cuántos kilómetros se hacen paseando al perro?", "Con paradas, unos 3,5 km por hora; a ritmo normal sin parar, unos 5 km por hora."),
+        ],
+        "relacionadas": ["calorias-caminar-pendiente", "pasos-a-calorias", "edad-perro", "calorias-senderismo-mochila"],
+    },
 ]

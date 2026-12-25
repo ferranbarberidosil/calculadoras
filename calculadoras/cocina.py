@@ -4615,4 +4615,137 @@ return [["Piezas en total", t, "int"], ["Nigiris", ni, "int"], ["Piezas de maki"
         ],
         "relacionadas": ["arroz-agua-proporcion", "cantidad-pasta-arroz-por-persona", "cantidad-pescado-horno-personas", "escalar-receta"],
     },
+    {
+        "slug": "cantidad-canelones-personas",
+        "titulo": "Calculadora de canelones por personas",
+        "titulo_seo": "Cuántas placas, carne y bechamel para canelones según los comensales",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula las placas de canelones, la carne del relleno, la cebolla, la bechamel (leche, harina y mantequilla) y el queso según las personas.",
+        "palabras": ["canelones para 10 personas", "cuantos canelones por persona", "cantidades canelones", "cuanta bechamel para canelones", "carne para canelones por persona", "canelones de sant esteve cantidades"],
+        "intro": "Pon cuántas personas sois y cuántos canelones vais a servir a cada una: 4 o 5 si son plato principal y 3 si van de primero con otro plato detrás.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "c", "etiqueta": "Canelones por persona", "valor": 4, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas personas sois.";
+if (!(v.c > 0)) return "Pon cuántos canelones por persona.";
+var t = v.n * v.c, b = t * 40;
+return [["Canelones en total", t, "int"], ["Cajas de 20 placas", Math.ceil(t / 20), "int"],
+        ["Carne para el relleno (g)", t * 30, "int"], ["Cebolla (g)", t * 10, "int"],
+        ["Bechamel (ml)", b, "int"], ["Para la bechamel: leche (ml)", b, "int"], ["Para la bechamel: harina (g)", b * 0.05, "int"], ["Para la bechamel: mantequilla (g)", b * 0.05, "int"],
+        ["Queso rallado para gratinar (g)", t * 6, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplican las personas por los canelones de cada una, y cada canelón lleva:</p>
+<ul>
+<li>Una placa de pasta (las cajas suelen traer 20).</li>
+<li>30 g de carne para el relleno (mezcla de cerdo, ternera y pollo, o lo que sobró del asado o del cocido) y 10 g de cebolla.</li>
+<li>40 ml de bechamel para cubrirlo, hecha con 50 g de harina y 50 g de mantequilla por litro de leche: más ligera que la de las croquetas.</li>
+<li>6 g de queso rallado para gratinar.</li>
+</ul>
+<code class="formula">canelones = personas × canelones por persona<br>ingrediente = canelones × cantidad por canelón</code>
+<h2>Ejemplo</h2>
+<p>Para 6 personas a 4 canelones: 24 canelones, <strong>2 cajas de placas</strong>, 720 g de carne, 240 g de cebolla, casi 1 litro de bechamel (960 ml de leche con 48 g de harina y 48 g de mantequilla) y unos 145 g de queso rallado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Compra alguna placa de más, porque al cocerlas siempre se rompe alguna. Si el relleno lleva también foie, setas o espinacas, puedes bajar un poco la carne. Pon una capa fina de bechamel o de tomate en el fondo de la fuente para que no se peguen. Los canelones se congelan bien sin gratinar.</p>
+""",
+        "faq": [
+            ("¿Cuántos canelones se ponen por persona?", "De 4 a 5 si son el plato principal y 3 si van de primero con otro plato después."),
+            ("¿Cuánta carne hace falta para 24 canelones?", "Unos 720 g de carne, a 30 g por canelón, más la cebolla del sofrito."),
+            ("¿Cuánta bechamel lleva una fuente de canelones?", "Unos 40 ml por canelón: para 24 canelones, casi 1 litro de leche."),
+        ],
+        "relacionadas": ["bechamel-proporciones", "cantidad-lasana-personas", "cantidad-croquetas-bechamel", "cantidad-pasta-arroz-por-persona"],
+    },
+    {
+        "slug": "cantidad-lasana-personas",
+        "titulo": "Calculadora de lasaña por personas y fuente",
+        "titulo_seo": "Cuántas placas, carne, tomate y bechamel para una lasaña según la fuente",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula las placas, la carne, el tomate, la bechamel y el queso para una lasaña según el tamaño de la fuente, las capas y los comensales.",
+        "palabras": ["lasaña para 6 personas", "cuantas placas de lasaña", "cantidades lasaña", "lasaña fuente 30x20", "cuanta bechamel para lasaña", "carne para lasaña por persona"],
+        "intro": "Pon las medidas de tu fuente por dentro, cuántas capas de relleno quieres y cuántas personas sois. Si en una fuente no cabe para todos, se calcula cuántas fuentes hacen falta.",
+        "campos": [
+            {"id": "la", "etiqueta": "Largo de la fuente", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "an", "etiqueta": "Ancho de la fuente", "valor": 20, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "cp", "etiqueta": "Capas de relleno", "valor": 3, "paso": 1, "min": 1, "max": 6},
+            {"id": "n", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.la > 0) || !(v.an > 0)) return "Pon el largo y el ancho de la fuente.";
+if (!(v.cp >= 1)) return "Pon al menos una capa de relleno.";
+if (!(v.n > 0)) return "Pon cuántas personas sois.";
+var a = v.la * v.an, rac = a * v.cp / 300;
+if (rac < 1) return "La fuente es demasiado pequeña: no llega a una ración.";
+var f = Math.ceil(v.n / Math.floor(rac)), cpl = Math.ceil(a / 150);
+return [["Fuentes necesarias", f, "int"], ["Raciones por fuente", Math.floor(rac), "int"], ["Placas de lasaña", f * cpl * (v.cp + 1), "int"],
+        ["Carne picada (g)", f * a * v.cp * 0.278, "int"], ["Cebolla (g)", f * a * v.cp * 0.083, "int"], ["Tomate triturado o frito (g)", f * a * v.cp * 0.222, "int"],
+        ["Bechamel (ml)", f * a * (v.cp + 1) * 0.3125, "int"], ["Queso rallado para gratinar (g)", f * a * 0.167, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las cantidades dependen de la superficie de la fuente (largo por ancho) y del número de capas. Una lasaña lleva una capa de placas más que de relleno: abajo y arriba siempre va pasta. Por cada centímetro cuadrado de fuente se cuentan:</p>
+<ul>
+<li>En cada capa de relleno: 0,28 g de carne picada, 0,08 g de cebolla y 0,22 g de tomate.</li>
+<li>En cada capa de placas: 0,31 ml de bechamel.</li>
+<li>Arriba: 0,17 g de queso rallado.</li>
+<li>Una placa cubre unos 150 cm², contando que se solapan un poco o se recortan.</li>
+</ul>
+<code class="formula">superficie = largo × ancho<br>raciones por fuente ≈ superficie × capas ÷ 300<br>placas = superficie ÷ 150 (redondeado hacia arriba) × (capas + 1)</code>
+<h2>Ejemplo</h2>
+<p>Una fuente de 30 × 20 cm (600 cm²) con 3 capas da para <strong>6 raciones</strong> y lleva 16 placas, 500 g de carne picada, 150 g de cebolla, 400 g de tomate, 750 ml de bechamel y 100 g de queso.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una lasaña de carne clásica, de unos 5 a 6 cm de alto con 3 capas. Si la fuente es poco honda, no cabrán tantas capas: baja el número. Las placas que no necesitan cocción previa piden más líquido, así que no escatimes la bechamel ni el tomate. Deja reposar la lasaña 10 minutos al sacarla del horno para cortarla en raciones limpias.</p>
+""",
+        "faq": [
+            ("¿Cuántas placas de lasaña lleva una fuente de 30 x 20?", "Unas 4 placas por capa: con 3 capas de relleno, 16 placas en total."),
+            ("¿Para cuántas personas da una lasaña en una fuente de 30 x 20?", "Con 3 capas de relleno, para unas 6 raciones de plato principal."),
+            ("¿Cuánta carne lleva una lasaña para 6 personas?", "Unos 500 g de carne picada, que se sofríe con la cebolla y el tomate."),
+        ],
+        "relacionadas": ["cantidad-canelones-personas", "bechamel-proporciones", "cantidad-pasta-arroz-por-persona", "cantidad-croquetas-bechamel"],
+    },
+    {
+        "slug": "cantidad-migas-personas",
+        "titulo": "Calculadora de migas por personas",
+        "titulo_seo": "Cuánto pan, chorizo, panceta y ajos para unas migas según las personas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el pan, el agua, el chorizo, la panceta, los ajos y el aceite para unas migas de pastor o manchegas según las personas.",
+        "palabras": ["migas para 10 personas", "cantidades migas de pastor", "cuanto pan para migas por persona", "migas manchegas ingredientes", "migas extremeñas cantidades", "chorizo para migas"],
+        "intro": "Pon cuántas personas sois y si las migas son el plato principal o una tapa para picar con otras cosas.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "ra", "etiqueta": "Cómo se sirven", "tipo": "opciones", "valor": "1", "opciones": [("1", "Plato principal"), ("0.4", "Tapa o aperitivo con más cosas")]},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas personas sois.";
+var f = v.n * Number(v.ra);
+return [["Pan del día anterior (g)", f * 150, "int"], ["Barras de pan de unos 250 g", Math.ceil(f * 150 / 250), "int"], ["Agua con sal para humedecer (ml)", f * 75, "int"],
+        ["Chorizo (g)", f * 50, "int"], ["Panceta (g)", f * 50, "int"], ["Dientes de ajo", Math.ceil(f * 2), "int"], ["Aceite de oliva (ml)", f * 30, "int"],
+        ["Pimientos verdes (opcional)", Math.ceil(f / 3), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica una ración de cada ingrediente por las personas. Como plato principal se cuentan por persona:</p>
+<ul>
+<li>150 g de pan duro del día anterior, cortado en trozos pequeños o en láminas finas.</li>
+<li>75 ml de agua con sal para humedecerlo (la mitad del peso del pan).</li>
+<li>50 g de chorizo y 50 g de panceta.</li>
+<li>2 dientes de ajo y 30 ml de aceite de oliva.</li>
+<li>Un pimiento verde frito por cada 3 personas, si os gusta acompañarlas.</li>
+</ul>
+<p>Como tapa, con más cosas para picar, se cuenta un 40 % de esa ración.</p>
+<code class="formula">ingrediente = personas × ración por persona × (1 si es plato principal o 0,4 si es tapa)</code>
+<h2>Ejemplo</h2>
+<p>Para 6 personas como plato principal: <strong>900 g de pan</strong> (4 barras), 450 ml de agua, 300 g de chorizo, 300 g de panceta, 12 dientes de ajo, 180 ml de aceite y 2 pimientos verdes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El pan se humedece con el agua la noche antes o un par de horas antes, tapado con un paño, para que quede húmedo pero no empapado. Primero se fríen los ajos y la carne, se apartan y en esa grasa se van moviendo las migas a fuego medio hasta que quedan sueltas y doradas. En muchos sitios se sirven con uvas, melón, huevo frito o sardinas.</p>
+""",
+        "faq": [
+            ("¿Cuánto pan hace falta para unas migas para 4 personas?", "Unos 600 g de pan duro, más o menos dos barras y media de 250 g."),
+            ("¿Cuánta agua se echa al pan de las migas?", "Más o menos la mitad de su peso: para 1 kg de pan, medio litro de agua con sal, añadida poco a poco."),
+            ("¿Qué pan es mejor para las migas?", "Un pan de miga prieta del día anterior, como la hogaza o el pan candeal. El pan de barra muy aireado se deshace."),
+        ],
+        "relacionadas": ["cantidad-tapas-por-persona", "cantidad-cocido-madrileno-personas", "cantidad-carne-barbacoa-personas"],
+    },
 ]
