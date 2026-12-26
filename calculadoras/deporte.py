@@ -6012,4 +6012,63 @@ return [["VO2 máx estimado (ml/kg/min)", l * 1000 / kg, "num"], ["VO2 máx abso
         ],
         "relacionadas": ["vo2max-cooper", "test-rockport", "zonas-frecuencia-cardiaca", "indice-harvard-step-test"],
     },
+    {
+        "slug": "tiempo-duatlon",
+        "titulo": "Calculadora de tiempo de duatlón",
+        "titulo_seo": "Calculadora de duatlón: tiempo total con las dos carreras, la bici y las transiciones",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu tiempo en un duatlón sprint o estándar según tus ritmos en la primera y la segunda carrera, tu velocidad en bici y las transiciones.",
+        "palabras": ["calculadora duatlon", "tiempo duatlon", "duatlon sprint tiempo", "duatlon estandar distancias", "ritmo duatlon", "transiciones duatlon", "cuanto se tarda en un duatlon"],
+        "intro": "Elige la distancia y pon tus ritmos previstos. La segunda carrera suele salir más lenta que la primera por el cansancio de la bici.",
+        "campos": [
+            {"id": "dist", "etiqueta": "Distancia", "tipo": "opciones", "valor": "sprint",
+             "opciones": [("sprint", "Sprint (5 km / 20 km / 2,5 km)"), ("estandar", "Estándar (10 km / 40 km / 5 km)"), ("otra", "Otra: pongo las distancias")]},
+            {"id": "d1", "etiqueta": "Distancia de la primera carrera", "valor": 5, "paso": "any", "min": 0, "unidad": "km",
+             "segun": {"dist": {"sprint": None, "estandar": None}}},
+            {"id": "db", "etiqueta": "Distancia en bici", "valor": 20, "paso": "any", "min": 0, "unidad": "km",
+             "segun": {"dist": {"sprint": None, "estandar": None}}},
+            {"id": "d2", "etiqueta": "Distancia de la segunda carrera", "valor": 2.5, "paso": "any", "min": 0, "unidad": "km",
+             "segun": {"dist": {"sprint": None, "estandar": None}}},
+            {"id": "m1", "etiqueta": "Ritmo de la primera carrera: minutos por km", "valor": 4, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s1", "etiqueta": "Ritmo de la primera carrera: segundos", "valor": 45, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "vb", "etiqueta": "Velocidad media en bici", "valor": 32, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "m2", "etiqueta": "Ritmo de la segunda carrera: minutos por km", "valor": 5, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s2", "etiqueta": "Ritmo de la segunda carrera: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "t1", "etiqueta": "Transición 1 (carrera a bici)", "valor": 1, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "t2", "etiqueta": "Transición 2 (bici a carrera)", "valor": 1, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var D = { sprint: [5, 20, 2.5], estandar: [10, 40, 5] };
+var d = v.dist === "otra" ? [+v.d1, +v.db, +v.d2] : D[v.dist];
+if (!d) return "Elige la distancia.";
+if (d[0] < 0 || d[1] < 0 || d[2] < 0) return "Las distancias no pueden ser negativas.";
+var r1 = v.m1 * 60 + v.s1, r2 = v.m2 * 60 + v.s2;
+if (d[0] > 0 && !(r1 > 0)) return "Pon tu ritmo de la primera carrera.";
+if (d[2] > 0 && !(r2 > 0)) return "Pon tu ritmo de la segunda carrera.";
+if (d[1] > 0 && !(v.vb > 0)) return "Pon tu velocidad en bici.";
+if (v.t1 < 0 || v.t2 < 0) return "Las transiciones no pueden ser negativas.";
+var c1 = d[0] * r1, sb = d[1] > 0 ? d[1] / v.vb * 3600 : 0, c2 = d[2] * r2, st = (+v.t1 + +v.t2) * 60, tot = c1 + sb + c2 + st;
+if (!(tot > 0)) return "Pon las distancias y los ritmos.";
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; };
+return [["Tiempo total", hms(tot), "texto"], ["Primera carrera", hms(c1), "texto"], ["Bici", hms(sb), "texto"], ["Segunda carrera", hms(c2), "texto"],
+  ["Transiciones", hms(st), "texto"], ["Peso de la bici en el tiempo total", sb / tot * 100, "pct"],
+  ["Ritmo medio a pie (min/km)", d[0] + d[2] > 0 ? (function (s) { s = Math.round(s); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + s % 60; })((c1 + c2) / (d[0] + d[2])) : "—", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El duatlón tiene tres segmentos (carrera, bici y carrera) y dos transiciones, que cuentan dentro del tiempo final:</p>
+<code class="formula">Total = 1.ª carrera + T1 + bici + T2 + 2.ª carrera<br>carrera = kilómetros × ritmo por km · bici = kilómetros ÷ velocidad media</code>
+<p>Las distancias de las opciones son las del reglamento de World Triathlon para el duatlón: sprint, 5 km de carrera, 20 km de bici y 2,5 km de carrera; estándar, 10 km, 40 km y 5 km. Hay pruebas locales y de larga distancia con otros recorridos: elige «Otra» y pon los tuyos.</p>
+<h2>Ejemplo</h2>
+<p>Un duatlón sprint a 4:45 min/km en la primera carrera (23:45), a 32 km/h en bici (37:30), a 5:00 min/km en la segunda (12:30) y con un minuto en cada transición da un tiempo total de <strong>1:15:45</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El error más habitual es salir demasiado rápido en la primera carrera: lo pagas en la bici y, sobre todo, en la segunda carrera, con las piernas cargadas. Entrena transiciones y series de bici seguidas de carrera para acostumbrarte al cambio. Las transiciones rápidas son tiempo gratis: un minuto en cada una es un buen objetivo para empezar.</p>
+""",
+        "faq": [
+            ("¿Cuáles son las distancias de un duatlón?", "El sprint es de 5 km corriendo, 20 km en bici y 2,5 km corriendo, y el estándar, de 10, 40 y 5 km. Hay pruebas con otras distancias, sobre todo locales o de larga distancia."),
+            ("¿Cuánto más lenta es la segunda carrera?", "Depende del nivel, pero es normal ir entre 10 y 30 segundos por kilómetro más lento que en la primera."),
+            ("¿Qué diferencia hay entre duatlón y triatlón?", "El duatlón cambia la natación por una primera carrera a pie. Es una buena forma de empezar en el multideporte si no nadas bien."),
+        ],
+        "relacionadas": ["tiempo-triatlon", "ritmo-carrera", "velocidad-a-ritmo", "calorias-ciclismo"],
+    },
 ]

@@ -6893,4 +6893,182 @@ return [["Coste total por kilómetro", tot, "eur"], ["Coste por cada 100 km", to
         ],
         "relacionadas": ["carga-patinete-bici-electrica", "coste-por-kilometro-coche", "autonomia-patinete-electrico", "consumo-electrico"],
     },
+    {
+        "slug": "consumo-tostadora-anual",
+        "titulo": "Cuánta luz gasta una tostadora o una sandwichera",
+        "titulo_seo": "Consumo de una tostadora o una sandwichera: kWh y euros al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año usar la tostadora, la sandwichera o el grill de contacto según la potencia, los minutos y las veces por semana.",
+        "palabras": ["cuanto gasta una tostadora", "consumo tostadora", "cuanta luz gasta una sandwichera", "consumo sandwichera", "tostadora gasta mucha luz", "coste tostada luz", "consumo grill de contacto"],
+        "intro": "Elige el aparato o pon tus datos. La potencia viene en la etiqueta de debajo (las tostadoras suelen tener de 800 a 1.000 W). Cuenta también el precalentado de la sandwichera.",
+        "campos": [
+            {"id": "a", "etiqueta": "Aparato", "tipo": "opciones", "valor": "tos",
+             "opciones": [("tos", "Tostadora (900 W, 3 minutos)"), ("san", "Sandwichera (750 W, 3 min de precalentado + 4 de uso)"), ("gri", "Grill de contacto (2.000 W, 3 min de precalentado + 5 de uso)"), ("propio", "Mis propios datos")]},
+            {"id": "w", "etiqueta": "Potencia", "valor": 900, "paso": "any", "min": 0, "unidad": "W",
+             "segun": {"a": {"tos": None, "san": None, "gri": None}}},
+            {"id": "min", "etiqueta": "Minutos encendida cada vez", "valor": 3, "paso": "any", "min": 0, "unidad": "min",
+             "segun": {"a": {"tos": None, "san": None, "gri": None}}},
+            {"id": "u", "etiqueta": "Veces que la usas a la semana", "valor": 7, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var D = {tos: [900, 3], san: [750, 7], gri: [2000, 8]};
+var d = v.a === "propio" ? [+v.w, +v.min] : D[v.a];
+if (!d) return "Elige el aparato.";
+var w = d[0], m = d[1], u = +v.u, p = +v.p;
+if (!(w > 0)) return "Pon la potencia en vatios.";
+if (!(m > 0)) return "Pon los minutos que está encendida.";
+if (!(u > 0)) return "Pon cuántas veces la usas a la semana.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var kv = w / 1000 * m / 60, k = kv * u * 52;
+return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Energía por uso (kWh)", kv, "num"],
+  ["Coste por uso", kv * p, "eur"], ["Coste al mes", k * p / 12, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La tostadora y la sandwichera son resistencias que funcionan a plena potencia mientras están encendidas:</p>
+<code class="formula">kWh por uso = potencia (W) ÷ 1.000 × minutos ÷ 60<br>kWh al año = kWh por uso × veces por semana × 52</code>
+<p>En la sandwichera y el grill se cuenta el precalentado, porque gastan lo mismo calentándose que cocinando. Con el termostato, el grill de contacto apaga la resistencia a ratos, así que el cálculo es el máximo.</p>
+<h2>Ejemplo</h2>
+<p>Una tostadora de 900 W que se usa 3 minutos cada mañana: 0,9 × 3 ÷ 60 = 0,045 kWh por uso, y 0,045 × 7 × 52 = 16,4 kWh al año. Con la luz a 0,15 €/kWh, <strong>unos 2,46 € al año</strong>, menos de un céntimo por tostada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Aunque tenga mucha potencia, la tostadora gasta poco porque está encendida muy poco tiempo. Para dos tostadas es más eficiente que encender el horno, que tarda más de 10 minutos solo en calentarse. Lo que más se nota es usarla varias veces seguidas o dejar la sandwichera enchufada después de usarla.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz una tostadora?", "No. Aunque tenga 800 o 1.000 W, solo está encendida unos minutos: cada tostada cuesta menos de un céntimo."),
+            ("¿Qué gasta más, la tostadora o el horno?", "El horno, con diferencia, porque tiene que calentar todo su interior. Para unas tostadas, la tostadora gasta varias veces menos."),
+            ("¿La tostadora gasta enchufada?", "Las tostadoras clásicas sin pantalla no gastan nada apagadas. Las que tienen pantalla o reloj pueden gastar algo menos de 1 W."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "consumo-horno-electrico-anual", "precio-hora-luz", "consumo-standby"],
+    },
+    {
+        "slug": "consumo-robot-cocina-anual",
+        "titulo": "Cuánta luz gasta un robot de cocina",
+        "titulo_seo": "Consumo de un robot de cocina tipo Thermomix: kWh y euros al año según las recetas",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año cocinar con un robot de cocina con calor según las recetas por semana, los minutos y la potencia que usa.",
+        "palabras": ["cuanto gasta un robot de cocina", "consumo thermomix", "cuanta luz gasta la thermomix", "consumo robot de cocina", "robot de cocina gasta mucha luz", "consumo mambo", "coste receta robot cocina"],
+        "intro": "Pon cuántas recetas haces a la semana y cuántos minutos dura cada una de media. La potencia que usa depende de lo que hagas: calentar gasta mucho más que triturar o amasar.",
+        "campos": [
+            {"id": "r", "etiqueta": "Recetas a la semana", "valor": 5, "paso": "any", "min": 0},
+            {"id": "m", "etiqueta": "Minutos de funcionamiento por receta", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "w", "etiqueta": "Potencia media mientras funciona", "valor": 600, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Calentando, la resistencia va a unos 800-1.000 W, pero el termostato la apaga a ratos. Para guisos, sopas y cremas, 500-700 W de media es razonable; solo triturar o amasar, 300-500 W."},
+            {"id": "e", "etiqueta": "Consumo en espera si queda enchufado", "valor": 0, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var r = +v.r, m = +v.m, w = +v.w, e = +v.e || 0, p = +v.p;
+if (!(r > 0)) return "Pon cuántas recetas haces a la semana.";
+if (!(m > 0)) return "Pon los minutos por receta.";
+if (!(w > 0)) return "Pon la potencia media en vatios.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+if (e < 0) return "El consumo en espera no puede ser negativo.";
+var kr = w / 1000 * m / 60, kc = kr * r * 52, hOn = r * 52 * m / 60, ke = e / 1000 * Math.max(0, 8760 - hOn), k = kc + ke;
+var res = [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Energía por receta (kWh)", kr, "num"], ["Coste por receta", kr * p, "eur"], ["Coste al mes", k * p / 12, "eur"]];
+if (e > 0) res.push(["De eso, en espera (kWh al año)", ke, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh por receta = potencia media (W) ÷ 1.000 × minutos ÷ 60<br>kWh al año = kWh por receta × recetas por semana × 52 + espera</code>
+<p>Los robots de cocina con calor, como la Thermomix TM6 o la Cecotec Mambo, tienen una potencia máxima de unos 1.500 W, de los que unos 1.000 W son de la resistencia y el resto del motor. Rara vez funcionan a la vez a tope: al calentar, el termostato enciende y apaga la resistencia para mantener la temperatura, y al triturar el motor va a plena potencia solo unos segundos o minutos. Por eso se usa una potencia media.</p>
+<h2>Ejemplo</h2>
+<p>Cinco recetas a la semana de 30 minutos a 600 W de media: 0,6 × 30 ÷ 60 = 0,3 kWh por receta y 0,3 × 5 × 52 = 78 kWh al año. A 0,15 €/kWh, <strong>unos 11,70 € al año</strong>, unos 4,5 céntimos por receta.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un robot de cocina gasta parecido a una placa de inducción para el mismo guiso, porque calienta solo el vaso y está bien aislado; gasta menos que el horno para recetas que se pueden hacer en él. Lo que más pesa son las cocciones largas a temperatura alta, como los guisos de más de una hora o la cocción lenta.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz la Thermomix?", "No mucha: con un uso diario normal, de 50 a 120 kWh al año, entre 8 y 18 € a 0,15 €/kWh. Cada receta suele costar entre 2 y 10 céntimos."),
+            ("¿Gasta más un robot de cocina o la vitrocerámica?", "Para un mismo guiso, el robot suele gastar algo menos que una vitrocerámica y parecido a una inducción, porque calienta solo el vaso."),
+            ("¿Gasta el robot de cocina enchufado?", "Apagado gasta muy poco, normalmente menos de 0,5 W. Si tu modelo tiene pantalla siempre encendida, pon su consumo en espera."),
+        ],
+        "relacionadas": ["coste-cocinar-induccion-gas", "consumo-electrodomesticos", "consumo-horno-electrico-anual", "precio-hora-luz"],
+    },
+    {
+        "slug": "consumo-campana-extractora-anual",
+        "titulo": "Cuánta luz gasta la campana extractora",
+        "titulo_seo": "Consumo de la campana extractora de la cocina: motor y luz, en kWh y euros al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año la campana extractora según la potencia del motor, la velocidad, las horas de uso y el tipo de luz.",
+        "palabras": ["cuanto gasta una campana extractora", "consumo campana extractora", "campana extractora gasta mucha luz", "consumo campana cocina", "potencia campana extractora", "luz campana extractora consumo"],
+        "intro": "Mira la potencia del motor en la etiqueta del interior de la campana (suele estar entre 100 y 250 W) y pon cuánto tiempo la usas al día y a qué velocidad.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia máxima del motor", "valor": 200, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "vel", "etiqueta": "Velocidad a la que la usas", "tipo": "opciones", "valor": "0.6",
+             "opciones": [("0.35", "Baja (alrededor del 35 % de la potencia)"), ("0.6", "Media (alrededor del 60 %)"), ("1", "Máxima o intensiva (100 %)")]},
+            {"id": "h", "etiqueta": "Minutos al día con el motor encendido", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "l", "etiqueta": "Potencia de las luces", "valor": 4, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "LED: de 2 a 6 W en total. Halógenas antiguas: unos 20 W cada una."},
+            {"id": "hl", "etiqueta": "Minutos al día con la luz encendida", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = +v.w, f = Number(v.vel), h = +v.h, l = +v.l || 0, hl = +v.hl || 0, p = +v.p;
+if (!(w > 0)) return "Pon la potencia del motor en vatios.";
+if (!(f > 0)) return "Elige la velocidad.";
+if (!(h >= 0 && h <= 1440 && hl >= 0 && hl <= 1440)) return "Los minutos al día tienen que estar entre 0 y 1.440.";
+if (!(h > 0 || hl > 0)) return "Pon cuántos minutos al día la usas.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var km = w * f / 1000 * h / 60 * 365, kl = l / 1000 * hl / 60 * 365, k = km + kl;
+return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Del motor (kWh al año)", km, "num"], ["De la luz (kWh al año)", kl, "num"],
+  ["Coste al mes", k * p / 12, "eur"], ["Coste por hora de motor a esa velocidad", w * f / 1000 * p, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh del motor al año = potencia máxima (W) × fracción según la velocidad ÷ 1.000 × minutos al día ÷ 60 × 365<br>kWh de la luz al año = vatios de las luces ÷ 1.000 × minutos al día ÷ 60 × 365</code>
+<p>La potencia de la etiqueta es la del motor a la velocidad máxima o intensiva. A velocidades bajas el motor gasta bastante menos: como orientación, alrededor de un tercio en la primera velocidad y algo más de la mitad en la intermedia. Si tu campana indica la potencia de cada velocidad en el manual, usa la opción máxima y pon directamente esa potencia.</p>
+<h2>Ejemplo</h2>
+<p>Una campana de 200 W usada 45 minutos al día a velocidad media (120 W) gasta 0,12 × 0,75 × 365 = 32,9 kWh al año, y las luces LED de 4 W una hora al día, 1,5 kWh más. En total, unos 34,3 kWh: <strong>unos 5,15 € al año</strong> a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La campana gasta poco en luz, pero al extraer el aire también saca aire caliente de casa en invierno, y eso se nota más en la calefacción que en su propio consumo. Úsala mientras cocinas y unos minutos después, a la velocidad más baja que baste, y mantén limpios los filtros: con la grasa acumulada aspira menos y tienes que subir la velocidad.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz la campana extractora?", "No: con un uso normal, entre 20 y 60 kWh al año, de 3 a 9 € a 0,15 €/kWh."),
+            ("¿Cuántos vatios tiene una campana extractora?", "El motor suele tener entre 100 y 250 W a la máxima velocidad. Las luces LED, entre 2 y 6 W en total."),
+            ("¿Merece la pena cambiar las halógenas por LED?", "Sí, si la usas a menudo: dos halógenas de 20 W gastan diez veces más que unas LED equivalentes y se calientan mucho más."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "coste-cocinar-induccion-gas", "consumo-standby", "precio-hora-luz"],
+    },
+    {
+        "slug": "consumo-microondas-anual",
+        "titulo": "Cuánta luz gasta un microondas",
+        "titulo_seo": "Consumo de un microondas: kWh y euros al año, con el reloj en espera",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año usar el microondas según su potencia de consumo, los minutos al día y lo que gasta el reloj en espera.",
+        "palabras": ["cuanto gasta un microondas", "consumo microondas", "cuanta luz gasta el microondas", "microondas gasta mucha luz", "consumo microondas en espera", "potencia consumo microondas", "coste microondas al mes"],
+        "intro": "Mira en la etiqueta de detrás la potencia de consumo o «entrada» del microondas, que es mayor que la de cocinado (un microondas de 800 W suele consumir unos 1.200 W). Pon cuántos minutos lo usas al día.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de consumo (entrada)", "valor": 1200, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Si solo sabes la potencia de cocinado, multiplícala por 1,5 como aproximación."},
+            {"id": "m", "etiqueta": "Minutos de uso al día", "valor": 10, "paso": "any", "min": 0, "max": 1440, "unidad": "min"},
+            {"id": "e", "etiqueta": "Consumo en espera (reloj y pantalla)", "valor": 1, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = +v.w, m = +v.m, e = +v.e || 0, p = +v.p;
+if (!(w > 0)) return "Pon la potencia de consumo en vatios.";
+if (!(m > 0 && m <= 1440)) return "Los minutos al día tienen que estar entre 0 y 1.440.";
+if (e < 0) return "El consumo en espera no puede ser negativo.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var ku = w / 1000 * m / 60 * 365, ke = e / 1000 * (24 - m / 60) * 365, k = ku + ke;
+return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Usándolo (kWh al año)", ku, "num"], ["En espera (kWh al año)", ke, "num"],
+  ["Coste al mes", k * p / 12, "eur"], ["Coste de un minuto de uso", w / 1000 / 60 * p, "eur"], ["Lo que cuesta la espera al año", ke * p, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh de uso al año = potencia de consumo (W) ÷ 1.000 × minutos al día ÷ 60 × 365<br>kWh en espera al año = vatios en espera ÷ 1.000 × (24 − horas de uso) × 365</code>
+<p>Ojo con la potencia: la que se anuncia (700, 800, 900 W) es la que llega a la comida. Para producirla, el microondas consume bastante más de la red, normalmente entre 1.100 y 1.400 W, y esa es la que cuenta para la factura. Si usas potencias bajas o descongelar, el microondas va encendiendo y apagando el magnetrón, así que gasta menos de lo calculado.</p>
+<h2>Ejemplo</h2>
+<p>Un microondas que consume 1.200 W usado 10 minutos al día: 1,2 × 10 ÷ 60 × 365 = 73 kWh al año. El reloj, a 1 W, suma unos 8,7 kWh más. En total, 81,7 kWh: <strong>unos 12,25 € al año</strong> a 0,15 €/kWh, de los que 1,30 € son solo por tenerlo enchufado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para calentar raciones pequeñas, el microondas es de lo más eficiente porque calienta directamente la comida y no el recipiente ni el aire. Para cantidades grandes o para gratinar, otros aparatos pueden salir mejor. Desde 2013 la normativa europea de diseño ecológico limita la espera de los aparatos nuevos a 1 W con pantalla, o 0,5 W sin ella; los microondas antiguos pueden gastar de 2 a 5 W.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz el microondas?", "Poca: con 10 minutos al día, unos 70-80 kWh al año, entre 10 y 13 €. Cada minuto de uso cuesta unos 0,3 céntimos."),
+            ("¿Gasta el microondas enchufado sin usarlo?", "Sí, el reloj y la pantalla gastan de 0,5 a 3 W según el modelo: de 4 a 26 kWh al año. Si no usas el reloj, puedes desenchufarlo o usar una regleta con interruptor."),
+            ("¿Qué gasta más, el microondas o el horno?", "Para calentar un plato, el horno gasta varias veces más porque tiene que calentar toda la cavidad, y tarda más."),
+        ],
+        "relacionadas": ["hervidor-o-microondas-calentar-agua", "microondas-potencia", "consumo-standby", "consumo-electrodomesticos"],
+    },
 ]

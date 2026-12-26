@@ -27,13 +27,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] consumo-tostadora-anual — cuánto gasta una tostadora o un sándwich al año en luz (dia-a-dia)
-- [ ] consumo-robot-cocina-anual — cuánto gasta al año un robot de cocina tipo Thermomix según las recetas (dia-a-dia)
-- [ ] consumo-campana-extractora-anual — cuánto gasta la campana extractora al año con motor y luz (dia-a-dia)
-- [ ] tiempo-duatlon — tiempo total de un duatlón con las dos carreras, la bici y las transiciones (deporte-y-entrenamiento)
+- [ ] trix-indicador-triple-ema — TRIX: tasa de cambio de una triple media exponencial y su línea de señal (ahorro-e-inversion)
+- [ ] momentum-tasa-cambio-roc — momentum y tasa de cambio (ROC) de una lista de cierres (ahorro-e-inversion)
+- [ ] parabolic-sar-indicador — Parabolic SAR de Wilder a partir de máximos y mínimos, con el factor de aceleración (ahorro-e-inversion)
+- [ ] canales-keltner-calcular — canales de Keltner con la EMA y el ATR (ahorro-e-inversion)
+- [ ] canales-donchian-calcular — canales de Donchian: máximo y mínimo de n sesiones y su media (ahorro-e-inversion)
+- [ ] aroon-indicador-calcular — Aroon arriba, Aroon abajo y oscilador Aroon (ahorro-e-inversion)
+- [ ] ecuacion-van-der-waals-gas-real — ecuación de Van der Waals: presión de un gas real frente al gas ideal (ciencia)
+- [ ] consumo-vitroceramica-anual — cuánto gasta al año la vitrocerámica o la placa de inducción según las horas de uso (dia-a-dia)
+- [ ] consumo-plancha-pelo-anual — cuánta luz gastan la plancha del pelo y el rizador al año (dia-a-dia)
+- [ ] coste-bomba-calor-piscina — cuánto cuesta calentar la piscina con una bomba de calor según el COP y los grados (dia-a-dia)
+- [ ] consumo-nas-anual — cuánta luz gasta un NAS encendido todo el año según los discos (tecnologia-e-informatica)
+- [ ] tiempo-acuatlon — tiempo total de un acuatlón con las dos carreras, la natación y la transición (deporte-y-entrenamiento)
+- [ ] produccion-ajo-kilos — kilos de ajos por metro cuadrado y cuántos dientes plantar para todo el año (jardin-y-campo)
+- [ ] produccion-guisantes-habas-kilos — kilos de guisantes o habas por metro de fila y cuántos sembrar (jardin-y-campo)
+- [ ] coste-luz-por-receta-horno — cuánto cuesta en luz una receta concreta al horno según la potencia y los minutos (cocina-y-recetas)
 
 ## Hechas
 
+- [x] consumo-microondas-anual — publicada el 2026-12-26
+- [x] consumo-tostadora-anual — publicada el 2026-12-26
+- [x] consumo-robot-cocina-anual — publicada el 2026-12-26
+- [x] consumo-campana-extractora-anual — publicada el 2026-12-26
+- [x] tiempo-duatlon — publicada el 2026-12-26
 - [x] clausius-clapeyron-presion-vapor — publicada el 2026-12-26
 - [x] ley-raoult-presion-vapor-disolucion — publicada el 2026-12-26
 - [x] produccion-berenjena-kilos — publicada el 2026-12-26
