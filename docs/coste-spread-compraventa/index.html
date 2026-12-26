@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del spread: cuánto cuesta el diferencial entre precio de compra y de venta | TodoCalcula</title>
+<meta name="description" content="Calcula el spread entre el precio de compra y el de venta, cuánto te cuesta en cada operación y al año, y cuánto tiene que subir el precio para no perder.">
+<link rel="canonical" href="https://todocalcula.es/coste-spread-compraventa/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del spread: cuánto cuesta el diferencial entre precio de compra y de venta | TodoCalcula">
+<meta property="og:description" content="Calcula el spread entre el precio de compra y el de venta, cuánto te cuesta en cada operación y al año, y cuánto tiene que subir el precio para no perder.">
+<meta property="og:url" content="https://todocalcula.es/coste-spread-compraventa/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del coste del spread", "url": "https://todocalcula.es/coste-spread-compraventa/", "description": "Calcula el spread entre el precio de compra y el de venta, cuánto te cuesta en cada operación y al año, y cuánto tiene que subir el precio para no perder.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el bid y qué es el ask?", "acceptedAnswer": {"@type": "Answer", "text": "El bid es el mejor precio al que alguien está dispuesto a comprarte (tu precio de venta) y el ask, el mejor precio al que alguien te vende (tu precio de compra)."}}, {"@type": "Question", "name": "¿Por qué el spread cambia durante el día?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de cuánta gente esté comprando y vendiendo. En la apertura, el cierre o con noticias, y en mercados poco líquidos, el spread suele ensancharse."}}, {"@type": "Question", "name": "¿El spread se suma a la comisión?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La comisión se cobra aparte y el spread va dentro del precio. Las plataformas que anuncian cero comisiones suelen ganar con el spread o con el cambio de divisa."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del coste del spread", "item": "https://todocalcula.es/coste-spread-compraventa/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del coste del spread</span></nav>
+  <h1>Calculadora del coste del spread</h1>
+  <p class="intro">Pon el precio al que puedes vender (bid) y el precio al que puedes comprar (ask) en ese momento, la cantidad que operas y cuántas operaciones de ida y vuelta haces al año.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="bid"><span class="et">Precio de venta (bid)</span><input type="number" inputmode="decimal" step="any" min="0" id="bid" name="bid" value="99.8"></label><label class="campo" for="ask"><span class="et">Precio de compra (ask)</span><input type="number" inputmode="decimal" step="any" min="0" id="ask" name="ask" value="100.2"></label><label class="campo" for="q"><span class="et">Cantidad que compras (acciones, unidades o monedas)</span><input type="number" inputmode="decimal" step="any" min="0" id="q" name="q" value="50"></label><label class="campo" for="ops"><span class="et">Operaciones de compra y venta al año</span><input type="number" inputmode="decimal" step="1" min="0" id="ops" name="ops" value="12"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>En cualquier mercado hay dos precios a la vez: el que te pagan si vendes (bid) y el que pagas si compras (ask). La diferencia es el spread o horquilla, y es un coste aunque no aparezca como comisión:</p>
+<code class="formula">spread = ask − bid<br>spread % = spread ÷ ((ask + bid) ÷ 2)<br>coste de comprar y volver a vender = spread × cantidad<br>subida necesaria para no perder = spread ÷ bid</code>
+<p>Si compras y vendieras al instante, perderías justo el spread. La mitad se paga al entrar y la otra mitad al salir, respecto al precio medio.</p>
+<h2>Ejemplo</h2>
+<p>Con un bid de 99,80 y un ask de 100,20, el spread es 0,40 (un 0,4 % del precio medio). Si compras 50 unidades, el spread te cuesta <strong>20 €</strong> por cada compra y venta, y el bid tiene que subir un 0,40 % para que salgas sin perder. Con 12 operaciones al año, son 240 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las acciones grandes y las divisas principales tienen spreads muy pequeños; los valores poco negociados, algunas criptomonedas y las aplicaciones "sin comisiones" pueden tener spreads mucho mayores. Si operas a menudo, el spread pesa más que la comisión. Súmale la comisión del bróker para ver el coste total.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el bid y qué es el ask?</summary><p>El bid es el mejor precio al que alguien está dispuesto a comprarte (tu precio de venta) y el ask, el mejor precio al que alguien te vende (tu precio de compra).</p></details><details><summary>¿Por qué el spread cambia durante el día?</summary><p>Depende de cuánta gente esté comprando y vendiendo. En la apertura, el cierre o con noticias, y en mercados poco líquidos, el spread suele ensancharse.</p></details><details><summary>¿El spread se suma a la comisión?</summary><p>Sí. La comisión se cobra aparte y el spread va dentro del precio. Las plataformas que anuncian cero comisiones suelen ganar con el spread o con el cambio de divisa.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../coste-broker-anual/"><strong>Calculadora de comisiones del bróker al año</strong><span>Calcula cuánto te cuesta al año tu bróker: comisiones por operación con mínimo, custodia, cuota fija y cambio de divisa, y qué parte de tu cartera se lleva.</span></a><a class="tarjeta" href="../cambio-divisa-comision/"><strong>Cuánto pierdes al cambiar divisas</strong><span>Calcula cuánto te cuesta de verdad cambiar euros a otra moneda: el margen escondido en el tipo de cambio más las comisiones del banco o la casa de cambio.</span></a><a class="tarjeta" href="../ganancia-criptomonedas/"><strong>Ganancia o pérdida en criptomonedas</strong><span>Calcula cuánto ganas o pierdes con bitcoin, ethereum u otra criptomoneda según lo invertido, el precio de compra y el de venta, con comisiones.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "bid", "tipo": "numero"}, {"id": "ask", "tipo": "numero"}, {"id": "q", "tipo": "numero"}, {"id": "ops", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var b = +v.bid, a = +v.ask, q = +v.q, o = +v.ops;
+if (!(b > 0 && a > 0)) return "Pon los dos precios.";
+if (a < b) return "El precio de compra (ask) no puede ser menor que el de venta (bid).";
+if (!(q > 0)) return "Pon la cantidad que operas.";
+var s = a - b, mid = (a + b) / 2;
+return [["Spread", s, "num"], ["Spread sobre el precio medio", s / mid * 100, "pct"], ["Coste del spread en cada compra y venta", s * q, "eur"],
+  ["Coste solo al entrar (frente al precio medio)", s / 2 * q, "eur"], ["Subida necesaria para no perder", s / b * 100, "pct"],
+  ["Coste del spread al año", s * q * o, "eur"], ["Importe de cada compra", a * q, "eur"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

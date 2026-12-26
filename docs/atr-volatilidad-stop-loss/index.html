@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del ATR (Average True Range) y del stop loss según la volatilidad | TodoCalcula</title>
+<meta name="description" content="Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.">
+<link rel="canonical" href="https://todocalcula.es/atr-volatilidad-stop-loss/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del ATR (Average True Range) y del stop loss según la volatilidad | TodoCalcula">
+<meta property="og:description" content="Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.">
+<meta property="og:url" content="https://todocalcula.es/atr-volatilidad-stop-loss/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del ATR y del stop loss por volatilidad", "url": "https://todocalcula.es/atr-volatilidad-stop-loss/", "description": "Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El ATR dice hacia dónde irá el precio?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo mide cuánto se mueve, no en qué dirección. Un ATR alto indica más volatilidad."}}, {"@type": "Question", "name": "¿Cuántas sesiones tengo que poner?", "acceptedAnswer": {"@type": "Answer", "text": "Al menos tantas como el periodo (14). Con más sesiones el suavizado se estabiliza y el resultado se parece más al de las plataformas de gráficos."}}, {"@type": "Question", "name": "¿A cuántos ATR pongo el stop?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de tu estrategia: los operadores a corto plazo suelen usar entre 1 y 2 ATR, y los de tendencia entre 2 y 4. Cuanto más lejos, menos saltos falsos, pero mayor pérdida si salta."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del ATR y del stop loss por volatilidad", "item": "https://todocalcula.es/atr-volatilidad-stop-loss/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del ATR y del stop loss por volatilidad</span></nav>
+  <h1>Calculadora del ATR y del stop loss por volatilidad</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo cierre; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="52 50 51; 53 50.5 52.5; 54 52 53; 53.5 51.5 52; 53 51 52.5; 54.5 52 54; 55 53 54.5; 56 54 55.5; 55.5 53.5 54; 55 53 54.5; 56.5 54 56; 57 55 56.5; 57.5 55.5 57; 58 56 57.5; 58.5 56.5 58" placeholder="Por ejemplo: 52 50 51; 53 50.5 52.5; 54 52 53"></label><label class="campo" for="n"><span class="et">Periodo del ATR</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="14"><span>sesiones</span></div></label><label class="campo" for="e"><span class="et">Precio de entrada</span><input type="number" inputmode="decimal" step="any" min="0" id="e" name="e" value="58"></label><label class="campo" for="k"><span class="et">Distancia del stop</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0.1" id="k" name="k" value="2"><span>× ATR</span></div></label><label class="campo" for="d"><span class="et">Posición</span><select id="d" name="d"><option value="largo" selected>Compra (largo)</option><option value="corto">Venta (corto)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El ATR (Average True Range), de J. Welles Wilder, mide cuánto se mueve de media el precio en cada sesión, contando también los huecos entre un cierre y la apertura siguiente:</p>
+<code class="formula">rango verdadero = el mayor de: máximo − mínimo, |máximo − cierre anterior|, |mínimo − cierre anterior|<br>ATR inicial = media de los n primeros rangos verdaderos<br>después: ATR = (ATR anterior × (n − 1) + rango de hoy) ÷ n<br>stop en compra = entrada − k × ATR · stop en venta = entrada + k × ATR</code>
+<p>En la primera sesión no hay cierre anterior y se usa solo máximo − mínimo.</p>
+<h2>Ejemplo</h2>
+<p>Con las 15 sesiones del ejemplo y periodo 14, el ATR sale <strong>2,10</strong>. Si compras a 58 y pones el stop a 2 ATR, queda en 58 − 4,20 = <strong>53,80</strong>, un 7,2 % por debajo de la entrada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un stop a una distancia fija en ATR se adapta al valor: en una acción tranquila queda cerca y en una muy volátil queda lejos, para que el ruido normal del día no lo salte. Entre 1,5 y 3 ATR es lo más habitual. Con la distancia al stop puedes calcular cuántas acciones comprar para arriesgar una cantidad fija. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿El ATR dice hacia dónde irá el precio?</summary><p>No. Solo mide cuánto se mueve, no en qué dirección. Un ATR alto indica más volatilidad.</p></details><details><summary>¿Cuántas sesiones tengo que poner?</summary><p>Al menos tantas como el periodo (14). Con más sesiones el suavizado se estabiliza y el resultado se parece más al de las plataformas de gráficos.</p></details><details><summary>¿A cuántos ATR pongo el stop?</summary><p>Depende de tu estrategia: los operadores a corto plazo suelen usar entre 1 y 2 ATR, y los de tendencia entre 2 y 4. Cuanto más lejos, menos saltos falsos, pero mayor pérdida si salta.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tamano-posicion-trading/"><strong>Tamaño de posición según el riesgo (trading)</strong><span>Calcula cuántas acciones o unidades comprar para no arriesgar más de un porcentaje de tu cuenta, según el precio de entrada y el stop loss.</span></a><a class="tarjeta" href="../ratio-riesgo-beneficio/"><strong>Ratio riesgo/beneficio de una operación</strong><span>Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.</span></a><a class="tarjeta" href="../trailing-stop-dinamico/"><strong>Calculadora de trailing stop (stop dinámico)</strong><span>Calcula dónde queda un trailing stop según el máximo (o el mínimo) alcanzado y la distancia, y cuánto beneficio o pérdida asegura si salta.</span></a><a class="tarjeta" href="../volatilidad-anualizada/"><strong>Volatilidad anualizada de una inversión</strong><span>Calcula la volatilidad anualizada de una acción, un fondo o una cartera a partir de sus precios o rentabilidades diarias, semanales o mensuales.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "n", "tipo": "numero"}, {"id": "e", "tipo": "numero"}, {"id": "k", "tipo": "numero"}, {"id": "d", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n), e = +v.e, k = +v.k;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (S.length < n) return "Hacen falta al menos " + n + " sesiones; has puesto " + S.length + ".";
+if (!(e > 0)) return "Pon el precio de entrada.";
+if (!(k > 0)) return "Pon a cuántos ATR quieres el stop.";
+var tr = S.map(function (s, j) { if (j === 0) return s[0] - s[1]; var c = S[j - 1][2]; return Math.max(s[0] - s[1], Math.abs(s[0] - c), Math.abs(s[1] - c)); });
+var atr = 0;
+for (i = 0; i < n; i++) atr += tr[i];
+atr /= n;
+for (i = n; i < tr.length; i++) atr = (atr * (n - 1) + tr[i]) / n;
+var dist = k * atr, stop = v.d === "largo" ? e - dist : e + dist;
+var r = [["ATR", atr, "num"], ["Stop loss", stop, "num"], ["Distancia al stop", dist, "num"], ["Distancia al stop en %", dist / e * 100, "pct"],
+  ["ATR respecto al último cierre", atr / S[S.length - 1][2] * 100, "pct"], ["Rango verdadero de la última sesión", tr[tr.length - 1], "num"]];
+if (stop <= 0) r.push(["Aviso", "El stop sale en cero o negativo: reduce la distancia", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de bandas de Bollinger: media de 20 sesiones, bandas superior e inferior y %B | TodoCalcula</title>
+<meta name="description" content="Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.">
+<link rel="canonical" href="https://todocalcula.es/bandas-bollinger-calcular/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de bandas de Bollinger: media de 20 sesiones, bandas superior e inferior y %B | TodoCalcula">
+<meta property="og:description" content="Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.">
+<meta property="og:url" content="https://todocalcula.es/bandas-bollinger-calcular/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de bandas de Bollinger", "url": "https://todocalcula.es/bandas-bollinger-calcular/", "description": "Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué 20 sesiones y 2 desviaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Son los valores que propuso Bollinger. Con 2 desviaciones, en la mayoría de las sesiones el precio queda dentro de las bandas. Para plazos más cortos se usan a veces 10 sesiones y 1,5 desviaciones."}}, {"@type": "Question", "name": "¿Qué es el %B?", "acceptedAnswer": {"@type": "Answer", "text": "Dice dónde está el precio respecto a las bandas: 0 % es la banda inferior, 50 % la media y 100 % la banda superior."}}, {"@type": "Question", "name": "¿Qué indica que las bandas se estrechen?", "acceptedAnswer": {"@type": "Answer", "text": "Que la volatilidad ha bajado. A ese estrechamiento se le llama squeeze y suele ir seguido de un aumento de la volatilidad, aunque no dice hacia qué lado."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de bandas de Bollinger", "item": "https://todocalcula.es/bandas-bollinger-calcular/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de bandas de Bollinger</span></nav>
+  <h1>Calculadora de bandas de Bollinger</h1>
+  <p class="intro">Pega los precios de cierre, del más antiguo al más reciente, separados por espacios. Se usan las últimas sesiones del periodo que elijas (20 por defecto).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Precios de cierre (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="100 101 102 101 103 104 103 105 106 105 107 108 107 109 110 109 111 112 111 113" placeholder="Por ejemplo: 100 101 102 101 103 ..."></label><label class="campo" for="n"><span class="et">Periodo de la media</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="2" id="n" name="n" value="20"><span>sesiones</span></div></label><label class="campo" for="k"><span class="et">Número de desviaciones típicas</span><input type="number" inputmode="decimal" step="0.1" min="0.1" id="k" name="k" value="2"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Las bandas de Bollinger, que creó John Bollinger en los años ochenta, rodean el precio con una media móvil y dos líneas a una distancia que depende de la volatilidad reciente:</p>
+<code class="formula">media = suma de los últimos n cierres ÷ n<br>σ = √( Σ (cierre − media)² ÷ n )<br>banda superior = media + k·σ · banda inferior = media − k·σ<br>%B = (último cierre − banda inferior) ÷ (banda superior − banda inferior)<br>ancho de banda = (superior − inferior) ÷ media</code>
+<p>Lo habitual es n = 20 sesiones y k = 2. La desviación se calcula sobre la población (dividiendo entre n), como hace Bollinger.</p>
+<h2>Ejemplo</h2>
+<p>Con los 20 cierres del ejemplo (de 100 a 113), la media es 106,35 y la desviación típica 3,86. La banda superior queda en <strong>114,08</strong> y la inferior en <strong>98,62</strong>. El último cierre, 113, tiene un %B del 93,0 %: está cerca de la banda superior.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un %B por encima del 100 % significa que el precio ha salido por arriba de la banda; por debajo de 0 %, que ha salido por abajo. Tocar una banda no es por sí solo una señal de compra o venta: en tendencias fuertes el precio puede "caminar" pegado a la banda. Un ancho de banda muy estrecho indica poca volatilidad, que a menudo precede a un movimiento brusco. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué 20 sesiones y 2 desviaciones?</summary><p>Son los valores que propuso Bollinger. Con 2 desviaciones, en la mayoría de las sesiones el precio queda dentro de las bandas. Para plazos más cortos se usan a veces 10 sesiones y 1,5 desviaciones.</p></details><details><summary>¿Qué es el %B?</summary><p>Dice dónde está el precio respecto a las bandas: 0 % es la banda inferior, 50 % la media y 100 % la banda superior.</p></details><details><summary>¿Qué indica que las bandas se estrechen?</summary><p>Que la volatilidad ha bajado. A ese estrechamiento se le llama squeeze y suele ir seguido de un aumento de la volatilidad, aunque no dice hacia qué lado.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../media-movil/"><strong>Calculadora de media móvil</strong><span>Calcula la media móvil simple, ponderada o exponencial de una serie de datos con el periodo que elijas. Pega los valores y listo.</span></a><a class="tarjeta" href="../volatilidad-anualizada/"><strong>Volatilidad anualizada de una inversión</strong><span>Calcula la volatilidad anualizada de una acción, un fondo o una cartera a partir de sus precios o rentabilidades diarias, semanales o mensuales.</span></a><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../puntos-pivote-trading/"><strong>Puntos pivote: soportes y resistencias</strong><span>Calcula el punto pivote y los soportes y resistencias del día a partir del máximo, el mínimo y el cierre de la sesión anterior. Clásicos y Fibonacci.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "n", "tipo": "numero"}, {"id": "k", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+var n = Math.round(+v.n), k = +v.k;
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (xs.length < n) return "Hacen falta al menos " + n + " cierres; has puesto " + xs.length + ".";
+if (!(k > 0)) return "El número de desviaciones tiene que ser mayor que 0.";
+var u = xs.slice(-n), m = u.reduce(function (a, b) { return a + b; }, 0) / n;
+var s = Math.sqrt(u.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / n);
+var sup = m + k * s, inf = m - k * s, ult = xs[xs.length - 1], pb = sup > inf ? (ult - inf) / (sup - inf) : 0.5;
+var lect = ult > sup ? "Por encima de la banda superior" : ult < inf ? "Por debajo de la banda inferior" : pb >= 0.8 ? "Cerca de la banda superior" : pb <= 0.2 ? "Cerca de la banda inferior" : "Dentro de las bandas, lejos de los extremos";
+return [["Banda superior", sup, "num"], ["Media móvil (banda central)", m, "num"], ["Banda inferior", inf, "num"],
+  ["Desviación típica", s, "num"], ["Ancho de banda", m !== 0 ? (sup - inf) / m * 100 : 0, "pct"],
+  ["%B del último cierre", pb * 100, "pct"], ["Último cierre", ult, "num"], ["Dónde está el precio", lect, "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

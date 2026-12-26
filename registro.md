@@ -332,3 +332,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Conversores y Compras y negocio: pulgadas de mercurio a hectopascales, precio de un vino en carta, coworking o alquilar oficina, coste por cliente de un buzoneo y coste por contacto de un stand en una feria) | 1641 |
 | 2026-12-26 | 5 (publicadas directamente, Tecnología y Ahorro e inversión: cambiar la batería o comprar un móvil nuevo, lúmenes de un proyector según la sala, puntos pivote, retrocesos de Fibonacci y CAPE de Shiller; añadidas 15 ideas nuevas a cola.md) | 1646 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 15 ideas nuevas a cola.md) | 1646 |
+| 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión: bandas de Bollinger, RSI, ATR y stop loss por volatilidad, trailing stop y coste del spread) | 1651 |

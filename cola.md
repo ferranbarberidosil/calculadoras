@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] bandas-bollinger-calcular — bandas de Bollinger (media y desviación de 20 sesiones) a partir de una lista de cierres (ahorro-e-inversion)
-- [ ] rsi-indice-fuerza-relativa — RSI de 14 sesiones a partir de una lista de cierres: sobrecompra y sobreventa (ahorro-e-inversion)
-- [ ] atr-volatilidad-stop-loss — ATR (rango verdadero medio) y dónde poner el stop loss según la volatilidad (ahorro-e-inversion)
-- [ ] trailing-stop-dinamico — dónde queda un stop dinámico según el máximo alcanzado y cuánto beneficio asegura (ahorro-e-inversion)
-- [ ] coste-spread-compraventa — cuánto cuesta el diferencial entre precio de compra y de venta (spread) en acciones, divisas o criptomonedas (ahorro-e-inversion)
 - [ ] ecuacion-nernst-potencial — potencial de un electrodo o una pila con la ecuación de Nernst según las concentraciones (ciencia)
 - [ ] constante-equilibrio-quimico-kc — constante de equilibrio Kc y hacia dónde se desplaza una reacción (cociente Q) (ciencia)
 - [ ] normalidad-disolucion-equivalentes — normalidad de una disolución a partir de la masa, los equivalentes y el volumen (ciencia)
@@ -45,6 +40,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] bandas-bollinger-calcular — publicada el 2026-12-26
+- [x] rsi-indice-fuerza-relativa — publicada el 2026-12-26
+- [x] atr-volatilidad-stop-loss — publicada el 2026-12-26
+- [x] trailing-stop-dinamico — publicada el 2026-12-26
+- [x] coste-spread-compraventa — publicada el 2026-12-26
 - [x] cambiar-bateria-o-movil-nuevo — publicada el 2026-12-26
 - [x] lumenes-proyector-segun-sala — publicada el 2026-12-26
 - [x] pulgadas-mercurio-a-hectopascales — publicada el 2026-12-26

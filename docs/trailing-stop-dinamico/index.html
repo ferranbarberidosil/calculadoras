@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de trailing stop: dónde queda el stop dinámico y cuánto beneficio asegura | TodoCalcula</title>
+<meta name="description" content="Calcula dónde queda un trailing stop según el máximo (o el mínimo) alcanzado y la distancia, y cuánto beneficio o pérdida asegura si salta.">
+<link rel="canonical" href="https://todocalcula.es/trailing-stop-dinamico/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de trailing stop: dónde queda el stop dinámico y cuánto beneficio asegura | TodoCalcula">
+<meta property="og:description" content="Calcula dónde queda un trailing stop según el máximo (o el mínimo) alcanzado y la distancia, y cuánto beneficio o pérdida asegura si salta.">
+<meta property="og:url" content="https://todocalcula.es/trailing-stop-dinamico/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de trailing stop (stop dinámico)", "url": "https://todocalcula.es/trailing-stop-dinamico/", "description": "Calcula dónde queda un trailing stop según el máximo (o el mínimo) alcanzado y la distancia, y cuánto beneficio o pérdida asegura si salta.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El trailing stop baja si el precio baja?", "acceptedAnswer": {"@type": "Answer", "text": "No. En una compra solo se mueve hacia arriba. Si el precio cae, el stop se queda donde estaba hasta que salta."}}, {"@type": "Question", "name": "¿Qué distancia es mejor, en porcentaje o en precio?", "acceptedAnswer": {"@type": "Answer", "text": "En porcentaje se adapta al precio de cada valor; en precio fijo es más fácil de controlar. Para valores muy volátiles se suele usar una distancia basada en el ATR."}}, {"@type": "Question", "name": "¿Se ejecuta exactamente al precio del stop?", "acceptedAnswer": {"@type": "Answer", "text": "No siempre. Normalmente se convierte en una orden a mercado y, si hay un hueco o el mercado se mueve rápido, se puede vender algo más abajo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de trailing stop (stop dinámico)", "item": "https://todocalcula.es/trailing-stop-dinamico/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de trailing stop (stop dinámico)</span></nav>
+  <h1>Calculadora de trailing stop (stop dinámico)</h1>
+  <p class="intro">Pon el precio al que entraste, el mejor precio alcanzado desde entonces y la distancia del stop, en porcentaje o en precio.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="d"><span class="et">Posición</span><select id="d" name="d"><option value="largo" selected>Compra (largo)</option><option value="corto">Venta (corto)</option></select></label><label class="campo" for="e"><span class="et">Precio de entrada</span><input type="number" inputmode="decimal" step="any" min="0" id="e" name="e" value="50"></label><label class="campo" for="x" data-segun="{&quot;d&quot;: {&quot;corto&quot;: &quot;Mínimo alcanzado desde la entrada&quot;}}"><span class="et">Máximo alcanzado desde la entrada</span><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="65"></label><label class="campo" for="t"><span class="et">Tipo de distancia</span><select id="t" name="t"><option value="pct" selected>Porcentaje</option><option value="abs">Importe fijo</option></select></label><label class="campo" for="dist" data-segun="{&quot;t&quot;: {&quot;abs&quot;: &quot;Distancia del stop (en precio)&quot;}}"><span class="et">Distancia del stop (%)</span><input type="number" inputmode="decimal" step="any" min="0" id="dist" name="dist" value="10"></label><label class="campo" for="q"><span class="et">Número de acciones o unidades</span><input type="number" inputmode="decimal" step="any" min="0" id="q" name="q" value="100"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Un trailing stop sigue al precio a una distancia fija. En una compra, sube cada vez que el precio marca un máximo nuevo y nunca baja; en una venta a corto, baja con cada mínimo nuevo:</p>
+<code class="formula">compra: stop = máximo alcanzado × (1 − distancia %) o máximo − distancia<br>venta a corto: stop = mínimo alcanzado × (1 + distancia %) o mínimo + distancia<br>beneficio asegurado = stop − entrada (en corto, entrada − stop)</code>
+<h2>Ejemplo</h2>
+<p>Compras 100 acciones a 50 € y suben hasta 65 €. Con un trailing stop del 10 %, el stop está en 65 × 0,9 = <strong>58,50 €</strong>. Si salta, ganas 8,50 € por acción, 850 € en total (un 17 % sobre la entrada), y conservas el 56,7 % de los 1.500 € de beneficio que llegaste a tener.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una distancia corta protege más beneficio, pero salta con cualquier corrección normal. Una distancia larga deja respirar al precio, pero devuelve más ganancia. Muchos operadores la fijan según la volatilidad (por ejemplo, 2 o 3 veces el ATR). Recuerda que, si el precio abre con un hueco por debajo del stop, la orden se ejecuta al precio que haya, que puede ser peor. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿El trailing stop baja si el precio baja?</summary><p>No. En una compra solo se mueve hacia arriba. Si el precio cae, el stop se queda donde estaba hasta que salta.</p></details><details><summary>¿Qué distancia es mejor, en porcentaje o en precio?</summary><p>En porcentaje se adapta al precio de cada valor; en precio fijo es más fácil de controlar. Para valores muy volátiles se suele usar una distancia basada en el ATR.</p></details><details><summary>¿Se ejecuta exactamente al precio del stop?</summary><p>No siempre. Normalmente se convierte en una orden a mercado y, si hay un hueco o el mercado se mueve rápido, se puede vender algo más abajo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../atr-volatilidad-stop-loss/"><strong>Calculadora del ATR y del stop loss por volatilidad</strong><span>Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.</span></a><a class="tarjeta" href="../tamano-posicion-trading/"><strong>Tamaño de posición según el riesgo (trading)</strong><span>Calcula cuántas acciones o unidades comprar para no arriesgar más de un porcentaje de tu cuenta, según el precio de entrada y el stop loss.</span></a><a class="tarjeta" href="../ratio-riesgo-beneficio/"><strong>Ratio riesgo/beneficio de una operación</strong><span>Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "d", "tipo": "opciones"}, {"id": "e", "tipo": "numero"}, {"id": "x", "tipo": "numero"}, {"id": "t", "tipo": "opciones"}, {"id": "dist", "tipo": "numero"}, {"id": "q", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var e = +v.e, x = +v.x, dist = +v.dist, q = +v.q, lg = v.d === "largo";
+if (!(e > 0 && x > 0)) return "Pon el precio de entrada y el mejor precio alcanzado.";
+if (!(dist > 0)) return "Pon la distancia del stop.";
+if (lg && x < e) return "En una compra, el máximo alcanzado no puede ser menor que el precio de entrada.";
+if (!lg && x > e) return "En una venta a corto, el mínimo alcanzado no puede ser mayor que el precio de entrada.";
+if (v.t === "pct" && dist >= 100 && lg) return "La distancia en porcentaje tiene que ser menor del 100 %.";
+var stop = v.t === "pct" ? (lg ? x * (1 - dist / 100) : x * (1 + dist / 100)) : (lg ? x - dist : x + dist);
+if (stop <= 0) return "Con esa distancia el stop queda en cero o negativo.";
+var bu = lg ? stop - e : e - stop;
+return [["Precio del stop", stop, "num"], [bu >= 0 ? "Beneficio asegurado por unidad" : "Pérdida máxima por unidad", Math.abs(bu), "num"],
+  [bu >= 0 ? "Beneficio asegurado en total" : "Pérdida máxima en total", Math.abs(bu) * q, "num"], ["Resultado si salta, sobre la entrada", bu / e * 100, "pct"],
+  ["Beneficio máximo que llegaste a tener", Math.abs(x - e) * q, "num"], ["Parte del beneficio máximo que se conserva", x !== e ? bu / Math.abs(x - e) * 100 : 0, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

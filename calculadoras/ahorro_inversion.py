@@ -6753,4 +6753,239 @@ return r;
         ],
         "relacionadas": ["per-acciones", "ratio-peg-acciones", "valor-intrinseco-graham", "rentabilidad-real-inflacion"],
     },
+    {
+        "slug": "bandas-bollinger-calcular",
+        "titulo": "Calculadora de bandas de Bollinger",
+        "titulo_seo": "Calculadora de bandas de Bollinger: media de 20 sesiones, bandas superior e inferior y %B",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.",
+        "palabras": ["bandas de bollinger", "bollinger bands calculadora", "bandas bollinger 20 2", "calcular bandas de bollinger", "%b bollinger", "ancho de banda bollinger", "analisis tecnico volatilidad"],
+        "intro": "Pega los precios de cierre, del más antiguo al más reciente, separados por espacios. Se usan las últimas sesiones del periodo que elijas (20 por defecto).",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "100 101 102 101 103 104 103 105 106 105 107 108 107 109 110 109 111 112 111 113", "ejemplo": "Por ejemplo: 100 101 102 101 103 ..."},
+            {"id": "n", "etiqueta": "Periodo de la media", "valor": 20, "unidad": "sesiones", "min": 2, "paso": 1},
+            {"id": "k", "etiqueta": "Número de desviaciones típicas", "valor": 2, "min": 0.1, "paso": 0.1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+var n = Math.round(+v.n), k = +v.k;
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (xs.length < n) return "Hacen falta al menos " + n + " cierres; has puesto " + xs.length + ".";
+if (!(k > 0)) return "El número de desviaciones tiene que ser mayor que 0.";
+var u = xs.slice(-n), m = u.reduce(function (a, b) { return a + b; }, 0) / n;
+var s = Math.sqrt(u.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / n);
+var sup = m + k * s, inf = m - k * s, ult = xs[xs.length - 1], pb = sup > inf ? (ult - inf) / (sup - inf) : 0.5;
+var lect = ult > sup ? "Por encima de la banda superior" : ult < inf ? "Por debajo de la banda inferior" : pb >= 0.8 ? "Cerca de la banda superior" : pb <= 0.2 ? "Cerca de la banda inferior" : "Dentro de las bandas, lejos de los extremos";
+return [["Banda superior", sup, "num"], ["Media móvil (banda central)", m, "num"], ["Banda inferior", inf, "num"],
+  ["Desviación típica", s, "num"], ["Ancho de banda", m !== 0 ? (sup - inf) / m * 100 : 0, "pct"],
+  ["%B del último cierre", pb * 100, "pct"], ["Último cierre", ult, "num"], ["Dónde está el precio", lect, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las bandas de Bollinger, que creó John Bollinger en los años ochenta, rodean el precio con una media móvil y dos líneas a una distancia que depende de la volatilidad reciente:</p>
+<code class="formula">media = suma de los últimos n cierres ÷ n<br>σ = √( Σ (cierre − media)² ÷ n )<br>banda superior = media + k·σ · banda inferior = media − k·σ<br>%B = (último cierre − banda inferior) ÷ (banda superior − banda inferior)<br>ancho de banda = (superior − inferior) ÷ media</code>
+<p>Lo habitual es n = 20 sesiones y k = 2. La desviación se calcula sobre la población (dividiendo entre n), como hace Bollinger.</p>
+<h2>Ejemplo</h2>
+<p>Con los 20 cierres del ejemplo (de 100 a 113), la media es 106,35 y la desviación típica 3,86. La banda superior queda en <strong>114,08</strong> y la inferior en <strong>98,62</strong>. El último cierre, 113, tiene un %B del 93,0 %: está cerca de la banda superior.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un %B por encima del 100 % significa que el precio ha salido por arriba de la banda; por debajo de 0 %, que ha salido por abajo. Tocar una banda no es por sí solo una señal de compra o venta: en tendencias fuertes el precio puede "caminar" pegado a la banda. Un ancho de banda muy estrecho indica poca volatilidad, que a menudo precede a un movimiento brusco. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Por qué 20 sesiones y 2 desviaciones?", "Son los valores que propuso Bollinger. Con 2 desviaciones, en la mayoría de las sesiones el precio queda dentro de las bandas. Para plazos más cortos se usan a veces 10 sesiones y 1,5 desviaciones."),
+            ("¿Qué es el %B?", "Dice dónde está el precio respecto a las bandas: 0 % es la banda inferior, 50 % la media y 100 % la banda superior."),
+            ("¿Qué indica que las bandas se estrechen?", "Que la volatilidad ha bajado. A ese estrechamiento se le llama squeeze y suele ir seguido de un aumento de la volatilidad, aunque no dice hacia qué lado."),
+        ],
+        "relacionadas": ["media-movil", "volatilidad-anualizada", "desviacion-tipica", "puntos-pivote-trading"],
+    },
+    {
+        "slug": "rsi-indice-fuerza-relativa",
+        "titulo": "Calculadora del RSI (índice de fuerza relativa)",
+        "titulo_seo": "Calculadora del RSI de 14 sesiones: sobrecompra y sobreventa con el método de Wilder",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).",
+        "palabras": ["rsi calculadora", "indice de fuerza relativa", "rsi 14", "calcular rsi", "rsi sobrecompra sobreventa", "relative strength index", "rsi wilder"],
+        "intro": "Pega los precios de cierre, del más antiguo al más reciente, separados por espacios. Para un RSI de 14 sesiones hacen falta al menos 15 cierres; con más, el resultado es más fiable.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "44 44.5 43.8 44.6 45.2 45.6 46 45.4 46.2 46.8 46.4 47 47.6 47.2 48 47.5 48.2", "ejemplo": "Por ejemplo: 44 44.5 43.8 44.6 ..."},
+            {"id": "n", "etiqueta": "Periodo del RSI", "valor": 14, "unidad": "sesiones", "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+var n = Math.round(+v.n);
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (xs.length < n + 1) return "Hacen falta al menos " + (n + 1) + " cierres; has puesto " + xs.length + ".";
+var g = 0, p = 0, i, d;
+for (i = 1; i <= n; i++) { d = xs[i] - xs[i - 1]; if (d > 0) g += d; else p -= d; }
+g /= n; p /= n;
+for (i = n + 1; i < xs.length; i++) { d = xs[i] - xs[i - 1]; g = (g * (n - 1) + (d > 0 ? d : 0)) / n; p = (p * (n - 1) + (d < 0 ? -d : 0)) / n; }
+var rsi = p === 0 ? 100 : 100 - 100 / (1 + g / p);
+var z = rsi >= 70 ? "Sobrecompra (70 o más)" : rsi <= 30 ? "Sobreventa (30 o menos)" : rsi >= 50 ? "Neutral, con más fuerza compradora" : "Neutral, con más fuerza vendedora";
+return [["RSI", rsi, "num"], ["Zona", z, "texto"], ["Ganancia media (suavizada)", g, "num"], ["Pérdida media (suavizada)", p, "num"],
+  ["Fuerza relativa (RS)", p === 0 ? "Sin pérdidas en el periodo" : (g / p).toLocaleString("es-ES", { maximumFractionDigits: 3 }), "texto"], ["Cierres usados", xs.length, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El RSI lo creó J. Welles Wilder en 1978. Compara el tamaño de las subidas con el de las bajadas de las últimas sesiones y lo pone en una escala de 0 a 100:</p>
+<code class="formula">ganancia y pérdida media inicial = media de subidas y de bajadas de las primeras n sesiones<br>después: media nueva = (media anterior × (n − 1) + movimiento de hoy) ÷ n<br>RS = ganancia media ÷ pérdida media<br>RSI = 100 − 100 ÷ (1 + RS)</code>
+<p>Este suavizado de Wilder es el que usan la mayoría de las plataformas de gráficos. Como arrastra los datos anteriores, el RSI cambia un poco según cuántos cierres le des: con 100 o más ya casi no varía.</p>
+<h2>Ejemplo</h2>
+<p>Con los 17 cierres del ejemplo (de 44 a 48,2) y periodo 14, la ganancia media suavizada es 0,426 y la pérdida media 0,163. RS = 2,62 y el RSI sale <strong>72,4</strong>: en zona de sobrecompra.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por encima de 70 se habla de sobrecompra y por debajo de 30 de sobreventa. Eso no significa que el precio vaya a girarse ya: en una tendencia fuerte el RSI puede pasar semanas en esas zonas. Muchos operadores miran también las divergencias (el precio marca un máximo nuevo y el RSI no). Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Por qué mi RSI no coincide exactamente con el de mi plataforma?", "Porque el suavizado de Wilder depende de todos los cierres anteriores. Si la plataforma usa más historia que tú, el resultado cambia en unas décimas. Pon más cierres para acercarte."),
+            ("¿Qué periodo uso?", "14 sesiones es el estándar. Con periodos cortos (7 o 9) el RSI es más nervioso y toca más veces 70 y 30; con periodos largos (21 o 25) es más suave."),
+            ("¿Sirve con datos semanales?", "Sí. Pon los cierres semanales y obtendrás el RSI semanal, que se usa para ver la tendencia de fondo."),
+        ],
+        "relacionadas": ["bandas-bollinger-calcular", "media-movil", "puntos-pivote-trading", "retroceso-fibonacci-trading"],
+    },
+    {
+        "slug": "atr-volatilidad-stop-loss",
+        "titulo": "Calculadora del ATR y del stop loss por volatilidad",
+        "titulo_seo": "Calculadora del ATR (Average True Range) y del stop loss según la volatilidad",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.",
+        "palabras": ["atr calculadora", "average true range", "rango verdadero medio", "stop loss atr", "calcular atr", "stop loss volatilidad", "atr 14"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "52 50 51; 53 50.5 52.5; 54 52 53; 53.5 51.5 52; 53 51 52.5; 54.5 52 54; 55 53 54.5; 56 54 55.5; 55.5 53.5 54; 55 53 54.5; 56.5 54 56; 57 55 56.5; 57.5 55.5 57; 58 56 57.5; 58.5 56.5 58", "ejemplo": "Por ejemplo: 52 50 51; 53 50.5 52.5; 54 52 53"},
+            {"id": "n", "etiqueta": "Periodo del ATR", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "e", "etiqueta": "Precio de entrada", "valor": 58, "paso": "any", "min": 0},
+            {"id": "k", "etiqueta": "Distancia del stop", "valor": 2, "unidad": "× ATR", "min": 0.1, "paso": 0.1},
+            {"id": "d", "etiqueta": "Posición", "tipo": "opciones", "valor": "largo", "opciones": [("largo", "Compra (largo)"), ("corto", "Venta (corto)")]},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n), e = +v.e, k = +v.k;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (S.length < n) return "Hacen falta al menos " + n + " sesiones; has puesto " + S.length + ".";
+if (!(e > 0)) return "Pon el precio de entrada.";
+if (!(k > 0)) return "Pon a cuántos ATR quieres el stop.";
+var tr = S.map(function (s, j) { if (j === 0) return s[0] - s[1]; var c = S[j - 1][2]; return Math.max(s[0] - s[1], Math.abs(s[0] - c), Math.abs(s[1] - c)); });
+var atr = 0;
+for (i = 0; i < n; i++) atr += tr[i];
+atr /= n;
+for (i = n; i < tr.length; i++) atr = (atr * (n - 1) + tr[i]) / n;
+var dist = k * atr, stop = v.d === "largo" ? e - dist : e + dist;
+var r = [["ATR", atr, "num"], ["Stop loss", stop, "num"], ["Distancia al stop", dist, "num"], ["Distancia al stop en %", dist / e * 100, "pct"],
+  ["ATR respecto al último cierre", atr / S[S.length - 1][2] * 100, "pct"], ["Rango verdadero de la última sesión", tr[tr.length - 1], "num"]];
+if (stop <= 0) r.push(["Aviso", "El stop sale en cero o negativo: reduce la distancia", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ATR (Average True Range), de J. Welles Wilder, mide cuánto se mueve de media el precio en cada sesión, contando también los huecos entre un cierre y la apertura siguiente:</p>
+<code class="formula">rango verdadero = el mayor de: máximo − mínimo, |máximo − cierre anterior|, |mínimo − cierre anterior|<br>ATR inicial = media de los n primeros rangos verdaderos<br>después: ATR = (ATR anterior × (n − 1) + rango de hoy) ÷ n<br>stop en compra = entrada − k × ATR · stop en venta = entrada + k × ATR</code>
+<p>En la primera sesión no hay cierre anterior y se usa solo máximo − mínimo.</p>
+<h2>Ejemplo</h2>
+<p>Con las 15 sesiones del ejemplo y periodo 14, el ATR sale <strong>2,10</strong>. Si compras a 58 y pones el stop a 2 ATR, queda en 58 − 4,20 = <strong>53,80</strong>, un 7,2 % por debajo de la entrada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un stop a una distancia fija en ATR se adapta al valor: en una acción tranquila queda cerca y en una muy volátil queda lejos, para que el ruido normal del día no lo salte. Entre 1,5 y 3 ATR es lo más habitual. Con la distancia al stop puedes calcular cuántas acciones comprar para arriesgar una cantidad fija. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿El ATR dice hacia dónde irá el precio?", "No. Solo mide cuánto se mueve, no en qué dirección. Un ATR alto indica más volatilidad."),
+            ("¿Cuántas sesiones tengo que poner?", "Al menos tantas como el periodo (14). Con más sesiones el suavizado se estabiliza y el resultado se parece más al de las plataformas de gráficos."),
+            ("¿A cuántos ATR pongo el stop?", "Depende de tu estrategia: los operadores a corto plazo suelen usar entre 1 y 2 ATR, y los de tendencia entre 2 y 4. Cuanto más lejos, menos saltos falsos, pero mayor pérdida si salta."),
+        ],
+        "relacionadas": ["tamano-posicion-trading", "ratio-riesgo-beneficio", "trailing-stop-dinamico", "volatilidad-anualizada"],
+    },
+    {
+        "slug": "trailing-stop-dinamico",
+        "titulo": "Calculadora de trailing stop (stop dinámico)",
+        "titulo_seo": "Calculadora de trailing stop: dónde queda el stop dinámico y cuánto beneficio asegura",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula dónde queda un trailing stop según el máximo (o el mínimo) alcanzado y la distancia, y cuánto beneficio o pérdida asegura si salta.",
+        "palabras": ["trailing stop", "stop dinamico", "trailing stop calculadora", "stop loss dinamico", "stop movil", "trailing stop porcentaje", "asegurar beneficios bolsa"],
+        "intro": "Pon el precio al que entraste, el mejor precio alcanzado desde entonces y la distancia del stop, en porcentaje o en precio.",
+        "campos": [
+            {"id": "d", "etiqueta": "Posición", "tipo": "opciones", "valor": "largo", "opciones": [("largo", "Compra (largo)"), ("corto", "Venta (corto)")]},
+            {"id": "e", "etiqueta": "Precio de entrada", "valor": 50, "paso": "any", "min": 0},
+            {"id": "x", "etiqueta": "Máximo alcanzado desde la entrada", "valor": 65, "paso": "any", "min": 0,
+             "segun": {"d": {"corto": "Mínimo alcanzado desde la entrada"}}},
+            {"id": "t", "etiqueta": "Tipo de distancia", "tipo": "opciones", "valor": "pct", "opciones": [("pct", "Porcentaje"), ("abs", "Importe fijo")]},
+            {"id": "dist", "etiqueta": "Distancia del stop (%)", "valor": 10, "paso": "any", "min": 0,
+             "segun": {"t": {"abs": "Distancia del stop (en precio)"}}},
+            {"id": "q", "etiqueta": "Número de acciones o unidades", "valor": 100, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var e = +v.e, x = +v.x, dist = +v.dist, q = +v.q, lg = v.d === "largo";
+if (!(e > 0 && x > 0)) return "Pon el precio de entrada y el mejor precio alcanzado.";
+if (!(dist > 0)) return "Pon la distancia del stop.";
+if (lg && x < e) return "En una compra, el máximo alcanzado no puede ser menor que el precio de entrada.";
+if (!lg && x > e) return "En una venta a corto, el mínimo alcanzado no puede ser mayor que el precio de entrada.";
+if (v.t === "pct" && dist >= 100 && lg) return "La distancia en porcentaje tiene que ser menor del 100 %.";
+var stop = v.t === "pct" ? (lg ? x * (1 - dist / 100) : x * (1 + dist / 100)) : (lg ? x - dist : x + dist);
+if (stop <= 0) return "Con esa distancia el stop queda en cero o negativo.";
+var bu = lg ? stop - e : e - stop;
+return [["Precio del stop", stop, "num"], [bu >= 0 ? "Beneficio asegurado por unidad" : "Pérdida máxima por unidad", Math.abs(bu), "num"],
+  [bu >= 0 ? "Beneficio asegurado en total" : "Pérdida máxima en total", Math.abs(bu) * q, "num"], ["Resultado si salta, sobre la entrada", bu / e * 100, "pct"],
+  ["Beneficio máximo que llegaste a tener", Math.abs(x - e) * q, "num"], ["Parte del beneficio máximo que se conserva", x !== e ? bu / Math.abs(x - e) * 100 : 0, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un trailing stop sigue al precio a una distancia fija. En una compra, sube cada vez que el precio marca un máximo nuevo y nunca baja; en una venta a corto, baja con cada mínimo nuevo:</p>
+<code class="formula">compra: stop = máximo alcanzado × (1 − distancia %) o máximo − distancia<br>venta a corto: stop = mínimo alcanzado × (1 + distancia %) o mínimo + distancia<br>beneficio asegurado = stop − entrada (en corto, entrada − stop)</code>
+<h2>Ejemplo</h2>
+<p>Compras 100 acciones a 50 € y suben hasta 65 €. Con un trailing stop del 10 %, el stop está en 65 × 0,9 = <strong>58,50 €</strong>. Si salta, ganas 8,50 € por acción, 850 € en total (un 17 % sobre la entrada), y conservas el 56,7 % de los 1.500 € de beneficio que llegaste a tener.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una distancia corta protege más beneficio, pero salta con cualquier corrección normal. Una distancia larga deja respirar al precio, pero devuelve más ganancia. Muchos operadores la fijan según la volatilidad (por ejemplo, 2 o 3 veces el ATR). Recuerda que, si el precio abre con un hueco por debajo del stop, la orden se ejecuta al precio que haya, que puede ser peor. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿El trailing stop baja si el precio baja?", "No. En una compra solo se mueve hacia arriba. Si el precio cae, el stop se queda donde estaba hasta que salta."),
+            ("¿Qué distancia es mejor, en porcentaje o en precio?", "En porcentaje se adapta al precio de cada valor; en precio fijo es más fácil de controlar. Para valores muy volátiles se suele usar una distancia basada en el ATR."),
+            ("¿Se ejecuta exactamente al precio del stop?", "No siempre. Normalmente se convierte en una orden a mercado y, si hay un hueco o el mercado se mueve rápido, se puede vender algo más abajo."),
+        ],
+        "relacionadas": ["atr-volatilidad-stop-loss", "tamano-posicion-trading", "ratio-riesgo-beneficio"],
+    },
+    {
+        "slug": "coste-spread-compraventa",
+        "titulo": "Calculadora del coste del spread",
+        "titulo_seo": "Calculadora del spread: cuánto cuesta el diferencial entre precio de compra y de venta",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el spread entre el precio de compra y el de venta, cuánto te cuesta en cada operación y al año, y cuánto tiene que subir el precio para no perder.",
+        "palabras": ["spread", "coste del spread", "diferencial compra venta", "spread bid ask", "calcular spread", "spread criptomonedas", "spread forex", "horquilla de precios"],
+        "intro": "Pon el precio al que puedes vender (bid) y el precio al que puedes comprar (ask) en ese momento, la cantidad que operas y cuántas operaciones de ida y vuelta haces al año.",
+        "campos": [
+            {"id": "bid", "etiqueta": "Precio de venta (bid)", "valor": 99.8, "paso": "any", "min": 0},
+            {"id": "ask", "etiqueta": "Precio de compra (ask)", "valor": 100.2, "paso": "any", "min": 0},
+            {"id": "q", "etiqueta": "Cantidad que compras (acciones, unidades o monedas)", "valor": 50, "min": 0, "paso": "any"},
+            {"id": "ops", "etiqueta": "Operaciones de compra y venta al año", "valor": 12, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var b = +v.bid, a = +v.ask, q = +v.q, o = +v.ops;
+if (!(b > 0 && a > 0)) return "Pon los dos precios.";
+if (a < b) return "El precio de compra (ask) no puede ser menor que el de venta (bid).";
+if (!(q > 0)) return "Pon la cantidad que operas.";
+var s = a - b, mid = (a + b) / 2;
+return [["Spread", s, "num"], ["Spread sobre el precio medio", s / mid * 100, "pct"], ["Coste del spread en cada compra y venta", s * q, "eur"],
+  ["Coste solo al entrar (frente al precio medio)", s / 2 * q, "eur"], ["Subida necesaria para no perder", s / b * 100, "pct"],
+  ["Coste del spread al año", s * q * o, "eur"], ["Importe de cada compra", a * q, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En cualquier mercado hay dos precios a la vez: el que te pagan si vendes (bid) y el que pagas si compras (ask). La diferencia es el spread o horquilla, y es un coste aunque no aparezca como comisión:</p>
+<code class="formula">spread = ask − bid<br>spread % = spread ÷ ((ask + bid) ÷ 2)<br>coste de comprar y volver a vender = spread × cantidad<br>subida necesaria para no perder = spread ÷ bid</code>
+<p>Si compras y vendieras al instante, perderías justo el spread. La mitad se paga al entrar y la otra mitad al salir, respecto al precio medio.</p>
+<h2>Ejemplo</h2>
+<p>Con un bid de 99,80 y un ask de 100,20, el spread es 0,40 (un 0,4 % del precio medio). Si compras 50 unidades, el spread te cuesta <strong>20 €</strong> por cada compra y venta, y el bid tiene que subir un 0,40 % para que salgas sin perder. Con 12 operaciones al año, son 240 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las acciones grandes y las divisas principales tienen spreads muy pequeños; los valores poco negociados, algunas criptomonedas y las aplicaciones "sin comisiones" pueden tener spreads mucho mayores. Si operas a menudo, el spread pesa más que la comisión. Súmale la comisión del bróker para ver el coste total.</p>
+""",
+        "faq": [
+            ("¿Qué es el bid y qué es el ask?", "El bid es el mejor precio al que alguien está dispuesto a comprarte (tu precio de venta) y el ask, el mejor precio al que alguien te vende (tu precio de compra)."),
+            ("¿Por qué el spread cambia durante el día?", "Depende de cuánta gente esté comprando y vendiendo. En la apertura, el cierre o con noticias, y en mercados poco líquidos, el spread suele ensancharse."),
+            ("¿El spread se suma a la comisión?", "Sí. La comisión se cobra aparte y el spread va dentro del precio. Las plataformas que anuncian cero comisiones suelen ganar con el spread o con el cambio de divisa."),
+        ],
+        "relacionadas": ["coste-broker-anual", "cambio-divisa-comision", "ganancia-criptomonedas"],
+    },
 ]
