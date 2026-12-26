@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] clausius-clapeyron-presion-vapor — ecuación de Clausius-Clapeyron: presión de vapor a otra temperatura o entalpía de vaporización (ciencia)
-- [ ] ley-raoult-presion-vapor-disolucion — ley de Raoult: presión de vapor de una disolución según la fracción molar (ciencia)
-- [ ] produccion-berenjena-kilos — kilos de berenjenas por planta y cuántas plantas poner para una familia (jardin-y-campo)
-- [ ] produccion-cebolla-kilos — kilos de cebollas por metro cuadrado y cuántas plantar para todo el año (jardin-y-campo)
-- [ ] produccion-sandia-melon-kilos — cuántas sandías o melones da una planta y cuántas poner (jardin-y-campo)
 - [ ] consumo-tostadora-anual — cuánto gasta una tostadora o un sándwich al año en luz (dia-a-dia)
 - [ ] consumo-robot-cocina-anual — cuánto gasta al año un robot de cocina tipo Thermomix según las recetas (dia-a-dia)
 - [ ] consumo-campana-extractora-anual — cuánto gasta la campana extractora al año con motor y luz (dia-a-dia)
@@ -39,6 +34,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] clausius-clapeyron-presion-vapor — publicada el 2026-12-26
+- [x] ley-raoult-presion-vapor-disolucion — publicada el 2026-12-26
+- [x] produccion-berenjena-kilos — publicada el 2026-12-26
+- [x] produccion-cebolla-kilos — publicada el 2026-12-26
+- [x] produccion-sandia-melon-kilos — publicada el 2026-12-26
 - [x] obv-on-balance-volume — publicada el 2026-12-26
 - [x] cci-indice-canal-commodities — publicada el 2026-12-26
 - [x] adx-indice-direccional-medio — publicada el 2026-12-26

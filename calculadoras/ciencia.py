@@ -6648,4 +6648,115 @@ return r;
         ],
         "relacionadas": ["vida-media-reaccion-primer-orden", "energia-libre-gibbs-espontaneidad", "ley-de-hess-entalpia", "ley-gases-ideales"],
     },
+    {
+        "slug": "clausius-clapeyron-presion-vapor",
+        "titulo": "Calculadora de la ecuación de Clausius-Clapeyron",
+        "titulo_seo": "Ecuación de Clausius-Clapeyron: presión de vapor a otra temperatura o entalpía de vaporización",
+        "categoria": "ciencia",
+        "descripcion": "Calcula con la ecuación de Clausius-Clapeyron la presión de vapor de un líquido a otra temperatura, o su entalpía de vaporización a partir de dos medidas.",
+        "palabras": ["clausius clapeyron", "ecuacion de clausius clapeyron", "calcular presion de vapor", "entalpia de vaporizacion", "presion de vapor temperatura", "clausius clapeyron calculadora", "calor de vaporizacion"],
+        "intro": "Elige qué quieres calcular. Pon una presión de vapor conocida con su temperatura (por ejemplo, el punto de ebullición a 1 atm) y la otra temperatura, o dos medidas de presión y temperatura.",
+        "campos": [
+            {"id": "m", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "p2",
+             "opciones": [("p2", "La presión de vapor a otra temperatura"), ("h", "La entalpía de vaporización con dos medidas")]},
+            {"id": "p1", "etiqueta": "Presión de vapor conocida", "valor": 101.325, "paso": "any", "min": 0, "unidad": "kPa"},
+            {"id": "t1", "etiqueta": "Temperatura de esa presión", "valor": 100, "paso": "any", "unidad": "°C"},
+            {"id": "t2", "etiqueta": "Otra temperatura", "valor": 80, "paso": "any", "unidad": "°C"},
+            {"id": "h", "etiqueta": "Entalpía de vaporización", "valor": 40.66, "paso": "any", "min": 0, "unidad": "kJ/mol",
+             "segun": {"m": {"h": None}}, "ayuda": "Agua: 40,66 kJ/mol en su punto de ebullición. Etanol: unos 38,6. Acetona: unos 29,1."},
+            {"id": "p2", "etiqueta": "Presión de vapor a la otra temperatura", "valor": 47.4, "paso": "any", "min": 0, "unidad": "kPa",
+             "segun": {"m": {"p2": None}}},
+        ],
+        "calculo": r"""
+var R = 8.314462618, T1 = +v.t1 + 273.15, T2 = +v.t2 + 273.15, p1 = +v.p1;
+if (!(T1 > 0 && T2 > 0)) return "Las temperaturas tienen que estar por encima del cero absoluto (−273,15 °C).";
+if (!(p1 > 0)) return "Pon la presión de vapor conocida.";
+if (T1 === T2) return "Las dos temperaturas tienen que ser distintas.";
+if (v.m === "h") {
+  var p2 = +v.p2;
+  if (!(p2 > 0)) return "Pon la presión de vapor a la otra temperatura.";
+  var H = -R * Math.log(p2 / p1) / (1 / T2 - 1 / T1) / 1000;
+  var Tb = 1 / (1 / T1 - R * Math.log(101.325 / p1) / (H * 1000)) - 273.15;
+  return [["Entalpía de vaporización (kJ/mol)", H, "num"], ["Punto de ebullición estimado a 1 atm (°C)", Tb, "num"],
+    ["Cociente de presiones P₂ ÷ P₁", p2 / p1, "num"]];
+}
+var h = +v.h * 1000;
+if (!(h > 0)) return "Pon la entalpía de vaporización.";
+var P2 = p1 * Math.exp(-h / R * (1 / T2 - 1 / T1));
+return [["Presión de vapor a " + (+v.t2) + " °C (kPa)", P2, "num"], ["En milímetros de mercurio (mmHg)", P2 * 760 / 101.325, "num"],
+  ["En atmósferas", P2 / 101.325, "num"], ["Cociente de presiones P₂ ÷ P₁", P2 / p1, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La ecuación de Clausius-Clapeyron relaciona la presión de vapor de un líquido con la temperatura, suponiendo que la entalpía de vaporización es constante y que el vapor se comporta como un gas ideal:</p>
+<code class="formula">ln(P₂ ÷ P₁) = −ΔHvap ÷ R × (1 ÷ T₂ − 1 ÷ T₁)</code>
+<p>Las temperaturas van en kelvin (°C + 273,15), R = 8,314 J/(mol·K) y ΔHvap en J/mol. Despejando se obtiene P₂ o, si conoces dos presiones, ΔHvap = −R × ln(P₂ ÷ P₁) ÷ (1 ÷ T₂ − 1 ÷ T₁).</p>
+<h2>Ejemplo</h2>
+<p>El agua hierve a 100 °C con 101,325 kPa y su ΔHvap es 40,66 kJ/mol. A 80 °C: ln(P₂ ÷ 101,325) = −40.660 ÷ 8,314 × (1 ÷ 353,15 − 1 ÷ 373,15) = −0,742, así que P₂ = <strong>48,2 kPa</strong>. El valor medido es 47,4 kPa: la ecuación acierta con un error de un 2 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La presión de vapor crece casi exponencialmente con la temperatura. Un líquido hierve cuando su presión de vapor iguala la presión exterior: por eso en la montaña el agua hierve antes. La aproximación es buena en intervalos de unas decenas de grados; lejos de las temperaturas de partida la ΔHvap cambia y conviene usar la ecuación de Antoine con datos tabulados.</p>
+""",
+        "faq": [
+            ("¿Por qué las temperaturas van en kelvin?", "Porque la ecuación usa 1 ÷ T y solo tiene sentido con la temperatura absoluta. La calculadora convierte los °C a kelvin por ti."),
+            ("¿Qué entalpía de vaporización uso?", "La de tu líquido cerca de las temperaturas que comparas. Para el agua, 40,66 kJ/mol a 100 °C; a 25 °C es algo mayor, unos 44 kJ/mol."),
+            ("¿Sirve para la sublimación?", "Sí, con la entalpía de sublimación en lugar de la de vaporización y la presión de vapor del sólido."),
+        ],
+        "relacionadas": ["presion-vapor-agua-temperatura", "temperatura-ebullicion-agua-altitud", "ley-gases-ideales", "ley-arrhenius-energia-activacion"],
+    },
+    {
+        "slug": "ley-raoult-presion-vapor-disolucion",
+        "titulo": "Calculadora de la ley de Raoult",
+        "titulo_seo": "Ley de Raoult: presión de vapor de una disolución según la fracción molar",
+        "categoria": "ciencia",
+        "descripcion": "Calcula con la ley de Raoult la presión de vapor de una disolución con un soluto no volátil, o de una mezcla de dos líquidos y la composición del vapor.",
+        "palabras": ["ley de raoult", "presion de vapor disolucion", "raoult calculadora", "descenso presion de vapor", "fraccion molar presion de vapor", "mezcla benceno tolueno", "presion parcial raoult"],
+        "intro": "Elige el tipo de disolución. Pon la presión de vapor del líquido puro a la temperatura de trabajo y las cantidades en moles o la fracción molar.",
+        "campos": [
+            {"id": "m", "etiqueta": "Tipo de disolución", "tipo": "opciones", "valor": "nv",
+             "opciones": [("nv", "Disolvente con un soluto no volátil (sal, azúcar…)"), ("dos", "Mezcla de dos líquidos volátiles")]},
+            {"id": "pa", "etiqueta": "Presión de vapor del disolvente puro", "valor": 3.169, "paso": "any", "min": 0, "unidad": "kPa",
+             "segun": {"m": {"dos": "Presión de vapor del líquido A puro"}}, "ayuda": "Agua: 3,169 kPa a 25 °C y 101,3 kPa a 100 °C."},
+            {"id": "na", "etiqueta": "Moles de disolvente", "valor": 55.51, "paso": "any", "min": 0, "unidad": "mol",
+             "segun": {"m": {"dos": None}}, "ayuda": "1 kg de agua son 55,51 mol."},
+            {"id": "ns", "etiqueta": "Moles de partículas de soluto", "valor": 1, "paso": "any", "min": 0, "unidad": "mol",
+             "segun": {"m": {"dos": None}}, "ayuda": "Una sal que se disocia cuenta por cada ion: 1 mol de NaCl son unos 2 mol de partículas."},
+            {"id": "pb", "etiqueta": "Presión de vapor del líquido B puro", "valor": 3.79, "paso": "any", "min": 0, "unidad": "kPa",
+             "segun": {"m": {"nv": None}}},
+            {"id": "xa", "etiqueta": "Fracción molar del líquido A en el líquido", "valor": 0.5, "paso": "any", "min": 0, "max": 1,
+             "segun": {"m": {"nv": None}}},
+        ],
+        "calculo": r"""
+var pa = +v.pa;
+if (!(pa > 0)) return "Pon la presión de vapor del líquido puro.";
+if (v.m === "dos") {
+  var pb = +v.pb, xa = +v.xa;
+  if (!(pb > 0)) return "Pon la presión de vapor del líquido B puro.";
+  if (!(xa >= 0 && xa <= 1)) return "La fracción molar tiene que estar entre 0 y 1.";
+  var ppa = xa * pa, ppb = (1 - xa) * pb, P = ppa + ppb;
+  return [["Presión de vapor de la mezcla (kPa)", P, "num"], ["Presión parcial de A (kPa)", ppa, "num"], ["Presión parcial de B (kPa)", ppb, "num"],
+    ["Fracción molar de A en el vapor", ppa / P, "num"], ["Fracción molar de B en el vapor", ppb / P, "num"]];
+}
+var na = +v.na, ns = +v.ns;
+if (!(na > 0)) return "Pon los moles de disolvente.";
+if (!(ns >= 0)) return "Los moles de soluto no pueden ser negativos.";
+var x = na / (na + ns), P1 = x * pa;
+return [["Presión de vapor de la disolución (kPa)", P1, "num"], ["Fracción molar del disolvente", x, "num"],
+  ["Descenso de la presión de vapor (kPa)", pa - P1, "num"], ["Descenso relativo", (pa - P1) / pa * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La ley de Raoult dice que, en una disolución ideal, la presión parcial de cada componente es su fracción molar en el líquido por la presión de vapor que tendría puro:</p>
+<code class="formula">Pᵢ = xᵢ × Pᵢ°<br>con soluto no volátil: P = x(disolvente) × P°(disolvente), con x = moles de disolvente ÷ (moles de disolvente + moles de soluto)<br>con dos líquidos volátiles: P = x_A × P_A° + x_B × P_B° · fracción de A en el vapor: y_A = x_A × P_A° ÷ P</code>
+<h2>Ejemplo</h2>
+<p>Un mol de glucosa en 1 kg de agua (55,51 mol) a 25 °C: x(agua) = 55,51 ÷ 56,51 = 0,9823, y la presión de vapor baja de 3,169 a <strong>3,113 kPa</strong>. En una mezcla al 50 % de benceno (12,7 kPa a 25 °C) y tolueno (3,79 kPa), la presión total es 0,5 × 12,7 + 0,5 × 3,79 = 8,25 kPa, y el vapor tiene un 77 % de benceno.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un soluto no volátil siempre baja la presión de vapor, y de ahí salen el aumento del punto de ebullición y el descenso del de congelación. En una mezcla de dos líquidos, el vapor es más rico en el más volátil: es la base de la destilación. La ley funciona bien con disoluciones diluidas o con líquidos parecidos, como benceno y tolueno; mezclas como agua y etanol se desvían y forman azeótropos.</p>
+""",
+        "faq": [
+            ("¿Qué es una disolución ideal?", "Aquella en la que las fuerzas entre moléculas distintas son iguales a las que hay entre moléculas iguales. Se acercan a ella las disoluciones muy diluidas y las mezclas de líquidos parecidos."),
+            ("¿Cómo cuento una sal en la ley de Raoult?", "Por las partículas que forma al disolverse: 1 mol de NaCl da unos 2 mol de iones y 1 mol de CaCl₂, unos 3."),
+            ("¿Qué diferencia hay con la ley de Henry?", "Raoult se aplica al disolvente o a componentes abundantes; Henry, a gases o solutos muy diluidos, con una constante propia en lugar de la presión de vapor puro."),
+        ],
+        "relacionadas": ["molalidad-fraccion-molar", "descenso-crioscopico-ebulloscopico", "presion-osmotica", "ley-de-henry-solubilidad"],
+    },
 ]

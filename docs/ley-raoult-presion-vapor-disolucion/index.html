@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ley de Raoult: presión de vapor de una disolución según la fracción molar | TodoCalcula</title>
+<meta name="description" content="Calcula con la ley de Raoult la presión de vapor de una disolución con un soluto no volátil, o de una mezcla de dos líquidos y la composición del vapor.">
+<link rel="canonical" href="https://todocalcula.es/ley-raoult-presion-vapor-disolucion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ley de Raoult: presión de vapor de una disolución según la fracción molar | TodoCalcula">
+<meta property="og:description" content="Calcula con la ley de Raoult la presión de vapor de una disolución con un soluto no volátil, o de una mezcla de dos líquidos y la composición del vapor.">
+<meta property="og:url" content="https://todocalcula.es/ley-raoult-presion-vapor-disolucion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ley de Raoult", "url": "https://todocalcula.es/ley-raoult-presion-vapor-disolucion/", "description": "Calcula con la ley de Raoult la presión de vapor de una disolución con un soluto no volátil, o de una mezcla de dos líquidos y la composición del vapor.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es una disolución ideal?", "acceptedAnswer": {"@type": "Answer", "text": "Aquella en la que las fuerzas entre moléculas distintas son iguales a las que hay entre moléculas iguales. Se acercan a ella las disoluciones muy diluidas y las mezclas de líquidos parecidos."}}, {"@type": "Question", "name": "¿Cómo cuento una sal en la ley de Raoult?", "acceptedAnswer": {"@type": "Answer", "text": "Por las partículas que forma al disolverse: 1 mol de NaCl da unos 2 mol de iones y 1 mol de CaCl₂, unos 3."}}, {"@type": "Question", "name": "¿Qué diferencia hay con la ley de Henry?", "acceptedAnswer": {"@type": "Answer", "text": "Raoult se aplica al disolvente o a componentes abundantes; Henry, a gases o solutos muy diluidos, con una constante propia en lugar de la presión de vapor puro."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ley de Raoult", "item": "https://todocalcula.es/ley-raoult-presion-vapor-disolucion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ley de Raoult</span></nav>
+  <h1>Calculadora de la ley de Raoult</h1>
+  <p class="intro">Elige el tipo de disolución. Pon la presión de vapor del líquido puro a la temperatura de trabajo y las cantidades en moles o la fracción molar.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m"><span class="et">Tipo de disolución</span><select id="m" name="m"><option value="nv" selected>Disolvente con un soluto no volátil (sal, azúcar…)</option><option value="dos">Mezcla de dos líquidos volátiles</option></select></label><label class="campo" for="pa" data-segun="{&quot;m&quot;: {&quot;dos&quot;: &quot;Presión de vapor del líquido A puro&quot;}}"><span class="et">Presión de vapor del disolvente puro</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pa" name="pa" value="3.169"><span>kPa</span></div><small>Agua: 3,169 kPa a 25 °C y 101,3 kPa a 100 °C.</small></label><label class="campo" for="na" data-segun="{&quot;m&quot;: {&quot;dos&quot;: null}}"><span class="et">Moles de disolvente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="na" name="na" value="55.51"><span>mol</span></div><small>1 kg de agua son 55,51 mol.</small></label><label class="campo" for="ns" data-segun="{&quot;m&quot;: {&quot;dos&quot;: null}}"><span class="et">Moles de partículas de soluto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ns" name="ns" value="1"><span>mol</span></div><small>Una sal que se disocia cuenta por cada ion: 1 mol de NaCl son unos 2 mol de partículas.</small></label><label class="campo" for="pb" data-segun="{&quot;m&quot;: {&quot;nv&quot;: null}}"><span class="et">Presión de vapor del líquido B puro</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pb" name="pb" value="3.79"><span>kPa</span></div></label><label class="campo" for="xa" data-segun="{&quot;m&quot;: {&quot;nv&quot;: null}}"><span class="et">Fracción molar del líquido A en el líquido</span><input type="number" inputmode="decimal" step="any" min="0" max="1" id="xa" name="xa" value="0.5"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La ley de Raoult dice que, en una disolución ideal, la presión parcial de cada componente es su fracción molar en el líquido por la presión de vapor que tendría puro:</p>
+<code class="formula">Pᵢ = xᵢ × Pᵢ°<br>con soluto no volátil: P = x(disolvente) × P°(disolvente), con x = moles de disolvente ÷ (moles de disolvente + moles de soluto)<br>con dos líquidos volátiles: P = x_A × P_A° + x_B × P_B° · fracción de A en el vapor: y_A = x_A × P_A° ÷ P</code>
+<h2>Ejemplo</h2>
+<p>Un mol de glucosa en 1 kg de agua (55,51 mol) a 25 °C: x(agua) = 55,51 ÷ 56,51 = 0,9823, y la presión de vapor baja de 3,169 a <strong>3,113 kPa</strong>. En una mezcla al 50 % de benceno (12,7 kPa a 25 °C) y tolueno (3,79 kPa), la presión total es 0,5 × 12,7 + 0,5 × 3,79 = 8,25 kPa, y el vapor tiene un 77 % de benceno.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un soluto no volátil siempre baja la presión de vapor, y de ahí salen el aumento del punto de ebullición y el descenso del de congelación. En una mezcla de dos líquidos, el vapor es más rico en el más volátil: es la base de la destilación. La ley funciona bien con disoluciones diluidas o con líquidos parecidos, como benceno y tolueno; mezclas como agua y etanol se desvían y forman azeótropos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es una disolución ideal?</summary><p>Aquella en la que las fuerzas entre moléculas distintas son iguales a las que hay entre moléculas iguales. Se acercan a ella las disoluciones muy diluidas y las mezclas de líquidos parecidos.</p></details><details><summary>¿Cómo cuento una sal en la ley de Raoult?</summary><p>Por las partículas que forma al disolverse: 1 mol de NaCl da unos 2 mol de iones y 1 mol de CaCl₂, unos 3.</p></details><details><summary>¿Qué diferencia hay con la ley de Henry?</summary><p>Raoult se aplica al disolvente o a componentes abundantes; Henry, a gases o solutos muy diluidos, con una constante propia en lugar de la presión de vapor puro.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../molalidad-fraccion-molar/"><strong>Calculadora de molalidad, fracción molar y porcentaje en masa</strong><span>Calcula la molalidad, la fracción molar del soluto y del disolvente y el porcentaje en masa de una disolución a partir de las masas y las masas molares.</span></a><a class="tarjeta" href="../descenso-crioscopico-ebulloscopico/"><strong>Calculadora de descenso crioscópico y ascenso ebulloscópico</strong><span>Calcula cuánto baja el punto de congelación y cuánto sube el de ebullición de un disolvente al disolver un soluto, con el factor de van &#x27;t Hoff.</span></a><a class="tarjeta" href="../presion-osmotica/"><strong>Calculadora de presión osmótica (ecuación de van &#x27;t Hoff)</strong><span>Calcula la presión osmótica de una disolución con la ecuación de van &#x27;t Hoff (π = i·M·R·T) o la masa molar de un soluto a partir de la presión medida.</span></a><a class="tarjeta" href="../ley-de-henry-solubilidad/"><strong>Calculadora de la ley de Henry: solubilidad de un gas en agua</strong><span>Calcula la concentración de oxígeno, CO₂, nitrógeno u otro gas disuelto en agua según su presión parcial con la ley de Henry, en mol/L y mg/L.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m", "tipo": "opciones"}, {"id": "pa", "tipo": "numero"}, {"id": "na", "tipo": "numero"}, {"id": "ns", "tipo": "numero"}, {"id": "pb", "tipo": "numero"}, {"id": "xa", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var pa = +v.pa;
+if (!(pa > 0)) return "Pon la presión de vapor del líquido puro.";
+if (v.m === "dos") {
+  var pb = +v.pb, xa = +v.xa;
+  if (!(pb > 0)) return "Pon la presión de vapor del líquido B puro.";
+  if (!(xa >= 0 && xa <= 1)) return "La fracción molar tiene que estar entre 0 y 1.";
+  var ppa = xa * pa, ppb = (1 - xa) * pb, P = ppa + ppb;
+  return [["Presión de vapor de la mezcla (kPa)", P, "num"], ["Presión parcial de A (kPa)", ppa, "num"], ["Presión parcial de B (kPa)", ppb, "num"],
+    ["Fracción molar de A en el vapor", ppa / P, "num"], ["Fracción molar de B en el vapor", ppb / P, "num"]];
+}
+var na = +v.na, ns = +v.ns;
+if (!(na > 0)) return "Pon los moles de disolvente.";
+if (!(ns >= 0)) return "Los moles de soluto no pueden ser negativos.";
+var x = na / (na + ns), P1 = x * pa;
+return [["Presión de vapor de la disolución (kPa)", P1, "num"], ["Fracción molar del disolvente", x, "num"],
+  ["Descenso de la presión de vapor (kPa)", pa - P1, "num"], ["Descenso relativo", (pa - P1) / pa * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -341,3 +341,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Tecnología, Jardín, Día a día y Ahorro e inversión: ancho de banda HDMI y DisplayPort, producción de pepino, judías verdes por metro de fila, coste por km de la bici eléctrica y Williams %R; descartada monotonia-carga-entrenamiento-foster por duplicada; añadidas 15 ideas nuevas a cola.md) | 1676 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 15 ideas nuevas a cola.md) | 1676 |
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión y Conversores: OBV, CCI, ADX con +DI y −DI, Ichimoku y parsecs a años luz; descartada precio-por-terabyte-almacenamiento por duplicada de coste-por-tb-disco) | 1681 |
+| 2026-12-26 | 5 (publicadas directamente, Ciencia y Jardín: ecuación de Clausius-Clapeyron, ley de Raoult, producción de berenjena, de cebolla por metro cuadrado y de sandía y melón) | 1686 |

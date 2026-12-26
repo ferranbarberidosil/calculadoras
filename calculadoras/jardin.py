@@ -6602,4 +6602,155 @@ return r;
         ],
         "relacionadas": ["produccion-huerto", "huerto-metros-familia", "tutores-tomateras-canas", "produccion-pepino-kilos"],
     },
+    {
+        "slug": "produccion-berenjena-kilos",
+        "titulo": "Cuántas berenjenas da una planta y cuántas plantar",
+        "titulo_seo": "Producción de berenjena: kilos por planta y cuántas plantas poner para una familia",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de berenjenas dan tus plantas y cuántas matas hacen falta para tu familia según lo que coméis cada semana.",
+        "palabras": ["cuantas berenjenas da una planta", "produccion berenjena por planta", "cuantas plantas de berenjena para una familia", "kilos de berenjena por mata", "berenjena huerto produccion", "cuantas berenjenas plantar"],
+        "intro": "Pon cuántas plantas tienes o piensas poner, cómo las cultivas y cuántas berenjenas coméis en casa. Verás la cosecha y cuántas plantas os hacen falta.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cómo se cultiva", "tipo": "opciones", "valor": "3",
+             "opciones": [("3", "Huerto al aire libre"), ("1.5", "Maceta grande (30 litros o más)"), ("propio", "Mis propios kilos por planta")]},
+            {"id": "kp", "etiqueta": "Kilos por planta", "valor": 3, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"c": {"3": None, "1.5": None}}},
+            {"id": "n", "etiqueta": "Número de plantas", "valor": 4, "paso": 1, "min": 0},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Berenjena que come cada persona a la semana", "valor": 0.25, "unidad": "kg", "paso": "any", "min": 0, "ayuda": "Una berenjena mediana pesa unos 250 g."},
+            {"id": "s", "etiqueta": "Semanas de cosecha", "valor": 10, "unidad": "semanas", "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var kg = v.c === "propio" ? +v.kp : Number(v.c), n = +v.n, p = +v.p, cs = +v.cs, s = +v.s;
+if (!(kg > 0)) return "Pon los kilos por planta.";
+if (!(s >= 1)) return "Pon las semanas de cosecha.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var nec = p * cs * s, pl = nec > 0 ? Math.ceil(nec / kg) : 0, tot = n * kg;
+var r = [["Plantas que os hacen falta", pl, "int"], ["Berenjena que coméis en la temporada (kg)", nec, "num"]];
+if (n > 0) {
+  r.push(["Cosecha con tus plantas (kg)", tot, "num"], ["Berenjenas medianas aproximadas", tot / 0.25, "int"], ["Kilos a la semana", tot / s, "num"]);
+  r.push([tot >= nec ? "Os sobrarán (kg)" : "Os faltarán (kg)", Math.abs(tot - nec), "num"]);
+}
+r.push(["Superficie para las plantas necesarias (m², a 0,5 m² por planta)", pl * 0.5, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una berenjena sana al aire libre, con sol, calor y riego regular, da como orientación unos 3 kg de frutos en la temporada, entre 8 y 15 berenjenas según la variedad (en maceta, alrededor de la mitad). La cuenta es:</p>
+<code class="formula">lo que coméis = personas × kg por persona y semana × semanas de cosecha<br>plantas necesarias = lo que coméis ÷ kilos por planta (redondeando hacia arriba)<br>cosecha = plantas × kilos por planta</code>
+<p>Con un marco habitual de unos 60 cm entre plantas y 80 cm entre filas, cada planta ocupa alrededor de medio metro cuadrado.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 250 g de berenjena por persona y semana necesita 10 kg en 10 semanas de cosecha: con 3 kg por planta, hacen falta <strong>4 plantas</strong>. Con 4 plantas, la cosecha es de unos 12 kg, unas 48 berenjenas medianas, y os sobran unos 2 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La berenjena es de las hortalizas que más calor necesita: no la plantes hasta que las noches pasen de 15 °C y no esperes cosecha buena en veranos frescos. Recógelas cuando la piel esté brillante; si se vuelve mate y las semillas oscurecen, amargan y la planta produce menos. Son valores orientativos: el suelo, el clima y la variedad cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántas plantas de berenjena pongo para dos personas?", "Con dos o tres plantas suele bastar para comer berenjena fresca todo el verano."),
+            ("¿Cuándo se recogen las berenjenas?", "Cuando han alcanzado su tamaño y la piel brilla. Córtalas con tijera dejando un trozo de rabo, porque el tallo es duro."),
+            ("¿Hay que entutorar la berenjena?", "Conviene ponerle una caña, porque con el peso de los frutos las ramas se tumban o se parten."),
+        ],
+        "relacionadas": ["produccion-pimiento-kilos", "produccion-tomatera-kilos", "huerto-metros-familia", "produccion-huerto"],
+    },
+    {
+        "slug": "produccion-cebolla-kilos",
+        "titulo": "Cuántas cebollas da un metro cuadrado y cuántas plantar",
+        "titulo_seo": "Producción de cebolla: kilos por metro cuadrado y cuántas plantar para todo el año",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de cebollas salen de tu bancal y cuántos metros y plantones hacen falta para tener cebolla en casa los meses que quieras.",
+        "palabras": ["cuantas cebollas por metro cuadrado", "produccion cebolla por metro", "cuantas cebollas plantar", "kilos de cebolla por m2", "cebolla huerto produccion", "cuantos plantones de cebolla"],
+        "intro": "Pon los metros cuadrados que tienes o piensas dedicar a la cebolla, cuántas coméis en casa y cuántas semanas quieres cubrir, contando las que guardas.",
+        "campos": [
+            {"id": "c", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "3.5",
+             "opciones": [("3.5", "Huerto familiar con buen riego (unos 3,5 kg/m²)"), ("2", "Suelo pobre o poco riego (unos 2 kg/m²)"), ("propio", "Mis propios kilos por metro cuadrado")]},
+            {"id": "km", "etiqueta": "Kilos por metro cuadrado", "valor": 3.5, "paso": "any", "min": 0, "unidad": "kg/m²",
+             "segun": {"c": {"3.5": None, "2": None}}},
+            {"id": "m2", "etiqueta": "Superficie de cebollas", "valor": 6, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Cebolla que come cada persona a la semana", "valor": 0.2, "unidad": "kg", "paso": "any", "min": 0, "ayuda": "Una cebolla mediana pesa unos 150 g."},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 30, "unidad": "semanas", "paso": 1, "min": 1, "ayuda": "Bien curadas, las cebollas de guarda aguantan de 6 a 8 meses."},
+        ],
+        "calculo": r"""
+var km = v.c === "propio" ? +v.km : Number(v.c), m2 = +v.m2, p = +v.p, cs = +v.cs, s = +v.s;
+if (!(km > 0)) return "Pon los kilos por metro cuadrado.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var nec = p * cs * s, sup = nec / km, tot = m2 * km;
+var r = [["Superficie que os hace falta (m²)", sup, "num"], ["Plantones para esa superficie (a 30 por m²)", Math.ceil(sup * 30), "int"], ["Cebolla que coméis en ese tiempo (kg)", nec, "num"]];
+if (m2 > 0) {
+  r.push(["Cosecha con tu superficie (kg)", tot, "num"], ["Cebollas medianas aproximadas", tot / 0.15, "int"], ["Plantones para tu superficie", Math.ceil(m2 * 30), "int"],
+    ["Semanas que os dura la cosecha", p * cs > 0 ? tot / (p * cs) : 0, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un huerto familiar, la cebolla plantada a unos 10-15 cm en filas de 25-30 cm da como orientación entre 2 y 4 kg por metro cuadrado, unas 30 cebollas de 100 a 150 g. La cuenta es:</p>
+<code class="formula">lo que coméis = personas × kg por persona y semana × semanas<br>superficie necesaria = lo que coméis ÷ kg por m²<br>plantones = superficie × 30</code>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 200 g de cebolla por persona y semana y quiere cubrir 30 semanas necesita 24 kg. Con 3,5 kg/m² hacen falta <strong>unos 6,9 m²</strong>, unos 206 plantones. Con 6 m² cosecharíais 21 kg, cebolla para unas 26 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para que la cebolla aguante meses, elige variedades de guarda, deja de regar cuando las hojas empiecen a doblarse y cúrala al sol o a la sombra unos días antes de guardarla en un sitio seco y ventilado. Las cebollas tiernas o de verdeo se comen enseguida y no se guardan. Son valores orientativos: el suelo, el riego y la variedad cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántas cebollas caben en un metro cuadrado?", "Unas 30 si las plantas a 10-15 cm en filas de 25-30 cm. Más juntas salen más pequeñas."),
+            ("¿Cuándo se plantan las cebollas?", "Depende de la variedad: las de día corto se plantan en otoño y las de día largo, en primavera. Mira lo que pone el sobre o el semillero."),
+            ("¿Cuánto duran las cebollas guardadas?", "Las variedades de guarda, bien curadas y en un lugar seco, fresco y oscuro, aguantan de 6 a 8 meses."),
+        ],
+        "relacionadas": ["huerto-metros-familia", "rotacion-cultivos-huerto", "produccion-huerto", "produccion-tomatera-kilos"],
+    },
+    {
+        "slug": "produccion-sandia-melon-kilos",
+        "titulo": "Cuántas sandías o melones da una planta y cuántas poner",
+        "titulo_seo": "Producción de sandía y melón: frutos y kilos por planta y cuántas plantas poner",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas sandías o melones y cuántos kilos dan tus plantas, cuánto sitio ocupan y cuántas matas hacen falta para tu familia.",
+        "palabras": ["cuantas sandias da una planta", "cuantos melones da una planta", "produccion sandia por planta", "produccion melon por planta", "cuantas plantas de sandia poner", "cuantas plantas de melon para una familia"],
+        "intro": "Elige el cultivo, pon cuántas plantas tienes o piensas poner y cuánta fruta coméis en casa. Verás la cosecha, el sitio que ocupan y cuántas plantas os hacen falta.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "sandia",
+             "opciones": [("sandia", "Sandía (unos 3 frutos de 6 kg por planta)"), ("melon", "Melón (unos 4 frutos de 1,8 kg por planta)"), ("propio", "Mis propios datos")]},
+            {"id": "fr", "etiqueta": "Frutos por planta", "valor": 3, "paso": "any", "min": 0,
+             "segun": {"c": {"sandia": None, "melon": None}}},
+            {"id": "pf", "etiqueta": "Peso de cada fruto", "valor": 6, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"c": {"sandia": None, "melon": None}}},
+            {"id": "n", "etiqueta": "Número de plantas", "valor": 3, "paso": 1, "min": 0},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Fruta que come cada persona a la semana", "valor": 1, "unidad": "kg", "paso": "any", "min": 0},
+            {"id": "s", "etiqueta": "Semanas de cosecha", "valor": 6, "unidad": "semanas", "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var D = {sandia: [3, 6, 3], melon: [4, 1.8, 1.5]};
+var d = v.c === "propio" ? [+v.fr, +v.pf, 2] : D[v.c];
+if (!d) return "Elige el cultivo.";
+var fr = d[0], pf = d[1], esp = d[2], n = +v.n, p = +v.p, cs = +v.cs, s = +v.s;
+if (!(fr > 0)) return "Pon los frutos por planta.";
+if (!(pf > 0)) return "Pon el peso de cada fruto.";
+if (!(s >= 1)) return "Pon las semanas de cosecha.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var kg = fr * pf, nec = p * cs * s, pl = nec > 0 ? Math.ceil(nec / kg) : 0, tot = n * kg;
+var r = [["Plantas que os hacen falta", pl, "int"], ["Fruta que coméis en la temporada (kg)", nec, "num"], ["Kilos por planta", kg, "num"]];
+if (n > 0) {
+  r.push(["Cosecha con tus plantas (kg)", tot, "num"], ["Frutos aproximados", n * fr, "int"]);
+  r.push([tot >= nec ? "Os sobrarán (kg)" : "Os faltarán (kg)", Math.abs(tot - nec), "num"]);
+}
+r.push(["Superficie para las plantas necesarias (m², a " + String(esp).replace(".", ",") + " m² por planta)", pl * esp, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Como orientación para un huerto familiar, una planta de sandía bien regada da unas 3 sandías de unos 6 kg (unos 18 kg), y una de melón, unos 4 melones de 1,8 kg (unos 7 kg). La cuenta es:</p>
+<code class="formula">kilos por planta = frutos por planta × peso de cada fruto<br>lo que coméis = personas × kg por persona y semana × semanas de cosecha<br>plantas necesarias = lo que coméis ÷ kilos por planta (redondeando hacia arriba)</code>
+<p>Las dos rastrean mucho: la sandía necesita unos 3 m² por planta (por ejemplo, 2 m entre filas y 1,5 m entre plantas) y el melón, unos 1,5 m². Con tus propios datos, la calculadora cuenta 2 m² por planta.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 1 kg de sandía por persona y semana durante 6 semanas necesita 24 kg: con 18 kg por planta, hacen falta <strong>2 plantas</strong>, en unos 6 m². Con 3 plantas cosecharíais unas 9 sandías, 54 kg, y os sobrarían 30 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si quieres sandías más grandes, deja solo 2 o 3 frutos por planta y quita el resto cuando sean pequeños. La sandía está madura cuando el zarcillo junto al fruto se seca y la mancha donde apoya pasa de blanca a amarilla; el melón, cuando huele y el pedúnculo se agrieta o se suelta. Son valores orientativos: el clima, el riego y la variedad cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántas sandías da una planta?", "Entre 2 y 4 en un huerto familiar. Las variedades pequeñas, tipo mini, pueden dar más frutos de 2 a 3 kg."),
+            ("¿Cuántos melones da una mata?", "Entre 3 y 6, según la variedad y el cuidado. Los piel de sapo suelen dar menos frutos y más grandes que los cantalupos."),
+            ("¿Se pueden cultivar en maceta?", "Solo variedades pequeñas y en macetas grandes, de 40 litros o más, con un enrejado para que trepen. La cosecha será menor."),
+        ],
+        "relacionadas": ["produccion-calabacin-kilos", "produccion-pepino-kilos", "huerto-metros-familia", "produccion-huerto"],
+    },
 ]
