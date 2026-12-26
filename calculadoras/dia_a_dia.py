@@ -6387,4 +6387,211 @@ return [["Dinero que tiras al año", mes * 12, "eur"], ["Dinero que tiras al mes
         ],
         "relacionadas": ["presupuesto-mensual", "tupper-o-comer-fuera", "coste-por-uso"],
     },
+    {
+        "slug": "coste-anual-colegio-hijo",
+        "titulo": "Calculadora de lo que cuesta un hijo en el colegio al año",
+        "titulo_seo": "¿Cuánto cuesta el colegio de un hijo al año? Comedor, libros, uniforme y extraescolares",
+        "categoria": "dia-a-dia",
+        "descripcion": "Suma lo que cuesta al año un hijo en el colegio: cuotas, comedor, libros, material, uniforme, extraescolares, transporte y excursiones, y lo que sale al mes.",
+        "palabras": ["cuanto cuesta un hijo en el colegio", "gasto colegio al año", "coste curso escolar", "presupuesto vuelta al cole", "gasto comedor escolar al año", "coste colegio concertado al año", "gastos escolares por hijo"],
+        "intro": "Pon lo que pagas cada mes y lo que pagas una vez al año por cada hijo. Si tienes una beca o una ayuda para libros o comedor, réstala. Verás el coste del curso, lo que supone al mes y el total con todos tus hijos.",
+        "campos": [
+            {"id": "cuota", "etiqueta": "Cuota mensual del colegio (aportación, enseñanza)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "comedor", "etiqueta": "Comedor al mes", "valor": 120, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "extra", "etiqueta": "Extraescolares y acogida al mes", "valor": 40, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "trans", "etiqueta": "Transporte escolar al mes", "valor": 0, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "meses", "etiqueta": "Meses de curso que pagas", "valor": 9, "paso": 1, "min": 0, "max": 12, "unidad": "meses"},
+            {"id": "libros", "etiqueta": "Libros y licencias digitales", "valor": 250, "paso": "any", "min": 0, "unidad": "€/curso"},
+            {"id": "mat", "etiqueta": "Material escolar", "valor": 80, "paso": "any", "min": 0, "unidad": "€/curso"},
+            {"id": "unif", "etiqueta": "Uniforme, chándal y calzado", "valor": 0, "paso": "any", "min": 0, "unidad": "€/curso"},
+            {"id": "otros", "etiqueta": "Excursiones, AMPA y otros", "valor": 100, "paso": "any", "min": 0, "unidad": "€/curso"},
+            {"id": "beca", "etiqueta": "Becas y ayudas que recibes", "valor": 0, "paso": "any", "min": 0, "unidad": "€/curso"},
+            {"id": "hijos", "etiqueta": "Hijos en el colegio", "valor": 1, "paso": 1, "min": 1, "unidad": "hijos"},
+        ],
+        "calculo": r"""
+var meses = +v.meses, hijos = Math.max(1, Math.round(+v.hijos));
+if (!(meses >= 0) || meses > 12) return "Pon cuántos meses de curso pagas, de 0 a 12.";
+var mensual = (+v.cuota || 0) + (+v.comedor || 0) + (+v.extra || 0) + (+v.trans || 0);
+var unaVez = (+v.libros || 0) + (+v.mat || 0) + (+v.unif || 0) + (+v.otros || 0);
+var curso = mensual * meses + unaVez - (+v.beca || 0);
+if (curso < 0) return "Las ayudas son mayores que el gasto: revisa los datos.";
+var r = [["Coste del curso por hijo", curso, "eur"],
+         ["Repartido en 12 meses", curso / 12, "eur"],
+         ["Gastos mensuales del curso", mensual * meses, "eur"],
+         ["Gastos de una vez (libros, material, uniforme…)", unaVez, "eur"]];
+if (hijos > 1) r.splice(1, 0, ["Total con todos los hijos", curso * hijos, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman los gastos que pagas cada mes durante el curso y los que pagas una vez al año, y se restan las ayudas:</p>
+<code class="formula">coste del curso = (cuota + comedor + extraescolares + transporte) × meses + libros + material + uniforme + otros − ayudas<br>al mes = coste del curso ÷ 12</code>
+<h2>Ejemplo</h2>
+<p>En un colegio público, con comedor a 120 € al mes y extraescolares a 40 € durante 9 meses (1.440 €), más 250 € de libros, 80 € de material y 100 € de excursiones y AMPA, el curso cuesta <strong>1.870 €</strong> por hijo, unos 155,83 € al mes repartido en todo el año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El comedor y las extraescolares suelen ser la mayor parte del gasto, así que conviene empezar por ahí si quieres ajustarlo. Muchas comunidades autónomas y ayuntamientos tienen becas de comedor y programas de préstamo o gratuidad de libros: consulta las convocatorias de tu comunidad. Septiembre concentra los gastos de una vez, así que es buena idea ir apartando dinero durante el verano.</p>
+""",
+        "faq": [
+            ("¿Cuántos meses se paga el comedor escolar?", "Normalmente de septiembre a junio, aunque septiembre y junio suelen tener jornada reducida y en muchos colegios se pagan aparte o con otro precio. Pon el número de meses que pagas en tu caso."),
+            ("¿Las cuotas del colegio concertado son obligatorias?", "En los colegios concertados la enseñanza en las etapas concertadas es gratuita y las aportaciones a fundaciones o asociaciones son voluntarias. Los servicios como el comedor, la acogida o las actividades extraescolares sí se pagan."),
+            ("¿Puedo desgravar los gastos del colegio?", "Algunas comunidades autónomas tienen deducciones en el IRPF por gastos de libros, uniformes, enseñanza de idiomas o escuelas infantiles, con límites y requisitos de renta. Consulta las deducciones autonómicas de tu comunidad en la Agencia Tributaria."),
+        ],
+        "relacionadas": ["coste-bebe-primer-ano", "tupper-o-comer-fuera", "lista-compra-semanal", "talla-ropa-infantil"],
+    },
+    {
+        "slug": "lavanderia-autoservicio-o-casa",
+        "titulo": "Calculadora: ¿lavandería autoservicio o lavar en casa?",
+        "titulo_seo": "¿Sale más barato la lavandería autoservicio o lavar y secar en casa?",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara lo que cuesta cada colada en una lavandería autoservicio con lavar y secar en casa (luz, agua, detergente y la máquina) y la diferencia al año.",
+        "palabras": ["lavanderia autoservicio o lavadora en casa", "cuanto cuesta lavar en lavanderia", "coste colada lavanderia", "sale mas barato lavanderia o lavadora", "coste lavar y secar en casa", "lavanderia autoservicio precio al año", "comprar lavadora o ir a la lavanderia"],
+        "intro": "Pon cuántas coladas haces a la semana, lo que cobra la lavandería por lavar y secar, y los datos de tu casa: luz, agua, detergente y lo que te costaron la lavadora y la secadora. Si no secas a máquina, elige que no.",
+        "campos": [
+            {"id": "sem", "etiqueta": "Coladas a la semana", "valor": 4, "paso": "any", "min": 0, "unidad": "coladas"},
+            {"id": "seca", "etiqueta": "¿Secas a máquina?", "tipo": "opciones", "valor": "si", "opciones": [("si", "Sí, lavo y seco"), ("no", "No, solo lavo")]},
+            {"id": "pl", "etiqueta": "Lavandería: precio del lavado", "valor": 5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ps", "etiqueta": "Lavandería: precio del secado", "valor": 4, "paso": "any", "min": 0, "unidad": "€",
+             "segun": {"seca": {"si": "Lavandería: precio del secado", "no": None}}},
+            {"id": "kl", "etiqueta": "Casa: luz por lavado", "valor": 0.9, "paso": "any", "min": 0, "unidad": "kWh"},
+            {"id": "ks", "etiqueta": "Casa: luz por secado", "valor": 2, "paso": "any", "min": 0, "unidad": "kWh",
+             "segun": {"seca": {"si": "Casa: luz por secado", "no": None}}},
+            {"id": "kwh", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "agua", "etiqueta": "Agua por lavado", "valor": 50, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "pagua", "etiqueta": "Precio del agua", "valor": 2, "paso": "any", "min": 0, "unidad": "€/m³"},
+            {"id": "det", "etiqueta": "Detergente y suavizante por lavado", "valor": 0.2, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "maq", "etiqueta": "Precio de tus máquinas (lavadora y secadora)", "valor": 700, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vida", "etiqueta": "Años que duran", "valor": 10, "paso": "any", "min": 0, "unidad": "años"},
+        ],
+        "calculo": r"""
+var sem = +v.sem, seca = v.seca !== "no", kwh = +v.kwh || 0, vida = +v.vida;
+if (!(sem > 0)) return "Pon cuántas coladas haces a la semana.";
+if (!(vida > 0)) return "Pon cuántos años duran tus máquinas.";
+var anio = sem * 365 / 7;
+var luz = ((+v.kl || 0) + (seca ? (+v.ks || 0) : 0)) * kwh;
+var agua = (+v.agua || 0) / 1000 * (+v.pagua || 0);
+var amort = (+v.maq || 0) / (vida * anio);
+var casa = luz + agua + (+v.det || 0) + amort;
+var fuera = (+v.pl || 0) + (seca ? (+v.ps || 0) : 0);
+var dif = (fuera - casa) * anio;
+return [["Coste por colada en casa", casa, "eur"],
+        ["Coste por colada en la lavandería", fuera, "eur"],
+        ["Al año en casa", casa * anio, "eur"],
+        ["Al año en la lavandería", fuera * anio, "eur"],
+        [dif >= 0 ? "Ahorro al año lavando en casa" : "Ahorro al año en la lavandería", Math.abs(dif), "eur"],
+        ["Parte de la máquina en cada colada", amort, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En casa, cada colada cuesta la luz del lavado y del secado, el agua, el detergente y una parte del precio de las máquinas, repartido entre todas las coladas que harás con ellas. En la lavandería pagas el precio de cada máquina:</p>
+<code class="formula">casa = (kWh lavado + kWh secado) × precio de la luz + litros ÷ 1.000 × precio del m³ + detergente + precio de las máquinas ÷ (años × coladas al año)<br>lavandería = precio del lavado + precio del secado</code>
+<h2>Ejemplo</h2>
+<p>Con 4 coladas a la semana (unas 209 al año), 0,9 kWh por lavado y 2 kWh por secado a 0,15 €/kWh, 50 litros de agua a 2 €/m³, 0,20 € de detergente y unas máquinas de 700 € que duran 10 años, cada colada en casa cuesta <strong>1,07 €</strong>. En la lavandería, a 5 € el lavado y 4 € el secado, pagas 9 €: unos 1.654 € más al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lavar en casa sale mucho más barato si haces varias coladas a la semana. La lavandería compensa si lavas poco, si no tienes sitio para las máquinas o para cosas grandes como edredones y mantas, que en una lavadora normal no caben. Una secadora con bomba de calor gasta bastante menos que una de condensación o de evacuación; mira los kWh por ciclo en su etiqueta energética. Las máquinas de la lavandería suelen ser más grandes, así que una colada allí puede equivaler a más de una en casa.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta lavar en una lavandería autoservicio?", "Depende de la ciudad y del tamaño de la máquina. Como orientación, un lavado de unos 8 a 10 kg suele costar unos pocos euros y el secado otro tanto. Pon los precios de la lavandería que tengas cerca."),
+            ("¿Cuánta luz gasta una lavadora por lavado?", "Una lavadora actual gasta menos de 1 kWh en un programa normal y bastante menos en el programa eco. El dato del programa eco de 40-60 viene en la etiqueta energética."),
+            ("¿Compensa comprar una secadora?", "Si secas mucho a máquina, sí. Con la calculadora puedes ver cuánto te cuesta secar en casa frente a la lavandería: elige secar o no y compara los resultados."),
+        ],
+        "relacionadas": ["coste-lavadora-por-lavado", "coste-secadora-por-ciclo", "consumo-tendedero-electrico", "precio-hora-luz"],
+    },
+    {
+        "slug": "presupuesto-comunion",
+        "titulo": "Calculadora del presupuesto de una primera comunión",
+        "titulo_seo": "¿Cuánto cuesta una comunión? Presupuesto según los invitados",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula el presupuesto de una primera comunión según los invitados: banquete de adultos y niños, traje, fotos, recordatorios, detalles, decoración y animación.",
+        "palabras": ["presupuesto comunion", "cuanto cuesta una comunion", "gastos primera comunion", "coste comunion por invitado", "precio menu comunion", "calculadora comunion", "organizar comunion presupuesto"],
+        "intro": "Pon cuántos adultos y niños invitas, el precio de cada menú y lo que vas a gastar en el traje, el fotógrafo y los demás detalles. Verás el total y lo que sale por invitado.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Invitados adultos", "valor": 40, "paso": 1, "min": 0, "unidad": "personas"},
+            {"id": "ni", "etiqueta": "Invitados niños", "valor": 10, "paso": 1, "min": 0, "unidad": "niños"},
+            {"id": "ma", "etiqueta": "Precio del menú de adulto", "valor": 60, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mn", "etiqueta": "Precio del menú infantil", "valor": 30, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "traje", "etiqueta": "Traje o vestido, zapatos y complementos", "valor": 250, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "foto", "etiqueta": "Fotógrafo y vídeo", "valor": 300, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "rec", "etiqueta": "Recordatorios y detalles por invitado", "valor": 3.5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "deco", "etiqueta": "Decoración, flores y tarta aparte", "valor": 100, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "anim", "etiqueta": "Animación o castillo hinchable", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "otros", "etiqueta": "Otros gastos (peluquería, iglesia, invitaciones)", "valor": 50, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var ad = Math.round(+v.ad || 0), ni = Math.round(+v.ni || 0), inv = ad + ni;
+if (!(inv > 0)) return "Pon cuántos invitados vas a tener.";
+var banquete = ad * (+v.ma || 0) + ni * (+v.mn || 0);
+var detalles = inv * (+v.rec || 0);
+var resto = (+v.traje || 0) + (+v.foto || 0) + (+v.deco || 0) + (+v.anim || 0) + (+v.otros || 0);
+var total = banquete + detalles + resto;
+return [["Presupuesto total", total, "eur"],
+        ["Por invitado", total / inv, "eur"],
+        ["Banquete", banquete, "eur"],
+        ["Parte del banquete en el total", total > 0 ? banquete / total * 100 : 0, "pct"],
+        ["Recordatorios y detalles", detalles, "eur"],
+        ["Traje, fotos y demás", resto, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suma el banquete, que depende del número de invitados de cada tipo, los detalles que das a cada invitado y los gastos fijos:</p>
+<code class="formula">banquete = adultos × menú de adulto + niños × menú infantil<br>total = banquete + invitados × detalles + traje + fotos + decoración + animación + otros</code>
+<h2>Ejemplo</h2>
+<p>Con 40 adultos a 60 € y 10 niños a 30 €, el banquete cuesta 2.700 €. Con 3,50 € por invitado en recordatorios y detalles (175 €), 250 € de traje, 300 € de fotógrafo, 100 € de decoración y 50 € de otros gastos, la comunión cuesta <strong>3.575 €</strong>, unos 71,50 € por invitado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El banquete suele ser más de dos tercios del presupuesto, así que el número de invitados es lo que más cambia el total. Pregunta al restaurante si el precio del menú incluye la bebida, el IVA y la tarta, y si cobra aparte el espacio para los niños o la animación. Celebrarla en casa o en un local con comida por encargo puede reducir mucho el coste del banquete.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta de media una comunión?", "Depende sobre todo de los invitados y del restaurante. Una celebración de unos 50 invitados en restaurante suele costar varios miles de euros. Con la calculadora puedes ver cómo cambia el total con tus cifras."),
+            ("¿Cuánto cuesta un menú de comunión?", "Varía mucho según la zona y el restaurante. Pide presupuesto a varios y fíjate en lo que incluye: bebida, tarta, IVA, espacio infantil o barra libre."),
+            ("¿Cuánto se regala en una comunión?", "No hay una cantidad fija: depende de la relación con la familia y de la costumbre de la zona. Muchos invitados regalan una cantidad parecida al precio de su menú."),
+        ],
+        "relacionadas": ["presupuesto-boda", "mesas-para-evento", "cantidad-comida-fiesta", "raciones-tarta"],
+    },
+    {
+        "slug": "presupuesto-cumpleanos-infantil",
+        "titulo": "Calculadora del presupuesto de un cumpleaños infantil",
+        "titulo_seo": "¿Cuánto cuesta un cumpleaños infantil? Presupuesto según los niños",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto cuesta un cumpleaños infantil según los niños y los adultos: local o parque de bolas, merienda, tarta, bolsas de regalo, decoración y animador.",
+        "palabras": ["presupuesto cumpleaños infantil", "cuanto cuesta un cumpleaños infantil", "coste cumpleaños parque de bolas", "precio cumpleaños niños", "calculadora fiesta infantil", "gastos cumpleaños niño", "cumpleaños infantil por niño"],
+        "intro": "Pon cuántos niños y adultos vienen, lo que cobra el local por niño o el alquiler si es fijo, y lo que vas a gastar en tarta, bolsas de regalo, decoración y animación. Si lo haces en casa, deja el local a 0 y pon lo que gastas en comida.",
+        "campos": [
+            {"id": "ni", "etiqueta": "Niños invitados", "valor": 15, "paso": 1, "min": 0, "unidad": "niños"},
+            {"id": "ad", "etiqueta": "Adultos que se quedan", "valor": 8, "paso": 1, "min": 0, "unidad": "adultos"},
+            {"id": "pn", "etiqueta": "Precio por niño en el local (con merienda), o comida por niño en casa", "valor": 12, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pa", "etiqueta": "Comida y bebida por adulto", "valor": 5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "local", "etiqueta": "Alquiler fijo del local (si lo hay)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tarta", "etiqueta": "Tarta", "valor": 30, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "bolsa", "etiqueta": "Bolsa de regalo por niño", "valor": 3, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "deco", "etiqueta": "Decoración, globos e invitaciones", "valor": 20, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "anim", "etiqueta": "Animador, payaso o castillo hinchable", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var ni = Math.round(+v.ni || 0), ad = Math.round(+v.ad || 0);
+if (!(ni > 0)) return "Pon cuántos niños vienen.";
+var comida = ni * (+v.pn || 0) + ad * (+v.pa || 0);
+var bolsas = ni * (+v.bolsa || 0);
+var fijos = (+v.local || 0) + (+v.tarta || 0) + (+v.deco || 0) + (+v.anim || 0);
+var total = comida + bolsas + fijos;
+return [["Presupuesto total", total, "eur"],
+        ["Por niño invitado", total / ni, "eur"],
+        ["Comida y local", comida, "eur"],
+        ["Bolsas de regalo", bolsas, "eur"],
+        ["Gastos fijos (local, tarta, decoración, animación)", fijos, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suma lo que depende del número de niños y adultos (la merienda o el precio por niño del local y las bolsas de regalo) y los gastos fijos de la fiesta:</p>
+<code class="formula">total = niños × (precio por niño + bolsa) + adultos × comida por adulto + alquiler + tarta + decoración + animación</code>
+<h2>Ejemplo</h2>
+<p>Un cumpleaños en un parque de bolas con 15 niños a 12 € y 8 adultos a 5 € cuesta 220 € de local y merienda. Con 30 € de tarta, 3 € de bolsa por niño (45 €) y 20 € de decoración, el total es de <strong>315 €</strong>, unos 21 € por niño invitado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo que más cambia el total es el número de niños, sobre todo en los locales que cobran por niño. Pregunta qué incluye el precio: merienda, tarta, bebida para los adultos, monitores, tiempo de juego y si hay un mínimo de niños. Si varios niños de la clase cumplen años en fechas cercanas, celebrarlo juntos y repartir los gastos fijos lo abarata mucho.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta un cumpleaños en un parque de bolas?", "Muchos parques cobran por niño, con merienda incluida, y piden un mínimo de niños. Suma la tarta, la bebida de los adultos y las bolsas de regalo si no van incluidas."),
+            ("¿A cuántos niños invito?", "Una costumbre muy extendida es invitar a tantos niños como años cumple más uno en edades pequeñas, o a toda la clase en el colegio. Con la calculadora puedes ver cuánto cambia el presupuesto con cada opción."),
+            ("¿Cuánto se pone en una bolsa de cumpleaños?", "Suele ser un detalle pequeño: algunas chucherías, un juguete pequeño o material de dibujo. Unos pocos euros por niño es lo más habitual."),
+        ],
+        "relacionadas": ["cantidad-comida-fiesta", "raciones-tarta", "dias-hasta-cumpleanos", "presupuesto-comunion"],
+    },
 ]

@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] duracion-pilas-raton-teclado — cuántos meses duran las pilas de un ratón o un teclado inalámbrico según los mAh y el consumo (tecnologia-e-informatica)
-- [ ] coste-anual-colegio-hijo — lo que cuesta al año un hijo en el colegio: comedor, material, uniforme, libros y extraescolares (dia-a-dia)
-- [ ] lavanderia-autoservicio-o-casa — lavar y secar en una lavandería autoservicio o en casa: coste por colada y al año (dia-a-dia)
-- [ ] presupuesto-comunion — presupuesto de una primera comunión según los invitados: banquete, traje, fotos y recordatorios (dia-a-dia)
-- [ ] presupuesto-cumpleanos-infantil — presupuesto de un cumpleaños infantil según los niños: local, comida, tarta y bolsas de regalo (dia-a-dia)
 - [ ] coste-gafas-lentillas-al-ano — gafas, lentillas diarias o mensuales: coste al año de cada opción (dia-a-dia)
 - [ ] precio-maximo-coche-segun-sueldo — qué precio de coche te puedes permitir según tu sueldo, la entrada y la cuota máxima (prestamos-e-hipotecas)
 - [ ] coste-sacar-efectivo-tarjeta-credito — comisión e intereses de sacar dinero del cajero con la tarjeta de crédito (prestamos-e-hipotecas)
@@ -39,6 +34,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] duracion-pilas-raton-teclado — publicada el 2026-12-26
+- [x] coste-anual-colegio-hijo — publicada el 2026-12-26
+- [x] lavanderia-autoservicio-o-casa — publicada el 2026-12-26
+- [x] presupuesto-comunion — publicada el 2026-12-26
+- [x] presupuesto-cumpleanos-infantil — publicada el 2026-12-26
 - [x] coste-por-foto-impresa-casa — publicada el 2026-12-26
 - [x] coste-hora-videojuego — publicada el 2026-12-26
 - [x] coste-total-movil-al-ano — publicada el 2026-12-26

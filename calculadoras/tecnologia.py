@@ -6600,4 +6600,51 @@ return [["Qué compensa", veredicto, "texto"],
         ],
         "relacionadas": ["vida-util-ssd", "consumo-ordenador", "coste-por-tb-disco", "fuente-alimentacion-pc"],
     },
+    {
+        "slug": "duracion-pilas-raton-teclado",
+        "titulo": "Calculadora de cuánto duran las pilas de un ratón o un teclado inalámbrico",
+        "titulo_seo": "¿Cuánto duran las pilas del ratón o el teclado inalámbrico? Meses según mAh y consumo",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos días y meses duran las pilas de tu ratón o teclado inalámbrico según su capacidad, el consumo y las horas de uso, y lo que gastas al año.",
+        "palabras": ["cuanto duran las pilas del raton", "duracion pilas teclado inalambrico", "pilas raton inalambrico meses", "consumo raton inalambrico mA", "autonomia raton pilas", "cuanto dura una pila AA en un raton", "pilas al año raton"],
+        "intro": "Pon los mAh de cada pila, cuántas lleva y cómo van conectadas, lo que consume el aparato usándolo y en reposo, y las horas que lo usas al día. Si no sabes el consumo, deja los valores de ejemplo, que son los de un ratón actual de bajo consumo.",
+        "campos": [
+            {"id": "mah", "etiqueta": "Capacidad de cada pila", "valor": 2000, "paso": "any", "min": 0, "unidad": "mAh"},
+            {"id": "n", "etiqueta": "Número de pilas", "valor": 1, "paso": 1, "min": 1, "unidad": "pilas"},
+            {"id": "con", "etiqueta": "Cómo van conectadas (si lleva más de una)", "tipo": "opciones", "valor": "serie", "opciones": [("serie", "En serie, una detrás de otra (lo habitual)"), ("paralelo", "En paralelo")]},
+            {"id": "uso", "etiqueta": "Consumo mientras lo usas", "valor": 2, "paso": "any", "min": 0, "unidad": "mA"},
+            {"id": "rep", "etiqueta": "Consumo en reposo", "valor": 0.05, "paso": "any", "min": 0, "unidad": "mA"},
+            {"id": "h", "etiqueta": "Horas de uso al día", "valor": 8, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "precio", "etiqueta": "Precio de cada pila", "valor": 0.6, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var mah = +v.mah, n = Math.max(1, Math.round(+v.n)), uso = +v.uso || 0, rep = +v.rep || 0, h = +v.h || 0, precio = +v.precio || 0;
+if (!(mah > 0)) return "Pon la capacidad de cada pila en mAh.";
+if (h > 24) return "Las horas de uso al día no pueden pasar de 24.";
+var cap = v.con === "paralelo" ? mah * n : mah;
+var dia = uso * h + rep * (24 - h);
+if (!(dia > 0)) return "Pon el consumo del aparato.";
+var dias = cap / dia;
+return [["Duración de las pilas", dias / 30.4375, "meses"],
+        ["Días", dias, "num"],
+        ["Pilas al año", n * 365 / dias, "num"],
+        ["Coste en pilas al año", n * 365 / dias * precio, "eur"],
+        ["Consumo al día (mAh)", dia, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La duración es la carga de las pilas dividida entre lo que gasta el aparato cada día. Si las pilas van en serie (lo habitual en teclados y ratones de dos pilas), se suman los voltios pero no los mAh, así que la capacidad es la de una sola pila. Si van en paralelo, sí se suman los mAh.</p>
+<code class="formula">consumo al día (mAh) = consumo en uso × horas de uso + consumo en reposo × (24 − horas de uso)<br>días = capacidad ÷ consumo al día</code>
+<h2>Ejemplo</h2>
+<p>Un ratón con una pila AA de 2.000 mAh que consume 2 mA mientras lo usas y 0,05 mA en reposo, usado 8 horas al día, gasta 16,8 mAh al día. La pila dura unos 119 días: <strong>3,9 meses</strong>. Al año gastas unas 3,1 pilas, unos 1,84 € a 0,60 € la pila.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación. Las pilas alcalinas dan menos capacidad cuanto más consume el aparato y cuanto más frío hace, y muchos aparatos dejan de funcionar antes de que la pila esté vacía del todo, cuando baja el voltaje. Las pilas recargables de NiMH tienen menos voltaje (1,2 V) y algunos aparatos avisan antes de batería baja con ellas. Los teclados con luz o los ratones para juegos con mucha frecuencia de sondeo consumen mucho más.</p>
+""",
+        "faq": [
+            ("¿Cuánto consume un ratón inalámbrico?", "Los ratones actuales de bajo consumo gastan unos pocos miliamperios al moverlos y casi nada en reposo. Los ratones para juegos de alta frecuencia o con luces pueden consumir diez veces más. El consumo exacto lo da el fabricante o se puede medir con un multímetro."),
+            ("¿Cuántos mAh tiene una pila AA o AAA?", "Una pila AA alcalina tiene entre unos 2.000 y 2.800 mAh y una AAA, entre unos 1.000 y 1.200, según la marca y el consumo del aparato. Las recargables de NiMH suelen tener unos 1.900 a 2.500 mAh en AA y unos 800 a 1.000 en AAA."),
+            ("¿Duran más si apago el ratón?", "Sí, si lo apagas con el interruptor cuando no lo usas, el consumo en reposo desaparece. Pon 0 en el consumo en reposo para verlo."),
+        ],
+        "relacionadas": ["pilas-recargables-o-desechables", "duracion-bateria-portatil", "edpi-sensibilidad-raton", "consumo-aparatos-en-espera"],
+    },
 ]
