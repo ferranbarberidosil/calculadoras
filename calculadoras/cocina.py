@@ -7878,4 +7878,49 @@ return [["Coste de la luz", kt * p, "eur"], ["Consumo total (kWh)", kt, "num"], 
         ],
         "relacionadas": ["sous-vide-tiempo", "coste-luz-olla-lenta-receta", "coste-luz-por-receta-horno", "coste-luz-yogurtera-yogur"],
     },
+    {
+        "slug": "coste-luz-maquina-helados",
+        "titulo": "Cuánto cuesta hacer helado en la heladera y el precio por litro",
+        "titulo_seo": "Heladera o máquina de helados: cuánto gasta en luz y el precio de un litro de helado casero",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto gasta en luz la máquina de helados, el precio de un litro de helado casero con los ingredientes y cuánto ahorras frente a comprarlo.",
+        "palabras": ["cuanto gasta una heladera", "maquina de helados consumo", "precio helado casero litro", "sale a cuenta hacer helado", "heladera compresor consumo luz", "coste helado casero", "helado casero o comprado"],
+        "intro": "Pon la potencia de la heladera, los minutos que tarda cada tanda, lo que te cuestan los ingredientes y el precio del helado que comprarías.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de la heladera", "valor": 180, "paso": "any", "min": 0, "unidad": "W", "ayuda": "La pone la etiqueta. Las de compresor suelen tener de 100 a 250 W; las de cubeta que se congela, solo un motor de unos 10-15 W."},
+            {"id": "mm", "etiqueta": "Minutos por tanda", "valor": 50, "paso": "any", "min": 0, "unidad": "min", "ayuda": "Si la de compresor enfría antes de echar la mezcla, suma también esos minutos."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "ing", "etiqueta": "Coste de los ingredientes por tanda", "valor": 3, "paso": "any", "min": 0, "unidad": "€", "ayuda": "Leche, nata, azúcar, huevos, fruta…"},
+            {"id": "l", "etiqueta": "Helado que sale por tanda", "valor": 1, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "pc", "etiqueta": "Precio del helado comprado", "valor": 6, "paso": "any", "min": 0, "unidad": "€/L"},
+            {"id": "s", "etiqueta": "Tandas al mes", "valor": 2, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var w = +v.w, mm = +v.mm, p = +v.p, ing = +v.ing, l = +v.l, pc = +v.pc, s = +v.s || 0;
+if (!(w >= 0) || !(mm >= 0) || !(p >= 0)) return "La potencia, los minutos y el precio de la luz no pueden ser negativos.";
+if (!(ing >= 0)) return "El coste de los ingredientes no puede ser negativo.";
+if (!(l > 0)) return "Pon los litros de helado que salen por tanda.";
+if (!(pc >= 0)) return "Pon el precio del helado comprado.";
+var kwh = w / 1000 * mm / 60, luz = kwh * p, t = luz + ing, pl = t / l, d = pc - pl;
+var r = [["Precio por litro de helado casero", pl, "eur"], ["Coste de una tanda", t, "eur"], ["De ella, luz", luz, "eur"], ["Consumo de una tanda (kWh)", kwh, "num"],
+  ["Precio del mismo helado comprado", pc * l, "eur"], [d >= 0 ? "Ahorro por litro" : "Sobrecoste por litro", Math.abs(d), "eur"]];
+if (s > 0) r.push([d >= 0 ? "Ahorro al año" : "Sobrecoste al año", Math.abs(d) * l * s * 12, "eur"], ["Litros al año", l * s * 12, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh de una tanda = potencia ÷ 1.000 × minutos ÷ 60<br>coste de la tanda = kWh × precio de la luz + ingredientes<br>precio por litro = coste de la tanda ÷ litros de helado</code>
+<p>Se toma que la heladera funciona todo el tiempo a la potencia de la etiqueta, así que es el caso más caro. En las de cubeta, el gasto principal es el del congelador al enfriar la cubeta, que ya está en marcha igualmente y no se cuenta aquí.</p>
+<h2>Ejemplo</h2>
+<p>Una heladera de compresor de 180 W durante 50 minutos gasta 180 ÷ 1.000 × 50 ÷ 60 = 0,15 kWh: poco más de <strong>2 céntimos</strong> con la luz a 0,15 €/kWh. Con 3 € de ingredientes para un litro, el helado casero sale a <strong>3,02 € el litro</strong>. Frente a un helado de 6 €/L, se ahorran casi 3 € por litro, unos 71 € al año con dos tandas al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el helado casero, la luz casi no cuenta: lo que marca el precio son los ingredientes, sobre todo la nata, los huevos y la fruta. Sale más a cuenta frente a helados de calidad o artesanos que frente a las tarrinas grandes del súper. Ten en cuenta que el helado casero lleva menos aire que el industrial, así que un litro casero pesa más y cunde más que un litro comprado.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta una máquina de helados?", "Una de compresor de 180 W durante 50 minutos gasta 0,15 kWh, unos 2 céntimos con la luz a 0,15 €/kWh. Una de cubeta gasta todavía menos en la máquina, porque solo mueve la pala."),
+            ("¿Qué es mejor, una heladera de compresor o de cubeta?", "La de compresor enfría sola y permite hacer varias tandas seguidas, pero es más cara y más grande. La de cubeta es barata, pero hay que congelar la cubeta entre 12 y 24 horas antes de cada tanda."),
+            ("¿Cuánto helado sale con un litro de mezcla?", "Algo más de un litro, porque al batirlo entra aire. En una heladera casera suele crecer entre un 20 y un 30 %, menos que el helado industrial."),
+        ],
+        "relacionadas": ["helado-casero-mezcla", "coste-luz-yogurtera-yogur", "coste-luz-deshidratador-fruta", "coste-receta-racion"],
+    },
 ]

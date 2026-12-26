@@ -7187,4 +7187,143 @@ return r;
         ],
         "relacionadas": ["produccion-zanahoria-kilos", "produccion-cebolla-kilos", "huerto-metros-familia", "densidad-siembra-cultivos"],
     },
+    {
+        "slug": "produccion-calabaza-kilos",
+        "titulo": "Cuántos kilos de calabaza da una planta y cuántas plantas poner",
+        "titulo_seo": "Producción de calabaza: kilos por planta, por metro cuadrado y cuántas plantas poner",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de calabaza salen de tu huerto según el tipo, cuántas plantas caben y cuántas necesitas para tu familia.",
+        "palabras": ["cuantas calabazas da una planta", "produccion calabaza por planta", "kilos de calabaza por m2", "marco plantacion calabaza", "cuantas plantas de calabaza poner", "produccion calabaza cacahuete", "cuanto espacio necesita una calabaza"],
+        "intro": "Elige el tipo de calabaza, pon los metros cuadrados que tienes, cuántos sois en casa, cuánto coméis a la semana y cuántas semanas quieres cubrir.",
+        "campos": [
+            {"id": "c", "etiqueta": "Tipo de calabaza", "tipo": "opciones", "valor": "cacahuete", "opciones": [["cacahuete", "De cacahuete (butternut)"], ["pequena", "Pequeña tipo potimarrón o Hokkaido"], ["grande", "Grande de asar o de cabello de ángel"]]},
+            {"id": "rd", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "1", "opciones": [["1", "Huerto familiar con buen suelo y riego"], ["0.7", "Suelo pobre, poco riego o plagas"]]},
+            {"id": "m2", "etiqueta": "Superficie que tienes", "valor": 12, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Lo que come cada persona a la semana", "valor": 250, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 16, "unidad": "semanas", "paso": 1, "min": 1, "ayuda": "La calabaza de invierno bien curada aguanta varios meses."},
+        ],
+        "calculo": r"""
+var D = {cacahuete: [1 / 3, 5, 4, "1,5 × 2 m"], pequena: [1 / 3, 4, 3, "1,5 × 2 m"], grande: [0.25, 10, 2, "2 × 2 m"]};
+var d = D[v.c]; if (!d) return "Elige el tipo de calabaza.";
+var rd = Number(v.rd), m2 = +v.m2, p = +v.p, cs = +v.cs / 1000, s = +v.s;
+if (!(rd > 0)) return "Elige el rendimiento.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "Lo que coméis no puede ser negativo.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+var kp = d[1] * rd, km = d[0] * kp, kg = p * cs * s, pl = Math.ceil(kg / kp * 1.1);
+var r = [["Plantas que necesitáis (con un 10 % de reserva)", pl, "int"], ["Superficie para esas plantas (m²)", pl / d[0], "num"],
+  ["Kilos que coméis en ese tiempo", kg, "num"], ["Kilos por planta", kp, "num"], ["Calabazas por planta (aprox.)", Math.round(d[2] * rd), "int"], ["Kilos por metro cuadrado", km, "num"], ["Marco de plantación orientativo", d[3], "texto"]];
+if (m2 > 0) { var np = Math.floor(m2 * d[0] + 1e-9), tot = np * kp;
+  r.push(["Plantas que caben en tu superficie", np, "int"], ["Cosecha con tu superficie (kg)", tot, "num"], ["Semanas que os dura", p * cs > 0 ? tot / (p * cs) : 0, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La calabaza es una planta rastrera que ocupa mucho: en un huerto familiar se suele poner una planta cada 3 m² (marco de 1,5 × 2 m) y las de fruto grande, una cada 4 m² (2 × 2 m). Como orientación se toma:</p>
+<code class="formula">de cacahuete: unas 4 calabazas de 1,2 kg, 5 kg por planta · pequeña tipo potimarrón: unas 3 de 1,3 kg, 4 kg por planta · grande de asar o de cabello: unas 2 de 5 kg, 10 kg por planta<br>plantas = kilos que coméis ÷ kilos por planta × 1,1</code>
+<p>El 10 % de más cubre las plantas que se pierden o dan menos. Con suelo pobre se multiplica la cosecha por 0,7.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 250 g de calabaza por persona a la semana durante 16 semanas necesita 16 kg. Con calabaza de cacahuete, a 5 kg por planta, son <strong>4 plantas</strong> con la reserva, unos 12 m². En esos 12 m² salen unos 20 kg, para unas 20 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La calabaza necesita sol, mucho abono (se suele plantar sobre estiércol bien hecho) y riego regular sin mojar las hojas, que cogen oídio con facilidad. Se cosecha cuando el tallo se seca y la piel ya no se raya con la uña. Curada al sol una o dos semanas y guardada en un sitio seco y fresco, la de invierno aguanta de 3 a 6 meses. Si te falta espacio, guíala por una valla o deja que se extienda fuera del bancal. Son valores orientativos: la variedad, el suelo y el clima cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántas calabazas da una planta?", "Entre 2 y 5 según la variedad. Las de fruto pequeño dan más piezas; las grandes, una o dos, que pueden pasar de 5 kg."),
+            ("¿Cuánto espacio necesita una planta de calabaza?", "Entre 3 y 4 m², porque sus guías se extienden varios metros. Las variedades de mata compacta ocupan algo menos."),
+            ("¿Cuánto tarda la calabaza desde que se planta?", "Las de invierno, de 90 a 120 días. Se siembran en primavera, cuando ya no hay heladas, y se recogen a finales de verano u otoño."),
+        ],
+        "relacionadas": ["produccion-calabacin-kilos", "produccion-sandia-melon-kilos", "huerto-metros-familia", "densidad-siembra-cultivos"],
+    },
+    {
+        "slug": "produccion-maiz-dulce-mazorcas",
+        "titulo": "Cuántas mazorcas de maíz dulce da un metro cuadrado y cuántas semillas sembrar",
+        "titulo_seo": "Producción de maíz dulce: mazorcas por metro cuadrado y cuántas semillas sembrar",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas mazorcas de maíz dulce salen de tu huerto, cuántas plantas y semillas necesitas y cuánto espacio ocupan.",
+        "palabras": ["cuantas mazorcas da una planta de maiz", "produccion maiz dulce por m2", "marco siembra maiz dulce", "cuantas semillas de maiz sembrar", "maiz dulce huerto familiar", "plantas de maiz por metro cuadrado", "cuanto produce el maiz dulce"],
+        "intro": "Pon los metros cuadrados que tienes, cuántos sois en casa, cuántas mazorcas coméis a la semana y cuántas semanas quieres cubrir.",
+        "campos": [
+            {"id": "rd", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "1", "opciones": [["1", "Huerto familiar con buen suelo y riego"], ["0.7", "Suelo pobre, poco riego o plagas"]]},
+            {"id": "m2", "etiqueta": "Superficie que tienes", "valor": 6, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Mazorcas que come cada persona a la semana", "valor": 1, "paso": "any", "min": 0},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 6, "unidad": "semanas", "paso": 1, "min": 1, "ayuda": "El maíz dulce se come recién cogido; para alargar la temporada, siembra en varias tandas."},
+        ],
+        "calculo": r"""
+var rd = Number(v.rd), m2 = +v.m2, p = +v.p, cs = +v.cs, s = +v.s, dens = 5, mz = 1.5, sem = 2;
+if (!(rd > 0)) return "Elige el rendimiento.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "Lo que coméis no puede ser negativo.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+var mp = mz * rd, n = p * cs * s, pl = Math.ceil(n / mp * 1.1);
+var r = [["Plantas que necesitáis (con un 10 % de reserva)", pl, "int"], ["Semillas que sembrar (2 por golpe)", pl * sem, "int"], ["Superficie para esas plantas (m²)", pl / dens, "num"],
+  ["Mazorcas que coméis en ese tiempo", n, "num"], ["Mazorcas por planta", mp, "num"], ["Mazorcas por metro cuadrado", dens * mp, "num"], ["Marco de siembra orientativo", "75 × 25 cm, en bloque de al menos 4 filas", "texto"]];
+if (m2 > 0) { var np = Math.floor(m2 * dens + 1e-9), tot = np * mp;
+  r.push(["Plantas que caben en tu superficie", np, "int"], ["Mazorcas con tu superficie", Math.floor(tot), "int"], ["Semanas que os duran", p * cs > 0 ? tot / (p * cs) : 0, "num"]);
+  if (np < 16) r.push(["Aviso", "Con menos de 16 plantas la polinización puede fallar: ponlas en un bloque cuadrado, no en una sola fila", "texto"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un huerto familiar el maíz dulce se siembra a unos 75 cm entre filas y 25 cm entre plantas: unas 5 plantas por metro cuadrado. Cada planta da normalmente una mazorca buena y, a veces, una segunda más pequeña. Como orientación se toma:</p>
+<code class="formula">mazorcas por planta = 1,5<br>plantas = mazorcas que coméis ÷ 1,5 × 1,1<br>semillas = plantas × 2 (se siembran 2 por golpe y se deja la más fuerte)</code>
+<p>El 10 % de más cubre las plantas que se pierden o dan mazorcas mal granadas. Con suelo pobre se multiplica la cosecha por 0,7.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come una mazorca por persona a la semana durante 6 semanas necesita 24 mazorcas. A 1,5 por planta son <strong>18 plantas</strong> con la reserva (36 semillas), unos 3,6 m². En 6 m² caben 30 plantas y salen unas 45 mazorcas, para más de 11 semanas si se siembran en tandas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El maíz se poliniza con el viento: el polen cae de la flor de arriba a los «pelos» de la mazorca. Por eso se siembra en bloque (varias filas cortas juntas) y no en una sola fila larga; si no, salen mazorcas con huecos sin grano. Necesita sol, calor y mucho riego cuando florece. Se cosecha cuando los pelos se ponen marrones y el grano suelta un líquido lechoso al apretarlo; a partir de ahí el azúcar se convierte en almidón en pocos días, así que conviene sembrar en tandas de 2 o 3 semanas. Son valores orientativos: la variedad, el suelo y el clima cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántas mazorcas da una planta de maíz dulce?", "Una buena y, a veces, una segunda más pequeña. En un huerto se cuenta con una y media de media."),
+            ("¿Cuántas plantas de maíz caben en un metro cuadrado?", "Unas 5 a un marco de 75 × 25 cm. Más juntas, las mazorcas salen más pequeñas."),
+            ("¿Por qué el maíz se siembra en bloques?", "Porque lo poliniza el viento. En un bloque de varias filas el polen llega mejor a todas las mazorcas que en una fila sola."),
+        ],
+        "relacionadas": ["produccion-judias-verdes-kilos", "produccion-calabaza-kilos", "huerto-metros-familia", "densidad-siembra-cultivos"],
+    },
+    {
+        "slug": "produccion-alcachofa-kilos",
+        "titulo": "Cuántos kilos de alcachofas da una planta y cuántas plantas poner",
+        "titulo_seo": "Producción de alcachofa: kilos por planta, por metro cuadrado y cuántas plantas poner",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas alcachofas y cuántos kilos salen de tu huerto, cuántas plantas caben y cuántas necesitas para tu familia en una temporada.",
+        "palabras": ["cuantas alcachofas da una planta", "produccion alcachofa por planta", "kilos de alcachofa por m2", "marco plantacion alcachofa", "cuantas plantas de alcachofa poner", "alcachofa huerto familiar", "cuanto produce una alcachofera"],
+        "intro": "Pon los metros cuadrados que tienes, cuántos sois en casa, cuánto coméis a la semana y cuántas semanas dura vuestra temporada de alcachofas.",
+        "campos": [
+            {"id": "rd", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "1", "opciones": [["1", "Planta de 2.º a 4.º año, buen suelo y riego"], ["0.6", "Primer año, suelo pobre o poco riego"]]},
+            {"id": "m2", "etiqueta": "Superficie que tienes", "valor": 6, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Lo que come cada persona a la semana", "valor": 200, "paso": "any", "min": 0, "unidad": "g", "ayuda": "Una alcachofa entera pesa unos 200 g."},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 12, "unidad": "semanas", "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var rd = Number(v.rd), m2 = +v.m2, p = +v.p, cs = +v.cs / 1000, s = +v.s, dens = 1, ap = 10, pa = 0.2;
+if (!(rd > 0)) return "Elige el rendimiento.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "Lo que coméis no puede ser negativo.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+var np1 = ap * rd, kp = np1 * pa, kg = p * cs * s, pl = Math.ceil(kg / kp * 1.1);
+var r = [["Plantas que necesitáis (con un 10 % de reserva)", pl, "int"], ["Superficie para esas plantas (m²)", pl / dens, "num"],
+  ["Kilos que coméis en ese tiempo", kg, "num"], ["Alcachofas que coméis (aprox.)", Math.round(kg / pa), "int"], ["Alcachofas por planta y temporada", np1, "num"], ["Kilos por planta", kp, "num"], ["Marco de plantación orientativo", "1 × 1 m", "texto"]];
+if (m2 > 0) { var np = Math.floor(m2 * dens + 1e-9), tot = np * kp;
+  r.push(["Plantas que caben en tu superficie", np, "int"], ["Cosecha con tu superficie (kg)", tot, "num"], ["Alcachofas con tu superficie", Math.round(tot / pa), "int"], ["Semanas que os duran", p * cs > 0 ? tot / (p * cs) : 0, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La alcachofera es una planta perenne y grande: en un huerto familiar se pone a un metro entre plantas, una por metro cuadrado. Como orientación se toma:</p>
+<code class="formula">alcachofas por planta y temporada = 10, de unos 200 g → 2 kg por planta<br>plantas = kilos que coméis ÷ kilos por planta × 1,1</code>
+<p>El 10 % de más cubre las plantas que fallan. El primer año, con suelo pobre o con poco riego, la cosecha se multiplica por 0,6.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 200 g de alcachofa por persona a la semana (una alcachofa) durante 12 semanas necesita 9,6 kg, unas 48 alcachofas. A 2 kg por planta son <strong>6 plantas</strong> con la reserva, unos 6 m², que dan unos 12 kg: unas 60 alcachofas, para 15 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La alcachofa se planta a finales de verano con esquejes o hijuelos y produce desde el otoño hasta la primavera, según el clima. Da más del segundo al cuarto año; luego conviene renovarla con los hijuelos. Necesita sol, suelo profundo y riego regular, y no aguanta bien las heladas fuertes. Se corta cuando la alcachofa está prieta, antes de que se abran las brácteas. Son valores orientativos: la variedad, el suelo y el clima cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántas alcachofas da una planta?", "En un huerto familiar, entre 8 y 15 por temporada. La primera, la del centro, es la más grande; las de los brotes laterales son más pequeñas."),
+            ("¿Cuántos años produce una alcachofera?", "Unos 4 años a buen nivel. A partir de ahí produce menos y se renueva con los hijuelos que salen alrededor."),
+            ("¿Cuánto espacio necesita una alcachofa?", "Alrededor de un metro cuadrado, porque las hojas llegan a medir más de un metro de diámetro."),
+        ],
+        "relacionadas": ["produccion-col-repollo-kilos", "produccion-brocoli-coliflor-kilos", "huerto-metros-familia", "densidad-siembra-cultivos"],
+    },
 ]

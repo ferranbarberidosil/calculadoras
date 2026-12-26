@@ -6312,4 +6312,63 @@ return r;
         ],
         "relacionadas": ["tiempo-triatlon", "tiempo-aquabike", "calorias-remo-kayak", "ritmo-natacion"],
     },
+    {
+        "slug": "tiempo-triatlon-cros",
+        "titulo": "Calculadora de tiempo de triatlón cros",
+        "titulo_seo": "Calculadora de triatlón cros: tiempo total con natación, BTT, trail y transiciones",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu tiempo en un triatlón cros con natación, bicicleta de montaña y carrera por montaña según tus ritmos, el desnivel y las transiciones.",
+        "palabras": ["calculadora triatlon cros", "tiempo triatlon cros", "triatlon cross distancias", "xterra tiempo", "triatlon de montaña", "triatlon btt trail", "cuanto se tarda en un triatlon cros"],
+        "intro": "Pon las distancias de tu prueba, tus ritmos en terreno llano y el desnivel positivo de la bici y de la carrera. Las dos transiciones se suman al final.",
+        "campos": [
+            {"id": "dn", "etiqueta": "Distancia nadando", "valor": 1500, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "db", "etiqueta": "Distancia en bici de montaña", "valor": 30, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "hb", "etiqueta": "Desnivel positivo en bici", "valor": 800, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "dc", "etiqueta": "Distancia corriendo", "valor": 10, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "hc", "etiqueta": "Desnivel positivo corriendo", "valor": 300, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "mn", "etiqueta": "Ritmo nadando: minutos por 100 m", "valor": 2, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "sn", "etiqueta": "Ritmo nadando: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "vb", "etiqueta": "Velocidad en BTT por pistas llanas", "valor": 20, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "vs", "etiqueta": "Lo que subes en bici", "valor": 600, "paso": "any", "min": 0, "unidad": "m por hora", "ayuda": "Metros de desnivel que subes en una hora pedaleando. Un aficionado sube unos 500-800 m/h."},
+            {"id": "mc", "etiqueta": "Ritmo corriendo en llano: minutos por km", "valor": 5, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "sc", "etiqueta": "Ritmo corriendo: segundos", "valor": 30, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "tt", "etiqueta": "Tiempo de cada transición", "valor": 2, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var dn = +v.dn, db = +v.db, hb = +v.hb || 0, dc = +v.dc, hc = +v.hc || 0, rn = v.mn * 60 + +v.sn, vb = +v.vb, vs = +v.vs, rc = v.mc * 60 + +v.sc, tt = +v.tt || 0;
+if (!(dn >= 0 && db >= 0 && dc >= 0) || dn + db + dc <= 0) return "Pon las distancias.";
+if (hb < 0 || hc < 0 || tt < 0) return "El desnivel y las transiciones no pueden ser negativos.";
+if (dn > 0 && !(rn > 0)) return "Pon tu ritmo nadando.";
+if (db > 0 && !(vb > 0)) return "Pon tu velocidad en bici.";
+if (db > 0 && hb > 0 && !(vs > 0)) return "Pon cuántos metros subes en una hora en bici.";
+if (dc > 0 && !(rc > 0)) return "Pon tu ritmo corriendo.";
+
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; };
+
+var tn = dn / 100 * rn;
+var tb = db > 0 ? db / vb * 3600 + (hb > 0 ? hb / vs * 3600 * 0.5 : 0) : 0;
+var tc = dc > 0 ? (dc + hc / 100) * rc : 0;
+var tramos = [dn, db, dc].filter(function (x) { return x > 0; }).length, st = Math.max(0, tramos - 1) * tt * 60, tot = tn + tb + tc + st;
+var r = [["Tiempo total", hms(tot), "texto"], ["Natación", hms(tn), "texto"], ["Bici de montaña", hms(tb), "texto"], ["Carrera por montaña", hms(tc), "texto"], ["Transiciones", hms(st), "texto"]];
+if (db > 0) r.push(["Velocidad media en bici", db / tb * 3600, "num"]);
+if (dc > 0) { var rm = tc / dc; r.push(["Ritmo medio corriendo (min/km)", Math.floor(rm / 60) + ":" + (Math.round(rm % 60) < 10 ? "0" : "") + Math.round(rm % 60), "texto"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El triatlón cros cambia la bici de carretera por la de montaña y la carrera por un recorrido de trail, así que el desnivel pesa mucho. La calculadora parte de tus ritmos en llano y añade un tiempo por cada metro de subida:</p>
+<code class="formula">natación = metros ÷ 100 × ritmo por 100 m<br>bici = km ÷ velocidad en llano + desnivel ÷ metros que subes por hora × 0,5<br>carrera = (km + desnivel ÷ 100) × ritmo por km en llano<br>total = los tres tramos + 2 transiciones</code>
+<p>En la bici, el tiempo de subida se cuenta a la mitad porque en las subidas también se avanza y en las bajadas se recupera parte. En la carrera se usa la regla de los «kilómetros esfuerzo» del trail: cada 100 m de desnivel positivo cuentan como un kilómetro más en llano.</p>
+<h2>Ejemplo</h2>
+<p>Con 1.500 m nadando a 2:00 los 100 m, 30 km de BTT a 20 km/h en llano con 800 m de desnivel subiendo 600 m por hora, 10 km corriendo a 5:30 el km con 300 m de desnivel y 2 minutos por transición: natación 30:00; bici 1:30:00 + 800 ÷ 600 × 0,5 h = 2:10:00; carrera (10 + 3) × 5:30 = 1:11:30. En total, <strong>3:55:30</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las distancias cambian mucho de una prueba a otra. Las más largas, como las de tipo XTERRA, rondan los 1.500 m nadando, unos 30 km de BTT y unos 10 km corriendo; las cortas suelen quedarse en la mitad. Pon las de tu prueba y el desnivel que da la organización. La técnica en las bajadas, el barro o el calor pueden alejar mucho el tiempo real de la estimación: tómala como una referencia para repartir el esfuerzo y planificar la comida y la bebida.</p>
+""",
+        "faq": [
+            ("¿Qué distancias tiene un triatlón cros?", "Depende de la prueba. Las largas, como las de tipo XTERRA, rondan los 1.500 m nadando, 30 km en bici de montaña y 10 km corriendo; las cortas, más o menos la mitad."),
+            ("¿Cuánto se tarda en un triatlón cros?", "Un aficionado tarda entre 2 h 30 min y 4 horas en la distancia larga, según el desnivel y el terreno. Los mejores bajan de las 2 h 30 min."),
+            ("¿Qué bici se usa en un triatlón cros?", "Una bicicleta de montaña. Muchas pruebas no permiten bicis de gravel ni de carretera porque el recorrido tiene tramos técnicos."),
+        ],
+        "relacionadas": ["tiempo-triatlon", "tiempo-duatlon", "tiempo-ruta-btt-desnivel", "km-esfuerzo-trail"],
+    },
 ]

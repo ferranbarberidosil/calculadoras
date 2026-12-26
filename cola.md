@@ -27,14 +27,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] coste-luz-maquina-helados — cuánto cuesta en luz e ingredientes un litro de helado en la heladera (cocina-y-recetas)
-- [ ] produccion-calabaza-kilos — kilos de calabaza por planta y por metro cuadrado y cuántas plantas poner (jardin-y-campo)
-- [ ] produccion-maiz-dulce-mazorcas — mazorcas de maíz dulce por metro cuadrado y cuántas semillas sembrar (jardin-y-campo)
-- [ ] produccion-alcachofa-kilos — kilos de alcachofas por planta y por metro cuadrado y cuántas plantas poner (jardin-y-campo)
-- [ ] tiempo-triatlon-cros — tiempo de un triatlón cros con natación, BTT y trail según los ritmos (deporte-y-entrenamiento)
+- [ ] qstick-indicador-chande — QStick de Tushar Chande: media de cierre menos apertura para ver si dominan las velas alcistas (ahorro-e-inversion)
+- [ ] balance-of-power-bop — Balance of Power (BOP): fuerza de compradores frente a vendedores con apertura, máximo, mínimo y cierre (ahorro-e-inversion)
+- [ ] ease-of-movement-emv — Ease of Movement de Richard Arms: cuánto se mueve el precio por unidad de volumen (ahorro-e-inversion)
+- [ ] relative-vigor-index-rvi — Relative Vigor Index (RVI) con su línea de señal (ahorro-e-inversion)
+- [ ] volatilidad-chaikin — volatilidad de Chaikin: cambio de la EMA del rango de las sesiones (ahorro-e-inversion)
+- [ ] klinger-volume-oscillator — oscilador de volumen de Klinger con su señal (ahorro-e-inversion)
+- [ ] schaff-trend-cycle-stc — Schaff Trend Cycle (STC): MACD pasado por un estocástico doble (ahorro-e-inversion)
+- [ ] supertrend-indicador — Supertrend con el ATR y el multiplicador: línea de stop y tendencia (ahorro-e-inversion)
+- [ ] coste-luz-plancha-grill-electrica — cuánto cuesta en luz cocinar en la plancha o el grill eléctrico de mesa (cocina-y-recetas)
+- [ ] coste-luz-maquina-cafe-espresso — cuánto cuesta en luz cada café de la cafetera espresso o de cápsulas, con el calentamiento (cocina-y-recetas)
+- [ ] coste-luz-envasadora-vacio — cuánto cuesta envasar al vacío por bolsa, con la luz y el rollo (cocina-y-recetas)
+- [ ] produccion-boniato-kilos — kilos de boniato por planta y por metro cuadrado y cuántos esquejes poner (jardin-y-campo)
+- [ ] produccion-hinojo-kilos — kilos de hinojo por metro cuadrado y cuántas plantas poner (jardin-y-campo)
+- [ ] produccion-apio-kilos — kilos de apio por planta y por metro cuadrado y cuántas plantas poner (jardin-y-campo)
+- [ ] tiempo-triatlon-invierno — tiempo de un triatlón de invierno con carrera, BTT y esquí de fondo según los ritmos (deporte-y-entrenamiento)
 
 ## Hechas
 
+- [x] tiempo-triatlon-cros — publicada el 2026-12-26
+- [x] produccion-alcachofa-kilos — publicada el 2026-12-26
+- [x] produccion-maiz-dulce-mazorcas — publicada el 2026-12-26
+- [x] produccion-calabaza-kilos — publicada el 2026-12-26
+- [x] coste-luz-maquina-helados — publicada el 2026-12-26
 - [x] coste-luz-sous-vide-receta — publicada el 2026-12-26
 - [x] coste-luz-deshidratador-fruta — publicada el 2026-12-26
 - [x] tsi-true-strength-index — publicada el 2026-12-26
