@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] masa-roscos-de-vino — roscos de vino caseros según las unidades (cocina-y-recetas)
-- [ ] masa-perrunillas — perrunillas extremeñas según las unidades (cocina-y-recetas)
-- [ ] masa-tejas-almendra — tejas de almendra caseras según las unidades (cocina-y-recetas)
-- [ ] masa-carbayones — carbayones de Oviedo según las unidades (cocina-y-recetas)
-- [ ] masa-tarta-de-santiago — tarta de Santiago según el tamaño del molde (cocina-y-recetas)
 - [ ] tarifa-dj-eventos — cuánto cobrar como DJ en bodas y fiestas según las horas, el equipo y el desplazamiento (trabajo-y-sueldo)
 - [ ] tarifa-tatuador — precio de un tatuaje según las horas, el material y el diseño (trabajo-y-sueldo)
 - [ ] tarifa-maquillaje-novia — cuánto cobrar por maquillar a una novia y a sus invitadas, con prueba y desplazamiento (trabajo-y-sueldo)
@@ -40,6 +35,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] masa-roscos-de-vino — publicada el 2026-12-26
+- [x] masa-perrunillas — publicada el 2026-12-26
+- [x] masa-tejas-almendra — publicada el 2026-12-26
+- [x] masa-carbayones — publicada el 2026-12-26
+- [x] masa-tarta-de-santiago — publicada el 2026-12-26
 - [x] masa-frixuelos — publicada el 2026-12-26
 - [x] masa-quesada-pasiega — publicada el 2026-12-26
 - [x] masa-bartolillos — publicada el 2026-12-26

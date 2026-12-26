@@ -317,3 +317,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Trabajo y sueldo y Cocina: precio de un logotipo, reportaje de boda, ganancias de un profesor de yoga o pilates, planchado de ropa y casadielles asturianas; descartada 1 idea repetida y añadidas 15 ideas nuevas a cola.md) | 1586 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; descartada 1 idea repetida y añadidas 15 ideas nuevas a cola.md) | 1586 |
 | 2026-12-26 | 5 (publicadas directamente, Cocina: frixuelos asturianos, quesada pasiega según el molde, bartolillos madrileños, miguelitos de La Roda y huesos de santo) | 1591 |
+| 2026-12-26 | 5 (publicadas directamente, Cocina: roscos de vino, perrunillas extremeñas, tejas de almendra, carbayones de Oviedo y tarta de Santiago según el molde) | 1596 |

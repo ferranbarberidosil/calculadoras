@@ -7364,4 +7364,187 @@ return [["Almendra molida cruda (g)", M * 0.44, "int"], ["Azúcar para el mazap�
         ],
         "relacionadas": ["mazapan-casero-cantidades", "masa-panellets", "masa-bunuelos-cantidades", "turron-casero-proporciones"],
     },
+    {
+        "slug": "masa-roscos-de-vino",
+        "titulo": "Calculadora de roscos de vino caseros",
+        "titulo_seo": "Ingredientes para roscos de vino caseros según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el vino, el aceite, el azúcar, el anís en grano y el ajonjolí para hacer roscos de vino caseros según las unidades.",
+        "palabras": ["roscos de vino receta", "roscos de vino caseros", "roscos de vino cantidades", "roscos de vino andaluces", "como hacer roscos de vino", "dulces de navidad caseros"],
+        "intro": "Pon cuántos roscos quieres. Son los roscos de vino dulce, aceite y anís típicos de la Navidad en Andalucía, Castilla y Extremadura, que se rebozan en azúcar glas al salir del horno. Cada rosco lleva unos 25 g de masa.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de roscos", "valor": 30, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos roscos quieres.";
+var M = n * 25, H = M / 1.65;
+return [["Harina de trigo (g)", H, "int"], ["Vino dulce o moscatel (ml)", H * 0.2, "int"], ["Aceite de oliva (ml)", H * 0.22, "int"],
+        ["Azúcar (g)", H * 0.2, "int"], ["Anís en grano o matalahúva (g)", H * 0.01, "num"], ["Ajonjolí o sésamo (g)", H * 0.02, "num"],
+        ["Azúcar glas para rebozar (g)", n * 4, "int"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada rosco lleva unos 25 g de masa. La masa va en proporción a la harina: por cada 100 g de harina, <strong>20 ml de vino dulce, 22 ml de aceite de oliva y 20 g de azúcar</strong>, con 1 g de anís en grano y 2 g de ajonjolí. Es la receta de medio kilo de harina, un vaso pequeño de vino y otro de aceite, que da unos 33 roscos. Para rebozarlos, unos 4 g de azúcar glas por rosco.</p>
+<code class="formula">masa = roscos × 25 g<br>harina = masa ÷ 1,65<br>vino = harina × 0,2 · aceite = harina × 0,22</code>
+<h2>Ejemplo</h2>
+<p>Para 30 roscos hacen falta 750 g de masa: <strong>455 g de harina, 91 ml de vino dulce, 100 ml de aceite y 91 g de azúcar</strong>, con 4,5 g de anís en grano y 9,1 g de ajonjolí. Para rebozarlos, 120 g de azúcar glas.</p>
+<h2>Consejos</h2>
+<p>Fríe el aceite con una cáscara de naranja o limón, retírala y deja que se temple; así quita el sabor crudo del aceite. Tuesta un poco el anís y el ajonjolí en una sartén, mézclalos con el aceite, el vino y el azúcar, y añade la harina hasta tener una masa que no se pegue a las manos. Haz bolitas, aplánalas, ábreles un agujero en el centro con el dedo y hornéalas a 180 °C unos 15-20 minutos, hasta que estén apenas doradas por debajo. Rebózalas en azúcar glas cuando estén templadas.</p>
+""",
+        "faq": [
+            ("¿Qué vino se usa para los roscos?", "Lo tradicional es un vino dulce: moscatel, Pedro Ximénez o vino de Málaga. También se hacen con vino blanco, añadiendo algo más de azúcar a la masa."),
+            ("¿Por qué los roscos quedan duros?", "Por exceso de harina o de horno. La masa tiene que quedar blanda y aceitosa, y los roscos se sacan del horno cuando aún están claros por arriba: se endurecen un poco al enfriarse."),
+            ("¿Cuánto duran los roscos de vino?", "En una lata o un táper cerrado, unas tres semanas. Por eso son un dulce clásico para tener preparado en Navidad."),
+        ],
+        "relacionadas": ["masa-tortas-de-aceite", "polvorones-mantecados-cantidades", "masa-rosquillas-fritas", "galletas-caseras-cantidades"],
+    },
+    {
+        "slug": "masa-perrunillas",
+        "titulo": "Calculadora de perrunillas extremeñas",
+        "titulo_seo": "Ingredientes para perrunillas extremeñas caseras según cuántas quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la manteca de cerdo, el azúcar, los huevos, la levadura y la canela para hacer perrunillas extremeñas caseras según las unidades.",
+        "palabras": ["perrunillas receta", "perrunillas extremeñas", "perrunillas caseras", "perrunillas cantidades", "como hacer perrunillas", "perrunillas con manteca"],
+        "intro": "Pon cuántas perrunillas quieres. Son los dulces de manteca de cerdo de Extremadura y Salamanca, parecidos a un mantecado, que se pintan con huevo y se hornean hasta que se agrietan por arriba. Cada perrunilla lleva unos 35 g de masa.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de perrunillas", "valor": 30, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántas perrunillas quieres.";
+var M = n * 35, H = M / 2.12;
+return [["Harina de trigo (g)", H, "int"], ["Manteca de cerdo (g)", H * 0.5, "int"], ["Azúcar (g)", H * 0.4, "int"],
+        ["Huevos para la masa (unidades)", H * 0.2 / 50, "num"], ["Levadura química (g)", H * 0.016, "num"], ["Canela molida (g)", H * 0.004, "num"],
+        ["Huevos para pintar (unidades)", n / 30, "num"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada perrunilla lleva unos 35 g de masa. La masa va en proporción a la harina: por cada 100 g de harina, <strong>50 g de manteca de cerdo, 40 g de azúcar y 20 g de huevo</strong>, con 1,6 g de levadura química y una pizca de canela, además de ralladura de limón. Es la receta de 500 g de harina, 250 g de manteca, 200 g de azúcar y 2 huevos, que da unas 30 perrunillas. Para pintarlas, un huevo batido por cada 30.</p>
+<code class="formula">masa = perrunillas × 35 g<br>harina = masa ÷ 2,12<br>manteca = harina × 0,5 · azúcar = harina × 0,4</code>
+<h2>Ejemplo</h2>
+<p>Para 30 perrunillas hacen falta 1.050 g de masa: <strong>495 g de harina, 248 g de manteca, 198 g de azúcar y 2 huevos</strong>, con 7,9 g de levadura y 2 g de canela, y un huevo más para pintarlas.</p>
+<h2>Consejos</h2>
+<p>La manteca tiene que estar a temperatura ambiente. Bátela con el azúcar hasta que quede una crema blanca, añade los huevos y la ralladura, y después la harina tamizada con la levadura y la canela, mezclando con las manos solo hasta que se una. Haz bolas, aplánalas un poco, píntalas con huevo batido y, si quieres, pon una almendra encima. Hornéalas a 180 °C unos 20 minutos: se agrietan por arriba y tienen que quedar doradas. Déjalas enfriar en la bandeja, porque en caliente se rompen.</p>
+""",
+        "faq": [
+            ("¿Se pueden hacer perrunillas sin manteca de cerdo?", "Sí, con mantequilla o con aceite de oliva suave, aunque cambian la textura y el sabor. La manteca es la que les da su miga arenosa típica."),
+            ("¿Por qué se llaman perrunillas?", "No hay una explicación segura. Se suele decir que viene de «perruna», por ser un dulce sencillo y humilde, de pueblo."),
+            ("¿Cuánto duran las perrunillas?", "En una lata cerrada, unas dos semanas. Con los días se vuelven más tiernas."),
+        ],
+        "relacionadas": ["polvorones-mantecados-cantidades", "masa-roscos-de-vino", "galletas-caseras-cantidades", "masa-tortas-de-aceite"],
+    },
+    {
+        "slug": "masa-tejas-almendra",
+        "titulo": "Calculadora de tejas de almendra caseras",
+        "titulo_seo": "Ingredientes para tejas de almendra caseras según cuántas quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula las claras, el azúcar, la harina, la mantequilla y la almendra laminada para hacer tejas de almendra caseras según las unidades.",
+        "palabras": ["tejas de almendra receta", "tejas de almendra caseras", "tejas de almendra cantidades", "tejas de toledo", "como hacer tejas de almendra", "galletas tejas"],
+        "intro": "Pon cuántas tejas quieres. Son las galletas finas y curvadas de almendra laminada, típicas de Toledo y de muchas pastelerías, que se doblan sobre un rodillo al salir del horno. Cada teja de unos 7 cm lleva unos 13 g de masa.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de tejas", "valor": 25, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántas tejas quieres.";
+var M = n * 13, A = M / 3.3;
+return [["Azúcar (g)", A, "int"], ["Claras de huevo (unidades)", A * 0.6 / 30, "num"], ["Harina de trigo (g)", A * 0.3, "int"],
+        ["Mantequilla derretida (g)", A * 0.4, "int"], ["Almendra laminada (g)", A, "int"], ["Masa total (g)", M, "int"],
+        ["Bandejas de horno (unas 12 tejas por bandeja)", Math.ceil(n / 12 - 1e-9), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada teja de unos 7 cm lleva unos 13 g de masa. La masa va en proporción al azúcar: por cada 100 g de azúcar, <strong>60 g de clara (unas 2 claras), 30 g de harina, 40 g de mantequilla derretida y 100 g de almendra laminada</strong>. Es la receta de 2 claras, 100 g de azúcar, 30 g de harina, 40 g de mantequilla y 100 g de almendra, que da unas 25 tejas. Como se extienden mucho en el horno, caben unas 12 por bandeja.</p>
+<code class="formula">masa = tejas × 13 g<br>azúcar = almendra = masa ÷ 3,3<br>claras = azúcar × 0,6 ÷ 30 g</code>
+<h2>Ejemplo</h2>
+<p>Para 25 tejas hacen falta 325 g de masa: <strong>98 g de azúcar, 2 claras, 30 g de harina, 39 g de mantequilla y 98 g de almendra laminada</strong>, en 3 bandejas.</p>
+<h2>Consejos</h2>
+<p>Mezcla las claras con el azúcar sin montarlas, solo hasta que se disuelva un poco, añade la harina, la mantequilla derretida y templada y, por último, la almendra. Deja reposar la masa media hora en la nevera. Pon cucharaditas muy separadas sobre papel de horno y aplástalas con un tenedor mojado hasta que queden finas. Hornea a 180 °C unos 6-8 minutos, hasta que los bordes estén dorados, y dóblalas enseguida sobre un rodillo o una botella: en unos segundos se endurecen y ya no se pueden curvar.</p>
+""",
+        "faq": [
+            ("¿Por qué se rompen las tejas al doblarlas?", "Porque se han enfriado. Hay que doblarlas nada más salir del horno; si se endurecen, mete la bandeja un minuto más en el horno para que se ablanden."),
+            ("¿Qué hago con las claras que sobran de otras recetas?", "Las tejas son una de las mejores formas de aprovecharlas, junto con el merengue y los macarons. Las claras se pueden congelar y usar después."),
+            ("¿Cómo se conservan crujientes?", "En una lata bien cerrada, lejos de la humedad. Si se ablandan, un par de minutos en el horno las recupera."),
+        ],
+        "relacionadas": ["merengue-proporciones", "galletas-caseras-cantidades", "masa-panellets", "turron-casero-proporciones"],
+    },
+    {
+        "slug": "masa-carbayones",
+        "titulo": "Calculadora de carbayones de Oviedo",
+        "titulo_seo": "Ingredientes para carbayones de Oviedo caseros según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el hojaldre, la almendra molida, el azúcar, los huevos y el azúcar glas del baño para hacer carbayones de Oviedo caseros según las unidades.",
+        "palabras": ["carbayones receta", "carbayones de oviedo", "carbayones caseros", "carbayones cantidades", "como hacer carbayones", "dulces asturianos de almendra"],
+        "intro": "Pon cuántos carbayones quieres. Son los pasteles de Oviedo con una base de hojaldre rellena de crema de almendra y cubierta con un baño de yema y otro de azúcar. Cada carbayón lleva unos 25 g de hojaldre, 35 g de relleno y un baño de unos 10 g.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de carbayones", "valor": 12, "paso": 1, "min": 1},
+            {"id": "lam", "etiqueta": "Peso de una lámina de hojaldre", "valor": 275, "paso": "any", "min": 1, "unidad": "g"},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), lam = +v.lam;
+if (!(n >= 1 && lam > 0)) return "Pon cuántos carbayones quieres y el peso de la lámina de hojaldre.";
+var Hj = n * 25, R = n * 35;
+return [["Hojaldre (g)", Hj, "int"], ["Láminas de hojaldre", Math.ceil(Hj / lam - 1e-9), "int"],
+        ["Almendra molida (g)", R * 0.4, "int"], ["Azúcar para el relleno (g)", R * 0.35, "int"], ["Huevos para el relleno (unidades)", R * 0.25 / 50, "num"],
+        ["Yemas para el baño de yema", n / 6, "num"], ["Azúcar glas para el baño (g)", n * 8, "int"], ["Zumo de limón o agua para el baño (ml)", n * 1.6, "num"],
+        ["Relleno total (g)", R, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada carbayón lleva unos 25 g de hojaldre y 35 g de relleno. El relleno es un 40 % de <strong>almendra molida</strong>, un 35 % de azúcar y un 25 % de huevo batido, con un poco de licor o ralladura de limón si quieres. Por encima lleva primero una capa fina de yema (una yema por cada 6 carbayones) y luego un baño de azúcar glas desleído con zumo de limón: unos 8 g de azúcar glas y 1,6 ml de zumo por pastel.</p>
+<code class="formula">hojaldre = carbayones × 25 g<br>relleno = carbayones × 35 g → almendra 40 %, azúcar 35 %, huevo 25 %</code>
+<h2>Ejemplo</h2>
+<p>Para 12 carbayones hacen falta <strong>300 g de hojaldre (2 láminas de 275 g)</strong> y 420 g de relleno: 168 g de almendra molida, 147 g de azúcar y 2,1 huevos. El baño lleva 2 yemas, 96 g de azúcar glas y 19 ml de zumo de limón.</p>
+<h2>Consejos</h2>
+<p>Forra moldes de tartaleta ovalados o de magdalena con el hojaldre estirado fino y pínchalo. Bate los huevos con el azúcar, añade la almendra y llena los moldes hasta casi arriba. Hornea a 180 °C unos 20-25 minutos, hasta que el relleno esté cuajado y dorado. Ya fríos, pinta la parte de arriba con la yema y, cuando se seque, cubre con el glaseado de azúcar glas y limón, que tiene que quedar espeso y blanco. Déjalos secar una hora antes de servirlos.</p>
+""",
+        "faq": [
+            ("¿Por qué se llaman carbayones?", "Por el carbayu, el roble en asturiano. Carbayón es también el gentilicio popular de los habitantes de Oviedo, por un gran roble que había en el centro de la ciudad. El pastel se creó en Oviedo en los años veinte."),
+            ("¿Se pueden hacer sin el baño de yema?", "Sí, con solo el glaseado de azúcar quedan bien, aunque el doble baño es el de la receta tradicional y les da su color amarillo debajo del blanco."),
+            ("¿Qué moldes se usan?", "Moldes pequeños ovalados, de tipo barquita o tartaleta. Si no tienes, sirven los de magdalena o los de muffin."),
+        ],
+        "relacionadas": ["masa-casadielles", "masa-croissant-hojaldre", "masa-miguelitos", "masa-tarta-de-santiago"],
+    },
+    {
+        "slug": "masa-tarta-de-santiago",
+        "titulo": "Calculadora de tarta de Santiago según el molde",
+        "titulo_seo": "Ingredientes para tarta de Santiago casera según el tamaño del molde",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la almendra molida, el azúcar, los huevos, la canela, el limón y el azúcar glas para hacer una tarta de Santiago casera según el molde.",
+        "palabras": ["tarta de santiago receta", "tarta de santiago casera", "tarta de santiago cantidades", "tarta de almendra gallega", "como hacer tarta de santiago", "tarta de santiago molde 24"],
+        "intro": "Elige la forma del molde y pon sus medidas. La tarta de Santiago es la tarta gallega de almendra, azúcar y huevo, sin harina ni mantequilla, que se decora con la cruz de Santiago en azúcar glas. La receta de base es para un molde redondo de 24 cm.",
+        "campos": [
+            {"id": "f", "etiqueta": "Forma del molde", "tipo": "opciones", "valor": "red",
+             "opciones": [("red", "Redondo"), ("rect", "Cuadrado o rectangular")]},
+            {"id": "d", "etiqueta": "Diámetro", "valor": 24, "paso": "any", "min": 1, "unidad": "cm",
+             "segun": {"f": {"rect": "Largo"}}},
+            {"id": "a", "etiqueta": "Ancho", "valor": 20, "paso": "any", "min": 1, "unidad": "cm",
+             "segun": {"f": {"red": None}}},
+        ],
+        "calculo": r"""
+var d = +v.d, a = +v.a, area;
+if (v.f === "rect") { if (!(d > 0 && a > 0)) return "Pon el largo y el ancho del molde."; area = d * a; }
+else { if (!(d > 0)) return "Pon el diámetro del molde."; area = Math.PI * d * d / 4; }
+var k = area / (Math.PI * 144);
+return [["Almendra molida cruda (g)", 250 * k, "int"], ["Azúcar (g)", 250 * k, "int"], ["Huevos (unidades)", 5 * k, "num"],
+        ["Canela molida (g)", 1.5 * k, "num"], ["Ralladura de limón (limones)", k, "num"], ["Azúcar glas para decorar (g)", 20 * k, "int"],
+        ["Superficie del molde (cm²)", area, "int"], ["Veces la receta base (molde de 24 cm)", k, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta de base es para un molde redondo de 24 cm, que tiene 452 cm² de superficie: <strong>250 g de almendra molida, 250 g de azúcar y 5 huevos</strong>, con 1,5 g de canela (media cucharadita) y la ralladura de un limón, y unos 20 g de azúcar glas para decorar. Para otro molde se multiplica todo por la relación entre su superficie y la del molde de base, de modo que la tarta sale con la misma altura, unos 2,5 a 3 cm.</p>
+<code class="formula">superficie redonda = π × diámetro² ÷ 4<br>superficie rectangular = largo × ancho<br>factor = superficie ÷ 452,4 cm²</code>
+<h2>Ejemplo</h2>
+<p>Un molde redondo de 20 cm tiene 314 cm², 0,69 veces el de base: lleva <strong>174 g de almendra, 174 g de azúcar y 3,5 huevos</strong>, con 1 g de canela y 14 g de azúcar glas para decorar.</p>
+<h2>Consejos</h2>
+<p>Bate los huevos con el azúcar hasta que blanqueen y doblen su volumen, añade la ralladura y la canela y después la almendra con movimientos envolventes. Vierte la masa en el molde engrasado y forrado con papel en la base, y hornea a 180 °C unos 30-35 minutos, hasta que esté dorada y al pinchar salga limpio. Cuando esté fría, pon en el centro una plantilla de papel con la cruz de Santiago, espolvorea el azúcar glas por toda la superficie y retira la plantilla con cuidado.</p>
+""",
+        "faq": [
+            ("¿La tarta de Santiago lleva harina?", "No. La receta tradicional es solo almendra, azúcar y huevo, así que es apta para celíacos si la almendra no tiene trazas de gluten. Algunas versiones llevan una base fina de masa quebrada, pero la más conocida no."),
+            ("¿Qué almendra se usa?", "Almendra cruda molida, a ser posible marcona o de buena calidad. Si la mueles en casa, que no quede muy fina para que la tarta tenga algo de textura."),
+            ("¿Tiene denominación de origen?", "Sí, es Indicación Geográfica Protegida desde 2010. Para llevar el sello tiene que elaborarse en Galicia y llevar al menos un 33 % de almendra."),
+        ],
+        "relacionadas": ["bizcocho-molde-cantidades", "cambiar-molde-receta", "masa-quesada-pasiega", "mazapan-casero-cantidades"],
+    },
 ]
