@@ -56,3 +56,6 @@ CATEGORIAS = {
 FABRICA_HORA = "03:17"   # hora a la que se ejecuta la tanda automática
 FABRICA_TANDA = 15       # calculadoras por tanda
 REPO_URL = "https://github.com/ferranbarberidosil/calculadoras"
+
+# Correo de contacto que sale en las páginas de contacto y privacidad.
+CONTACTO_EMAIL = "ferranbarberi@gmail.com"

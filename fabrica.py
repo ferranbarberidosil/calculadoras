@@ -126,6 +126,7 @@ def pie(prefijo):
   <div class="pie-in">
     <p><strong>{esc(config.SITE_NAME)}</strong> · Calculadoras gratis online.</p>
     <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota"><a href="{prefijo}sobre-la-web/">Sobre la web</a> · <a href="{prefijo}contacto/">Contacto</a> · <a href="{prefijo}politica-de-privacidad/">Política de privacidad y cookies</a></p>
     <p class="nota">© {año} {esc(config.SITE_NAME)}</p>
   </div>
 </footer>
@@ -328,6 +329,55 @@ def pagina_categoria(clave, calcs):
     )
 
 
+def paginas_info():
+    """Páginas de información que pide AdSense: privacidad, contacto y sobre la web."""
+    sitio, correo = config.SITE_NAME, getattr(config, "CONTACTO_EMAIL", "")
+    enlace = f'<a href="mailto:{esc(correo)}">{esc(correo)}</a>'
+    return {
+        "politica-de-privacidad": ("Política de privacidad y cookies", f"Cómo trata {sitio} tus datos, qué cookies usa y cómo puedes gestionarlas.", f"""
+<p>Última actualización: {HOY}.</p>
+<h2>Responsable</h2>
+<p>{sitio} ({esc(config.BASE_URL)}) es una web personal de calculadoras gratuitas. Para cualquier cuestión sobre privacidad puedes escribir a {enlace}.</p>
+<h2>Qué datos se recogen</h2>
+<p>Las calculadoras funcionan en tu navegador: los números que escribes no se envían ni se guardan en ningún servidor. La web no tiene registro de usuarios ni formularios que recojan datos personales.</p>
+<p>Si nos escribes por correo electrónico, usaremos tu dirección y tu mensaje solo para responderte, y no los cederemos a nadie.</p>
+<h2>Cookies y publicidad</h2>
+<p>Esta web muestra anuncios de Google AdSense. Google y sus socios usan cookies y tecnologías parecidas para mostrar anuncios, medir su rendimiento y, si lo aceptas, personalizarlos según tus visitas a esta y otras webs. Puedes ver cómo usa Google estos datos en <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener">Cómo utiliza Google la información de los sitios que usan sus servicios</a>.</p>
+<p>A los visitantes del Espacio Económico Europeo, el Reino Unido y Suiza se les muestra un aviso para aceptar o rechazar las cookies de publicidad antes de usarlas. Puedes cambiar tu elección en cualquier momento desde ese aviso, desactivar la publicidad personalizada en la <a href="https://adssettings.google.com/" rel="noopener">configuración de anuncios de Google</a> o borrar y bloquear las cookies desde la configuración de tu navegador.</p>
+<h2>Estadísticas de visitas</h2>
+<p>Usamos Google Analytics para saber cuántas personas visitan la web y qué calculadoras se usan más, de forma agregada. Google Analytics usa cookies propias; puedes bloquearlas desde tu navegador o con el <a href="https://tools.google.com/dlpage/gaoptout?hl=es" rel="noopener">complemento de inhabilitación de Google Analytics</a>.</p>
+<h2>Tus derechos</h2>
+<p>Puedes pedir el acceso, la rectificación o la supresión de los datos que tengamos sobre ti escribiendo a {enlace}. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es/" rel="noopener">aepd.es</a>).</p>
+"""),
+        "contacto": ("Contacto", f"Cómo ponerte en contacto con {sitio} para avisar de un error o proponer una calculadora.", f"""
+<p>¿Has encontrado un error en una calculadora, echas en falta alguna o quieres comentar algo? Escribe a {enlace}.</p>
+<p>Si avisas de un error, indica qué calculadora es y qué datos pusiste: así es más fácil revisarlo. Intentamos responder a todos los mensajes, aunque a veces tardemos unos días.</p>
+"""),
+        "sobre-la-web": ("Sobre la web", f"Qué es {sitio}, cómo se hacen sus calculadoras y de dónde salen los datos.", f"""
+<p>{sitio} es una colección de calculadoras gratuitas en español para el día a día: dinero, hipotecas, trabajo, compras, cocina, deporte, huerto, ciencia, matemáticas y mucho más. No hace falta registrarse y todo se calcula al momento en tu navegador.</p>
+<h2>Cómo se hacen las calculadoras</h2>
+<p>Cada calculadora explica la fórmula que usa, pone un ejemplo resuelto y responde a las dudas más frecuentes. Antes de publicarla se prueba con sus valores de ejemplo y se comprueba un resultado a mano.</p>
+<h2>De dónde salen los datos</h2>
+<p>Cuando una calculadora depende de leyes, impuestos o cotizaciones, el texto indica la fuente oficial y el año. Aun así, los resultados son orientativos: para decisiones importantes, compruébalos con la fuente oficial o con un profesional.</p>
+<p>Si ves algo que no cuadra, escríbenos a {enlace} y lo revisamos.</p>
+"""),
+    }
+
+
+def pagina_info(slug, titulo, desc, cuerpo):
+    prefijo = "../"
+    return (
+        cabecera(f"{titulo} | {config.SITE_NAME}", desc, f"{config.BASE_URL}/{slug}/", prefijo)
+        + f"""<main class="contenedor texto-info">
+  <nav class="migas"><a href="{prefijo}">Inicio</a> › <span>{esc(titulo)}</span></nav>
+  <h1>{esc(titulo)}</h1>
+  {cuerpo}
+</main>
+"""
+        + pie(prefijo)
+    )
+
+
 def pagina_404():
     # En GitHub Pages el 404 se sirve desde cualquier ruta: usamos enlaces absolutos a la web.
     base = config.BASE_URL + "/"
@@ -388,6 +438,9 @@ def generar(todas):
         if del_cat:
             escribir(SALIDA / "categoria" / k / "index.html", pagina_categoria(k, del_cat))
             urls.append(f"{config.BASE_URL}/categoria/{k}/")
+    for slug, (tit, desc, cuerpo) in paginas_info().items():
+        escribir(SALIDA / slug / "index.html", pagina_info(slug, tit, desc, cuerpo))
+        urls.append(f"{config.BASE_URL}/{slug}/")
     for c in calcs:
         escribir(SALIDA / c["slug"] / "index.html", pagina_calculadora(c, calcs))
         urls.append(f"{config.BASE_URL}/{c['slug']}/")

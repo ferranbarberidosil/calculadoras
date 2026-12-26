@@ -74,3 +74,4 @@ h2 { font-size: 1.35rem; margin-top: 32px; }
 .pie .nota { color: var(--suave); font-size: .82rem; margin: 4px 0; }
 .borrador { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; border-radius: var(--radio); padding: 12px 16px; margin-bottom: 14px; }
 .ver-todas { margin: 10px 0 0; } .ver-todas a { color: var(--verde); font-weight: 600; text-decoration: none; }
+.texto-info { max-width: 760px; } .texto-info p { line-height: 1.6; } .pie .nota a { color: var(--suave); }
