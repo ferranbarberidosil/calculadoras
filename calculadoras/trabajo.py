@@ -6033,7 +6033,7 @@ return [["Ingresos al mes (media del año)", anual / 12, "eur"], ["Te queda al m
         "titulo": "Cuánto cobrar por diseñar un logotipo",
         "titulo_seo": "Calculadora de precio de un logotipo según las horas, las propuestas y las rondas de cambios",
         "categoria": "trabajo-y-sueldo",
-        "descripcion": "Calcula cuánto cobrar por diseñar un logo según las horas de briefing, las propuestas, las rondas de cambios, tu tarifa, los imprevistos y la cesión de derechos.",
+        "descripcion": "Calcula cuánto cobrar por diseñar un logo según las horas, las propuestas, las rondas de cambios, tu tarifa, los imprevistos y la cesión de derechos.",
         "palabras": ["cuanto cobrar por un logo", "precio diseño logotipo", "presupuesto logotipo", "cuanto cuesta diseñar un logo", "tarifa diseñador grafico logo", "precio logo freelance"],
         "intro": "Pon las horas que dedicas a cada parte del encargo, tu tarifa por hora y el recargo por imprevistos y por la cesión de derechos. Verás el precio que conviene pedir y cuánto cobrar por cada ronda de cambios extra.",
         "campos": [
