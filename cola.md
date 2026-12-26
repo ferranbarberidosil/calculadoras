@@ -27,14 +27,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] produccion-puerro-kilos — kilos de puerros por metro cuadrado y cuántos plantones poner (jardin-y-campo)
-- [ ] produccion-zanahoria-kilos — kilos de zanahorias por metro cuadrado y cuántas semillas sembrar (jardin-y-campo)
-- [ ] produccion-espinaca-acelga-kilos — kilos de espinacas o acelgas por metro cuadrado y cuántas plantas poner (jardin-y-campo)
-- [ ] consumo-bomba-pozo-anual — cuánta luz gasta la bomba del pozo según los litros que saca y la altura (jardin-y-campo)
-- [ ] consumo-nevera-bebidas-anual — cuánta luz gasta una nevera pequeña de bebidas o vinoteca al año (dia-a-dia)
+- [ ] elder-ray-bull-bear-power — Elder Ray: fuerza compradora y vendedora (Bull Power y Bear Power) con la EMA de 13 (ahorro-e-inversion)
+- [ ] force-index-elder — Force Index de Elder con el cambio del cierre por el volumen y su EMA (ahorro-e-inversion)
+- [ ] curva-coppock-indicador — curva de Coppock con las ROC de 14 y 11 meses y la media ponderada de 10 (ahorro-e-inversion)
+- [ ] media-adaptativa-kaufman-kama — media móvil adaptativa de Kaufman (KAMA) con el ratio de eficiencia (ahorro-e-inversion)
+- [ ] linea-acumulacion-distribucion-ad — línea de acumulación/distribución de Chaikin y su divergencia con el precio (ahorro-e-inversion)
+- [ ] coste-luz-olla-lenta-receta — cuánto cuesta en luz un guiso en la olla lenta frente a la vitrocerámica (cocina-y-recetas)
+- [ ] coste-luz-panificadora-pan — cuánto cuesta en luz hacer pan en la panificadora frente a comprarlo (cocina-y-recetas)
+- [ ] coste-luz-yogurtera-yogur — cuánto cuesta en luz hacer yogur en la yogurtera y el precio por yogur (cocina-y-recetas)
+- [ ] produccion-brocoli-coliflor-kilos — kilos de brócoli o coliflor por metro cuadrado y cuántas plantas poner (jardin-y-campo)
+- [ ] produccion-col-repollo-kilos — kilos de coles o repollos por metro cuadrado y cuántas plantas poner (jardin-y-campo)
+- [ ] produccion-remolacha-rabanos-kilos — kilos de remolachas o rábanos por metro cuadrado y cuánta semilla sembrar (jardin-y-campo)
+- [ ] tiempo-aquabike — tiempo total de un aquabike (natación y bici) con las distancias de World Triathlon (deporte-y-entrenamiento)
+- [ ] tiempo-cuadriatlon — tiempo total de un cuadriatlón con natación, kayak, bici y carrera (deporte-y-entrenamiento)
+- [ ] entalpia-reaccion-energias-enlace — entalpía de una reacción a partir de las energías de enlace medias (ciencia)
+- [ ] fem-pila-potenciales-estandar — fem de una pila con los potenciales estándar de reducción de los dos electrodos (ciencia)
 
 ## Hechas
 
+- [x] consumo-nevera-bebidas-anual — publicada el 2026-12-26
+- [x] consumo-bomba-pozo-anual — publicada el 2026-12-26
+- [x] produccion-espinaca-acelga-kilos — publicada el 2026-12-26
+- [x] produccion-zanahoria-kilos — publicada el 2026-12-26
+- [x] produccion-puerro-kilos — publicada el 2026-12-26
 - [x] tiempo-swimrun — publicada el 2026-12-26
 - [x] coste-luz-freidora-aire-receta — publicada el 2026-12-26
 - [x] consumo-freidora-aire-anual — publicada el 2026-12-26

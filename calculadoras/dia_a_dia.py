@@ -7299,4 +7299,45 @@ return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["
         ],
         "relacionadas": ["coste-luz-freidora-aire-receta", "freidora-de-aire", "consumo-horno-electrico-anual", "consumo-electrodomesticos"],
     },
+    {
+        "slug": "consumo-nevera-bebidas-anual",
+        "titulo": "Cuánta luz gasta una nevera de bebidas o una vinoteca",
+        "titulo_seo": "Consumo de una nevera pequeña, minibar o vinoteca: kWh y euros al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año una nevera pequeña de bebidas, un minibar o una vinoteca según la etiqueta energética o el tipo de frío y dónde está.",
+        "palabras": ["cuanto gasta una nevera pequeña", "consumo vinoteca", "cuanta luz gasta un minibar", "consumo nevera de bebidas", "nevera termoelectrica consumo", "vinoteca gasta mucha luz", "consumo mini nevera al año"],
+        "intro": "Lo más fiable es el consumo en kWh al año de la etiqueta energética. Si no lo tienes, elige el tipo de frío: las termoeléctricas (silenciosas, sin motor) gastan bastante más que las de compresor.",
+        "campos": [
+            {"id": "t", "etiqueta": "Cómo sé el consumo", "tipo": "opciones", "valor": "etiqueta", "opciones": [("etiqueta", "Lo pone la etiqueta energética (kWh al año)"), ("comp", "No lo sé: es de compresor (estimación de unos 130 kWh al año)"), ("termo", "No lo sé: es termoeléctrica (estimación de unos 400 kWh al año)")]},
+            {"id": "k", "etiqueta": "Consumo de la etiqueta", "valor": 120, "paso": "any", "min": 0, "unidad": "kWh/año", "segun": {"t": {"comp": None, "termo": None}}},
+            {"id": "u", "etiqueta": "Dónde está", "tipo": "opciones", "valor": "1", "opciones": [("1", "Dentro de casa (20-25 °C)"), ("1.25", "Sitio caluroso: garaje, terraza o junto a un horno (unos 30 °C)"), ("0.85", "Sitio fresco: sótano o bodega (unos 15 °C)")]},
+            {"id": "m", "etiqueta": "Meses al año que la tienes enchufada", "valor": 12, "paso": "any", "min": 0, "max": 12},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var base = v.t === "etiqueta" ? +v.k : v.t === "comp" ? 130 : v.t === "termo" ? 400 : NaN, u = Number(v.u), m = +v.m, p = +v.p;
+if (!(base > 0)) return "Pon el consumo de la etiqueta en kWh al año.";
+if (!(u > 0)) return "Elige dónde está.";
+if (!(m > 0 && m <= 12)) return "Los meses tienen que estar entre 0 y 12.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var k = base * u * m / 12;
+return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Coste al mes enchufada", k * p / m, "eur"], ["Consumo al día (kWh)", k / (m / 12 * 365), "num"],
+  ["Potencia media continua (W)", k * 1000 / (m / 12 * 8760), "num"], ["Ahorro al año si fuera de compresor eficiente (100 kWh/año en casa)", Math.max(0, k - 100 * u * m / 12) * p, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh al año = consumo de la etiqueta × ajuste por el sitio × meses enchufada ÷ 12</code>
+<p>Desde 2021, la etiqueta energética europea de frigoríficos, congeladores y vinotecas da el consumo en kWh al año medido en un ensayo normalizado. La etiqueta mide con el aparato en una sala templada y sin abrir la puerta. En un sitio caluroso trabaja más y gasta más; en uno fresco, menos. Los ajustes de la lista son aproximaciones. Si no tienes la etiqueta, se usa una estimación típica: unos 130 kWh al año para una nevera pequeña de compresor y unos 400 kWh para una termoeléctrica, que funciona sin parar a unos 45-50 W.</p>
+<h2>Ejemplo</h2>
+<p>Una vinoteca con 120 kWh al año en la etiqueta, dentro de casa y enchufada todo el año: 120 kWh, <strong>18 € al año</strong> a 0,15 €/kWh, 1,50 € al mes. Si la misma nevera está en un garaje caluroso, sube a unos 150 kWh y 22,50 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las neveras termoeléctricas (con placa Peltier) son silenciosas y no vibran, pero son poco eficientes y solo enfrían unos 15-20 °C por debajo del ambiente: en un garaje en verano casi no enfrían. Las de compresor gastan menos y enfrían más. Para ahorrar, deja espacio detrás para que respire, no la pongas al sol ni junto al horno, y desenchúfala los meses que no la uses, con la puerta entreabierta para que no salga moho.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz una nevera pequeña de bebidas?", "Una de compresor moderna, de 80 a 150 kWh al año: entre 12 y 23 € a 0,15 €/kWh. Una termoeléctrica puede gastar el triple."),
+            ("¿Gasta mucho una vinoteca?", "Las de compresor pequeñas suelen estar entre 100 y 200 kWh al año según la etiqueta; las grandes de dos zonas pueden pasar de 200 kWh."),
+            ("¿Qué es una nevera termoeléctrica?", "Una que enfría con una placa Peltier en lugar de un compresor. No hace ruido, pero gasta más y enfría menos, sobre todo si hace calor."),
+        ],
+        "relacionadas": ["consumo-congelador-arcon-anual", "ahorro-cambiar-frigorifico", "consumo-electrodomesticos", "consumo-standby"],
+    },
 ]

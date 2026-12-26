@@ -6849,4 +6849,196 @@ return r;
         ],
         "relacionadas": ["produccion-ajo-kilos", "huerto-metros-familia", "rotacion-cultivos-huerto", "densidad-siembra-cultivos"],
     },
+    {
+        "slug": "produccion-puerro-kilos",
+        "titulo": "Cuántos puerros da un metro cuadrado y cuántos plantones poner",
+        "titulo_seo": "Producción de puerro: kilos por metro cuadrado y cuántos plantones poner",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos y puerros salen de tu bancal y cuántos metros y plantones necesitas para tener puerros las semanas que quieras.",
+        "palabras": ["cuantos puerros por metro cuadrado", "produccion puerro por m2", "cuantos plantones de puerro", "kilos de puerro por metro", "marco plantacion puerro", "puerros huerto produccion", "cuantos puerros plantar"],
+        "intro": "Pon los metros cuadrados que tienes o piensas dedicar a los puerros, cuántos sois en casa, cuántos puerros coméis y cuántas semanas quieres cubrir.",
+        "campos": [
+            {"id": "c", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "3", "opciones": [("3", "Huerto familiar con buen suelo (unos 3 kg/m²)"), ("2", "Suelo pobre o poco riego (unos 2 kg/m²)"), ("propio", "Mis propios kilos por metro cuadrado")]},
+            {"id": "km", "etiqueta": "Kilos por metro cuadrado", "valor": 3, "paso": "any", "min": 0, "unidad": "kg/m²", "segun": {"c": {"3": None, "2": None}}},
+            {"id": "m2", "etiqueta": "Superficie de puerros", "valor": 3, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Puerros que come cada persona a la semana", "valor": 1, "paso": "any", "min": 0, "ayuda": "Un puerro mediano limpio pesa unos 150 g."},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 20, "unidad": "semanas", "paso": 1, "min": 1, "ayuda": "El puerro aguanta en la tierra varios meses y se va cosechando cuando hace falta."},
+        ],
+        "calculo": r"""
+var km = v.c === "propio" ? +v.km : Number(v.c), m2 = +v.m2, p = +v.p, cs = +v.cs, s = +v.s, pp = 0.15, ppm = 20;
+if (!(km > 0)) return "Pon los kilos por metro cuadrado.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "Los puerros por persona no pueden ser negativos.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+var np = p * cs * s, kg = np * pp, sup = kg / km;
+var r = [["Superficie que os hace falta (m²)", sup, "num"], ["Plantones para esa superficie (a 20 por m², con un 10 % de reserva)", Math.ceil(sup * ppm * 1.1), "int"],
+  ["Puerros que coméis en ese tiempo", np, "int"], ["Kilos que coméis en ese tiempo", kg, "num"]];
+if (m2 > 0) { var tot = m2 * km;
+  r.push(["Cosecha con tu superficie (kg)", tot, "num"], ["Puerros aproximados con tu superficie", tot / pp, "int"], ["Plantones para tu superficie (con un 10 % de reserva)", Math.ceil(m2 * ppm * 1.1), "int"],
+    ["Semanas que os dura la cosecha", p * cs > 0 ? tot / pp / (p * cs) : 0, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un huerto familiar, los puerros se trasplantan a unos 12-15 cm en filas separadas 30-40 cm: unos 20 por metro cuadrado. Un puerro bien desarrollado y limpio pesa de 100 a 250 g, así que, como orientación, salen de 2 a 4 kg por metro cuadrado. Se toma un peso medio de 150 g por puerro:</p>
+<code class="formula">puerros que coméis = personas × puerros por persona y semana × semanas<br>superficie = puerros × 0,15 kg ÷ kg por m²<br>plantones = superficie × 20 × 1,1</code>
+<p>El 10 % de más cubre los plantones que no agarran o salen débiles.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come un puerro por persona a la semana durante 20 semanas necesita 80 puerros, unos 12 kg. Con 3 kg/m² hacen falta <strong>4 m²</strong> y unos 88 plantones. Con 3 m² cosecharíais unos 9 kg, 60 puerros: para 15 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El puerro es de los cultivos más agradecidos del huerto de invierno: se planta en verano o a principios de otoño y se va arrancando de otoño a primavera según se necesita. Para que tenga mucha parte blanca, se planta en un surco hondo y se aporca (se arrima tierra al tallo) un par de veces. Son valores orientativos: el suelo, el clima, la variedad y el riego cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántos puerros caben en un metro cuadrado?", "Unos 20 si los plantas a 12-15 cm en filas de 30-40 cm. Más juntos salen más finos."),
+            ("¿Cuánto tarda un puerro en estar listo?", "De 4 a 6 meses desde el trasplante según la variedad. Los de otoño son más rápidos y los de invierno aguantan más el frío."),
+            ("¿Cómo se consigue más parte blanca?", "Plantándolo hondo y aporcándolo: al tapar el tallo con tierra no le da la luz y queda blanco y tierno."),
+        ],
+        "relacionadas": ["produccion-cebolla-kilos", "produccion-ajo-kilos", "huerto-metros-familia", "densidad-siembra-cultivos"],
+    },
+    {
+        "slug": "produccion-zanahoria-kilos",
+        "titulo": "Cuántas zanahorias da un metro cuadrado y cuántas semillas sembrar",
+        "titulo_seo": "Producción de zanahoria: kilos por metro cuadrado y cuántas semillas sembrar",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de zanahorias salen de tu bancal, cuántos metros necesitas para tu familia y cuántos gramos de semilla sembrar.",
+        "palabras": ["cuantas zanahorias por metro cuadrado", "produccion zanahoria por m2", "cuantas semillas de zanahoria", "kilos de zanahoria por metro", "gramos semilla zanahoria m2", "zanahorias huerto produccion", "marco siembra zanahoria"],
+        "intro": "Pon los metros cuadrados que tienes o piensas dedicar a las zanahorias, cuántos sois en casa, cuántas coméis y cuántas semanas quieres cubrir.",
+        "campos": [
+            {"id": "c", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "3", "opciones": [("3", "Huerto familiar con suelo suelto y profundo (unos 3 kg/m²)"), ("1.5", "Suelo pesado o pedregoso (unos 1,5 kg/m²)"), ("propio", "Mis propios kilos por metro cuadrado")]},
+            {"id": "km", "etiqueta": "Kilos por metro cuadrado", "valor": 3, "paso": "any", "min": 0, "unidad": "kg/m²", "segun": {"c": {"3": None, "1.5": None}}},
+            {"id": "m2", "etiqueta": "Superficie de zanahorias", "valor": 2, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Zanahoria que come cada persona a la semana", "valor": 250, "paso": "any", "min": 0, "unidad": "g", "ayuda": "Una zanahoria mediana pesa unos 80 g."},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 12, "unidad": "semanas", "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var km = v.c === "propio" ? +v.km : Number(v.c), m2 = +v.m2, p = +v.p, cs = +v.cs / 1000, s = +v.s, pz = 0.08, gm = 1;
+if (!(km > 0)) return "Pon los kilos por metro cuadrado.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "La zanahoria por persona no puede ser negativa.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+var kg = p * cs * s, sup = kg / km;
+var r = [["Superficie que os hace falta (m²)", sup, "num"], ["Semilla para esa superficie (g, a 1 g por m²)", sup * gm, "num"],
+  ["Zanahorias que coméis en ese tiempo", kg / pz, "int"], ["Kilos que coméis en ese tiempo", kg, "num"]];
+if (m2 > 0) { var tot = m2 * km;
+  r.push(["Cosecha con tu superficie (kg)", tot, "num"], ["Zanahorias aproximadas con tu superficie", tot / pz, "int"], ["Semilla para tu superficie (g)", m2 * gm, "num"],
+    ["Semanas que os dura la cosecha", p * cs > 0 ? tot / (p * cs) : 0, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La zanahoria se siembra directamente en filas separadas 20-30 cm y, cuando nacen, se aclaran para dejar una planta cada 4-6 cm: de 50 a 80 plantas por metro cuadrado. Con zanahorias de 60 a 100 g salen, como orientación, de 1,5 a 4 kg por metro cuadrado. Un gramo de semilla tiene de 600 a 900 semillas; se calcula 1 g por metro cuadrado porque no todas nacen y luego se aclara:</p>
+<code class="formula">lo que coméis = personas × kg por persona y semana × semanas<br>superficie = lo que coméis ÷ kg por m²<br>semilla = superficie × 1 g</code>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 250 g de zanahoria por persona a la semana durante 12 semanas necesita 4 × 0,25 × 12 = 12 kg. Con 3 kg/m² hacen falta <strong>4 m²</strong> y unos 4 g de semilla. Con 2 m² cosecharíais 6 kg, unas 75 zanahorias, para 6 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para tener zanahorias seguidas, mejor sembrar poco cada 3 o 4 semanas que todo de golpe. Necesitan tierra suelta y sin piedras, sin estiércol fresco (se bifurcan), y riego constante mientras germinan, que tarda dos o tres semanas. Las zanahorias tempranas o redondas dan menos kilos; las de invierno, más largas, más. Son valores orientativos.</p>
+""",
+        "faq": [
+            ("¿Cuántas zanahorias caben en un metro cuadrado?", "De 50 a 80, con filas a 20-30 cm y una planta cada 4-6 cm después de aclarar. Si no aclaras, salen muchas pero finas y torcidas."),
+            ("¿Cuánta semilla de zanahoria necesito?", "Alrededor de 1 g por metro cuadrado. Un sobre de 5 g da para unos 5 m²."),
+            ("¿Cuánto tarda la zanahoria en estar lista?", "De 2 a 4 meses desde la siembra según la variedad y la época del año."),
+        ],
+        "relacionadas": ["produccion-cebolla-kilos", "densidad-siembra-cultivos", "huerto-metros-familia", "calendario-siembra-cosecha"],
+    },
+    {
+        "slug": "produccion-espinaca-acelga-kilos",
+        "titulo": "Cuántas espinacas o acelgas da un metro cuadrado y cuántas plantas poner",
+        "titulo_seo": "Producción de espinacas y acelgas: kilos por metro cuadrado y cuántas plantas poner",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de espinacas o de acelgas salen de tu bancal, cuántos metros necesitas para tu familia y cuántas plantas poner.",
+        "palabras": ["cuantas acelgas por metro cuadrado", "produccion acelga por m2", "cuantas espinacas por metro cuadrado", "produccion espinaca huerto", "kilos de acelga por planta", "cuantas plantas de acelga poner", "marco plantacion acelga"],
+        "intro": "Elige el cultivo, pon los metros cuadrados que tienes, cuántos sois en casa y cuánta verdura coméis. En la acelga y la espinaca se van cortando las hojas de fuera durante semanas.",
+        "campos": [
+            {"id": "cul", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "acelga", "opciones": [("acelga", "Acelga (unos 4 kg/m² en toda la temporada, 9 plantas por m²)"), ("espinaca", "Espinaca (unos 1,5 kg/m², 30 plantas por m²)")]},
+            {"id": "pr", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "1", "opciones": [("1", "Normal, con buen suelo y riego"), ("0.6", "Bajo: suelo pobre, poco riego o mucho calor"), ("propio", "Mis propios kilos por metro cuadrado")]},
+            {"id": "km", "etiqueta": "Kilos por metro cuadrado", "valor": 3, "paso": "any", "min": 0, "unidad": "kg/m²", "segun": {"pr": {"1": None, "0.6": None}}},
+            {"id": "m2", "etiqueta": "Superficie", "valor": 2, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Verdura que come cada persona a la semana", "valor": 300, "paso": "any", "min": 0, "unidad": "g", "ayuda": "Una ración de acelgas o espinacas son unos 200-250 g en crudo."},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 12, "unidad": "semanas", "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var D = { acelga: [4, 9, "acelgas"], espinaca: [1.5, 30, "espinacas"] }, d = D[v.cul];
+if (!d) return "Elige el cultivo.";
+var km = v.pr === "propio" ? +v.km : d[0] * Number(v.pr), m2 = +v.m2, p = +v.p, cs = +v.cs / 1000, s = +v.s;
+if (!(km > 0)) return "Pon los kilos por metro cuadrado.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "La verdura por persona no puede ser negativa.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+var kg = p * cs * s, sup = kg / km;
+var r = [["Superficie que os hace falta (m²)", sup, "num"], ["Plantas de " + d[2] + " para esa superficie", Math.ceil(sup * d[1]), "int"],
+  ["Kilos que coméis en ese tiempo", kg, "num"], ["Kilos por metro cuadrado usados", km, "num"]];
+if (m2 > 0) { var tot = m2 * km;
+  r.push(["Cosecha con tu superficie (kg)", tot, "num"], ["Plantas para tu superficie", Math.ceil(m2 * d[1]), "int"], ["Kilos por planta", km / d[1], "num"],
+    ["Semanas que os dura la cosecha", p * cs > 0 ? tot / (p * cs) : 0, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La acelga es una planta grande: se pone a unos 30-40 cm entre plantas, unas 9 por metro cuadrado, y cortando las hojas de fuera da hojas nuevas durante meses; como orientación, unos 4 kg por metro cuadrado en toda la temporada, casi medio kilo por planta. La espinaca es más pequeña y rápida: unas 30 plantas por metro cuadrado (a 10-15 cm en filas de 25-30 cm) y alrededor de 1,5 kg por metro cuadrado antes de que suba a flor.</p>
+<code class="formula">lo que coméis = personas × kg por persona y semana × semanas<br>superficie = lo que coméis ÷ kg por m²<br>plantas = superficie × plantas por m²</code>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 300 g de acelgas por persona a la semana durante 12 semanas necesita 4 × 0,3 × 12 = 14,4 kg. Con 4 kg/m² hacen falta <strong>3,6 m²</strong>, unas 33 plantas. Con 2 m² cosecharíais 8 kg, para unas 6,7 semanas. De espinacas harían falta 9,6 m².</p>
+<h2>Cómo interpretarlo</h2>
+<p>La acelga aguanta bien el calor y el frío suave y se puede cosechar casi todo el año. La espinaca prefiere el fresco: con días largos y calor sube a flor y se acaba, así que en primavera conviene sembrarla temprano y en pequeñas tandas cada 2 o 3 semanas. Las dos agradecen tierra con materia orgánica y riego regular. Son valores orientativos.</p>
+""",
+        "faq": [
+            ("¿Cuántas acelgas caben en un metro cuadrado?", "Unas 9 si las pones a 30-40 cm. Para hojas más pequeñas y tiernas se pueden poner más juntas."),
+            ("¿Cuánto da una planta de acelga?", "Cortando las hojas de fuera cada una o dos semanas, una planta puede dar de 300 g a más de 1 kg en toda la temporada."),
+            ("¿Por qué se me suben a flor las espinacas?", "Por los días largos y el calor. Siembra en otoño, finales de invierno o principios de primavera, y elige variedades lentas a subirse."),
+        ],
+        "relacionadas": ["lechugas-por-metro-cuadrado", "huerto-metros-familia", "densidad-siembra-cultivos", "calendario-siembra-cosecha"],
+    },
+    {
+        "slug": "consumo-bomba-pozo-anual",
+        "titulo": "Cuánta luz gasta la bomba del pozo",
+        "titulo_seo": "Consumo de la bomba del pozo: kWh y euros al año según los litros y la altura",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kWh y lo que cuesta al año sacar agua del pozo con una bomba según los litros al día, la profundidad, la presión y el rendimiento de la bomba.",
+        "palabras": ["cuanto gasta una bomba de pozo", "consumo bomba sumergible", "cuanta luz gasta la bomba del pozo", "coste sacar agua del pozo", "kwh por metro cubico bombeo", "consumo bomba riego", "gasto electrico pozo"],
+        "intro": "Pon cuánta agua sacas al día, a qué profundidad está el agua dentro del pozo, cuánto la subes después y la presión con la que sale. El nivel del agua es el que tiene mientras bombeas, que suele ser más bajo que en reposo.",
+        "campos": [
+            {"id": "l", "etiqueta": "Agua que sacas al día", "valor": 1000, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "d", "etiqueta": "Días al año que la usas", "valor": 180, "paso": 1, "min": 1, "max": 366},
+            {"id": "h", "etiqueta": "Profundidad del agua dentro del pozo", "valor": 30, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "hs", "etiqueta": "Altura que sube después (hasta el depósito o el grifo)", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "b", "etiqueta": "Presión de salida", "valor": 2, "paso": "any", "min": 0, "unidad": "bar", "ayuda": "Pon 0 si llena un depósito abierto. Para riego por goteo o aspersión, de 1 a 3 bar."},
+            {"id": "ef", "etiqueta": "Tipo de bomba", "tipo": "opciones", "valor": "0.45", "opciones": [("0.45", "Sumergible doméstica (rendimiento total alrededor del 45 %)"), ("0.35", "De superficie o antigua (alrededor del 35 %)"), ("0.6", "Grande o de alta eficiencia (alrededor del 60 %)")]},
+            {"id": "w", "etiqueta": "Potencia de la bomba", "valor": 750, "paso": "any", "min": 0, "unidad": "W", "ayuda": "Solo sirve para estimar las horas que funciona. 1 CV son unos 736 W."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var l = +v.l, d = Math.round(+v.d), h = +v.h, hs = +v.hs || 0, b = +v.b || 0, ef = Number(v.ef), w = +v.w, p = +v.p;
+if (!(l > 0)) return "Pon los litros que sacas al día.";
+if (!(d >= 1 && d <= 366)) return "Los días al año tienen que estar entre 1 y 366.";
+if (!(h >= 0) || hs < 0 || b < 0) return "La profundidad, la altura y la presión no pueden ser negativas.";
+if (!(ef > 0)) return "Elige el tipo de bomba.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var H = (h + hs + b * 10.2) * 1.1;
+if (!(H > 0)) return "Pon la profundidad o la altura a la que hay que subir el agua.";
+var km3 = 9.81 * H / 3600 / ef, m3 = l / 1000 * d, k = km3 * m3;
+var r = [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Coste por metro cúbico (1.000 L)", km3 * p, "eur"], ["Consumo por metro cúbico (kWh)", km3, "num"],
+  ["Altura total que vence la bomba, con un 10 % de pérdidas (m)", H, "num"], ["Agua al año (m³)", m3, "num"], ["Coste de un día de uso", km3 * l / 1000 * p, "eur"]];
+if (w > 0) r.push(["Horas de funcionamiento al año, aproximadas", k * 1000 / w, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Subir agua cuesta una energía que depende solo de cuánta agua es y de cuántos metros sube: 1.000 litros subidos 1 metro son 9,81 kJ. La bomba no aprovecha toda la electricidad, así que se divide por su rendimiento total (motor y bomba juntos):</p>
+<code class="formula">altura total = (profundidad del agua + altura de subida + presión × 10,2) × 1,1<br>kWh por m³ = 9,81 × altura total ÷ 3.600 ÷ rendimiento<br>kWh al año = kWh por m³ × m³ al año</code>
+<p>Cada bar de presión equivale a subir el agua unos 10,2 metros más. El 10 % extra cubre de forma aproximada las pérdidas por rozamiento en las tuberías; con tuberías largas o finas pueden ser más.</p>
+<h2>Ejemplo</h2>
+<p>1.000 litros al día durante 180 días, con el agua a 30 m, 5 m de subida y 2 bar a la salida: (30 + 5 + 20,4) × 1,1 = 60,9 m. Con una bomba sumergible al 45 %: 9,81 × 60,9 ÷ 3.600 ÷ 0,45 = 0,37 kWh por m³. Al año, 180 m³ × 0,37 = 66,4 kWh: <strong>unos 10 € al año</strong> a 0,15 €/kWh, unos 5,5 céntimos por cada 1.000 litros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo que más pesa es la profundidad del agua y la presión: bajar la presión de salida o regar por gravedad desde un depósito elevado ahorra bastante. Una bomba demasiado grande para el pozo arranca y para muchas veces y trabaja fuera de su punto óptimo, con peor rendimiento. Con un variador de frecuencia o un depósito de presión de buen tamaño, la bomba arranca menos. Para el consumo real, mira los kWh en un contador o un enchufe medidor.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz la bomba del pozo?", "Para el uso de una casa o un huerto, poca: sacar 1.000 litros de un pozo de 30 m suele costar de 4 a 8 céntimos. Lo que más gasta es regar mucha superficie con presión."),
+            ("¿Cuántos kWh hacen falta para subir un metro cúbico de agua?", "Con una bomba al 45 % de rendimiento, unos 0,006 kWh por cada metro de altura: 0,06 kWh para 10 m y 0,3 kWh para 50 m."),
+            ("¿Qué rendimiento tiene una bomba sumergible?", "Las pequeñas domésticas suelen estar entre el 35 y el 55 % contando motor y bomba; las grandes de riego pueden pasar del 65 %."),
+        ],
+        "relacionadas": ["pozo-agua-litros", "caudal-bomba-riego-altura", "presion-riego-deposito-elevado", "coste-agua-riego-jardin"],
+    },
 ]
