@@ -8801,4 +8801,269 @@ return r;
         ],
         "relacionadas": ["rsi-indice-fuerza-relativa", "chande-momentum-oscillator-cmo", "macd-indicador-calcular", "momentum-tasa-cambio-roc"],
     },
+    {
+        "slug": "qstick-indicador-chande",
+        "titulo": "Calculadora del indicador QStick de Chande",
+        "titulo_seo": "Calculadora del QStick de Tushar Chande: media de cierre menos apertura",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el QStick de Tushar Chande: la media de (cierre − apertura) de las últimas sesiones, para ver si dominan las velas alcistas o las bajistas.",
+        "palabras": ["qstick", "q stick", "indicador qstick", "qstick chande", "calcular qstick", "velas alcistas bajistas", "cierre menos apertura"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon la apertura y el cierre separados por un espacio (o apertura, máximo, mínimo y cierre), y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: apertura cierre; … (o apertura máximo mínimo cierre)", "tipo": "texto", "valor": "49.9 50.26 49.71 49.93; 50.8 51.74 50.8 51.12; 51.36 51.59 50.75 51.37; 51.86 53.51 51.86 52.62; 52.71 52.71 51.89 52.22; 52.56 53.63 52.18 53.0; 52.62 53.14 51.91 52.76; 53.19 54.91 53.19 54.03; 54.53 55.7 54.53 54.91; 55.03 55.58 54.88 55.1; 54.58 54.58 53.75 54.16; 54.19 55.72 54.19 54.75; 54.95 56.9 54.95 55.91; 55.71 56.13 55.37 55.75; 55.56 55.56 54.5 55.2; 55.69 57.14 55.69 56.27; 56.5 57.61 56.5 56.77; 56.54 58.22 56.46 57.29; 57.68 58.6 57.68 58.02; 58.35 59.31 58.0 58.84; 59.55 60.59 59.55 60.07; 60.91 62.03 60.91 61.25; 60.86 60.86 59.62 60.54; 60.53 61.71 60.53 61.39; 62.16 63.37 62.16 62.64; 62.69 63.2 62.69 62.9; 63.51 64.85 63.51 64.13; 64.43 65.83 64.38 65.28; 65.78 66.55 65.78 66.18; 65.95 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 50.8 51.12; 51.36 51.37"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 8, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var D = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if ((t.length !== 2 && t.length !== 4) || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener la apertura y el cierre (o apertura, máximo, mínimo y cierre).";
+  D.push(t[t.length - 1] - t[0]);
+}
+var N = D.length, n = Math.round(+v.n);
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n) return "Con periodo " + n + " hacen falta al menos " + n + " sesiones; has puesto " + N + ".";
+function q(fin) { var s = 0, al = 0; for (var j = fin - n + 1; j <= fin; j++) { s += D[j]; if (D[j] > 0) al++; } return [s / n, al]; }
+var u = N - 1, a = q(u);
+var r = [["QStick", a[0], "num"], ["Velas alcistas en el periodo", a[1] + " de " + n, "texto"], ["Cierre − apertura de la última sesión", D[u], "num"]];
+if (N >= n + 1) { var x0 = q(u - 1)[0]; r.push(["QStick de la sesión anterior", x0, "num"]);
+  if (x0 <= 0 && a[0] > 0) r.push(["Cruce de la línea cero", "Pasa a positivo", "texto"]); else if (x0 >= 0 && a[0] < 0) r.push(["Cruce de la línea cero", "Pasa a negativo", "texto"]); }
+r.push(["Lectura", a[0] > 0 ? "Dominan las velas alcistas: cierra por encima de la apertura" : a[0] < 0 ? "Dominan las velas bajistas: cierra por debajo de la apertura" : "Equilibrio", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Tushar Chande propuso el QStick para resumir en un número el color de las velas japonesas recientes:</p>
+<code class="formula">QStick = media simple de n sesiones de (cierre − apertura)</code>
+<p>Una vela alcista (cierre por encima de la apertura) suma y una bajista resta. Si pones las cuatro cifras de la sesión, solo se usan la primera (apertura) y la última (cierre).</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 8, seis de las últimas ocho velas son alcistas. La media de cierre − apertura da un QStick de <strong>0,375</strong>: dominan las velas alcistas, aunque la última sesión (abre en 65,95 y cierra en 65,85) es bajista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un QStick positivo indica que en las últimas sesiones se ha comprado durante el día y uno negativo, que se ha vendido. Los cruces de la línea cero se usan como señal de cambio de presión, y las divergencias con el precio avisan de que la tendencia pierde fuerza. El valor está en la misma unidad que el precio, así que no se compara entre acciones de precios muy distintos. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en el QStick?", "Los más habituales son 8 y 14 sesiones. Con menos sesiones reacciona antes y da más señales falsas."),
+            ("¿Por qué el QStick puede ser negativo con el precio subiendo?", "Porque solo mira lo que pasa dentro de cada sesión. Si el precio abre cada día más arriba que el cierre anterior pero luego baja, el QStick es negativo aunque la tendencia sea alcista."),
+            ("¿Qué diferencia hay entre el QStick y el Balance of Power?", "El QStick promedia cierre − apertura en unidades de precio. El Balance of Power lo divide entre el rango de la sesión, así que va de −1 a +1."),
+        ],
+        "relacionadas": ["balance-of-power-bop", "chande-momentum-oscillator-cmo", "media-movil", "rsi-indice-fuerza-relativa"],
+    },
+    {
+        "slug": "balance-of-power-bop",
+        "titulo": "Calculadora del Balance of Power (BOP)",
+        "titulo_seo": "Calculadora del Balance of Power (BOP): fuerza de compradores frente a vendedores",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Balance of Power (BOP) con apertura, máximo, mínimo y cierre: de −1 a +1, quién ha dominado la sesión y su media de 14.",
+        "palabras": ["balance of power", "bop", "indicador bop", "calcular balance of power", "bop igor livshin", "equilibrio de poder trading", "fuerza compradores vendedores"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon la apertura, el máximo, el mínimo y el cierre separados por espacios, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: apertura máximo mínimo cierre; …", "tipo": "texto", "valor": "49.9 50.26 49.71 49.93; 50.8 51.74 50.8 51.12; 51.36 51.59 50.75 51.37; 51.86 53.51 51.86 52.62; 52.71 52.71 51.89 52.22; 52.56 53.63 52.18 53.0; 52.62 53.14 51.91 52.76; 53.19 54.91 53.19 54.03; 54.53 55.7 54.53 54.91; 55.03 55.58 54.88 55.1; 54.58 54.58 53.75 54.16; 54.19 55.72 54.19 54.75; 54.95 56.9 54.95 55.91; 55.71 56.13 55.37 55.75; 55.56 55.56 54.5 55.2; 55.69 57.14 55.69 56.27; 56.5 57.61 56.5 56.77; 56.54 58.22 56.46 57.29; 57.68 58.6 57.68 58.02; 58.35 59.31 58.0 58.84; 59.55 60.59 59.55 60.07; 60.91 62.03 60.91 61.25; 60.86 60.86 59.62 60.54; 60.53 61.71 60.53 61.39; 62.16 63.37 62.16 62.64; 62.69 63.2 62.69 62.9; 63.51 64.85 63.51 64.13; 64.43 65.83 64.38 65.28; 65.78 66.55 65.78 66.18; 65.95 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 50.8 51.74 50.8 51.12; 51.36 51.59 50.75 51.37"},
+            {"id": "n", "etiqueta": "Periodo de la media", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var B = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 4 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener la apertura, el máximo, el mínimo y el cierre.";
+  if (t[2] > t[1]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (t[0] > t[1] || t[0] < t[2] || t[3] > t[1] || t[3] < t[2]) return "En la sesión " + (i + 1) + " la apertura o el cierre no están entre el mínimo y el máximo.";
+  B.push(t[1] > t[2] ? (t[3] - t[0]) / (t[1] - t[2]) : 0);
+}
+var N = B.length, n = Math.round(+v.n);
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n) return "Con periodo " + n + " hacen falta al menos " + n + " sesiones; has puesto " + N + ".";
+function m(fin) { var s = 0; for (var j = fin - n + 1; j <= fin; j++) s += B[j]; return s / n; }
+var u = N - 1, x = m(u), f = function (z) { return z.toFixed(3).replace(".", ","); };
+var r = [["Balance of Power (media de " + n + ")", f(x), "texto"], ["BOP de la última sesión", f(B[u]), "texto"]];
+if (N >= n + 1) r.push(["Media de la sesión anterior", f(m(u - 1)), "texto"]);
+r.push(["Lectura", x > 0.25 ? "Dominan claramente los compradores" : x > 0 ? "Dominan algo los compradores" : x < -0.25 ? "Dominan claramente los vendedores" : x < 0 ? "Dominan algo los vendedores" : "Equilibrio", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Balance of Power, presentado por Igor Livshin en 2001, mide qué parte del rango de la sesión han conseguido llevarse los compradores o los vendedores:</p>
+<code class="formula">BOP de la sesión = (cierre − apertura) ÷ (máximo − mínimo)<br>BOP suavizado = media simple de n sesiones</code>
+<p>Va de −1 (abre en el máximo y cierra en el mínimo) a +1 (abre en el mínimo y cierra en el máximo). Una sesión sin rango cuenta como 0.</p>
+<h2>Ejemplo</h2>
+<p>En la última sesión del ejemplo el precio abre en 65,95, cierra en 65,85 y se mueve entre 65,18 y 66,24: BOP = (65,85 − 65,95) ÷ (66,24 − 65,18) = −0,094. Pero la media de las últimas 14 sesiones es <strong>0,355</strong>: los compradores siguen dominando con claridad.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un BOP positivo indica que los compradores han llevado el precio hacia arriba durante las sesiones y uno negativo, que lo han hecho los vendedores. Se mira sobre todo la media: los cruces de la línea cero y las divergencias con el precio (precio en máximos con un BOP cada vez más bajo) son las señales más usadas. Como el QStick, solo mira lo que pasa dentro de cada sesión, no los huecos entre una y otra. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en el Balance of Power?", "Lo habitual es suavizarlo con una media de 14 sesiones. La línea de cada sesión suelta tiene mucho ruido."),
+            ("¿Qué significa un BOP de 0,5?", "Que, de media, el precio ha cerrado medio rango por encima de donde abrió: los compradores han dominado con claridad."),
+            ("¿Qué diferencia hay con la línea de acumulación/distribución?", "La línea A/D mira dónde cierra la sesión dentro de su rango y lo multiplica por el volumen. El BOP compara el cierre con la apertura y no usa el volumen."),
+        ],
+        "relacionadas": ["qstick-indicador-chande", "linea-acumulacion-distribucion-ad", "elder-ray-bull-bear-power", "chaikin-money-flow-cmf"],
+    },
+    {
+        "slug": "ease-of-movement-emv",
+        "titulo": "Calculadora del Ease of Movement (EMV)",
+        "titulo_seo": "Calculadora del Ease of Movement (EMV) de Richard Arms con su media de 14 sesiones",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Ease of Movement de Richard Arms con máximos, mínimos y volumen: cuánto se mueve el precio por unidad de volumen y su media de 14.",
+        "palabras": ["ease of movement", "emv", "facilidad de movimiento", "calcular ease of movement", "emv richard arms", "eom indicador", "ease of movement 14"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo y el volumen separados por espacios, y separa las sesiones con punto y coma. Con periodo 14 hacen falta al menos 15 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo volumen; …", "tipo": "texto", "valor": "50.26 49.71 18000; 51.74 50.8 22000; 51.59 50.75 15000; 53.51 51.86 26000; 52.71 51.89 25000; 53.63 52.18 12000; 53.14 51.91 19000; 54.91 53.19 27000; 55.7 54.53 23000; 55.58 54.88 28000; 54.58 53.75 26000; 55.72 54.19 10000; 56.9 54.95 27000; 56.13 55.37 8000; 55.56 54.5 23000; 57.14 55.69 16000; 57.61 56.5 25000; 58.22 56.46 15000; 58.6 57.68 14000; 59.31 58.0 30000; 60.59 59.55 23000; 62.03 60.91 25000; 60.86 59.62 21000; 61.71 60.53 17000; 63.37 62.16 29000; 63.2 62.69 13000; 64.85 63.51 24000; 65.83 64.38 22000; 66.55 65.78 20000; 66.24 65.18 18000", "ejemplo": "Por ejemplo: 51.74 50.8 22000; 51.59 50.75 15000"},
+            {"id": "n", "etiqueta": "Periodo de la media", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "esc", "etiqueta": "Escala del volumen", "valor": 10000, "min": 1, "paso": "any", "ayuda": "Divide el volumen para que el resultado tenga un tamaño cómodo. Solo cambia la escala, no las señales. Para acciones con millones de títulos se suele usar 100.000.000."},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], V = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo y el volumen.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (!(t[2] > 0)) return "En la sesión " + (i + 1) + " el volumen tiene que ser mayor que cero.";
+  H.push(t[0]); L.push(t[1]); V.push(t[2]);
+}
+var N = H.length, n = Math.round(+v.n), esc = +v.esc;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (!(esc > 0)) return "La escala del volumen tiene que ser mayor que cero.";
+if (N < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " sesiones; has puesto " + N + ".";
+var E = [];
+for (i = 1; i < N; i++) { var dm = (H[i] + L[i]) / 2 - (H[i - 1] + L[i - 1]) / 2, rg = H[i] - L[i]; E[i] = rg > 0 ? dm * rg / (V[i] / esc) : 0; }
+function m(fin) { var s = 0; for (var j = fin - n + 1; j <= fin; j++) s += E[j]; return s / n; }
+var u = N - 1, x = m(u);
+var r = [["Ease of Movement (media de " + n + ")", x, "num"], ["EMV de la última sesión", E[u], "num"]];
+if (N >= n + 2) { var x0 = m(u - 1); r.push(["Media de la sesión anterior", x0, "num"]);
+  if (x0 <= 0 && x > 0) r.push(["Cruce de la línea cero", "Pasa a positivo", "texto"]); else if (x0 >= 0 && x < 0) r.push(["Cruce de la línea cero", "Pasa a negativo", "texto"]); }
+r.push(["Lectura", x > 0 ? "El precio sube con facilidad (con poco volumen)" : x < 0 ? "El precio baja con facilidad" : "Sin movimiento", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Richard Arms creó el Ease of Movement para ver cuánto le cuesta al precio moverse: si sube mucho con poco volumen, se mueve «con facilidad».</p>
+<code class="formula">distancia = (máximo + mínimo) ÷ 2 de hoy − (máximo + mínimo) ÷ 2 de ayer<br>ratio de caja = (volumen ÷ escala) ÷ (máximo − mínimo)<br>EMV de la sesión = distancia ÷ ratio de caja<br>EMV suavizado = media simple de 14 sesiones</code>
+<p>La escala solo sirve para que el número no salga diminuto: con volúmenes de millones se usa 100.000.000.</p>
+<h2>Ejemplo</h2>
+<p>En la última sesión del ejemplo el punto medio baja de 66,165 a 65,71 (−0,455), con un rango de 1,06 y 18.000 títulos. Con escala 10.000, el ratio de caja es 1,8 ÷ 1,06 = 1,70 y el EMV de la sesión, −0,455 ÷ 1,70 = −0,27. La media de 14 sesiones sigue en <strong>0,34</strong>: el precio ha subido con facilidad.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un EMV positivo indica que el precio sube con facilidad y uno negativo, que baja con facilidad. Cuanto más lejos de cero, menos volumen hace falta para moverlo. Cerca de cero, o el precio apenas se mueve o necesita mucho volumen para hacerlo. Se usan los cruces de la línea cero como señales. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué escala de volumen uso?", "Cualquiera sirve, porque solo cambia el tamaño del número. Lo habitual es 100.000.000 para acciones con mucho volumen y 10.000 para valores con poco."),
+            ("¿Qué periodo se usa en el EMV?", "Lo más habitual es una media de 14 sesiones."),
+            ("¿Por qué usa el punto medio y no el cierre?", "Arms quería medir el movimiento de toda la sesión, así que compara el punto medio entre máximo y mínimo de un día con el del día anterior."),
+        ],
+        "relacionadas": ["obv-on-balance-volume", "force-index-elder", "mfi-money-flow-index", "chaikin-money-flow-cmf"],
+    },
+    {
+        "slug": "relative-vigor-index-rvi",
+        "titulo": "Calculadora del Relative Vigor Index (RVI)",
+        "titulo_seo": "Calculadora del Relative Vigor Index (RVI) con su línea de señal",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Relative Vigor Index (RVI) de John Ehlers con apertura, máximo, mínimo y cierre, su línea de señal y si hay cruce.",
+        "palabras": ["relative vigor index", "rvi", "indice de vigor relativo", "calcular rvi", "rvi ehlers", "rvi señal", "vigor relativo trading"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon la apertura, el máximo, el mínimo y el cierre separados por espacios, y separa las sesiones con punto y coma. Con periodo 10 hacen falta al menos 13 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: apertura máximo mínimo cierre; …", "tipo": "texto", "valor": "49.9 50.26 49.71 49.93; 50.8 51.74 50.8 51.12; 51.36 51.59 50.75 51.37; 51.86 53.51 51.86 52.62; 52.71 52.71 51.89 52.22; 52.56 53.63 52.18 53.0; 52.62 53.14 51.91 52.76; 53.19 54.91 53.19 54.03; 54.53 55.7 54.53 54.91; 55.03 55.58 54.88 55.1; 54.58 54.58 53.75 54.16; 54.19 55.72 54.19 54.75; 54.95 56.9 54.95 55.91; 55.71 56.13 55.37 55.75; 55.56 55.56 54.5 55.2; 55.69 57.14 55.69 56.27; 56.5 57.61 56.5 56.77; 56.54 58.22 56.46 57.29; 57.68 58.6 57.68 58.02; 58.35 59.31 58.0 58.84; 59.55 60.59 59.55 60.07; 60.91 62.03 60.91 61.25; 60.86 60.86 59.62 60.54; 60.53 61.71 60.53 61.39; 62.16 63.37 62.16 62.64; 62.69 63.2 62.69 62.9; 63.51 64.85 63.51 64.13; 64.43 65.83 64.38 65.28; 65.78 66.55 65.78 66.18; 65.95 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 50.8 51.74 50.8 51.12; 51.36 51.59 50.75 51.37"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 10, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var A = [], B = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 4 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener la apertura, el máximo, el mínimo y el cierre.";
+  if (t[2] > t[1]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  A.push(t[3] - t[0]); B.push(t[1] - t[2]);
+}
+var N = A.length, n = Math.round(+v.n);
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n + 3) return "Con periodo " + n + " hacen falta al menos " + (n + 3) + " sesiones; has puesto " + N + ".";
+function sw(X, j) { return (X[j] + 2 * X[j - 1] + 2 * X[j - 2] + X[j - 3]) / 6; }
+function rvi(fin) { var a = 0, b = 0; for (var j = fin - n + 1; j <= fin; j++) { a += sw(A, j); b += sw(B, j); } return b > 0 ? a / b : 0; }
+var R = [];
+for (i = n + 2; i < N; i++) R[i] = rvi(i);
+var u = N - 1, x = R[u], f = function (z) { return z.toFixed(3).replace(".", ","); };
+var r = [["RVI", f(x), "texto"]];
+if (N >= n + 6) { var sg = function (j) { return (R[j] + 2 * R[j - 1] + 2 * R[j - 2] + R[j - 3]) / 6; }, g = sg(u);
+  r.push(["Línea de señal", f(g), "texto"]);
+  if (N >= n + 7) { var d0 = R[u - 1] - sg(u - 1), d = x - g;
+    if (d0 <= 0 && d > 0) r.push(["Cruce", "Cruce alcista: el RVI pasa por encima de la señal", "texto"]);
+    else if (d0 >= 0 && d < 0) r.push(["Cruce", "Cruce bajista: el RVI pasa por debajo de la señal", "texto"]); }
+  r.push(["RVI frente a la señal", x > g ? "Por encima" : x < g ? "Por debajo" : "Igual", "texto"]); }
+if (N >= n + 4) r.push(["RVI de la sesión anterior", f(R[u - 1]), "texto"]);
+r.push(["Lectura", x > 0 ? "Vigor alcista: cierra por encima de la apertura" : x < 0 ? "Vigor bajista: cierra por debajo de la apertura" : "Neutro", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>John Ehlers presentó el Relative Vigor Index en 2002. Parte de la idea de que en una subida el precio tiende a cerrar por encima de la apertura y en una bajada, por debajo. Compara ese recorrido con el rango de la sesión, suavizando con pesos 1-2-2-1:</p>
+<code class="formula">numerador = [(C − A) + 2 × (C − A de ayer) + 2 × (C − A de anteayer) + (C − A de hace 3)] ÷ 6<br>denominador = lo mismo con (máximo − mínimo)<br>RVI = suma de 10 numeradores ÷ suma de 10 denominadores<br>señal = (RVI + 2 × RVI de ayer + 2 × RVI de anteayer + RVI de hace 3) ÷ 6</code>
+<p>C es el cierre y A la apertura de cada sesión.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, las velas suavizadas recorren de la apertura al cierre algo más de un tercio de su rango: el RVI de 10 sesiones es <strong>0,382</strong>, por encima de su señal (0,366). El vigor sigue siendo alcista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un RVI positivo indica que las sesiones cierran por encima de su apertura (vigor alcista) y uno negativo, lo contrario. La señal habitual es el cruce del RVI con su línea de señal, que se confirma mejor si va a favor de la tendencia. Las divergencias con el precio avisan de un posible giro. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en el RVI?", "El más habitual es 10 sesiones."),
+            ("¿Entre qué valores se mueve el RVI?", "Entre −1 y +1, aunque en la práctica rara vez pasa de ±0,5, porque el cierre casi nunca está justo en el extremo del rango."),
+            ("¿Qué diferencia hay entre el RVI y el RSI?", "El RSI compara cierres de días distintos. El RVI compara el cierre con la apertura del mismo día y lo divide entre el rango de la sesión."),
+        ],
+        "relacionadas": ["rsi-indice-fuerza-relativa", "oscilador-estocastico-calcular", "balance-of-power-bop", "macd-indicador-calcular"],
+    },
+    {
+        "slug": "volatilidad-chaikin",
+        "titulo": "Calculadora de la volatilidad de Chaikin",
+        "titulo_seo": "Calculadora de la volatilidad de Chaikin: cambio de la EMA de 10 del rango de las sesiones",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la volatilidad de Chaikin con los máximos y mínimos: cuánto ha cambiado en porcentaje la media exponencial del rango en 10 sesiones.",
+        "palabras": ["volatilidad de chaikin", "chaikin volatility", "calcular volatilidad chaikin", "indicador volatilidad chaikin", "volatilidad rango", "chaikin 10 10", "volatilidad trading"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo y el mínimo separados por un espacio, y separa las sesiones con punto y coma. Con 10 y 10 sesiones hacen falta al menos 20.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo; …", "tipo": "texto", "valor": "50.26 49.71; 51.74 50.8; 51.59 50.75; 53.51 51.86; 52.71 51.89; 53.63 52.18; 53.14 51.91; 54.91 53.19; 55.7 54.53; 55.58 54.88; 54.58 53.75; 55.72 54.19; 56.9 54.95; 56.13 55.37; 55.56 54.5; 57.14 55.69; 57.61 56.5; 58.22 56.46; 58.6 57.68; 59.31 58.0; 60.59 59.55; 62.03 60.91; 60.86 59.62; 61.71 60.53; 63.37 62.16; 63.2 62.69; 64.85 63.51; 65.83 64.38; 66.55 65.78; 66.24 65.18", "ejemplo": "Por ejemplo: 51.74 50.8; 51.59 50.75"},
+            {"id": "e", "etiqueta": "Periodo de la media exponencial", "valor": 10, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "c", "etiqueta": "Sesiones para medir el cambio", "valor": 10, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var R = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length < 2 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo y el mínimo.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  R.push(t[0] - t[1]);
+}
+var N = R.length, e = Math.round(+v.e), c = Math.round(+v.c);
+if (!(e >= 1 && c >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+if (N < e + c) return "Con estos periodos hacen falta al menos " + (e + c) + " sesiones; has puesto " + N + ".";
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], s = 0, j;
+  for (j = ini; j < ini + n; j++) s += xs[j];
+  out[ini + n - 1] = s / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+var E = emaSerie(R, e, 0), u = N - 1;
+if (!(E[u - c] > 0)) return "El rango de las sesiones es cero: el precio no se ha movido.";
+var x = (E[u] - E[u - c]) / E[u - c] * 100;
+var r = [["Volatilidad de Chaikin", x, "pct"], ["EMA del rango hoy", E[u], "num"], ["EMA del rango hace " + c + " sesiones", E[u - c], "num"]];
+if (N >= e + c + 1 && E[u - 1 - c] > 0) r.push(["Volatilidad de la sesión anterior", (E[u - 1] - E[u - 1 - c]) / E[u - 1 - c] * 100, "pct"]);
+r.push(["Lectura", x >= 25 ? "La volatilidad se está disparando" : x > 0 ? "La volatilidad sube" : x <= -25 ? "La volatilidad cae con fuerza: mercado muy tranquilo" : x < 0 ? "La volatilidad baja" : "Sin cambios", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Marc Chaikin propuso medir la volatilidad como el cambio del rango medio de las sesiones:</p>
+<code class="formula">EMA del rango = media exponencial de 10 sesiones de (máximo − mínimo)<br>volatilidad de Chaikin = (EMA de hoy − EMA de hace 10 sesiones) ÷ EMA de hace 10 sesiones × 100</code>
+<p>La media exponencial arranca con la media simple de sus 10 primeros rangos.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, la media exponencial de 10 del rango es 1,099 hoy y era 1,247 hace 10 sesiones. La volatilidad de Chaikin es (1,099 − 1,247) ÷ 1,247 × 100 = <strong>−11,9 %</strong>: las sesiones se están estrechando.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un valor positivo indica que las sesiones son cada vez más amplias y uno negativo, más estrechas. Chaikin observaba que los suelos de mercado suelen llegar con subidas bruscas de volatilidad (pánico) y que los techos suelen formarse con una volatilidad que va bajando. No dice hacia dónde irá el precio: se usa junto a un indicador de tendencia. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodos usa la volatilidad de Chaikin?", "Lo habitual es una media exponencial de 10 sesiones y medir su cambio respecto a hace 10 sesiones."),
+            ("¿Qué diferencia hay con el ATR?", "El ATR da el rango medio en unidades de precio e incluye los huecos entre sesiones. La volatilidad de Chaikin dice cuánto ha cambiado en porcentaje el rango medio, sin mirar los huecos."),
+            ("¿Una volatilidad alta es mala señal?", "No necesariamente. Indica movimiento fuerte, que puede ser de pánico (a menudo cerca de suelos) o de euforia."),
+        ],
+        "relacionadas": ["atr-volatilidad-stop-loss", "mass-index-dorsey", "bandas-bollinger-calcular", "canales-keltner-calcular"],
+    },
 ]

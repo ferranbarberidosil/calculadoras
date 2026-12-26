@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] qstick-indicador-chande — QStick de Tushar Chande: media de cierre menos apertura para ver si dominan las velas alcistas (ahorro-e-inversion)
-- [ ] balance-of-power-bop — Balance of Power (BOP): fuerza de compradores frente a vendedores con apertura, máximo, mínimo y cierre (ahorro-e-inversion)
-- [ ] ease-of-movement-emv — Ease of Movement de Richard Arms: cuánto se mueve el precio por unidad de volumen (ahorro-e-inversion)
-- [ ] relative-vigor-index-rvi — Relative Vigor Index (RVI) con su línea de señal (ahorro-e-inversion)
-- [ ] volatilidad-chaikin — volatilidad de Chaikin: cambio de la EMA del rango de las sesiones (ahorro-e-inversion)
 - [ ] klinger-volume-oscillator — oscilador de volumen de Klinger con su señal (ahorro-e-inversion)
 - [ ] schaff-trend-cycle-stc — Schaff Trend Cycle (STC): MACD pasado por un estocástico doble (ahorro-e-inversion)
 - [ ] supertrend-indicador — Supertrend con el ATR y el multiplicador: línea de stop y tendencia (ahorro-e-inversion)
@@ -45,6 +40,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] volatilidad-chaikin — publicada el 2026-12-26
+- [x] relative-vigor-index-rvi — publicada el 2026-12-26
+- [x] ease-of-movement-emv — publicada el 2026-12-26
+- [x] balance-of-power-bop — publicada el 2026-12-26
+- [x] qstick-indicador-chande — publicada el 2026-12-26
 - [x] tiempo-triatlon-cros — publicada el 2026-12-26
 - [x] produccion-alcachofa-kilos — publicada el 2026-12-26
 - [x] produccion-maiz-dulce-mazorcas — publicada el 2026-12-26
