@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la curva de Coppock: ROC de 14 y 11 meses y media ponderada de 10 | TodoCalcula</title>
+<meta name="description" content="Calcula la curva de Coppock con los cierres mensuales: suma de las ROC de 14 y 11 meses suavizada con una media ponderada de 10 meses.">
+<link rel="canonical" href="https://todocalcula.es/curva-coppock-indicador/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la curva de Coppock: ROC de 14 y 11 meses y media ponderada de 10 | TodoCalcula">
+<meta property="og:description" content="Calcula la curva de Coppock con los cierres mensuales: suma de las ROC de 14 y 11 meses suavizada con una media ponderada de 10 meses.">
+<meta property="og:url" content="https://todocalcula.es/curva-coppock-indicador/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la curva de Coppock", "url": "https://todocalcula.es/curva-coppock-indicador/", "description": "Calcula la curva de Coppock con los cierres mensuales: suma de las ROC de 14 y 11 meses suavizada con una media ponderada de 10 meses.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué 14 y 11 meses?", "acceptedAnswer": {"@type": "Answer", "text": "Según contó Coppock, un sacerdote le dijo que el duelo por una pérdida dura entre 11 y 14 meses, y pensó que el mercado se recupera de las caídas en un plazo parecido."}}, {"@type": "Question", "name": "¿Se puede usar con datos diarios o semanales?", "acceptedAnswer": {"@type": "Answer", "text": "Se puede calcular, pero la curva se diseñó para cierres mensuales de índices. Con datos diarios da muchas más señales y menos fiables."}}, {"@type": "Question", "name": "¿La curva de Coppock da señales de venta?", "acceptedAnswer": {"@type": "Answer", "text": "En su versión original, no: solo la de compra cuando gira al alza por debajo de cero. Algunos usan el giro a la baja por encima de cero como aviso, pero no es parte del método."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la curva de Coppock", "item": "https://todocalcula.es/curva-coppock-indicador/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de la curva de Coppock</span></nav>
+  <h1>Calculadora de la curva de Coppock</h1>
+  <p class="intro">Pega los cierres mensuales (el último precio de cada mes) del más antiguo al más reciente. Con 14, 11 y 10 meses hacen falta al menos 24 cierres.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Cierres mensuales (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="3800 3920 4050 4180 4120 4280 4390 4510 4460 4600 4720 4650 4480 4210 3980 3850 3790 3700 3820 3950 4060 4150 4280 4370 4450 4590 4680 4800" placeholder="Por ejemplo: 3800 3920 4050 4180 ..."></label><label class="campo" for="a"><span class="et">ROC larga</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="a" name="a" value="14"><span>meses</span></div></label><label class="campo" for="b"><span class="et">ROC corta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="b" name="b" value="11"><span>meses</span></div></label><label class="campo" for="w"><span class="et">Media ponderada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="w" name="w" value="10"><span>meses</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Edwin Coppock publicó este indicador en 1962 para detectar el final de las caídas largas de la bolsa. Se calcula con cierres mensuales:</p>
+<code class="formula">ROC de 14 = (cierre de este mes ÷ cierre de hace 14 meses − 1) × 100<br>ROC de 11 = (cierre de este mes ÷ cierre de hace 11 meses − 1) × 100<br>curva de Coppock = media ponderada de 10 meses de (ROC 14 + ROC 11)</code>
+<p>En la media ponderada el mes más reciente pesa 10, el anterior 9 y así hasta 1, y se divide entre 55.</p>
+<h2>Ejemplo</h2>
+<p>Con los 28 cierres mensuales del ejemplo, el último (4.800) está un 14,0 % por encima del de hace 14 meses (4.210) y un 26,6 % por encima del de hace 11 (3.790). Suavizando la suma de los últimos 10 meses, la curva sale <strong>8,17</strong>, cuando el mes anterior estaba en −0,82: después de la caída, la curva acaba de cruzar a positivo y confirma la subida.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La señal clásica de compra es que la curva, estando por debajo de cero, gire hacia arriba. Coppock la pensó solo para comprar en índices amplios (como el S&amp;P 500) y en gráfico mensual; no da señales de venta. Da pocas señales, y algunas llegan tarde o fallan en mercados laterales. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué 14 y 11 meses?</summary><p>Según contó Coppock, un sacerdote le dijo que el duelo por una pérdida dura entre 11 y 14 meses, y pensó que el mercado se recupera de las caídas en un plazo parecido.</p></details><details><summary>¿Se puede usar con datos diarios o semanales?</summary><p>Se puede calcular, pero la curva se diseñó para cierres mensuales de índices. Con datos diarios da muchas más señales y menos fiables.</p></details><details><summary>¿La curva de Coppock da señales de venta?</summary><p>En su versión original, no: solo la de compra cuando gira al alza por debajo de cero. Algunos usan el giro a la baja por encima de cero como aviso, pero no es parte del método.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../momentum-tasa-cambio-roc/"><strong>Calculadora del momentum y la tasa de cambio (ROC)</strong><span>Calcula el momentum (diferencia de precio) y la tasa de cambio ROC en porcentaje respecto a hace n sesiones, a partir de una lista de cierres.</span></a><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../media-movil/"><strong>Calculadora de media móvil</strong><span>Calcula la media móvil simple, ponderada o exponencial de una serie de datos con el periodo que elijas. Pega los valores y listo.</span></a><a class="tarjeta" href="../per-ajustado-cape-shiller/"><strong>PER ajustado al ciclo (CAPE de Shiller)</strong><span>Calcula el CAPE o PER de Shiller de un índice o una acción: el precio dividido entre la media de los beneficios reales de los últimos 10 años.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "w", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe los cierres mensuales separados por espacios; tienen que ser mayores que cero.";
+var a = Math.round(+v.a), b = Math.round(+v.b), w = Math.round(+v.w), N = xs.length;
+if (!(a >= 1 && b >= 1 && w >= 1)) return "Los periodos tienen que ser de al menos 1 mes.";
+var L = Math.max(a, b), need = L + w;
+if (N < need) return "Con estos periodos hacen falta al menos " + need + " cierres mensuales; has puesto " + N + ".";
+var S = [], i;
+for (i = L; i < N; i++) S[i] = (xs[i] / xs[i - a] - 1) * 100 + (xs[i] / xs[i - b] - 1) * 100;
+function cop(fin) { var s = 0, p = 0; for (var j = 0; j < w; j++) { s += S[fin - j] * (w - j); p += w - j; } return s / p; }
+var u = N - 1, x = cop(u);
+var r = [["Curva de Coppock", x, "num"], ["ROC de " + a + " meses", (xs[u] / xs[u - a] - 1) * 100, "pct"], ["ROC de " + b + " meses", (xs[u] / xs[u - b] - 1) * 100, "pct"]];
+if (N >= need + 1) { var x0 = cop(u - 1); r.push(["Curva del mes anterior", x0, "num"]);
+  var s = "Sin señal";
+  if (x < 0 && x > x0) s = "Señal de compra: la curva está por debajo de cero y se ha girado al alza";
+  else if (x0 <= 0 && x > 0) s = "Cruza a positivo: confirma la subida";
+  else if (x > 0 && x < x0) s = "Por encima de cero pero bajando: la subida pierde fuerza";
+  else if (x < 0) s = "Por debajo de cero y bajando: todavía no hay señal";
+  else s = "Por encima de cero y subiendo";
+  r.push(["Lectura", s, "texto"]); }
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -8082,4 +8082,301 @@ return r;
         ],
         "relacionadas": ["media-movil-exponencial-ema-trading", "media-movil", "macd-indicador-calcular", "trix-indicador-triple-ema"],
     },
+    {
+        "slug": "elder-ray-bull-bear-power",
+        "titulo": "Calculadora del Elder Ray (Bull Power y Bear Power)",
+        "titulo_seo": "Calculadora del Elder Ray: Bull Power y Bear Power con la EMA de 13 sesiones",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Elder Ray de Alexander Elder: la fuerza compradora (Bull Power) y vendedora (Bear Power) frente a la EMA de 13 sesiones.",
+        "palabras": ["elder ray", "bull power", "bear power", "elder ray index", "calcular elder ray", "fuerza compradora vendedora", "indicador alexander elder"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo y el cierre separados por espacios, y separa las sesiones con punto y coma. Con periodo 13 hacen falta al menos 13 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"},
+            {"id": "n", "etiqueta": "Periodo de la EMA", "valor": 13, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length < 3 || t.length > 4 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo y el cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (t[2] > t[0] || t[2] < t[1]) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]);
+}
+var N = H.length, n = Math.round(+v.n);
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n) return "Con periodo " + n + " hacen falta al menos " + n + " sesiones; has puesto " + N + ".";
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], s = 0, j;
+  for (j = ini; j < ini + n; j++) s += xs[j];
+  out[ini + n - 1] = s / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+var E = emaSerie(C, n, 0), u = N - 1, bu = H[u] - E[u], be = L[u] - E[u];
+var r = [["Bull Power (fuerza compradora)", bu, "num"], ["Bear Power (fuerza vendedora)", be, "num"], ["EMA de " + n + " sesiones", E[u], "num"]];
+if (N >= n + 1) {
+  var bu0 = H[u - 1] - E[u - 1], be0 = L[u - 1] - E[u - 1], sube = E[u] > E[u - 1];
+  r.push(["Bull Power de la sesión anterior", bu0, "num"], ["Bear Power de la sesión anterior", be0, "num"],
+    ["Pendiente de la EMA", sube ? "Sube: tendencia alcista" : E[u] < E[u - 1] ? "Baja: tendencia bajista" : "Plana", "texto"]);
+  var s = "Sin señal según las reglas de Elder";
+  if (sube && be < 0 && be > be0) s = "Posible compra: EMA al alza y Bear Power negativo pero subiendo";
+  else if (E[u] < E[u - 1] && bu > 0 && bu < bu0) s = "Posible venta: EMA a la baja y Bull Power positivo pero bajando";
+  r.push(["Señal", s, "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Alexander Elder presentó este indicador en su libro <em>Vivir del trading</em> (1993). Toma la media móvil exponencial de 13 cierres como el «valor de consenso» y mide cuánto se alejan de ella los compradores y los vendedores:</p>
+<code class="formula">EMA de 13 = media móvil exponencial de los cierres (k = 2 ÷ 14)<br>Bull Power = máximo de la sesión − EMA<br>Bear Power = mínimo de la sesión − EMA</code>
+<p>La EMA arranca con la media simple de los 13 primeros cierres.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, la EMA de 13 de la última sesión es 62,19. El máximo fue 66,24 y el mínimo 65,18, así que el Bull Power es 66,24 − 62,19 = <strong>4,05</strong> y el Bear Power, 65,18 − 62,19 = <strong>2,99</strong>. Los dos son positivos: incluso el mínimo del día quedó por encima del consenso, una tendencia alcista muy marcada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El Bull Power mide hasta dónde han podido subir los compradores por encima del consenso, y el Bear Power hasta dónde han podido bajar los vendedores. Elder lo combinaba con la pendiente de la EMA: compraba con la EMA subiendo y el Bear Power negativo pero recuperándose, y vendía con la EMA bajando y el Bull Power positivo pero debilitándose. Las divergencias (precio en máximos y Bull Power cada vez más bajo) avisan de que la tendencia pierde fuerza. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Por qué se usa la EMA de 13 sesiones?", "Es el periodo que proponía Elder para gráficos diarios: lo bastante corto para seguir el precio y lo bastante largo para filtrar el ruido. Se puede cambiar."),
+            ("¿Puede el Bear Power ser positivo?", "Sí. Si incluso el mínimo de la sesión está por encima de la EMA, el Bear Power sale positivo, algo típico de subidas fuertes. Del mismo modo, el Bull Power puede ser negativo en caídas fuertes."),
+            ("¿Qué diferencia hay entre el Elder Ray y el Force Index?", "Los dos son de Elder. El Elder Ray compara el máximo y el mínimo con la EMA; el Force Index multiplica el cambio del cierre por el volumen."),
+        ],
+        "relacionadas": ["media-movil-exponencial-ema-trading", "macd-indicador-calcular", "force-index-elder", "adx-indice-direccional-medio"],
+    },
+    {
+        "slug": "force-index-elder",
+        "titulo": "Calculadora del Force Index de Elder",
+        "titulo_seo": "Calculadora del Force Index de Elder: cambio del cierre por el volumen y su EMA de 2 y 13",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Force Index de Alexander Elder con el cambio del cierre por el volumen, su EMA de 13 y la de 2 sesiones, y qué lado domina.",
+        "palabras": ["force index", "indice de fuerza", "force index elder", "calcular force index", "indice de fuerza elder", "efi", "force index 13"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el cierre y el volumen separados por un espacio, y separa las sesiones con punto y coma. Con la EMA de 13 hacen falta al menos 14 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: cierre volumen; …", "tipo": "texto", "valor": "49.93 18000; 51.12 22000; 51.37 15000; 52.62 26000; 52.22 25000; 53.0 12000; 52.76 19000; 54.03 27000; 54.91 23000; 55.1 28000; 54.16 26000; 54.75 10000; 55.91 27000; 55.75 8000; 55.2 23000; 56.27 16000; 56.77 25000; 57.29 15000; 58.02 14000; 58.84 30000; 60.07 23000; 61.25 25000; 60.54 21000; 61.39 17000; 62.64 29000; 62.9 13000; 64.13 24000; 65.28 22000; 66.18 20000; 65.85 18000", "ejemplo": "Por ejemplo: 51.12 22000; 51.37 15000"},
+            {"id": "n", "etiqueta": "Periodo de la EMA larga", "valor": 13, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "m", "etiqueta": "Periodo de la EMA corta", "valor": 2, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var C = [], V = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 2 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el cierre y el volumen.";
+  if (t[1] < 0) return "En la sesión " + (i + 1) + " el volumen es negativo.";
+  C.push(t[0]); V.push(t[1]);
+}
+var N = C.length, n = Math.round(+v.n), m = Math.round(+v.m);
+if (!(n >= 1 && m >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+var need = Math.max(n, m) + 1;
+if (N < need) return "Con estos periodos hacen falta al menos " + need + " sesiones; has puesto " + N + ".";
+var F = [];
+for (i = 1; i < N; i++) F[i] = (C[i] - C[i - 1]) * V[i];
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], s = 0, j;
+  for (j = ini; j < ini + n; j++) s += xs[j];
+  out[ini + n - 1] = s / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+var El = emaSerie(F, n, 1), Ec = emaSerie(F, m, 1), u = N - 1, x = El[u];
+var r = [["Force Index (EMA de " + n + ")", x, "num"], ["Force Index (EMA de " + m + ")", Ec[u], "num"], ["Force Index de la última sesión (sin suavizar)", F[u], "num"]];
+if (N >= n + 2) { var x0 = El[u - 1]; r.push(["Force Index (EMA de " + n + ") de la sesión anterior", x0, "num"]);
+  if (x0 <= 0 && x > 0) r.push(["Cruce de la línea cero", "Pasa a positivo: toman el control los compradores", "texto"]);
+  else if (x0 >= 0 && x < 0) r.push(["Cruce de la línea cero", "Pasa a negativo: toman el control los vendedores", "texto"]); }
+r.push(["Lectura", x > 0 ? "Dominan los compradores" : x < 0 ? "Dominan los vendedores" : "Equilibrio", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Force Index, de Alexander Elder, junta en un número las tres cosas que mueven el mercado: la dirección del precio, cuánto se mueve y con cuánto volumen:</p>
+<code class="formula">Force Index de una sesión = (cierre de hoy − cierre de ayer) × volumen de hoy<br>Force Index de n = media móvil exponencial de n sesiones de esos valores (k = 2 ÷ (n + 1))</code>
+<p>La EMA arranca con la media simple de los n primeros valores. Elder usaba dos versiones: la EMA de 2 sesiones para buscar entradas y la de 13 para la tendencia.</p>
+<h2>Ejemplo</h2>
+<p>En la última sesión del ejemplo el cierre baja de 66,18 a 65,85 con 18.000 títulos: (65,85 − 66,18) × 18.000 = <strong>−5.940</strong>. Aun así, la EMA de 13 sesiones sigue en <strong>14.034</strong> (venía de 17.363) y la de 2, en 2.783: los compradores siguen dominando, aunque con menos fuerza.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un Force Index positivo indica que dominan los compradores y uno negativo, los vendedores. El de 13 sesiones cruzando la línea cero marca cambios de tendencia. Elder compraba cuando, con la tendencia al alza, el de 2 sesiones se volvía negativo (un retroceso), y vendía en el caso contrario. El valor depende del precio y del volumen de cada acción, así que no se comparan valores entre acciones distintas. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en el Force Index?", "Elder proponía la EMA de 2 sesiones para el corto plazo y la de 13 para la tendencia intermedia."),
+            ("¿Por qué el Force Index da números tan grandes?", "Porque multiplica un cambio de precio por el volumen. Lo que importa es el signo, la tendencia y los máximos o mínimos respecto a sus propios valores pasados, no la cifra."),
+            ("¿Qué diferencia hay con el OBV?", "El OBV suma o resta todo el volumen según suba o baje el cierre. El Force Index también tiene en cuenta cuánto ha cambiado el precio."),
+        ],
+        "relacionadas": ["elder-ray-bull-bear-power", "obv-on-balance-volume", "media-movil-exponencial-ema-trading", "momentum-tasa-cambio-roc"],
+    },
+    {
+        "slug": "curva-coppock-indicador",
+        "titulo": "Calculadora de la curva de Coppock",
+        "titulo_seo": "Calculadora de la curva de Coppock: ROC de 14 y 11 meses y media ponderada de 10",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la curva de Coppock con los cierres mensuales: suma de las ROC de 14 y 11 meses suavizada con una media ponderada de 10 meses.",
+        "palabras": ["curva de coppock", "coppock curve", "indicador coppock", "calcular coppock", "coppock formula", "coppock mensual", "senal compra coppock"],
+        "intro": "Pega los cierres mensuales (el último precio de cada mes) del más antiguo al más reciente. Con 14, 11 y 10 meses hacen falta al menos 24 cierres.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Cierres mensuales (del más antiguo al más reciente)", "tipo": "texto", "valor": "3800 3920 4050 4180 4120 4280 4390 4510 4460 4600 4720 4650 4480 4210 3980 3850 3790 3700 3820 3950 4060 4150 4280 4370 4450 4590 4680 4800", "ejemplo": "Por ejemplo: 3800 3920 4050 4180 ..."},
+            {"id": "a", "etiqueta": "ROC larga", "valor": 14, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "b", "etiqueta": "ROC corta", "valor": 11, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "w", "etiqueta": "Media ponderada", "valor": 10, "unidad": "meses", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe los cierres mensuales separados por espacios; tienen que ser mayores que cero.";
+var a = Math.round(+v.a), b = Math.round(+v.b), w = Math.round(+v.w), N = xs.length;
+if (!(a >= 1 && b >= 1 && w >= 1)) return "Los periodos tienen que ser de al menos 1 mes.";
+var L = Math.max(a, b), need = L + w;
+if (N < need) return "Con estos periodos hacen falta al menos " + need + " cierres mensuales; has puesto " + N + ".";
+var S = [], i;
+for (i = L; i < N; i++) S[i] = (xs[i] / xs[i - a] - 1) * 100 + (xs[i] / xs[i - b] - 1) * 100;
+function cop(fin) { var s = 0, p = 0; for (var j = 0; j < w; j++) { s += S[fin - j] * (w - j); p += w - j; } return s / p; }
+var u = N - 1, x = cop(u);
+var r = [["Curva de Coppock", x, "num"], ["ROC de " + a + " meses", (xs[u] / xs[u - a] - 1) * 100, "pct"], ["ROC de " + b + " meses", (xs[u] / xs[u - b] - 1) * 100, "pct"]];
+if (N >= need + 1) { var x0 = cop(u - 1); r.push(["Curva del mes anterior", x0, "num"]);
+  var s = "Sin señal";
+  if (x < 0 && x > x0) s = "Señal de compra: la curva está por debajo de cero y se ha girado al alza";
+  else if (x0 <= 0 && x > 0) s = "Cruza a positivo: confirma la subida";
+  else if (x > 0 && x < x0) s = "Por encima de cero pero bajando: la subida pierde fuerza";
+  else if (x < 0) s = "Por debajo de cero y bajando: todavía no hay señal";
+  else s = "Por encima de cero y subiendo";
+  r.push(["Lectura", s, "texto"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Edwin Coppock publicó este indicador en 1962 para detectar el final de las caídas largas de la bolsa. Se calcula con cierres mensuales:</p>
+<code class="formula">ROC de 14 = (cierre de este mes ÷ cierre de hace 14 meses − 1) × 100<br>ROC de 11 = (cierre de este mes ÷ cierre de hace 11 meses − 1) × 100<br>curva de Coppock = media ponderada de 10 meses de (ROC 14 + ROC 11)</code>
+<p>En la media ponderada el mes más reciente pesa 10, el anterior 9 y así hasta 1, y se divide entre 55.</p>
+<h2>Ejemplo</h2>
+<p>Con los 28 cierres mensuales del ejemplo, el último (4.800) está un 14,0 % por encima del de hace 14 meses (4.210) y un 26,6 % por encima del de hace 11 (3.790). Suavizando la suma de los últimos 10 meses, la curva sale <strong>8,17</strong>, cuando el mes anterior estaba en −0,82: después de la caída, la curva acaba de cruzar a positivo y confirma la subida.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La señal clásica de compra es que la curva, estando por debajo de cero, gire hacia arriba. Coppock la pensó solo para comprar en índices amplios (como el S&amp;P 500) y en gráfico mensual; no da señales de venta. Da pocas señales, y algunas llegan tarde o fallan en mercados laterales. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Por qué 14 y 11 meses?", "Según contó Coppock, un sacerdote le dijo que el duelo por una pérdida dura entre 11 y 14 meses, y pensó que el mercado se recupera de las caídas en un plazo parecido."),
+            ("¿Se puede usar con datos diarios o semanales?", "Se puede calcular, pero la curva se diseñó para cierres mensuales de índices. Con datos diarios da muchas más señales y menos fiables."),
+            ("¿La curva de Coppock da señales de venta?", "En su versión original, no: solo la de compra cuando gira al alza por debajo de cero. Algunos usan el giro a la baja por encima de cero como aviso, pero no es parte del método."),
+        ],
+        "relacionadas": ["momentum-tasa-cambio-roc", "macd-indicador-calcular", "media-movil", "per-ajustado-cape-shiller"],
+    },
+    {
+        "slug": "media-adaptativa-kaufman-kama",
+        "titulo": "Calculadora de la media móvil adaptativa de Kaufman (KAMA)",
+        "titulo_seo": "Calculadora de la media adaptativa de Kaufman (KAMA) con el ratio de eficiencia",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la media móvil adaptativa de Kaufman (KAMA) con el ratio de eficiencia de 10 sesiones y las constantes de 2 y 30, y su pendiente.",
+        "palabras": ["kama", "media adaptativa kaufman", "kaufman adaptive moving average", "calcular kama", "ratio de eficiencia", "kama 10 2 30", "media movil adaptativa"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente. Con el ratio de eficiencia de 10 sesiones hacen falta al menos 11 cierres; cuantos más pongas, menos depende el resultado del arranque.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "20.1 20.4 20.2 20.8 21.1 21 21.5 21.9 21.6 22 22.4 22.1 21.8 21.5 21.9 22.3 22.8 23.1 22.9 23.4", "ejemplo": "Por ejemplo: 20.1 20.4 20.2 20.8 ..."},
+            {"id": "n", "etiqueta": "Periodo del ratio de eficiencia", "valor": 10, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "f", "etiqueta": "Media rápida", "valor": 2, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "s", "etiqueta": "Media lenta", "valor": 30, "unidad": "sesiones", "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+var n = Math.round(+v.n), f = Math.round(+v.f), s = Math.round(+v.s), N = xs.length, i;
+if (!(n >= 1)) return "El periodo del ratio de eficiencia tiene que ser de al menos 1 sesión.";
+if (!(f >= 1 && s > f)) return "La media rápida tiene que tener menos sesiones que la lenta.";
+if (N < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " cierres; has puesto " + N + ".";
+var fs = 2 / (f + 1), ss = 2 / (s + 1), K = [], ER = [], SC = [], sm = 0;
+for (i = 0; i < n; i++) sm += xs[i];
+K[n - 1] = sm / n;
+for (i = n; i < N; i++) {
+  var cambio = Math.abs(xs[i] - xs[i - n]), vol = 0;
+  for (var j = i - n + 1; j <= i; j++) vol += Math.abs(xs[j] - xs[j - 1]);
+  ER[i] = vol > 0 ? cambio / vol : 0;
+  SC[i] = Math.pow(ER[i] * (fs - ss) + ss, 2);
+  K[i] = K[i - 1] + SC[i] * (xs[i] - K[i - 1]);
+}
+var u = N - 1, x = K[u], c = xs[u];
+var r = [["Media adaptativa de Kaufman (KAMA)", x, "num"], ["Ratio de eficiencia", ER[u].toFixed(3).replace(".", ","), "texto"],
+  ["Constante de suavizado", SC[u].toFixed(4).replace(".", ","), "texto"], ["KAMA de la sesión anterior", K[u - 1], "num"], ["Último cierre", c, "num"],
+  ["Precio frente a la KAMA", c > x ? "Por encima" : c < x ? "Por debajo" : "Igual", "texto"],
+  ["Pendiente", x > K[u - 1] ? "Sube" : x < K[u - 1] ? "Baja" : "Plana", "texto"],
+  ["Lectura del mercado", ER[u] >= 0.6 ? "Tendencia clara: la KAMA sigue de cerca al precio" : ER[u] <= 0.3 ? "Mucho ruido: la KAMA casi no se mueve" : "Tendencia moderada", "texto"]];
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Perry Kaufman presentó en 1995 una media que se acelera cuando el precio va en una dirección clara y se frena cuando solo hay ruido. Para eso mide la eficiencia del movimiento:</p>
+<code class="formula">ratio de eficiencia (ER) = |cierre de hoy − cierre de hace 10 sesiones| ÷ suma de los 10 cambios diarios en valor absoluto<br>constante (SC) = [ER × (2 ÷ 3 − 2 ÷ 31) + 2 ÷ 31]²<br>KAMA de hoy = KAMA de ayer + SC × (cierre de hoy − KAMA de ayer)</code>
+<p>2 ÷ 3 y 2 ÷ 31 son las constantes de una media exponencial de 2 y de 30 sesiones. La KAMA arranca con la media simple de los 10 primeros cierres.</p>
+<h2>Ejemplo</h2>
+<p>Con los 20 cierres del ejemplo, en las últimas 10 sesiones el precio pasa de 22 a 23,4 (1,4 de cambio), pero recorre 3,6 sumando cada subida y bajada: el ratio de eficiencia es 1,4 ÷ 3,6 = 0,389 y la constante, 0,0892. Así, la KAMA sube de 21,85 a <strong>21,99</strong>, todavía por debajo del último cierre: tendencia moderada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ratio de eficiencia va de 0 (todo es ruido) a 1 (el precio va en línea recta). Con un ER alto, la KAMA se comporta casi como una media de 2 sesiones; con uno bajo, como una de 30 o incluso más lenta, porque la constante se eleva al cuadrado. Kaufman la usaba como filtro de tendencia: comprar cuando la KAMA gira al alza y vender cuando gira a la baja. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué parámetros usa la KAMA?", "Los que propuso Kaufman son 10 sesiones para el ratio de eficiencia, 2 para la media rápida y 30 para la lenta: KAMA(10, 2, 30)."),
+            ("¿Qué es el ratio de eficiencia?", "El cambio neto del precio dividido entre todo lo que se ha movido arriba y abajo en el mismo periodo. Un 1 significa que ha ido en línea recta y un valor cerca de 0, que ha ido y vuelto."),
+            ("¿Por qué la KAMA casi no se mueve en mercados laterales?", "Porque con un ratio de eficiencia bajo la constante de suavizado es muy pequeña, y cada día solo recorre una fracción mínima de la distancia hasta el precio."),
+        ],
+        "relacionadas": ["media-movil-exponencial-ema-trading", "media-movil-hull-hma", "media-movil", "adx-indice-direccional-medio"],
+    },
+    {
+        "slug": "linea-acumulacion-distribucion-ad",
+        "titulo": "Calculadora de la línea de acumulación/distribución (A/D)",
+        "titulo_seo": "Calculadora de la línea de acumulación/distribución de Chaikin y del oscilador de Chaikin",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la línea de acumulación/distribución (A/D) de Chaikin con máximos, mínimos, cierres y volumen, el oscilador de Chaikin y si diverge del precio.",
+        "palabras": ["linea de acumulacion distribucion", "acumulacion distribucion", "a/d line", "accumulation distribution", "adl", "oscilador de chaikin", "calcular acumulacion distribucion"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo, el cierre y el volumen separados por espacios, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre volumen; …", "tipo": "texto", "valor": "50.26 49.71 49.93 18000; 51.74 50.8 51.12 22000; 51.59 50.75 51.37 15000; 53.51 51.86 52.62 26000; 52.71 51.89 52.22 25000; 53.63 52.18 53.0 12000; 53.14 51.91 52.76 19000; 54.91 53.19 54.03 27000; 55.7 54.53 54.91 23000; 55.58 54.88 55.1 28000; 54.58 53.75 54.16 26000; 55.72 54.19 54.75 10000; 56.9 54.95 55.91 27000; 56.13 55.37 55.75 8000; 55.56 54.5 55.2 23000; 57.14 55.69 56.27 16000; 57.61 56.5 56.77 25000; 58.22 56.46 57.29 15000; 58.6 57.68 58.02 14000; 59.31 58.0 58.84 30000; 60.59 59.55 60.07 23000; 62.03 60.91 61.25 25000; 60.86 59.62 60.54 21000; 61.71 60.53 61.39 17000; 63.37 62.16 62.64 29000; 63.2 62.69 62.9 13000; 64.85 63.51 64.13 24000; 65.83 64.38 65.28 22000; 66.55 65.78 66.18 20000; 66.24 65.18 65.85 18000", "ejemplo": "Por ejemplo: 51.74 50.8 51.12 22000; 51.59 50.75 51.37 15000"},
+            {"id": "n", "etiqueta": "Sesiones para comparar con el precio", "valor": 20, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], V = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 4 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo, el cierre y el volumen.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (t[2] > t[0] || t[2] < t[1]) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  if (t[3] < 0) return "En la sesión " + (i + 1) + " el volumen es negativo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]); V.push(t[3]);
+}
+var N = H.length;
+
+var n = Math.round(+v.n);
+if (!(n >= 1)) return "El número de sesiones para comparar tiene que ser al menos 1.";
+if (N < n + 1) return "Para comparar " + n + " sesiones hacen falta al menos " + (n + 1) + "; has puesto " + N + ".";
+var A = [], ac = 0;
+for (i = 0; i < N; i++) { var mf = H[i] > L[i] ? ((C[i] - L[i]) - (H[i] - C[i])) / (H[i] - L[i]) : 0; ac += mf * V[i]; A[i] = ac; }
+var u = N - 1, dA = A[u] - A[u - n], dP = C[u] - C[u - n];
+var r = [["Línea de acumulación/distribución", A[u], "num"], ["Cambio de la línea en " + n + " sesiones", dA, "num"], ["Cambio del cierre en " + n + " sesiones", dP, "num"]];
+var d = dP > 0 && dA < 0 ? "Divergencia bajista: el precio sube pero la línea A/D baja" : dP < 0 && dA > 0 ? "Divergencia alcista: el precio baja pero la línea A/D sube" : dP > 0 && dA > 0 ? "Confirmación: el precio y la línea A/D suben" : dP < 0 && dA < 0 ? "Confirmación: el precio y la línea A/D bajan" : "Sin dirección clara";
+r.push(["Precio frente a la línea A/D", d, "texto"]);
+if (N >= 11) {
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], s = 0, j;
+  for (j = ini; j < ini + n; j++) s += xs[j];
+  out[ini + n - 1] = s / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+  var e3 = emaSerie(A, 3, 0), e10 = emaSerie(A, 10, 0), co = e3[u] - e10[u];
+  r.push(["Oscilador de Chaikin (EMA 3 − EMA 10)", co, "num"]);
+  var co0 = e3[u - 1] - e10[u - 1];
+  if (co0 <= 0 && co > 0) r.push(["Cruce del oscilador", "Pasa a positivo", "texto"]); else if (co0 >= 0 && co < 0) r.push(["Cruce del oscilador", "Pasa a negativo", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Marc Chaikin creó la línea de acumulación/distribución para ver si el volumen acompaña al precio. En cada sesión mira dónde cierra dentro de su rango y le asigna esa parte del volumen:</p>
+<code class="formula">multiplicador = [(cierre − mínimo) − (máximo − cierre)] ÷ (máximo − mínimo)<br>volumen de flujo = multiplicador × volumen<br>línea A/D de hoy = línea A/D de ayer + volumen de flujo de hoy<br>oscilador de Chaikin = EMA de 3 de la línea A/D − EMA de 10 de la línea A/D</code>
+<p>La línea empieza en cero con la primera sesión que pongas, así que lo que cuenta no es su valor sino hacia dónde va.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, la línea A/D acaba en <strong>−19.873</strong>. En las últimas 20 sesiones sube 787 mientras el cierre pasa de 55,10 a 65,85: los dos suben, así que el volumen confirma la subida, aunque con poca fuerza. El oscilador de Chaikin sale 2.770, positivo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la línea A/D sube, se está acumulando (comprando) y si baja, distribuyendo (vendiendo). Lo más útil son las divergencias: un precio que marca máximos con la línea A/D bajando indica que la subida no tiene el respaldo del volumen. El indicador no tiene en cuenta los huecos entre sesiones: una acción que abre muy arriba y cierra en mínimos cuenta como distribución aunque haya subido. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre la línea A/D y el OBV?", "El OBV suma o resta todo el volumen según el cierre suba o baje respecto a ayer. La línea A/D reparte el volumen según dónde cierra la sesión dentro de su rango, sin mirar el cierre anterior."),
+            ("¿Qué diferencia hay con el Chaikin Money Flow?", "Usan el mismo volumen de flujo. La línea A/D lo acumula desde el principio; el CMF lo suma solo en un periodo (20 o 21 sesiones) y lo divide por el volumen."),
+            ("¿Por qué la línea A/D da un número negativo si el precio sube?", "Porque empieza en cero con la primera sesión y arrastra todo lo anterior. Lo que importa es su dirección y si acompaña al precio, no si es positiva o negativa."),
+        ],
+        "relacionadas": ["chaikin-money-flow-cmf", "obv-on-balance-volume", "mfi-money-flow-index", "force-index-elder"],
+    },
 ]

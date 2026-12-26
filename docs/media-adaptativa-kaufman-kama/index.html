@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la media adaptativa de Kaufman (KAMA) con el ratio de eficiencia | TodoCalcula</title>
+<meta name="description" content="Calcula la media móvil adaptativa de Kaufman (KAMA) con el ratio de eficiencia de 10 sesiones y las constantes de 2 y 30, y su pendiente.">
+<link rel="canonical" href="https://todocalcula.es/media-adaptativa-kaufman-kama/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la media adaptativa de Kaufman (KAMA) con el ratio de eficiencia | TodoCalcula">
+<meta property="og:description" content="Calcula la media móvil adaptativa de Kaufman (KAMA) con el ratio de eficiencia de 10 sesiones y las constantes de 2 y 30, y su pendiente.">
+<meta property="og:url" content="https://todocalcula.es/media-adaptativa-kaufman-kama/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la media móvil adaptativa de Kaufman (KAMA)", "url": "https://todocalcula.es/media-adaptativa-kaufman-kama/", "description": "Calcula la media móvil adaptativa de Kaufman (KAMA) con el ratio de eficiencia de 10 sesiones y las constantes de 2 y 30, y su pendiente.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué parámetros usa la KAMA?", "acceptedAnswer": {"@type": "Answer", "text": "Los que propuso Kaufman son 10 sesiones para el ratio de eficiencia, 2 para la media rápida y 30 para la lenta: KAMA(10, 2, 30)."}}, {"@type": "Question", "name": "¿Qué es el ratio de eficiencia?", "acceptedAnswer": {"@type": "Answer", "text": "El cambio neto del precio dividido entre todo lo que se ha movido arriba y abajo en el mismo periodo. Un 1 significa que ha ido en línea recta y un valor cerca de 0, que ha ido y vuelto."}}, {"@type": "Question", "name": "¿Por qué la KAMA casi no se mueve en mercados laterales?", "acceptedAnswer": {"@type": "Answer", "text": "Porque con un ratio de eficiencia bajo la constante de suavizado es muy pequeña, y cada día solo recorre una fracción mínima de la distancia hasta el precio."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la media móvil adaptativa de Kaufman (KAMA)", "item": "https://todocalcula.es/media-adaptativa-kaufman-kama/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de la media móvil adaptativa de Kaufman (KAMA)</span></nav>
+  <h1>Calculadora de la media móvil adaptativa de Kaufman (KAMA)</h1>
+  <p class="intro">Pega los precios de cierre del más antiguo al más reciente. Con el ratio de eficiencia de 10 sesiones hacen falta al menos 11 cierres; cuantos más pongas, menos depende el resultado del arranque.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Precios de cierre (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="20.1 20.4 20.2 20.8 21.1 21 21.5 21.9 21.6 22 22.4 22.1 21.8 21.5 21.9 22.3 22.8 23.1 22.9 23.4" placeholder="Por ejemplo: 20.1 20.4 20.2 20.8 ..."></label><label class="campo" for="n"><span class="et">Periodo del ratio de eficiencia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="10"><span>sesiones</span></div></label><label class="campo" for="f"><span class="et">Media rápida</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="f" name="f" value="2"><span>sesiones</span></div></label><label class="campo" for="s"><span class="et">Media lenta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="2" id="s" name="s" value="30"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Perry Kaufman presentó en 1995 una media que se acelera cuando el precio va en una dirección clara y se frena cuando solo hay ruido. Para eso mide la eficiencia del movimiento:</p>
+<code class="formula">ratio de eficiencia (ER) = |cierre de hoy − cierre de hace 10 sesiones| ÷ suma de los 10 cambios diarios en valor absoluto<br>constante (SC) = [ER × (2 ÷ 3 − 2 ÷ 31) + 2 ÷ 31]²<br>KAMA de hoy = KAMA de ayer + SC × (cierre de hoy − KAMA de ayer)</code>
+<p>2 ÷ 3 y 2 ÷ 31 son las constantes de una media exponencial de 2 y de 30 sesiones. La KAMA arranca con la media simple de los 10 primeros cierres.</p>
+<h2>Ejemplo</h2>
+<p>Con los 20 cierres del ejemplo, en las últimas 10 sesiones el precio pasa de 22 a 23,4 (1,4 de cambio), pero recorre 3,6 sumando cada subida y bajada: el ratio de eficiencia es 1,4 ÷ 3,6 = 0,389 y la constante, 0,0892. Así, la KAMA sube de 21,85 a <strong>21,99</strong>, todavía por debajo del último cierre: tendencia moderada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ratio de eficiencia va de 0 (todo es ruido) a 1 (el precio va en línea recta). Con un ER alto, la KAMA se comporta casi como una media de 2 sesiones; con uno bajo, como una de 30 o incluso más lenta, porque la constante se eleva al cuadrado. Kaufman la usaba como filtro de tendencia: comprar cuando la KAMA gira al alza y vender cuando gira a la baja. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué parámetros usa la KAMA?</summary><p>Los que propuso Kaufman son 10 sesiones para el ratio de eficiencia, 2 para la media rápida y 30 para la lenta: KAMA(10, 2, 30).</p></details><details><summary>¿Qué es el ratio de eficiencia?</summary><p>El cambio neto del precio dividido entre todo lo que se ha movido arriba y abajo en el mismo periodo. Un 1 significa que ha ido en línea recta y un valor cerca de 0, que ha ido y vuelto.</p></details><details><summary>¿Por qué la KAMA casi no se mueve en mercados laterales?</summary><p>Porque con un ratio de eficiencia bajo la constante de suavizado es muy pequeña, y cada día solo recorre una fracción mínima de la distancia hasta el precio.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../media-movil-exponencial-ema-trading/"><strong>Calculadora de la media móvil exponencial (EMA)</strong><span>Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.</span></a><a class="tarjeta" href="../media-movil-hull-hma/"><strong>Calculadora de la media móvil de Hull (HMA)</strong><span>Calcula la media móvil de Hull (HMA) de una lista de cierres con las medias ponderadas WMA, su pendiente y si el precio está por encima o por debajo.</span></a><a class="tarjeta" href="../media-movil/"><strong>Calculadora de media móvil</strong><span>Calcula la media móvil simple, ponderada o exponencial de una serie de datos con el periodo que elijas. Pega los valores y listo.</span></a><a class="tarjeta" href="../adx-indice-direccional-medio/"><strong>Calculadora del ADX, +DI y −DI</strong><span>Calcula el ADX, el +DI y el −DI de Wilder a partir de máximos, mínimos y cierres, y te dice si hay tendencia y hacia dónde va.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "n", "tipo": "numero"}, {"id": "f", "tipo": "numero"}, {"id": "s", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+var n = Math.round(+v.n), f = Math.round(+v.f), s = Math.round(+v.s), N = xs.length, i;
+if (!(n >= 1)) return "El periodo del ratio de eficiencia tiene que ser de al menos 1 sesión.";
+if (!(f >= 1 && s > f)) return "La media rápida tiene que tener menos sesiones que la lenta.";
+if (N < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " cierres; has puesto " + N + ".";
+var fs = 2 / (f + 1), ss = 2 / (s + 1), K = [], ER = [], SC = [], sm = 0;
+for (i = 0; i < n; i++) sm += xs[i];
+K[n - 1] = sm / n;
+for (i = n; i < N; i++) {
+  var cambio = Math.abs(xs[i] - xs[i - n]), vol = 0;
+  for (var j = i - n + 1; j <= i; j++) vol += Math.abs(xs[j] - xs[j - 1]);
+  ER[i] = vol > 0 ? cambio / vol : 0;
+  SC[i] = Math.pow(ER[i] * (fs - ss) + ss, 2);
+  K[i] = K[i - 1] + SC[i] * (xs[i] - K[i - 1]);
+}
+var u = N - 1, x = K[u], c = xs[u];
+var r = [["Media adaptativa de Kaufman (KAMA)", x, "num"], ["Ratio de eficiencia", ER[u].toFixed(3).replace(".", ","), "texto"],
+  ["Constante de suavizado", SC[u].toFixed(4).replace(".", ","), "texto"], ["KAMA de la sesión anterior", K[u - 1], "num"], ["Último cierre", c, "num"],
+  ["Precio frente a la KAMA", c > x ? "Por encima" : c < x ? "Por debajo" : "Igual", "texto"],
+  ["Pendiente", x > K[u - 1] ? "Sube" : x < K[u - 1] ? "Baja" : "Plana", "texto"],
+  ["Lectura del mercado", ER[u] >= 0.6 ? "Tendencia clara: la KAMA sigue de cerca al precio" : ER[u] <= 0.3 ? "Mucho ruido: la KAMA casi no se mueve" : "Tendencia moderada", "texto"]];
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

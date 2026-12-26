@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] elder-ray-bull-bear-power — Elder Ray: fuerza compradora y vendedora (Bull Power y Bear Power) con la EMA de 13 (ahorro-e-inversion)
-- [ ] force-index-elder — Force Index de Elder con el cambio del cierre por el volumen y su EMA (ahorro-e-inversion)
-- [ ] curva-coppock-indicador — curva de Coppock con las ROC de 14 y 11 meses y la media ponderada de 10 (ahorro-e-inversion)
-- [ ] media-adaptativa-kaufman-kama — media móvil adaptativa de Kaufman (KAMA) con el ratio de eficiencia (ahorro-e-inversion)
-- [ ] linea-acumulacion-distribucion-ad — línea de acumulación/distribución de Chaikin y su divergencia con el precio (ahorro-e-inversion)
 - [ ] coste-luz-olla-lenta-receta — cuánto cuesta en luz un guiso en la olla lenta frente a la vitrocerámica (cocina-y-recetas)
 - [ ] coste-luz-panificadora-pan — cuánto cuesta en luz hacer pan en la panificadora frente a comprarlo (cocina-y-recetas)
 - [ ] coste-luz-yogurtera-yogur — cuánto cuesta en luz hacer yogur en la yogurtera y el precio por yogur (cocina-y-recetas)
@@ -45,6 +40,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] linea-acumulacion-distribucion-ad — publicada el 2026-12-26
+- [x] media-adaptativa-kaufman-kama — publicada el 2026-12-26
+- [x] curva-coppock-indicador — publicada el 2026-12-26
+- [x] force-index-elder — publicada el 2026-12-26
+- [x] elder-ray-bull-bear-power — publicada el 2026-12-26
 - [x] consumo-nevera-bebidas-anual — publicada el 2026-12-26
 - [x] consumo-bomba-pozo-anual — publicada el 2026-12-26
 - [x] produccion-espinaca-acelga-kilos — publicada el 2026-12-26
