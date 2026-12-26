@@ -6945,4 +6945,201 @@ return [["Almendra cruda molida (g)", A, "int"], ["Azúcar (g)", A, "int"],
         ],
         "relacionadas": ["mazapan-casero-cantidades", "turron-casero-proporciones", "polvorones-mantecados-cantidades", "masa-carquinyolis"],
     },
+    {
+        "slug": "masa-mona-de-pascua",
+        "titulo": "Calculadora de mona de Pascua casera según el tamaño",
+        "titulo_seo": "Ingredientes para una mona de Pascua casera según el tamaño y cuántas haces",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el azúcar, los huevos, la mantequilla, la leche, la levadura y los huevos duros para hacer monas de Pascua caseras según el tamaño.",
+        "palabras": ["mona de pascua receta", "mona de pascua casera", "mona de pascua cantidades", "masa mona de pascua", "mona de pascua tradicional", "como hacer mona de pascua"],
+        "intro": "Pon cuántas monas quieres y de qué tamaño. Es la mona de Pascua tradicional de Cataluña, Valencia y Murcia: un bollo dulce y esponjoso, de masa tipo brioche, con huevos duros encima. Una mona pequeña lleva unos 150 g de masa; una mediana, 400 g; una grande, 800 g.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de monas", "valor": 1, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tamaño de cada mona", "tipo": "opciones", "valor": "m",
+             "opciones": [("p", "Pequeña o individual (150 g de masa)"), ("m", "Mediana (400 g de masa)"), ("g", "Grande (800 g de masa)")]},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "fresca",
+             "opciones": [("fresca", "Levadura fresca de panadería"), ("seca", "Levadura seca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántas monas quieres.";
+var pm = {p: 150, m: 400, g: 800}[v.t] || 400, hd = {p: 1, m: 2, g: 3}[v.t] || 2;
+var M = n * pm, lv = v.lev === "seca" ? 0.017 : 0.05, H = M / (1.93 + lv);
+return [["Harina de fuerza (g)", H, "int"], ["Azúcar (g)", H * 0.2, "int"], ["Huevos para la masa (unidades)", H * 0.3 / 50, "num"],
+        ["Mantequilla blanda (g)", H * 0.2, "int"], ["Leche tibia (ml)", H * 0.2, "int"],
+        [v.lev === "seca" ? "Levadura seca (g)" : "Levadura fresca (g)", H * lv, "num"], ["Sal (g)", H * 0.01, "num"],
+        ["Agua de azahar (ml)", H * 0.02, "num"], ["Huevos duros para decorar", n * hd, "int"],
+        ["Huevos para pintar (unidades)", Math.max(1, Math.round(M / 600)), "int"], ["Azúcar para decorar (g)", M * 0.03, "int"],
+        ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La masa va en porcentaje sobre la harina: por cada 100 g de harina de fuerza, <strong>20 g de azúcar, 30 g de huevo, 20 g de mantequilla y 20 ml de leche</strong>, con 5 g de levadura fresca (o 1,7 g de seca), 1 g de sal y 2 ml de agua de azahar, además de ralladura de naranja y limón. Se pone un huevo duro en las monas pequeñas, dos en las medianas y tres en las grandes, aunque cada familia tiene su costumbre.</p>
+<code class="formula">masa = monas × peso de cada mona<br>harina = masa ÷ (1,93 + levadura)<br>cada ingrediente = harina × su porcentaje</code>
+<h2>Ejemplo</h2>
+<p>Una mona mediana de 400 g con levadura fresca lleva <strong>202 g de harina, 40 g de azúcar, 1,2 huevos, 40 g de mantequilla y 40 ml de leche</strong>, con 10 g de levadura fresca, 2 g de sal y 4 ml de agua de azahar. Encima, 2 huevos duros, un huevo batido para pintar y unos 12 g de azúcar.</p>
+<h2>Consejos</h2>
+<p>Disuelve la levadura en la leche tibia y mézclala con la harina, el azúcar, los huevos, la sal, el azahar y las ralladuras. Amasa hasta que la masa esté lisa y añade la mantequilla blanda poco a poco. Deja que doble su volumen, dale forma de rosca o de bollo, coloca los huevos duros hundiéndolos un poco y deja que vuelva a subir. Pinta con huevo, espolvorea azúcar y hornea a 180 °C: unos 15 minutos las pequeñas y de 25 a 35 las grandes.</p>
+""",
+        "faq": [
+            ("¿Cuándo se come la mona de Pascua?", "El lunes de Pascua, al terminar la Semana Santa. Tradicionalmente el padrino o la madrina se la regala a sus ahijados."),
+            ("¿Los huevos de la mona se ponen cocidos o crudos?", "Se pueden poner crudos y se cuecen en el horno, o ya duros. Con huevos crudos lávalos bien antes y cuenta con que tardarán un poco más."),
+            ("¿Qué diferencia hay entre la mona tradicional y la de chocolate?", "La tradicional es el bollo con huevos duros. La de pastelería catalana moderna es un bizcocho o una figura de chocolate, que no se hace con esta masa."),
+        ],
+        "relacionadas": ["roscon-de-reyes-masa", "masa-ensaimada", "levadura-fresca-seca", "masa-panettone"],
+    },
+    {
+        "slug": "masa-coca-de-sant-joan",
+        "titulo": "Calculadora de coca de Sant Joan según la bandeja",
+        "titulo_seo": "Ingredientes para una coca de Sant Joan con fruta confitada según el tamaño de la bandeja",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, los huevos, la mantequilla, la levadura, la fruta confitada, los piñones y la crema para una coca de Sant Joan casera según la bandeja.",
+        "palabras": ["coca de sant joan receta", "coca de san juan", "coca de sant joan casera", "coca de fruta confitada", "coca de crema sant joan", "coca de sant joan cantidades"],
+        "intro": "Pon el largo y el ancho de la bandeja y si lleva crema. La coca de Sant Joan es la coca dulce de masa de brioche de la verbena del 23 de junio en Cataluña, con fruta confitada, piñones y azúcar, y a veces crema pastelera.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo de la bandeja", "valor": 40, "paso": "any", "min": 5, "unidad": "cm"},
+            {"id": "a", "etiqueta": "Ancho de la bandeja", "valor": 25, "paso": "any", "min": 5, "unidad": "cm"},
+            {"id": "cr", "etiqueta": "Cobertura", "tipo": "opciones", "valor": "fruta",
+             "opciones": [("fruta", "Fruta confitada y piñones"), ("crema", "Con crema pastelera, fruta y piñones")]},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "fresca",
+             "opciones": [("fresca", "Levadura fresca de panadería"), ("seca", "Levadura seca de panadería")]},
+        ],
+        "calculo": r"""
+var l = +v.l, a = +v.a;
+if (!(l > 0 && a > 0)) return "Pon el largo y el ancho de la bandeja.";
+var S = l * a, M = S * 0.6, lv = v.lev === "seca" ? 0.016 : 0.05, H = M / (1.89 + lv), c = S / 100;
+var r = [["Harina de fuerza (g)", H, "int"], ["Azúcar para la masa (g)", H * 0.18, "int"], ["Huevos para la masa (unidades)", H * 0.3 / 50, "num"],
+         ["Mantequilla blanda (g)", H * 0.15, "int"], ["Leche tibia (ml)", H * 0.25, "int"],
+         [v.lev === "seca" ? "Levadura seca (g)" : "Levadura fresca (g)", H * lv, "num"], ["Sal (g)", H * 0.01, "num"],
+         ["Fruta confitada (g)", c * 15, "int"], ["Piñones (g)", c * 4, "int"], ["Azúcar para cubrir (g)", c * 5, "int"]];
+if (v.cr === "crema") { r.push(["Leche para la crema (ml)", c * 30, "int"]); r.push(["Azúcar para la crema (g)", c * 6, "int"]);
+  r.push(["Maicena para la crema (g)", c * 2.5, "int"]); r.push(["Yemas para la crema (unidades)", c * 0.3, "num"]); }
+r.push(["Masa total (g)", M, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para una coca de un centímetro de grosor antes de hornear se calculan unos <strong>0,6 g de masa por cada cm² de bandeja</strong>. La masa va en porcentaje sobre la harina: por cada 100 g de harina, 18 g de azúcar, 30 g de huevo, 15 g de mantequilla, 25 ml de leche, 1 g de sal y 5 g de levadura fresca (o 1,6 g de seca), con ralladura de limón. Por cada 100 cm² se ponen encima 15 g de fruta confitada, 4 g de piñones y 5 g de azúcar. La crema lleva, por cada 100 cm², 30 ml de leche, 6 g de azúcar, 2,5 g de maicena y un tercio de yema.</p>
+<code class="formula">superficie = largo × ancho<br>masa = superficie × 0,6<br>harina = masa ÷ (1,89 + levadura)</code>
+<h2>Ejemplo</h2>
+<p>Una bandeja de 40 × 25 cm tiene 1.000 cm² y lleva 600 g de masa: <strong>309 g de harina, 56 g de azúcar, 1,9 huevos, 46 g de mantequilla y 77 ml de leche</strong>, con 15 g de levadura fresca. Encima, 150 g de fruta confitada, 40 g de piñones y 50 g de azúcar. Con crema, 300 ml de leche, 60 g de azúcar, 25 g de maicena y 3 yemas.</p>
+<h2>Consejos</h2>
+<p>Amasa todo menos la mantequilla, añádela blanda al final y deja que la masa doble su volumen. Estírala en forma ovalada sobre la bandeja con papel de horno, deja que vuelva a subir y píntala con huevo. Si lleva crema, ponla con una manga en líneas. Reparte la fruta confitada cortada en tiras, los piñones y el azúcar mojado con unas gotas de agua o anís. Hornea a 180 °C unos 20-25 minutos, hasta que esté dorada.</p>
+""",
+        "faq": [
+            ("¿Cuándo se come la coca de Sant Joan?", "En la verbena de Sant Joan, la noche del 23 al 24 de junio, sobre todo en Cataluña, la Comunidad Valenciana y Baleares."),
+            ("¿Qué fruta confitada lleva la coca de Sant Joan?", "Lo típico es cereza, naranja, pera y melón confitados, cortados en tiras o láminas. También se puede poner piel de naranja confitada sola."),
+            ("¿Se puede hacer la coca de Sant Joan con hojaldre?", "Sí, la coca de hojaldre con crema y piñones es otra versión típica, más rápida. Esta calculadora es para la de masa de brioche."),
+        ],
+        "relacionadas": ["masa-coca-de-llardons", "roscon-de-reyes-masa", "masa-mona-de-pascua", "levadura-fresca-seca"],
+    },
+    {
+        "slug": "masa-pan-de-maiz-broa",
+        "titulo": "Calculadora de pan de maíz o broa casera",
+        "titulo_seo": "Ingredientes para pan de maíz o broa gallega según el peso y el porcentaje de maíz",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina de maíz, la harina de trigo, el agua, la sal y la levadura para hacer pan de maíz o broa casera según el peso del pan y el porcentaje de maíz.",
+        "palabras": ["pan de maiz receta", "broa gallega receta", "pan de broa casero", "pan de maiz casero", "broa de maiz cantidades", "como hacer pan de maiz"],
+        "intro": "Pon cuánto quieres que pese el pan ya cocido y qué parte de la harina es de maíz. La broa es el pan de maíz de Galicia, Asturias y el norte de Portugal: denso, de miga amarilla y corteza gruesa. La harina de maíz no tiene gluten, así que se mezcla con trigo.",
+        "campos": [
+            {"id": "p", "etiqueta": "Peso del pan cocido", "valor": 1000, "paso": "any", "min": 100, "unidad": "g"},
+            {"id": "m", "etiqueta": "Harina de maíz sobre el total de harina", "valor": 50, "paso": "any", "min": 20, "max": 70, "unidad": "%"},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "fresca",
+             "opciones": [("fresca", "Levadura fresca de panadería"), ("seca", "Levadura seca de panadería")]},
+        ],
+        "calculo": r"""
+var p = +v.p, m = +v.m / 100;
+if (!(p > 0)) return "Pon el peso del pan.";
+if (!(m >= 0.2 && m <= 0.7)) return "El maíz tiene que ser entre el 20 y el 70 % de la harina: con más, el pan no sube.";
+var M = p / 0.85, hid = 0.65 + 0.25 * m, lv = v.lev === "seca" ? 0.007 : 0.02, H = M / (1 + hid + 0.02 + lv);
+return [["Harina de maíz (g)", H * m, "int"], ["Harina de trigo de fuerza (g)", H * (1 - m), "int"], ["Agua total (ml)", H * hid, "int"],
+        ["De esa agua, hirviendo para escaldar el maíz (ml)", H * m * 0.8, "int"], ["Sal (g)", H * 0.02, "num"],
+        [v.lev === "seca" ? "Levadura seca (g)" : "Levadura fresca (g)", H * lv, "num"],
+        ["Hidratación (%)", hid * 100, "num"], ["Masa antes de hornear (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al hornear, el pan pierde alrededor del 15 % de su peso en agua, así que la masa tiene que pesar el peso final dividido entre 0,85. La harina de maíz absorbe más agua que la de trigo, por eso la hidratación sube con el maíz: se parte del 65 % y se suma un 0,25 % por cada punto de maíz. La sal es el 2 % de la harina y la levadura fresca otro 2 % (o 0,7 % de seca). Parte del agua se echa hirviendo sobre la harina de maíz para escaldarla: unos 80 ml por cada 100 g de maíz.</p>
+<code class="formula">masa = peso del pan ÷ 0,85<br>hidratación = 65 % + 0,25 × % de maíz<br>harina total = masa ÷ (1 + hidratación + sal + levadura)</code>
+<h2>Ejemplo</h2>
+<p>Para un pan de 1 kg con la mitad de maíz hacen falta 1.176 g de masa y la hidratación es del 77,5 %: <strong>324 g de harina de maíz, 324 g de harina de trigo y 502 ml de agua</strong>, de los que 259 ml van hirviendo sobre el maíz, con 13 g de sal y 13 g de levadura fresca.</p>
+<h2>Consejos</h2>
+<p>Echa el agua hirviendo sobre la harina de maíz con la sal, mezcla con una cuchara y deja que se temple: así el maíz se hidrata, la masa se vuelve más manejable y el pan queda más tierno. Después añade la harina de trigo, la levadura disuelta en el resto del agua tibia y amasa. La masa queda pegajosa: no le añadas más harina. Deja que suba, dale forma de bola con las manos enharinadas de maíz y hornea a 230 °C los primeros 15 minutos y a 200 °C hasta completar unos 50-60 minutos para un pan de 1 kg.</p>
+""",
+        "faq": [
+            ("¿Se puede hacer pan solo con harina de maíz?", "Con levadura no sube, porque el maíz no tiene gluten. Sale una torta densa, como la boroña o la torta de maíz. Para que el pan suba hace falta al menos un 30 % de trigo o centeno."),
+            ("¿Qué harina de maíz se usa para la broa?", "Harina de maíz fina, a ser posible molida a la piedra. No sirve la maicena, que es almidón de maíz, ni la sémola gruesa de polenta."),
+            ("¿Por qué se escalda la harina de maíz?", "El agua hirviendo gelatiniza el almidón del maíz: la masa liga mejor y el pan queda más jugoso y se conserva más tiempo."),
+        ],
+        "relacionadas": ["masa-pan-centeno", "hidratacion-masa-pan", "levadura-fresca-seca", "masa-madre-proporciones"],
+    },
+    {
+        "slug": "masa-sobaos",
+        "titulo": "Calculadora de sobaos pasiegos caseros",
+        "titulo_seo": "Ingredientes para sobaos pasiegos caseros según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la mantequilla, el azúcar, la harina, los huevos, el ron y la levadura química para hacer sobaos pasiegos caseros según las unidades.",
+        "palabras": ["sobaos pasiegos receta", "sobaos caseros", "sobaos pasiegos cantidades", "receta sobaos de cantabria", "como hacer sobaos", "sobaos con mantequilla"],
+        "intro": "Pon cuántos sobaos quieres. Son los bizcochos de mantequilla de los valles pasiegos de Cantabria, que se hornean en cápsulas de papel cuadradas. Cada sobao lleva unos 55 g de masa.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de sobaos", "valor": 16, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos sobaos quieres.";
+var M = n * 55, H = M / 3.916;
+return [["Mantequilla blanda (g)", H, "int"], ["Azúcar (g)", H, "int"], ["Harina de trigo (g)", H, "int"],
+        ["Huevos (unidades)", H * 0.8 / 50, "num"], ["Ron o anís (ml)", H * 0.08, "int"], ["Levadura química (g)", H * 0.032, "num"],
+        ["Sal (g)", H * 0.004, "num"], ["Azúcar para espolvorear (g)", n * 2, "int"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada sobao lleva unos 55 g de masa. La receta pasiega va a partes iguales de <strong>mantequilla, azúcar y harina</strong>, con un 80 % de ese peso en huevo, un 8 % de ron o anís, un 3,2 % de levadura química y una pizca de sal, además de ralladura de limón. Es la receta de 250 g de mantequilla, 250 g de azúcar, 250 g de harina y 4 huevos.</p>
+<code class="formula">masa = sobaos × 55 g<br>mantequilla = azúcar = harina = masa ÷ 3,916<br>huevo = harina × 0,8</code>
+<h2>Ejemplo</h2>
+<p>Para 16 sobaos hacen falta 880 g de masa: <strong>225 g de mantequilla, 225 g de azúcar, 225 g de harina y 3,6 huevos</strong>, con 18 ml de ron y 7,2 g de levadura química. Para espolvorear, 32 g de azúcar.</p>
+<h2>Consejos</h2>
+<p>Bate la mantequilla blanda con el azúcar hasta que blanquee y quede cremosa: es el paso que les da su textura. Añade los huevos de uno en uno, el ron y la ralladura, y después la harina tamizada con la levadura y la sal, mezclando lo justo. Llena las cápsulas de papel hasta algo más de la mitad, espolvorea azúcar y hornea a 180 °C unos 20 minutos, hasta que estén dorados. Guárdalos tapados: de un día para otro están más jugosos.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre un sobao y una magdalena?", "El sobao lleva mucha más mantequilla (tanto como harina) y la masa se bate más, así que queda más denso y mantecoso. La magdalena suele llevar aceite y es más esponjosa."),
+            ("¿Dónde compro cápsulas para sobaos?", "Son cápsulas de papel rectangulares que se venden en tiendas de repostería. Si no tienes, puedes usar cápsulas de magdalena grandes o un molde rectangular y cortarlos después."),
+            ("¿Cuánto duran los sobaos caseros?", "En un recipiente cerrado o una bolsa, unos 5 a 7 días. También se pueden congelar."),
+        ],
+        "relacionadas": ["magdalenas-caseras-cantidades", "bizcocho-molde-cantidades", "masa-ensaimada", "masa-bizcochos-soletilla"],
+    },
+    {
+        "slug": "masa-bizcochos-soletilla",
+        "titulo": "Calculadora de bizcochos de soletilla caseros",
+        "titulo_seo": "Ingredientes para bizcochos de soletilla caseros según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los huevos, el azúcar, la harina y el azúcar glas para hacer bizcochos de soletilla caseros según las unidades, para tiramisú o carlotas.",
+        "palabras": ["bizcochos de soletilla receta", "soletillas caseras", "bizcochos de soletilla cantidades", "soletillas para tiramisu", "lady fingers caseros", "como hacer bizcochos de soletilla"],
+        "intro": "Pon cuántos bizcochos quieres. Las soletillas son los bizcochos alargados y ligeros que se usan para el tiramisú, las carlotas y la sopa borracha, o para mojar en leche o chocolate. Cada una mide unos 10 cm y lleva unos 13 g de masa.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de bizcochos", "valor": 30, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos bizcochos quieres.";
+var H = n * 13 / 4;
+return [["Huevos (unidades)", H * 2 / 50, "num"], ["Azúcar (g)", H, "int"], ["Harina floja de repostería (g)", H, "int"],
+        ["Azúcar glas para espolvorear (g)", n, "int"], ["Sal (g)", H * 0.005, "num"], ["Masa total (g)", n * 13, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada soletilla de unos 10 cm lleva unos 13 g de masa. La masa va a partes iguales de <strong>azúcar y harina</strong>, con el doble de ese peso en huevo: es la receta de 4 huevos, 100 g de azúcar y 100 g de harina, que da unas 30 soletillas. Un huevo pesa unos 50 g sin cáscara. Para espolvorear, 1 g de azúcar glas por bizcocho.</p>
+<code class="formula">harina = azúcar = bizcochos × 13 ÷ 4<br>huevos = harina × 2 ÷ 50</code>
+<h2>Ejemplo</h2>
+<p>Para 30 soletillas hacen falta 390 g de masa: <strong>3,9 huevos (4), 98 g de azúcar y 98 g de harina</strong>, con 30 g de azúcar glas para espolvorear.</p>
+<h2>Consejos</h2>
+<p>Separa las claras de las yemas. Monta las claras con una pizca de sal y la mitad del azúcar hasta punto de nieve firme, y bate aparte las yemas con el resto del azúcar hasta que blanqueen. Mezcla las dos con movimientos envolventes, añade la harina tamizada en dos veces sin batir, y forma tiras de 10 cm con una manga de boquilla lisa. Espolvorea dos veces con azúcar glas y hornea a 190 °C unos 8-10 minutos, hasta que estén apenas dorados.</p>
+""",
+        "faq": [
+            ("¿Cuántos bizcochos de soletilla lleva un tiramisú?", "Para una fuente de 20 × 20 cm con dos capas suelen hacer falta unos 24 o 30 bizcochos."),
+            ("¿Por qué mis soletillas quedan planas?", "Porque las claras se han bajado al mezclar. Tienen que estar muy firmes y la harina se incorpora con suavidad, sin batir. Hornéalas en cuanto las formes."),
+            ("¿Para qué sirve espolvorear azúcar glas antes de hornear?", "Forma la costra fina y perlada típica de la soletilla y ayuda a que mantenga la forma en el horno."),
+        ],
+        "relacionadas": ["bizcocho-molde-cantidades", "masa-sobaos", "magdalenas-caseras-cantidades", "galletas-caseras-cantidades"],
+    },
 ]
