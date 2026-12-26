@@ -27,9 +27,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
+- [ ] coste-por-foto-impresa-casa — cuánto cuesta imprimir una foto en casa (tinta y papel) frente a la tienda o la web (tecnologia-e-informatica)
+- [ ] coste-hora-videojuego — cuánto te cuesta cada hora de juego de un videojuego, una consola o una suscripción (tecnologia-e-informatica)
+- [ ] coste-total-movil-al-ano — lo que cuesta de verdad tu móvil al año: terminal, tarifa, funda, protector y seguro (tecnologia-e-informatica)
+- [ ] megapixeles-tras-recortar-foto — megapíxeles que te quedan al recortar una foto o usar el zoom digital (tecnologia-e-informatica)
+- [ ] ancho-banda-subida-camaras-ip — velocidad de subida que necesitas para ver varias cámaras IP desde fuera de casa (tecnologia-e-informatica)
+- [ ] ampliar-o-cambiar-ordenador — compensa ampliar la RAM o el SSD del ordenador o comprar uno nuevo, por coste y años de uso (tecnologia-e-informatica)
+- [ ] duracion-pilas-raton-teclado — cuántos meses duran las pilas de un ratón o un teclado inalámbrico según los mAh y el consumo (tecnologia-e-informatica)
+- [ ] coste-anual-colegio-hijo — lo que cuesta al año un hijo en el colegio: comedor, material, uniforme, libros y extraescolares (dia-a-dia)
+- [ ] lavanderia-autoservicio-o-casa — lavar y secar en una lavandería autoservicio o en casa: coste por colada y al año (dia-a-dia)
+- [ ] presupuesto-comunion — presupuesto de una primera comunión según los invitados: banquete, traje, fotos y recordatorios (dia-a-dia)
+- [ ] presupuesto-cumpleanos-infantil — presupuesto de un cumpleaños infantil según los niños: local, comida, tarta y bolsas de regalo (dia-a-dia)
+- [ ] coste-gafas-lentillas-al-ano — gafas, lentillas diarias o mensuales: coste al año de cada opción (dia-a-dia)
+- [ ] precio-maximo-coche-segun-sueldo — qué precio de coche te puedes permitir según tu sueldo, la entrada y la cuota máxima (prestamos-e-hipotecas)
+- [ ] coste-sacar-efectivo-tarjeta-credito — comisión e intereses de sacar dinero del cajero con la tarjeta de crédito (prestamos-e-hipotecas)
+- [ ] gimnasio-o-entrenar-en-casa — pagar el gimnasio o comprar material para entrenar en casa: coste a varios años (dia-a-dia)
 
 ## Hechas
 
+- [x] esfuerzo-hipoteca-con-subida-sueldo — publicada el 2026-12-26
+- [x] cuota-hipoteca-por-metros-cuadrados — publicada el 2026-12-26
+- [x] lavavajillas-o-a-mano — publicada el 2026-12-26
+- [x] consumo-tendedero-electrico — publicada el 2026-12-26
+- [x] coste-comida-desperdiciada — publicada el 2026-12-26
 - [x] consumo-manta-electrica-anual — publicada el 2026-12-26
 - [x] coste-taza-cafe-capsulas — publicada el 2026-12-26
 - [x] agua-embotellada-o-grifo — publicada el 2026-12-26

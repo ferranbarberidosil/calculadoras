@@ -322,3 +322,4 @@
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 11 ideas nuevas a cola.md) | 1601 |
 | 2026-12-26 | 5 (publicadas directamente, Préstamos e hipotecas: coste mensual de tener la casa en propiedad, primera cuota de la hipoteca según la firma, comisión de apertura financiada o aparte, ahorrar o pedir un préstamo y cuándo pagas la mitad de la hipoteca; descartadas 8 ideas repetidas) | 1606 |
 | 2026-12-26 | 5 (publicadas directamente, Día a día: consumo de una manta eléctrica, coste por taza de café de cápsulas o grano, agua embotellada o del grifo, pilas recargables o desechables y tupper o comer fuera) | 1611 |
+| 2026-12-26 | 5 (publicadas directamente, Préstamos e hipotecas y Día a día: peso de la hipoteca en el sueldo con los años, cuota de hipoteca según los metros cuadrados, lavavajillas o fregar a mano, consumo de un tendedero eléctrico y coste de la comida desperdiciada; añadidas 15 ideas nuevas a cola.md) | 1616 |

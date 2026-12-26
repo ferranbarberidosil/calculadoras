@@ -6249,4 +6249,142 @@ return [["Lo que gastas ahora al año", act, "eur"], ["Ahorro actual frente a co
         ],
         "relacionadas": ["precio-menu-del-dia", "presupuesto-mensual", "coste-por-uso"],
     },
+    {
+        "slug": "lavavajillas-o-a-mano",
+        "titulo": "¿Qué sale más barato, el lavavajillas o fregar a mano?",
+        "titulo_seo": "Lavavajillas o fregar a mano: agua, luz, dinero y tiempo al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara lo que gastas al año en agua, energía y detergente fregando a mano o con lavavajillas, contando lo que cuesta la máquina y el tiempo que ahorras.",
+        "palabras": ["lavavajillas o fregar a mano", "que gasta mas agua lavavajillas o a mano", "compensa el lavavajillas", "cuanta agua se gasta fregando a mano", "coste fregar platos a mano", "ahorro lavavajillas"],
+        "intro": "Piensa en una carga completa de lavavajillas y en lo que gastas para fregar esa misma vajilla a mano. Pon los datos de la etiqueta de tu lavavajillas y tus precios.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cargas de vajilla a la semana", "valor": 5, "paso": "any", "min": 0},
+            {"id": "lm", "etiqueta": "Agua para fregar una carga a mano", "valor": 60, "paso": "any", "min": 0, "unidad": "litros",
+             "ayuda": "Depende mucho de cómo friegues: con el grifo abierto todo el rato pueden ser más de 100 litros; con dos barreños, de 20 a 40."},
+            {"id": "cal", "etiqueta": "Parte del agua a mano que es caliente", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "ll", "etiqueta": "Agua del lavavajillas por ciclo", "valor": 10, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "kl", "etiqueta": "Energía del lavavajillas por ciclo", "valor": 0.9, "paso": "any", "min": 0, "unidad": "kWh",
+             "ayuda": "La etiqueta energética da los kWh por 100 ciclos del programa eco: divide entre 100. Los programas intensivos gastan más."},
+            {"id": "det", "etiqueta": "Pastilla o detergente por lavado", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "maq", "etiqueta": "Precio del lavavajillas", "valor": 450, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vida", "etiqueta": "Años que dura", "valor": 10, "paso": "any", "min": 1, "unidad": "años"},
+            {"id": "min", "etiqueta": "Minutos fregando una carga a mano", "valor": 20, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "pa", "etiqueta": "Precio del agua (con saneamiento)", "valor": 2, "paso": "any", "min": 0, "unidad": "€/m³"},
+            {"id": "pl", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var c = +v.c, lm = +v.lm, cal = +v.cal / 100, ll = +v.ll, kl = +v.kl, det = +v.det, maq = +v.maq, vida = +v.vida, mi = +v.min, pa = +v.pa, pl = +v.pl;
+if (!(c > 0)) return "Pon cuántas cargas de vajilla friegas a la semana.";
+if (!(lm >= 0 && ll >= 0 && kl >= 0 && det >= 0 && maq >= 0 && mi >= 0 && pa >= 0 && pl >= 0)) return "Ningún dato puede ser negativo.";
+if (!(cal >= 0 && cal <= 1 && vida > 0)) return "Revisa el agua caliente y los años que dura.";
+var n = c * 52;
+var kwhMano = lm * cal * 35 * 1.163 / 1000 / 0.9;
+var mano = lm / 1000 * pa + kwhMano * pl + 0.05;
+var lav = ll / 1000 * pa + kl * pl + det, amort = maq / (vida * n);
+return [["A mano, al año", mano * n, "eur"], ["Con lavavajillas, al año (sin contar la máquina)", lav * n, "eur"],
+        ["Con lavavajillas, al año (con la máquina)", (lav + amort) * n, "eur"],
+        ["Agua al año a mano", lm * n, "int"], ["Agua al año con lavavajillas", ll * n, "int"],
+        ["Horas al año que te ahorra el lavavajillas", mi * n / 60, "horas"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada carga se suman el agua, la energía y el jabón:</p>
+<code class="formula">a mano = litros × precio del agua + energía para calentar el agua caliente + 0,05 € de jabón<br>energía del agua caliente (kWh) = litros calientes × 35 °C × 1,163 ÷ 1.000 ÷ 0,9<br>lavavajillas = litros × precio del agua + kWh × precio de la luz + pastilla</code>
+<p>Calentar un litro de agua un grado necesita 1,163 Wh. Se supone que el agua caliente sale a unos 35 °C más que la fría, de un termo eléctrico con un 90 % de rendimiento; con caldera de gas el coste suele ser algo menor. La máquina se reparte entre todos los lavados de su vida útil.</p>
+<h2>Ejemplo</h2>
+<p>Con 5 cargas a la semana (260 al año), fregando a mano con 60 litros, la mitad calientes, cada carga cuesta unos 0,37 € y al año unos 97 €. El lavavajillas, con 10 litros, 0,9 kWh y una pastilla de 0,15 €, cuesta 0,31 € por lavado, unos 79 € al año, o 124 € contando la máquina de 450 € a 10 años. A cambio ahorra unos 13.000 litros de agua y <strong>unas 87 horas al año</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En agua, el lavavajillas casi siempre gana si lo pones lleno y en programa eco. En dinero, la diferencia es pequeña y depende de cómo friegues a mano; lo que de verdad ahorra es tiempo. No hace falta aclarar los platos con el grifo antes de meterlos: basta con retirar los restos, o se pierde la ventaja del agua.</p>
+""",
+        "faq": [
+            ("¿Gasta más agua el lavavajillas o fregar a mano?", "Fregar a mano, casi siempre: un lavavajillas moderno usa unos 10 litros por ciclo y fregar la misma vajilla a mano suele necesitar varias veces más."),
+            ("¿Compensa comprar un lavavajillas?", "En dinero la diferencia es pequeña, pero ahorra mucha agua y decenas de horas al año."),
+            ("¿Cuánta luz gasta un lavado de lavavajillas?", "En programa eco, normalmente entre 0,6 y 1 kWh. La etiqueta energética da los kWh por 100 ciclos."),
+        ],
+        "relacionadas": ["coste-luz-por-ciclo-lavavajillas", "consumo-agua-casa", "consumo-electrodomesticos"],
+    },
+    {
+        "slug": "consumo-tendedero-electrico",
+        "titulo": "Cuánta luz gasta un tendedero eléctrico",
+        "titulo_seo": "Consumo de un tendedero eléctrico: coste al año y comparación con la secadora",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y los euros que gasta un tendedero eléctrico según la potencia, las horas y las coladas, y compáralo con una secadora.",
+        "palabras": ["cuanto gasta un tendedero electrico", "consumo tendedero electrico", "tendedero electrico o secadora", "tendedero termico consumo", "coste tendedero electrico al mes", "secar ropa en invierno coste"],
+        "intro": "La potencia viene en la etiqueta del tendedero (suele estar entre 100 y 300 W). Pon cuántas horas lo enciendes en cada colada y cuántas coladas secas con él.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia del tendedero", "valor": 120, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "h", "etiqueta": "Horas encendido en cada colada", "valor": 4, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "s", "etiqueta": "Coladas a la semana", "valor": 3, "paso": "any", "min": 0},
+            {"id": "sem", "etiqueta": "Semanas al año que lo usas", "valor": 26, "paso": 1, "min": 1, "max": 52},
+            {"id": "sec", "etiqueta": "Consumo de una secadora por ciclo, para comparar", "valor": 2, "paso": "any", "min": 0, "unidad": "kWh",
+             "ayuda": "Una secadora de bomba de calor gasta de 1 a 2 kWh por ciclo; una de condensación o de evacuación, de 3 a 5 kWh."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = +v.w, h = +v.h, s = +v.s, sem = Math.round(+v.sem), sec = +v.sec, p = +v.p;
+if (!(w > 0 && h > 0)) return "Pon la potencia y las horas de cada colada.";
+if (!(s > 0 && sem >= 1)) return "Pon las coladas a la semana y las semanas que lo usas.";
+if (!(sec >= 0 && p >= 0)) return "Los datos no pueden ser negativos.";
+var kwhU = w / 1000 * h, usos = s * sem, kwh = kwhU * usos;
+return [["Coste al año", kwh * p, "eur"], ["Consumo al año", kwh, "num"], ["Coste por colada", kwhU * p, "eur"],
+        ["Lo que costaría con la secadora al año", sec * usos * p, "eur"],
+        ["Ahorro al año frente a la secadora", (sec - kwhU) * usos * p, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh por colada = potencia (W) ÷ 1.000 × horas<br>coste al año = kWh por colada × coladas a la semana × semanas × precio del kWh</code>
+<p>Se supone que el tendedero calienta a su potencia todo el tiempo que está encendido, que es lo habitual en los que no tienen termostato.</p>
+<h2>Ejemplo</h2>
+<p>Un tendedero de 120 W encendido 4 horas gasta 0,48 kWh por colada. Con 3 coladas a la semana durante 26 semanas son 37,4 kWh: <strong>unos 5,62 € al año</strong> con la luz a 0,15 €/kWh. Con una secadora de 2 kWh por ciclo serían 23,40 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El tendedero eléctrico gasta poco porque tiene poca potencia, pero seca despacio y cabe menos ropa. Ponerle una funda encima acelera el secado y gasta menos horas. Si lo usas en una habitación cerrada, la humedad de la ropa se queda en casa: ventila o usa un deshumidificador, que además ayuda a secar.</p>
+""",
+        "faq": [
+            ("¿Gasta mucho un tendedero eléctrico?", "No: uno de 120 W encendido 4 horas gasta menos de 0,10 € por colada."),
+            ("¿Qué gasta menos, un tendedero eléctrico o una secadora?", "Normalmente el tendedero, aunque una secadora de bomba de calor está cerca y seca mucho más rápido."),
+            ("¿Cuánto tarda en secar la ropa un tendedero eléctrico?", "Entre 3 y 6 horas según la ropa y la habitación; con una funda, menos."),
+        ],
+        "relacionadas": ["coste-secadora-por-ciclo", "secado-ropa-tendedero-tiempo", "consumo-deshumidificador-anual", "consumo-electrodomesticos"],
+    },
+    {
+        "slug": "coste-comida-desperdiciada",
+        "titulo": "¿Cuánto dinero tiras al año en comida que acaba en la basura?",
+        "titulo_seo": "Coste de la comida que tiras: dinero perdido al mes y al año en alimentos desperdiciados",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto dinero pierdes al mes y al año por la comida que acaba en la basura y cuánto ahorrarías tirando la mitad, según tu gasto en la compra.",
+        "palabras": ["cuanto dinero tiro en comida", "coste desperdicio alimentario hogar", "comida que tiramos al año", "dinero perdido comida caducada", "ahorrar no tirando comida", "desperdicio de alimentos en casa"],
+        "intro": "Pon lo que gastas al mes en la compra de comida y calcula qué parte acaba en la basura: lo que caduca en la nevera, las sobras que se pierden, la fruta que se pasa…",
+        "campos": [
+            {"id": "g", "etiqueta": "Gasto en la compra de comida al mes", "valor": 400, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "t", "etiqueta": "Parte de la comida que tiras", "valor": 10, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "ayuda": "Si no lo sabes, apunta durante dos semanas lo que tiras y lo que costó, y compáralo con lo que gastaste en esas semanas."},
+            {"id": "r", "etiqueta": "Cuánto quieres reducirlo", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "a", "etiqueta": "Años para el total acumulado", "valor": 10, "paso": 1, "min": 1, "max": 50, "unidad": "años"},
+        ],
+        "calculo": r"""
+var g = +v.g, t = +v.t / 100, r = +v.r / 100, a = Math.round(+v.a);
+if (!(g > 0)) return "Pon lo que gastas en comida al mes.";
+if (!(t >= 0 && t <= 1 && r >= 0 && r <= 1)) return "Los porcentajes tienen que estar entre 0 y 100.";
+if (!(a >= 1)) return "Pon los años.";
+var mes = g * t;
+return [["Dinero que tiras al año", mes * 12, "eur"], ["Dinero que tiras al mes", mes, "eur"],
+        ["Ahorro al año si lo reduces", mes * 12 * r, "eur"], ["Dinero tirado en " + a + " años", mes * 12 * a, "eur"],
+        ["Ahorro en " + a + " años si lo reduces", mes * 12 * a * r, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">dinero tirado al mes = gasto en comida × % que tiras<br>ahorro al año = dinero tirado al mes × 12 × % que lo reduces</code>
+<p>El total de varios años no tiene en cuenta que los precios suben, así que en la práctica sería algo mayor.</p>
+<h2>Ejemplo</h2>
+<p>Si gastas 400 € al mes en comida y tiras el 10 %, pierdes 40 € al mes: <strong>480 € al año</strong> y 4.800 € en 10 años. Tirando la mitad, ahorrarías 240 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo que más se tira en casa suele ser fruta, verdura, pan y lácteos. Ayuda hacer la lista de la compra mirando lo que ya tienes, colocar delante en la nevera lo que caduca antes, congelar lo que no vas a comer a tiempo y aprovechar las sobras. Recuerda la diferencia entre la fecha de caducidad (no consumir después) y la de consumo preferente (el alimento puede seguir siendo seguro, aunque pierda algo de calidad).</p>
+""",
+        "faq": [
+            ("¿Cuánto dinero se tira en comida al año?", "Depende de cada casa: con 400 € de compra al mes, tirar un 10 % son 480 € al año."),
+            ("¿Qué diferencia hay entre caducidad y consumo preferente?", "La fecha de caducidad marca hasta cuándo es seguro comerlo; la de consumo preferente, hasta cuándo mantiene su calidad, y pasada puede seguir siendo apto."),
+            ("¿Cómo se tira menos comida?", "Planificando la compra, guardando bien los alimentos, congelando a tiempo y aprovechando las sobras."),
+        ],
+        "relacionadas": ["presupuesto-mensual", "tupper-o-comer-fuera", "coste-por-uso"],
+    },
 ]

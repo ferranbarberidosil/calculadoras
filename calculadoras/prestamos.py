@@ -6612,4 +6612,98 @@ return [["Cuota en la que llegas a la mitad del capital", kMitad, "int"], ["Tiem
         ],
         "relacionadas": ["cuanto-me-queda-de-hipoteca", "cuadro-amortizacion-prestamo", "amortizacion-anticipada", "intereses-hipoteca-por-anio"],
     },
+    {
+        "slug": "esfuerzo-hipoteca-con-subida-sueldo",
+        "titulo": "Cómo baja el peso de la hipoteca en tu sueldo con los años",
+        "titulo_seo": "Esfuerzo de la hipoteca con los años: qué parte del sueldo se lleva la cuota si tu sueldo sube",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula qué porcentaje de tu sueldo se lleva la cuota fija de la hipoteca hoy, dentro de 5 y 10 años y al final, según lo que suba tu sueldo cada año.",
+        "palabras": ["esfuerzo hipotecario con los años", "porcentaje del sueldo hipoteca", "cuota fija y subida de sueldo", "hipoteca pesa menos con los años", "tasa de esfuerzo hipoteca evolucion", "cuota hipoteca e inflacion"],
+        "intro": "Con una hipoteca a tipo fijo la cuota no cambia, pero tu sueldo sí suele subir. Pon tu cuota, tu sueldo neto y cuánto esperas que suba al año.",
+        "campos": [
+            {"id": "q", "etiqueta": "Cuota mensual de la hipoteca", "valor": 900, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "s", "etiqueta": "Sueldo neto mensual del hogar hoy", "valor": 2500, "paso": "any", "min": 0, "unidad": "€/mes",
+             "ayuda": "Si cobras pagas extra, reparte el neto anual entre 12."},
+            {"id": "g", "etiqueta": "Subida del sueldo cada año", "valor": 2, "paso": "any", "min": -10, "max": 20, "unidad": "%"},
+            {"id": "a", "etiqueta": "Años que le quedan a la hipoteca", "valor": 30, "paso": 1, "min": 1, "max": 50, "unidad": "años"},
+            {"id": "lim", "etiqueta": "Límite de esfuerzo que te parece cómodo", "valor": 30, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var q = +v.q, s = +v.s, g = +v.g / 100, a = Math.round(+v.a), lim = +v.lim;
+if (!(q > 0 && s > 0)) return "Pon la cuota y el sueldo.";
+if (!(g > -0.5 && g < 1)) return "La subida del sueldo no es razonable.";
+if (!(a >= 1)) return "Pon los años que quedan de hipoteca.";
+function e(k) { return q / (s * Math.pow(1 + g, k)) * 100; }
+var r = [["Esfuerzo hoy", e(0), "pct"]];
+if (a > 5) r.push(["Dentro de 5 años", e(5), "pct"]);
+if (a > 10) r.push(["Dentro de 10 años", e(10), "pct"]);
+r.push(["En el último año de hipoteca", e(a - 1), "pct"]);
+var k = 0; while (k < a && e(k) > lim) k++;
+if (e(0) <= lim) r.push(["Cuándo bajas del límite", "Ya estás por debajo", "texto"]);
+else if (k < a) r.push(["Años hasta bajar del " + String(lim).replace(".", ",") + " %", k, "anios"]);
+else r.push(["Cuándo bajas del límite", "No llegas a bajar antes de acabar la hipoteca", "texto"]);
+var sum = 0; for (var j = 0; j < a; j++) sum += e(j);
+r.push(["Esfuerzo medio durante la hipoteca", sum / a, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La tasa de esfuerzo es la parte de tus ingresos netos que se lleva la cuota. Si la cuota es fija y el sueldo sube cada año un mismo porcentaje:</p>
+<code class="formula">esfuerzo en el año k = cuota ÷ (sueldo hoy × (1 + subida)<sup>k</sup>) × 100</code>
+<p>El esfuerzo medio es la media de los porcentajes de cada año de la hipoteca.</p>
+<h2>Ejemplo</h2>
+<p>Con una cuota de 900 € y un sueldo neto de 2.500 €, hoy la hipoteca se lleva el 36 %. Si el sueldo sube un 2 % al año, dentro de 5 años será el 32,6 % y dentro de 10, el 29,5 %: <strong>bajas del 30 % en 10 años</strong>. En el último año la cuota sería el 20,3 % del sueldo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las subidas de sueldo suelen ir de la mano de la inflación, así que una cuota fija pesa cada vez menos. Pero no es seguro: el sueldo puede bajar, y en una hipoteca variable la cuota cambia con el euríbor. Los bancos miran el esfuerzo de hoy, normalmente con un máximo de entre el 30 y el 40 % de los ingresos netos, así que no cuentes con subidas futuras para firmar una cuota que hoy no puedes pagar con holgura.</p>
+""",
+        "faq": [
+            ("¿Qué porcentaje del sueldo debe ser la hipoteca?", "Lo habitual es que la cuota no pase del 30-35 % de los ingresos netos del hogar."),
+            ("¿Por qué una hipoteca fija pesa menos con los años?", "Porque la cuota no cambia y los sueldos suelen subir con la inflación, así que cada año es una parte menor de lo que ganas."),
+            ("¿Sirve para una hipoteca variable?", "Solo con la cuota actual: si el euríbor cambia, la cuota cambiará y el esfuerzo también."),
+        ],
+        "relacionadas": ["ratio-endeudamiento", "cuanta-hipoteca-puedo-pagar", "sueldo-necesario-hipoteca", "hipoteca-fija-vs-variable"],
+    },
+    {
+        "slug": "cuota-hipoteca-por-metros-cuadrados",
+        "titulo": "Cuota de hipoteca de un piso según los metros cuadrados",
+        "titulo_seo": "Cuánto pagaría al mes por un piso de X metros: cuota de hipoteca según los m² y el precio por metro",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el precio, la cuota de la hipoteca y el ahorro que necesitas para un piso según sus metros cuadrados y el precio por metro de tu zona.",
+        "palabras": ["cuota hipoteca piso 80 metros", "cuanto pagaria al mes por un piso", "hipoteca segun metros cuadrados", "precio metro cuadrado cuota hipoteca", "cuanto cuesta un piso de 90 metros al mes", "cuota por metro cuadrado"],
+        "intro": "Busca el precio por metro cuadrado de la zona que te interesa (en los portales inmobiliarios o en la estadística del Ministerio de Vivienda) y pon los metros del piso.",
+        "campos": [
+            {"id": "m2", "etiqueta": "Metros cuadrados del piso", "valor": 80, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "pm", "etiqueta": "Precio por metro cuadrado", "valor": 2500, "paso": "any", "min": 0, "unidad": "€/m²"},
+            {"id": "fin", "etiqueta": "Parte del precio que financia el banco", "valor": 80, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "gas", "etiqueta": "Impuestos y gastos de la compra", "valor": 10, "paso": "any", "min": 0, "max": 30, "unidad": "% del precio",
+             "ayuda": "ITP o IVA, notaría, registro y gestoría: suelen sumar entre el 8 y el 12 % del precio según la comunidad y si es nueva o de segunda mano."},
+            {"id": "tin", "etiqueta": "Tipo de interés anual (TIN)", "valor": 3, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "a", "etiqueta": "Plazo", "valor": 30, "paso": 1, "min": 1, "max": 40, "unidad": "años"},
+        ],
+        "calculo": r"""
+var m2 = +v.m2, pm = +v.pm, f = +v.fin / 100, gs = +v.gas / 100, i = +v.tin / 1200, n = Math.round(+v.a * 12);
+if (!(m2 > 0 && pm > 0)) return "Pon los metros cuadrados y el precio por metro.";
+if (!(f >= 0 && f <= 1)) return "La parte financiada tiene que estar entre 0 y 100 %.";
+if (!(gs >= 0 && i >= 0 && n >= 1)) return "Revisa los gastos, el interés y el plazo.";
+var P = m2 * pm, H = P * f;
+var q = H === 0 ? 0 : (i === 0 ? H / n : H * i / (1 - Math.pow(1 + i, -n)));
+return [["Cuota mensual", q, "eur"], ["Precio del piso", P, "eur0"], ["Importe de la hipoteca", H, "eur0"],
+        ["Ahorro que necesitas (entrada y gastos)", P - H + P * gs, "eur0"], ["Cuota por cada metro cuadrado", q / m2, "eur"],
+        ["Intereses totales", q * n - H, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">precio = metros cuadrados × precio por m²<br>hipoteca = precio × parte financiada<br>cuota = hipoteca × i ÷ (1 − (1 + i)<sup>−n</sup>), con i = TIN ÷ 12 y n = meses<br>ahorro necesario = precio − hipoteca + gastos</code>
+<h2>Ejemplo</h2>
+<p>Un piso de 80 m² a 2.500 €/m² cuesta 200.000 €. Con una hipoteca del 80 % (160.000 €) al 3 % a 30 años, la cuota es de <strong>674,57 € al mes</strong>, unos 8,43 € por metro cuadrado. Necesitas 60.000 € ahorrados: 40.000 € de entrada y unos 20.000 € de impuestos y gastos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La cuota por metro cuadrado sirve para comparar con el alquiler de la zona, que también se suele dar en €/m² al mes. Ten en cuenta que el precio por metro de los portales es el que piden los vendedores y que la superficie anunciada puede ser la construida, con paredes y zonas comunes, mayor que la útil. Los bancos suelen financiar hasta el 80 % del valor de tasación o del precio, el menor de los dos.</p>
+""",
+        "faq": [
+            ("¿Cuánto pagaría al mes por un piso de 80 metros?", "Depende del precio por metro de la zona: a 2.500 €/m², con el 80 % financiado al 3 % a 30 años, unos 675 € al mes."),
+            ("¿Dónde veo el precio por metro cuadrado de mi zona?", "En los portales inmobiliarios y en la estadística de valor tasado de la vivienda del Ministerio de Vivienda, por municipios."),
+            ("¿Cuánto ahorro necesito para comprar un piso?", "Normalmente un 20 % del precio de entrada más un 8-12 % de impuestos y gastos: alrededor del 30 %."),
+        ],
+        "relacionadas": ["hipoteca", "precio-por-metro-cuadrado", "ahorro-entrada-piso", "hipoteca-o-alquiler-cuota"],
+    },
 ]
