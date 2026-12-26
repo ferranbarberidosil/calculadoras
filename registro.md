@@ -339,3 +339,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión y Ciencia: MACD, media móvil exponencial EMA, oscilador estocástico, VWAP y energía libre de Gibbs) | 1666 |
 | 2026-12-26 | 5 (publicadas directamente, Ciencia, Conversores y Día a día: cinética de primer orden, ecuación de Arrhenius, angstroms a nanómetros, milésimas angulares a grados y MOA, y coste de calentar agua con hervidor, microondas o vitrocerámica) | 1671 |
 | 2026-12-26 | 5 (publicadas directamente, Tecnología, Jardín, Día a día y Ahorro e inversión: ancho de banda HDMI y DisplayPort, producción de pepino, judías verdes por metro de fila, coste por km de la bici eléctrica y Williams %R; descartada monotonia-carga-entrenamiento-foster por duplicada; añadidas 15 ideas nuevas a cola.md) | 1676 |
+| 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 15 ideas nuevas a cola.md) | 1676 |
