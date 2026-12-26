@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del Ulcer Index: profundidad y duración de las caídas desde máximos | TodoCalcula</title>
+<meta name="description" content="Calcula el Ulcer Index de Peter Martin con los cierres: mide lo profundas y largas que son las caídas desde el último máximo.">
+<link rel="canonical" href="https://todocalcula.es/ulcer-index-indicador/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del Ulcer Index: profundidad y duración de las caídas desde máximos | TodoCalcula">
+<meta property="og:description" content="Calcula el Ulcer Index de Peter Martin con los cierres: mide lo profundas y largas que son las caídas desde el último máximo.">
+<meta property="og:url" content="https://todocalcula.es/ulcer-index-indicador/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del Ulcer Index", "url": "https://todocalcula.es/ulcer-index-indicador/", "description": "Calcula el Ulcer Index de Peter Martin con los cierres: mide lo profundas y largas que son las caídas desde el último máximo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre el Ulcer Index y la volatilidad?", "acceptedAnswer": {"@type": "Answer", "text": "La volatilidad (desviación típica) cuenta igual las subidas que las bajadas. El Ulcer Index solo mide las caídas desde máximos y su duración."}}, {"@type": "Question", "name": "¿Qué periodo se usa?", "acceptedAnswer": {"@type": "Answer", "text": "Martin lo calculaba con 14 periodos en gráficos diarios o semanales. Para comparar fondos se usa a veces con varios años de datos mensuales."}}, {"@type": "Question", "name": "¿Qué es un Ulcer Index bueno?", "acceptedAnswer": {"@type": "Answer", "text": "No hay un valor universal: depende del activo y del periodo. Sirve para comparar activos entre sí o ver si un mismo activo está pasando por una racha peor de lo normal."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del Ulcer Index", "item": "https://todocalcula.es/ulcer-index-indicador/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del Ulcer Index</span></nav>
+  <h1>Calculadora del Ulcer Index</h1>
+  <p class="intro">Pega los precios de cierre (o los valores liquidativos de un fondo) del más antiguo al más reciente, separados por espacios. Con periodo 14 hacen falta al menos 27 cierres.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Precios de cierre (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="100 102 101 104 106 105 103 99 97 98 101 103 102 100 96 94 95 97 99 101 100 98 97 99 102 104 103 101 100 102" placeholder="Por ejemplo: 100 102 101 104 ..."></label><label class="campo" for="n"><span class="et">Periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="14"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Peter Martin y Byron McCann presentaron el Ulcer Index en 1987 para medir el riesgo que de verdad molesta al inversor: las caídas desde el último máximo y el tiempo que tarda en recuperarse. Para cada sesión se mira cuánto está por debajo del máximo de las últimas n sesiones y luego se hace la raíz de la media de los cuadrados:</p>
+<code class="formula">caída de la sesión = 100 × (cierre − máximo de n sesiones) ÷ máximo de n sesiones<br>Ulcer Index = √(media de las n últimas caídas al cuadrado)</code>
+<p>Las sesiones en máximos cuentan como caída cero. Al elevar al cuadrado, las caídas grandes pesan mucho más que las pequeñas.</p>
+<h2>Ejemplo</h2>
+<p>Con los 30 cierres del ejemplo y periodo 14, la peor de las últimas 14 caídas es del −10,4 % (96 frente al máximo de 106) y la última, del −1,9 % (102 frente a 104). La raíz de la media de las 14 caídas al cuadrado da un Ulcer Index de <strong>4,83</strong>, algo menos que el 5,67 de la sesión anterior: el precio se está recuperando.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más alto, más profundas o más largas han sido las caídas. Un valor que sube anticipa más tensión para el inversor aunque el precio no caiga de golpe. Martin lo usaba también para comparar fondos: la rentabilidad extra dividida entre el Ulcer Index es el «Martin ratio» o índice de rendimiento de la úlcera. A diferencia de la desviación típica, no castiga las subidas fuertes. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre el Ulcer Index y la volatilidad?</summary><p>La volatilidad (desviación típica) cuenta igual las subidas que las bajadas. El Ulcer Index solo mide las caídas desde máximos y su duración.</p></details><details><summary>¿Qué periodo se usa?</summary><p>Martin lo calculaba con 14 periodos en gráficos diarios o semanales. Para comparar fondos se usa a veces con varios años de datos mensuales.</p></details><details><summary>¿Qué es un Ulcer Index bueno?</summary><p>No hay un valor universal: depende del activo y del periodo. Sirve para comparar activos entre sí o ver si un mismo activo está pasando por una racha peor de lo normal.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../maximo-drawdown/"><strong>Máximo drawdown: la mayor caída de una inversión</strong><span>Calcula el máximo drawdown (la mayor caída desde un máximo) de una cartera, un fondo o una acción y cuánto tiene que subir para recuperarse.</span></a><a class="tarjeta" href="../ratio-sortino/"><strong>Ratio de Sortino de una inversión</strong><span>Calcula el ratio de Sortino de un fondo o una cartera a partir de sus rentabilidades, con la desviación a la baja, y compáralo con el ratio de Sharpe.</span></a><a class="tarjeta" href="../ratio-sharpe/"><strong>Ratio de Sharpe de una inversión</strong><span>Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.</span></a><a class="tarjeta" href="../atr-volatilidad-stop-loss/"><strong>Calculadora del ATR y del stop loss por volatilidad</strong><span>Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe los cierres separados por espacios; tienen que ser mayores que cero.";
+var n = Math.round(+v.n), N = xs.length, i, j;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+var need = 2 * n - 1;
+if (N < need) return "Con periodo " + n + " hacen falta al menos " + need + " cierres; has puesto " + N + ".";
+var R = [];
+for (i = n - 1; i < N; i++) { var mx = -Infinity; for (j = i - n + 1; j <= i; j++) mx = Math.max(mx, xs[j]); R[i] = 100 * (xs[i] - mx) / mx; }
+function ui(fin) { var s = 0, peor = 0; for (var k = fin - n + 1; k <= fin; k++) { s += R[k] * R[k]; peor = Math.min(peor, R[k]); } return [Math.sqrt(s / n), peor]; }
+var u = N - 1, a = ui(u);
+var r = [["Ulcer Index", a[0], "num"], ["Caída actual desde el máximo de " + n + " sesiones", R[u], "pct"], ["Peor caída del periodo", a[1], "pct"]];
+if (N >= need + 1) r.push(["Ulcer Index de la sesión anterior", ui(u - 1)[0], "num"]);
+r.push(["Lectura", a[0] < 1 ? "Caídas muy pequeñas" : a[0] < 5 ? "Caídas moderadas" : a[0] < 10 ? "Caídas importantes" : "Caídas muy fuertes", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

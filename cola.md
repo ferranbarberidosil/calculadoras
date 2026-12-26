@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] indicador-vortex-vi — indicador Vortex (VI+ y VI−) con máximos, mínimos y cierres y sus cruces (ahorro-e-inversion)
-- [ ] chande-momentum-oscillator-cmo — oscilador de momento de Chande (CMO) con sobrecompra y sobreventa (ahorro-e-inversion)
-- [ ] ulcer-index-indicador — Ulcer Index: profundidad y duración de las caídas desde máximos (ahorro-e-inversion)
-- [ ] mass-index-dorsey — Mass Index de Donald Dorsey con el rango de las sesiones y la señal de giro (ahorro-e-inversion)
-- [ ] oscilador-precio-sin-tendencia-dpo — oscilador de precio sin tendencia (DPO) para ver ciclos (ahorro-e-inversion)
 - [ ] kst-know-sure-thing — indicador KST (Know Sure Thing) de Martin Pring con cuatro ROC suavizadas (ahorro-e-inversion)
 - [ ] ppo-oscilador-porcentual-precios — oscilador porcentual de precios (PPO): el MACD en porcentaje (ahorro-e-inversion)
 - [ ] tsi-true-strength-index — True Strength Index (TSI) con doble suavizado del momento (ahorro-e-inversion)
@@ -45,6 +40,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] oscilador-precio-sin-tendencia-dpo — publicada el 2026-12-26
+- [x] mass-index-dorsey — publicada el 2026-12-26
+- [x] ulcer-index-indicador — publicada el 2026-12-26
+- [x] chande-momentum-oscillator-cmo — publicada el 2026-12-26
+- [x] indicador-vortex-vi — publicada el 2026-12-26
 - [x] fem-pila-potenciales-estandar — publicada el 2026-12-26
 - [x] entalpia-reaccion-energias-enlace — publicada el 2026-12-26
 - [x] tiempo-cuadriatlon — publicada el 2026-12-26

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del oscilador de momento de Chande (CMO): sobrecompra en +50 y sobreventa en −50 | TodoCalcula</title>
+<meta name="description" content="Calcula el oscilador de momento de Chande (CMO) con los cierres: suma de subidas y bajadas, valor entre −100 y +100 y si hay sobrecompra.">
+<link rel="canonical" href="https://todocalcula.es/chande-momentum-oscillator-cmo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del oscilador de momento de Chande (CMO): sobrecompra en +50 y sobreventa en −50 | TodoCalcula">
+<meta property="og:description" content="Calcula el oscilador de momento de Chande (CMO) con los cierres: suma de subidas y bajadas, valor entre −100 y +100 y si hay sobrecompra.">
+<meta property="og:url" content="https://todocalcula.es/chande-momentum-oscillator-cmo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del oscilador de momento de Chande (CMO)", "url": "https://todocalcula.es/chande-momentum-oscillator-cmo/", "description": "Calcula el oscilador de momento de Chande (CMO) con los cierres: suma de subidas y bajadas, valor entre −100 y +100 y si hay sobrecompra.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre el CMO y el RSI?", "acceptedAnswer": {"@type": "Answer", "text": "Los dos comparan subidas y bajadas, pero el RSI usa medias suavizadas y va de 0 a 100, mientras que el CMO usa sumas simples y va de −100 a +100. Con los mismos datos, el CMO llega antes a los extremos."}}, {"@type": "Question", "name": "¿Qué periodo se usa?", "acceptedAnswer": {"@type": "Answer", "text": "Los más habituales son 9, 14 y 20 sesiones. Con menos sesiones el oscilador es más rápido y da más señales, también más falsas."}}, {"@type": "Question", "name": "¿Qué niveles indican sobrecompra y sobreventa?", "acceptedAnswer": {"@type": "Answer", "text": "Los de Chande son +50 y −50. Hay quien usa niveles más exigentes, como +70 y −70, para tener menos señales."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del oscilador de momento de Chande (CMO)", "item": "https://todocalcula.es/chande-momentum-oscillator-cmo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del oscilador de momento de Chande (CMO)</span></nav>
+  <h1>Calculadora del oscilador de momento de Chande (CMO)</h1>
+  <p class="intro">Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con periodo 14 hacen falta al menos 15 cierres.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Precios de cierre (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="49.93 51.12 51.37 52.62 52.22 53.0 52.76 54.03 54.91 55.1 54.16 54.75 55.91 55.75 55.2 56.27 56.77 57.29 58.02 58.84 60.07 61.25 60.54 61.39 62.64 62.9 64.13 65.28 66.18 65.85" placeholder="Por ejemplo: 49.93 51.12 51.37 52.62 ..."></label><label class="campo" for="n"><span class="et">Periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="14"><span>sesiones</span></div></label><label class="campo" for="lim"><span class="et">Nivel de sobrecompra (y de sobreventa en negativo)</span><input type="number" inputmode="decimal" step="1" min="1" max="100" id="lim" name="lim" value="50"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Tushar Chande presentó este oscilador en su libro <em>The New Technical Trader</em> (1994). Suma por separado lo que el precio ha subido y lo que ha bajado en las últimas sesiones:</p>
+<code class="formula">Su = suma de las subidas de cierre a cierre en n sesiones<br>Sd = suma de las bajadas (en positivo) en n sesiones<br>CMO = 100 × (Su − Sd) ÷ (Su + Sd)</code>
+<p>El resultado va de −100 (todas las sesiones bajan) a +100 (todas suben).</p>
+<h2>Ejemplo</h2>
+<p>Con los 30 cierres del ejemplo, en las últimas 14 sesiones el precio sube en total 10,62 y baja 1,04. El CMO es 100 × (10,62 − 1,04) ÷ (10,62 + 1,04) = <strong>82,2</strong>, por encima de +50: sobrecompra, con un momento alcista muy fuerte.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Chande tomaba +50 como sobrecompra y −50 como sobreventa. Un CMO cerca de cero indica que no hay tendencia; cuanto más lejos de cero, más fuerte es el movimiento. También se usan los cruces de la línea cero y las divergencias con el precio. A diferencia del RSI, no suaviza los datos, así que reacciona antes y muestra mejor los extremos. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre el CMO y el RSI?</summary><p>Los dos comparan subidas y bajadas, pero el RSI usa medias suavizadas y va de 0 a 100, mientras que el CMO usa sumas simples y va de −100 a +100. Con los mismos datos, el CMO llega antes a los extremos.</p></details><details><summary>¿Qué periodo se usa?</summary><p>Los más habituales son 9, 14 y 20 sesiones. Con menos sesiones el oscilador es más rápido y da más señales, también más falsas.</p></details><details><summary>¿Qué niveles indican sobrecompra y sobreventa?</summary><p>Los de Chande son +50 y −50. Hay quien usa niveles más exigentes, como +70 y −70, para tener menos señales.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../momentum-tasa-cambio-roc/"><strong>Calculadora del momentum y la tasa de cambio (ROC)</strong><span>Calcula el momentum (diferencia de precio) y la tasa de cambio ROC en porcentaje respecto a hace n sesiones, a partir de una lista de cierres.</span></a><a class="tarjeta" href="../oscilador-estocastico-calcular/"><strong>Calculadora del oscilador estocástico (%K y %D)</strong><span>Calcula el oscilador estocástico %K y su media %D a partir de los máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.</span></a><a class="tarjeta" href="../williams-r-indicador/"><strong>Calculadora del Williams %R</strong><span>Calcula el indicador Williams %R de las últimas sesiones a partir de máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "n", "tipo": "numero"}, {"id": "lim", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+var n = Math.round(+v.n), N = xs.length, lim = +v.lim;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (!(lim > 0 && lim <= 100)) return "El nivel de sobrecompra tiene que estar entre 1 y 100.";
+if (N < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " cierres; has puesto " + N + ".";
+function cmo(fin) { var su = 0, sd = 0; for (var j = fin - n + 1; j <= fin; j++) { var d = xs[j] - xs[j - 1]; if (d > 0) su += d; else sd -= d; }
+  return [su, sd, su + sd > 0 ? 100 * (su - sd) / (su + sd) : 0]; }
+var u = N - 1, a = cmo(u), x = a[2];
+var r = [["Oscilador de Chande (CMO)", x, "num"], ["Suma de las subidas", a[0], "num"], ["Suma de las bajadas", a[1], "num"]];
+if (N >= n + 2) r.push(["CMO de la sesión anterior", cmo(u - 1)[2], "num"]);
+r.push(["Lectura", x >= lim ? "Sobrecompra: el momento alcista es muy fuerte" : x <= -lim ? "Sobreventa: el momento bajista es muy fuerte" : x > 0 ? "Momento alcista, sin sobrecompra" : x < 0 ? "Momento bajista, sin sobreventa" : "Neutro", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

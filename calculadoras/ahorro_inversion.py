@@ -8379,4 +8379,260 @@ return r;
         ],
         "relacionadas": ["chaikin-money-flow-cmf", "obv-on-balance-volume", "mfi-money-flow-index", "force-index-elder"],
     },
+    {
+        "slug": "indicador-vortex-vi",
+        "titulo": "Calculadora del indicador Vortex (VI+ y VI−)",
+        "titulo_seo": "Calculadora del indicador Vortex: VI+ y VI− de 14 sesiones y sus cruces",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el indicador Vortex (VI+ y VI−) con máximos, mínimos y cierres, y te dice si hay cruce alcista o bajista entre las dos líneas.",
+        "palabras": ["indicador vortex", "vortex indicator", "vi+ vi-", "calcular vortex", "vortex 14", "cruce vortex", "movimiento vortex"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo y el cierre separados por espacios, y separa las sesiones con punto y coma. Con periodo 14 hacen falta al menos 15 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo y el cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (t[2] > t[0] || t[2] < t[1]) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]);
+}
+var N = H.length, n = Math.round(+v.n);
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " sesiones; has puesto " + N + ".";
+var P = [], M = [], T = [];
+for (i = 1; i < N; i++) {
+  P[i] = Math.abs(H[i] - L[i - 1]); M[i] = Math.abs(L[i] - H[i - 1]);
+  T[i] = Math.max(H[i] - L[i], Math.abs(H[i] - C[i - 1]), Math.abs(L[i] - C[i - 1]));
+}
+function vi(fin) { var sp = 0, sm = 0, st = 0; for (var j = fin - n + 1; j <= fin; j++) { sp += P[j]; sm += M[j]; st += T[j]; }
+  return st > 0 ? [sp / st, sm / st] : null; }
+var u = N - 1, a = vi(u);
+if (!a) return "En esas sesiones no hay rango: el precio no se ha movido.";
+var r = [["VI+ (movimiento alcista)", a[0].toFixed(3).replace(".", ","), "texto"], ["VI− (movimiento bajista)", a[1].toFixed(3).replace(".", ","), "texto"],
+  ["Diferencia VI+ − VI−", a[0] - a[1], "num"]];
+if (N >= n + 2) { var b = vi(u - 1);
+  if (b) { r.push(["VI+ de la sesión anterior", b[0].toFixed(3).replace(".", ","), "texto"], ["VI− de la sesión anterior", b[1].toFixed(3).replace(".", ","), "texto"]);
+    if (b[0] <= b[1] && a[0] > a[1]) r.push(["Cruce", "Cruce alcista: VI+ pasa por encima de VI−", "texto"]);
+    else if (b[0] >= b[1] && a[0] < a[1]) r.push(["Cruce", "Cruce bajista: VI− pasa por encima de VI+", "texto"]); } }
+r.push(["Lectura", a[0] > a[1] ? "Domina el movimiento alcista" : a[0] < a[1] ? "Domina el movimiento bajista" : "Equilibrio", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Etienne Botes y Douglas Siepman presentaron el indicador Vortex en 2010. Compara cuánto sube el máximo de hoy respecto al mínimo de ayer con cuánto baja el mínimo de hoy respecto al máximo de ayer:</p>
+<code class="formula">VM+ = |máximo de hoy − mínimo de ayer|<br>VM− = |mínimo de hoy − máximo de ayer|<br>TR = rango verdadero = el mayor de (máximo − mínimo, |máximo − cierre de ayer|, |mínimo − cierre de ayer|)<br>VI+ = suma de 14 VM+ ÷ suma de 14 TR<br>VI− = suma de 14 VM− ÷ suma de 14 TR</code>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, en las últimas 14 los VM+ suman 25,61, los VM− 9,56 y los rangos verdaderos 20,76. Así, VI+ = 25,61 ÷ 20,76 = <strong>1,234</strong> y VI− = 9,56 ÷ 20,76 = <strong>0,461</strong>. VI+ está muy por encima: domina el movimiento alcista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuando VI+ está por encima de VI−, domina el movimiento alcista, y al revés. La señal más usada es el cruce: VI+ cruzando por encima de VI− indica el posible inicio de una subida y el cruce contrario, de una bajada. Cuanto más separadas estén las dos líneas, más fuerte es la tendencia. En mercados laterales las líneas se cruzan a menudo y dan señales falsas. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en el indicador Vortex?", "Sus autores probaron entre 14 y 30 sesiones; el más usado es 14. Con más sesiones las líneas son más suaves y se cruzan menos."),
+            ("¿Por qué VI+ y VI− pueden ser mayores que 1?", "Porque el movimiento entre el mínimo de ayer y el máximo de hoy puede ser mayor que el rango verdadero de la sesión. Valores por encima de 1 indican una tendencia muy marcada."),
+            ("¿Qué se parece al indicador Vortex?", "El sistema direccional de Welles Wilder (+DI y −DI del ADX), que también separa el movimiento alcista del bajista y lo divide por el rango verdadero."),
+        ],
+        "relacionadas": ["adx-indice-direccional-medio", "atr-volatilidad-stop-loss", "aroon-indicador-calcular", "macd-indicador-calcular"],
+    },
+    {
+        "slug": "chande-momentum-oscillator-cmo",
+        "titulo": "Calculadora del oscilador de momento de Chande (CMO)",
+        "titulo_seo": "Calculadora del oscilador de momento de Chande (CMO): sobrecompra en +50 y sobreventa en −50",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el oscilador de momento de Chande (CMO) con los cierres: suma de subidas y bajadas, valor entre −100 y +100 y si hay sobrecompra.",
+        "palabras": ["chande momentum oscillator", "cmo", "oscilador de chande", "calcular cmo", "cmo indicador", "momento de chande", "tushar chande"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con periodo 14 hacen falta al menos 15 cierres.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "49.93 51.12 51.37 52.62 52.22 53.0 52.76 54.03 54.91 55.1 54.16 54.75 55.91 55.75 55.2 56.27 56.77 57.29 58.02 58.84 60.07 61.25 60.54 61.39 62.64 62.9 64.13 65.28 66.18 65.85", "ejemplo": "Por ejemplo: 49.93 51.12 51.37 52.62 ..."},
+            {"id": "n", "etiqueta": "Periodo", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "lim", "etiqueta": "Nivel de sobrecompra (y de sobreventa en negativo)", "valor": 50, "min": 1, "max": 100, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+var n = Math.round(+v.n), N = xs.length, lim = +v.lim;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (!(lim > 0 && lim <= 100)) return "El nivel de sobrecompra tiene que estar entre 1 y 100.";
+if (N < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " cierres; has puesto " + N + ".";
+function cmo(fin) { var su = 0, sd = 0; for (var j = fin - n + 1; j <= fin; j++) { var d = xs[j] - xs[j - 1]; if (d > 0) su += d; else sd -= d; }
+  return [su, sd, su + sd > 0 ? 100 * (su - sd) / (su + sd) : 0]; }
+var u = N - 1, a = cmo(u), x = a[2];
+var r = [["Oscilador de Chande (CMO)", x, "num"], ["Suma de las subidas", a[0], "num"], ["Suma de las bajadas", a[1], "num"]];
+if (N >= n + 2) r.push(["CMO de la sesión anterior", cmo(u - 1)[2], "num"]);
+r.push(["Lectura", x >= lim ? "Sobrecompra: el momento alcista es muy fuerte" : x <= -lim ? "Sobreventa: el momento bajista es muy fuerte" : x > 0 ? "Momento alcista, sin sobrecompra" : x < 0 ? "Momento bajista, sin sobreventa" : "Neutro", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Tushar Chande presentó este oscilador en su libro <em>The New Technical Trader</em> (1994). Suma por separado lo que el precio ha subido y lo que ha bajado en las últimas sesiones:</p>
+<code class="formula">Su = suma de las subidas de cierre a cierre en n sesiones<br>Sd = suma de las bajadas (en positivo) en n sesiones<br>CMO = 100 × (Su − Sd) ÷ (Su + Sd)</code>
+<p>El resultado va de −100 (todas las sesiones bajan) a +100 (todas suben).</p>
+<h2>Ejemplo</h2>
+<p>Con los 30 cierres del ejemplo, en las últimas 14 sesiones el precio sube en total 10,62 y baja 1,04. El CMO es 100 × (10,62 − 1,04) ÷ (10,62 + 1,04) = <strong>82,2</strong>, por encima de +50: sobrecompra, con un momento alcista muy fuerte.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Chande tomaba +50 como sobrecompra y −50 como sobreventa. Un CMO cerca de cero indica que no hay tendencia; cuanto más lejos de cero, más fuerte es el movimiento. También se usan los cruces de la línea cero y las divergencias con el precio. A diferencia del RSI, no suaviza los datos, así que reacciona antes y muestra mejor los extremos. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre el CMO y el RSI?", "Los dos comparan subidas y bajadas, pero el RSI usa medias suavizadas y va de 0 a 100, mientras que el CMO usa sumas simples y va de −100 a +100. Con los mismos datos, el CMO llega antes a los extremos."),
+            ("¿Qué periodo se usa?", "Los más habituales son 9, 14 y 20 sesiones. Con menos sesiones el oscilador es más rápido y da más señales, también más falsas."),
+            ("¿Qué niveles indican sobrecompra y sobreventa?", "Los de Chande son +50 y −50. Hay quien usa niveles más exigentes, como +70 y −70, para tener menos señales."),
+        ],
+        "relacionadas": ["rsi-indice-fuerza-relativa", "momentum-tasa-cambio-roc", "oscilador-estocastico-calcular", "williams-r-indicador"],
+    },
+    {
+        "slug": "ulcer-index-indicador",
+        "titulo": "Calculadora del Ulcer Index",
+        "titulo_seo": "Calculadora del Ulcer Index: profundidad y duración de las caídas desde máximos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Ulcer Index de Peter Martin con los cierres: mide lo profundas y largas que son las caídas desde el último máximo.",
+        "palabras": ["ulcer index", "indice de ulcera", "calcular ulcer index", "ulcer index peter martin", "riesgo caidas", "drawdown medio", "martin ratio"],
+        "intro": "Pega los precios de cierre (o los valores liquidativos de un fondo) del más antiguo al más reciente, separados por espacios. Con periodo 14 hacen falta al menos 27 cierres.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "100 102 101 104 106 105 103 99 97 98 101 103 102 100 96 94 95 97 99 101 100 98 97 99 102 104 103 101 100 102", "ejemplo": "Por ejemplo: 100 102 101 104 ..."},
+            {"id": "n", "etiqueta": "Periodo", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe los cierres separados por espacios; tienen que ser mayores que cero.";
+var n = Math.round(+v.n), N = xs.length, i, j;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+var need = 2 * n - 1;
+if (N < need) return "Con periodo " + n + " hacen falta al menos " + need + " cierres; has puesto " + N + ".";
+var R = [];
+for (i = n - 1; i < N; i++) { var mx = -Infinity; for (j = i - n + 1; j <= i; j++) mx = Math.max(mx, xs[j]); R[i] = 100 * (xs[i] - mx) / mx; }
+function ui(fin) { var s = 0, peor = 0; for (var k = fin - n + 1; k <= fin; k++) { s += R[k] * R[k]; peor = Math.min(peor, R[k]); } return [Math.sqrt(s / n), peor]; }
+var u = N - 1, a = ui(u);
+var r = [["Ulcer Index", a[0], "num"], ["Caída actual desde el máximo de " + n + " sesiones", R[u], "pct"], ["Peor caída del periodo", a[1], "pct"]];
+if (N >= need + 1) r.push(["Ulcer Index de la sesión anterior", ui(u - 1)[0], "num"]);
+r.push(["Lectura", a[0] < 1 ? "Caídas muy pequeñas" : a[0] < 5 ? "Caídas moderadas" : a[0] < 10 ? "Caídas importantes" : "Caídas muy fuertes", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Peter Martin y Byron McCann presentaron el Ulcer Index en 1987 para medir el riesgo que de verdad molesta al inversor: las caídas desde el último máximo y el tiempo que tarda en recuperarse. Para cada sesión se mira cuánto está por debajo del máximo de las últimas n sesiones y luego se hace la raíz de la media de los cuadrados:</p>
+<code class="formula">caída de la sesión = 100 × (cierre − máximo de n sesiones) ÷ máximo de n sesiones<br>Ulcer Index = √(media de las n últimas caídas al cuadrado)</code>
+<p>Las sesiones en máximos cuentan como caída cero. Al elevar al cuadrado, las caídas grandes pesan mucho más que las pequeñas.</p>
+<h2>Ejemplo</h2>
+<p>Con los 30 cierres del ejemplo y periodo 14, la peor de las últimas 14 caídas es del −10,4 % (96 frente al máximo de 106) y la última, del −1,9 % (102 frente a 104). La raíz de la media de las 14 caídas al cuadrado da un Ulcer Index de <strong>4,83</strong>, algo menos que el 5,67 de la sesión anterior: el precio se está recuperando.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más alto, más profundas o más largas han sido las caídas. Un valor que sube anticipa más tensión para el inversor aunque el precio no caiga de golpe. Martin lo usaba también para comparar fondos: la rentabilidad extra dividida entre el Ulcer Index es el «Martin ratio» o índice de rendimiento de la úlcera. A diferencia de la desviación típica, no castiga las subidas fuertes. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre el Ulcer Index y la volatilidad?", "La volatilidad (desviación típica) cuenta igual las subidas que las bajadas. El Ulcer Index solo mide las caídas desde máximos y su duración."),
+            ("¿Qué periodo se usa?", "Martin lo calculaba con 14 periodos en gráficos diarios o semanales. Para comparar fondos se usa a veces con varios años de datos mensuales."),
+            ("¿Qué es un Ulcer Index bueno?", "No hay un valor universal: depende del activo y del periodo. Sirve para comparar activos entre sí o ver si un mismo activo está pasando por una racha peor de lo normal."),
+        ],
+        "relacionadas": ["maximo-drawdown", "ratio-sortino", "ratio-sharpe", "atr-volatilidad-stop-loss"],
+    },
+    {
+        "slug": "mass-index-dorsey",
+        "titulo": "Calculadora del Mass Index de Dorsey",
+        "titulo_seo": "Calculadora del Mass Index de Donald Dorsey: rango de las sesiones y abultamiento de giro",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Mass Index de Donald Dorsey con los máximos y mínimos: EMA de 9 del rango, suma de 25 sesiones y si hay abultamiento de giro.",
+        "palabras": ["mass index", "indice de masa trading", "mass index dorsey", "calcular mass index", "reversal bulge", "abultamiento de giro", "mass index 25"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo y el mínimo separados por un espacio, y separa las sesiones con punto y coma. Con los periodos de 9 y 25 sesiones hacen falta al menos 41 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo; …", "tipo": "texto", "valor": "40.42 39.78; 40.56 39.94; 40.8 40.1; 40.99 40.38; 41.31 40.63; 41.61 40.95; 41.92 41.31; 42.3 41.62; 42.61 42.0; 42.98 42.32; 43.28 42.67; 43.59 42.97; 43.88 43.22; 44.14 43.42; 44.27 43.65; 44.41 43.78; 44.53 43.84; 44.59 43.85; 44.55 43.86; 44.48 43.83; 44.44 43.69; 44.25 43.64; 44.17 43.45; 43.98 43.34; 43.82 43.2; 43.68 43.06; 43.57 42.93; 43.52 42.8; 43.41 42.79; 43.43 42.74; 43.41 42.81; 43.8 42.58; 44.21 42.44; 44.61 42.39; 44.98 42.47; 45.29 42.69; 45.54 43.04; 45.72 43.5; 45.84 44.07; 45.91 44.69; 45.95 45.35; 46.33 45.64; 46.63 45.97; 46.92 46.24; 47.13 46.52; 47.34 46.73; 47.5 46.87; 47.65 46.94; 47.68 47.02; 47.68 47.04", "ejemplo": "Por ejemplo: 40.42 39.78; 40.56 39.94"},
+            {"id": "e", "etiqueta": "Periodo de las medias exponenciales", "valor": 9, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "s", "etiqueta": "Sesiones que se suman", "valor": 25, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var R = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 2 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo y el mínimo.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  R.push(t[0] - t[1]);
+}
+var N = R.length, e = Math.round(+v.e), s = Math.round(+v.s);
+if (!(e >= 1 && s >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+var need = 2 * e - 1 + s;
+if (N < need) return "Con estos periodos hacen falta al menos " + need + " sesiones; has puesto " + N + ".";
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], sm = 0, j;
+  for (j = ini; j < ini + n; j++) sm += xs[j];
+  out[ini + n - 1] = sm / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+var E1 = emaSerie(R, e, 0), E2 = emaSerie(E1, e, e - 1), Q = [], MI = [], ini = 2 * e - 2;
+for (i = ini; i < N; i++) { if (!(E2[i] > 0)) return "El rango de las sesiones es cero: el precio no se ha movido."; Q[i] = E1[i] / E2[i]; }
+for (i = ini + s - 1; i < N; i++) { var sm = 0; for (var j = i - s + 1; j <= i; j++) sm += Q[j]; MI[i] = sm; }
+var u = N - 1, x = MI[u], armado = false, senal = -1, maxMI = -Infinity;
+for (i = ini + s - 1; i < N; i++) { maxMI = Math.max(maxMI, MI[i]); if (MI[i] > 27) armado = true; else if (armado && MI[i] < 26.5) { senal = i; armado = false; } }
+var r = [["Mass Index", x, "num"], ["Rango de la última sesión", R[u], "num"], ["Mass Index máximo de los datos", maxMI, "num"]];
+if (N >= need + 1) r.push(["Mass Index de la sesión anterior", MI[u - 1], "num"]);
+var lect;
+if (senal >= 0) lect = senal === u ? "Abultamiento de giro: acaba de bajar de 26,5 tras pasar de 27" : "Hubo abultamiento de giro hace " + (u - senal) + " sesiones";
+else if (armado) lect = "Por encima de 27: atento a que baje de 26,5";
+else lect = "Sin abultamiento de giro";
+r.push(["Lectura", lect, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Donald Dorsey presentó el Mass Index en 1992. No mira hacia dónde va el precio, sino si el rango de las sesiones (máximo − mínimo) se ensancha, algo que suele pasar antes de un giro:</p>
+<code class="formula">EMA simple = media exponencial de 9 sesiones del rango (máximo − mínimo)<br>EMA doble = media exponencial de 9 sesiones de la EMA simple<br>cociente = EMA simple ÷ EMA doble<br>Mass Index = suma de los últimos 25 cocientes</code>
+<p>Cada media arranca con la media simple de sus 9 primeros valores. Si el rango no cambia, el cociente vale 1 y el Mass Index, 25.</p>
+<h2>Ejemplo</h2>
+<p>Con las 50 sesiones del ejemplo, el rango pasa de unos 0,6 a 2,6 en la sesión 36 y después vuelve a estrecharse. El Mass Index llega a 28,31, por encima de 27, y en la última sesión baja a <strong>26,32</strong>, por debajo de 26,5 (la anterior estaba en 26,53): es un abultamiento de giro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La señal de Dorsey es el «abultamiento de giro» (reversal bulge): el Mass Index sube por encima de 27 y después baja de 26,5. Indica que la volatilidad se ha disparado y vuelve a calmarse, y que la tendencia actual puede girarse. El indicador no dice hacia dónde: hay que mirar la tendencia del precio o una media móvil para saber si el giro sería al alza o a la baja. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué es el abultamiento de giro del Mass Index?", "Que el Mass Index pase de 27 y luego baje de 26,5. Dorsey lo usaba como aviso de que la tendencia puede cambiar."),
+            ("¿El Mass Index dice si el precio subirá o bajará?", "No. Solo avisa de un posible giro porque el rango de las sesiones se ha ensanchado. La dirección hay que sacarla de la tendencia del precio."),
+            ("¿Por qué hacen falta tantas sesiones?", "Porque la media doble necesita 17 sesiones para arrancar y después se suman 25 cocientes: en total, 41 sesiones con los valores de Dorsey."),
+        ],
+        "relacionadas": ["atr-volatilidad-stop-loss", "bandas-bollinger-calcular", "media-movil-exponencial-ema-trading", "canales-keltner-calcular"],
+    },
+    {
+        "slug": "oscilador-precio-sin-tendencia-dpo",
+        "titulo": "Calculadora del oscilador de precio sin tendencia (DPO)",
+        "titulo_seo": "Calculadora del DPO (Detrended Price Oscillator): precio sin tendencia para ver ciclos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el oscilador de precio sin tendencia (DPO): el cierre desplazado menos la media simple de 20 sesiones, para ver los ciclos del precio.",
+        "palabras": ["dpo", "detrended price oscillator", "oscilador sin tendencia", "calcular dpo", "dpo indicador", "ciclos del precio", "oscilador de precio sin tendencia"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con periodo 20 hacen falta al menos 20 cierres.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "49.93 51.12 51.37 52.62 52.22 53.0 52.76 54.03 54.91 55.1 54.16 54.75 55.91 55.75 55.2 56.27 56.77 57.29 58.02 58.84 60.07 61.25 60.54 61.39 62.64 62.9 64.13 65.28 66.18 65.85", "ejemplo": "Por ejemplo: 49.93 51.12 51.37 52.62 ..."},
+            {"id": "n", "etiqueta": "Periodo de la media", "valor": 20, "unidad": "sesiones", "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+var n = Math.round(+v.n), N = xs.length;
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (N < n) return "Con periodo " + n + " hacen falta al menos " + n + " cierres; has puesto " + N + ".";
+var d = Math.floor(n / 2) + 1;
+function dpo(fin) { var s = 0; for (var j = fin - n + 1; j <= fin; j++) s += xs[j]; return [xs[fin - d] - s / n, s / n]; }
+var u = N - 1, a = dpo(u);
+var r = [["DPO", a[0], "num"], ["Media simple de " + n + " sesiones", a[1], "num"], ["Cierre de hace " + d + " sesiones", xs[u - d], "num"], ["Desplazamiento", d, "int"]];
+if (N >= n + 1) r.push(["DPO de la sesión anterior", dpo(u - 1)[0], "num"]);
+r.push(["Lectura", a[0] > 0 ? "El precio estaba por encima de su media: parte alta del ciclo" : a[0] < 0 ? "El precio estaba por debajo de su media: parte baja del ciclo" : "En la media", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El DPO quita la tendencia al precio para que se vean sus ciclos. Compara un cierre pasado con la media simple centrada en esa fecha:</p>
+<code class="formula">desplazamiento = n ÷ 2 + 1 sesiones (redondeando n ÷ 2 hacia abajo)<br>DPO = cierre de hace (n ÷ 2 + 1) sesiones − media simple de los últimos n cierres</code>
+<p>Con n = 20 se compara el cierre de hace 11 sesiones con la media de los últimos 20 cierres. Por eso el DPO describe el pasado reciente, no la sesión de hoy.</p>
+<h2>Ejemplo</h2>
+<p>Con los 30 cierres del ejemplo y periodo 20, la media de los últimos 20 cierres es 59,66 y el cierre de hace 11 sesiones, 58,02. El DPO es 58,02 − 59,66 = <strong>−1,64</strong>: en ese momento el precio estaba por debajo de su media, en la parte baja del ciclo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El DPO oscila alrededor de cero: positivo cuando el precio estaba por encima de su media y negativo cuando estaba por debajo. Midiendo la distancia entre sus máximos (o sus mínimos) se estima la duración de los ciclos, y con eso cuándo podría llegar el siguiente. No sirve como señal de compra o venta en tiempo real precisamente porque está desplazado hacia atrás. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Por qué el DPO está desplazado hacia atrás?", "Porque una media simple de 20 sesiones refleja el precio de mitad del periodo. Comparándola con el cierre de hace 11 sesiones, la tendencia se cancela y queda solo el ciclo."),
+            ("¿Para qué sirve el DPO?", "Para ver ciclos: cada cuántas sesiones hace el precio un mínimo o un máximo, quitando la tendencia de fondo. No está pensado para dar señales en el momento."),
+            ("¿Qué periodo se usa?", "Uno algo mayor que la mitad del ciclo que se busca. El más habitual es 20 sesiones."),
+        ],
+        "relacionadas": ["media-movil", "momentum-tasa-cambio-roc", "macd-indicador-calcular", "bandas-bollinger-calcular"],
+    },
 ]
