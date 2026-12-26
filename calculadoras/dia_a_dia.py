@@ -6748,4 +6748,51 @@ return r;
         ],
         "relacionadas": ["cantidad-cava-uvas-nochevieja", "cantidad-comida-fiesta", "dividir-cuenta", "presupuesto-regalos-navidad"],
     },
+    {
+        "slug": "coste-calefaccion-aerotermia",
+        "titulo": "Coste de la calefacción con aerotermia",
+        "titulo_seo": "Cuánto cuesta calentar la casa con aerotermia al año según el SCOP y el precio de la luz",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánta luz gasta la aerotermia para calentar tu casa y cuánto cuesta al año según el SCOP y el precio del kWh, comparado con una caldera de gas.",
+        "palabras": ["coste aerotermia", "cuanto gasta la aerotermia", "consumo aerotermia al año", "aerotermia scop", "aerotermia o gas", "factura luz aerotermia", "bomba de calor calefaccion coste"],
+        "intro": "Escribe el calor que necesita tu casa al año, el SCOP de la bomba de calor (rendimiento medio de temporada) y lo que pagas por el kWh de luz. Si quieres comparar, añade el precio del gas.",
+        "campos": [
+            {"id": "dem", "etiqueta": "Calor que necesita la casa al año", "valor": 10000, "unidad": "kWh", "min": 0, "paso": 500, "ayuda": "Como orientación, entre 60 y 150 kWh por m² al año según el clima y el aislamiento."},
+            {"id": "scop", "etiqueta": "SCOP de la aerotermia", "valor": 3.5, "min": 1, "paso": 0.1, "ayuda": "Lo da la etiqueta energética o la ficha técnica. Suele estar entre 3 y 4,5; es más alto con suelo radiante que con radiadores."},
+            {"id": "pl", "etiqueta": "Precio de la luz (término de energía)", "valor": 0.15, "unidad": "€/kWh", "min": 0, "paso": 0.005},
+            {"id": "pg", "etiqueta": "Precio del gas natural para comparar (opcional)", "valor": 0.09, "unidad": "€/kWh", "min": 0, "paso": 0.005},
+            {"id": "rg", "etiqueta": "Rendimiento de la caldera de gas", "valor": 92, "unidad": "%", "min": 1, "max": 110, "paso": 1},
+        ],
+        "calculo": r"""
+var D = +v.dem, s = +v.scop, pl = +v.pl, pg = +v.pg, rg = +v.rg / 100;
+if (!(D > 0)) return "Escribe el calor que necesita la casa.";
+if (!(s >= 1)) return "El SCOP tiene que ser 1 o más.";
+if (!(pl > 0)) return "Pon el precio de la luz.";
+var kwh = D / s, ca = kwh * pl, r = [["Coste al año con aerotermia", ca, "eur0"], ["Electricidad que consume al año", kwh, "num"],
+  ["Coste al mes (media de 12 meses)", ca / 12, "eur"], ["Coste por kWh de calor", pl / s, "eur"]];
+if (pg > 0 && rg > 0) {
+  var cg = D / rg * pg;
+  r.push(["Coste al año con caldera de gas", cg, "eur0"]);
+  r.push([ca <= cg ? "Ahorro al año con aerotermia" : "Sobrecoste al año con aerotermia", Math.abs(cg - ca), "eur0"]);
+  r.push(["Precio de la luz a partir del cual sale igual", pg / rg * s, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La aerotermia es una bomba de calor: por cada kWh de electricidad que gasta, saca del aire exterior y entrega a la casa varios kWh de calor. El SCOP es esa relación medida a lo largo de toda la temporada de calefacción:</p>
+<code class="formula">electricidad = calor que necesita la casa ÷ SCOP<br>coste = electricidad × precio del kWh de luz<br>caldera de gas: coste = calor ÷ rendimiento × precio del kWh de gas</code>
+<p>Solo se cuenta el término de energía. La potencia contratada y el término fijo del gas se pagan aparte, y puede que necesites subir la potencia de la luz.</p>
+<h2>Ejemplo</h2>
+<p>Una casa que necesita 10.000 kWh de calor al año, con un SCOP de 3,5 y la luz a 0,15 €/kWh, consume 2.857 kWh de electricidad: unos <strong>429 € al año</strong>. Con una caldera de gas del 92 % y el gas a 0,09 €/kWh costaría unos 978 €, así que la aerotermia ahorra unos 550 €. Saldría igual con la luz a 0,34 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El SCOP baja cuanto más frío hace fuera y cuanto más caliente tiene que salir el agua: con radiadores a 55-60 °C rinde menos que con suelo radiante a 35 °C. Si tienes placas solares o una tarifa con horas baratas, el coste real será menor. Para saber el calor que necesita tu casa, mira el certificado energético (demanda de calefacción en kWh/m² al año) y multiplícalo por los metros.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre COP y SCOP?", "El COP es el rendimiento en unas condiciones concretas de prueba (por ejemplo, 7 °C fuera). El SCOP es la media de toda la temporada y da una idea más real del gasto anual."),
+            ("¿Cuánto calor necesita mi casa?", "Lo dice el certificado energético como demanda de calefacción en kWh/m² al año. Si no lo tienes, cuenta entre 60 kWh/m² en una casa bien aislada de clima suave y 150 kWh/m² o más en una casa antigua de clima frío."),
+            ("¿Incluye el agua caliente?", "Solo si la sumas al calor que necesita la casa. Una familia de cuatro gasta unos 2.000-3.000 kWh al año en agua caliente, y para el agua la aerotermia suele rendir algo menos."),
+        ],
+        "relacionadas": ["coste-calefaccion-pellets", "gasto-calefaccion", "consumo-electrodomesticos"],
+    },
 ]

@@ -27,14 +27,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] coste-calefaccion-aerotermia — coste anual de calentar la casa con aerotermia según el SCOP y el precio de la luz (dia-a-dia)
-- [ ] coste-web-anual-dominio-hosting — coste al año de tener una web: dominio, hosting, plantilla y mantenimiento (tecnologia-e-informatica)
-- [ ] produccion-pimiento-kilos — kilos de pimientos que da una planta y un huerto según el tipo (jardin-y-campo)
-- [ ] produccion-calabacin-kilos — kilos de calabacines por planta y cuántas plantas poner para una familia (jardin-y-campo)
-- [ ] lechugas-por-metro-cuadrado — cuántas lechugas caben por metro cuadrado y cada cuánto sembrar para tener todo el año (jardin-y-campo)
+- [ ] macd-indicador-calcular — MACD (12, 26, 9) a partir de una lista de cierres: línea MACD, señal e histograma (ahorro-e-inversion)
+- [ ] oscilador-estocastico-calcular — oscilador estocástico %K y %D a partir de máximos, mínimos y cierres (ahorro-e-inversion)
+- [ ] media-movil-exponencial-ema-trading — media móvil exponencial (EMA) de una lista de cierres y cruce con la media simple (ahorro-e-inversion)
+- [ ] vwap-precio-medio-ponderado-volumen — VWAP: precio medio ponderado por volumen de una lista de operaciones (ahorro-e-inversion)
+- [ ] energia-libre-gibbs-espontaneidad — energía libre de Gibbs ΔG = ΔH − TΔS y a qué temperatura una reacción pasa a ser espontánea (ciencia)
+- [ ] vida-media-reaccion-primer-orden — cinética de primer orden: concentración que queda, constante k y vida media (ciencia)
+- [ ] ley-arrhenius-energia-activacion — ecuación de Arrhenius: energía de activación o constante de velocidad a otra temperatura (ciencia)
+- [ ] angstrom-a-nanometros — angstroms a nanómetros, micras y metros, y al revés (conversores)
+- [ ] hervidor-o-microondas-calentar-agua — cuánto cuesta calentar agua con hervidor eléctrico, microondas o vitrocerámica (dia-a-dia)
+- [ ] ancho-banda-pantalla-hdmi — ancho de banda de vídeo según la resolución, los Hz y la profundidad de color, y qué HDMI o DisplayPort hace falta (tecnologia-e-informatica)
+- [ ] produccion-pepino-kilos — kilos de pepinos por planta y cuántas plantas poner para una familia (jardin-y-campo)
+- [ ] produccion-judias-verdes-kilos — kilos de judías verdes de mata baja o de enrame por metro de fila (jardin-y-campo)
+- [ ] monotonia-carga-entrenamiento-foster — monotonía y tensión de la semana de entrenamiento según el método de Foster (deporte-y-entrenamiento)
+- [ ] mils-angulares-a-grados — milésimas angulares (mil, mrad) a grados y MOA, y tamaño de un objeto a una distancia (conversores)
+- [ ] coste-por-kilometro-bicicleta-electrica — coste por kilómetro de una bicicleta eléctrica con batería, luz y mantenimiento (dia-a-dia)
 
 ## Hechas
 
+- [x] coste-calefaccion-aerotermia — publicada el 2026-12-26
+- [x] coste-web-anual-dominio-hosting — publicada el 2026-12-26
+- [x] produccion-pimiento-kilos — publicada el 2026-12-26
+- [x] produccion-calabacin-kilos — publicada el 2026-12-26
+- [x] lechugas-por-metro-cuadrado — publicada el 2026-12-26
 - [x] ecuacion-nernst-potencial — publicada el 2026-12-26
 - [x] constante-equilibrio-quimico-kc — publicada el 2026-12-26
 - [x] normalidad-disolucion-equivalentes — publicada el 2026-12-26

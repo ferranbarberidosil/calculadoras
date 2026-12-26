@@ -6347,4 +6347,161 @@ return [["Horas frío en el periodo", hd * n, "int"], ["Horas frío por día", h
         ],
         "relacionadas": ["grados-dia-cultivo", "helada-proteccion-cultivos", "calendario-siembra-cosecha"],
     },
+    {
+        "slug": "produccion-pimiento-kilos",
+        "titulo": "Cuántos kilos de pimientos da una planta",
+        "titulo_seo": "Producción de pimientos: kilos por planta, por metro cuadrado y en todo el huerto",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima cuántos kilos de pimientos da una planta y todo tu huerto según el tipo (morrón, italiano o de Padrón) y si va al aire libre, en invernadero o en maceta.",
+        "palabras": ["cuantos kilos de pimientos da una planta", "produccion pimiento por planta", "kilos de pimiento por metro cuadrado", "cuantos pimientos da una mata", "produccion pimiento invernadero", "pimientos de padron por planta"],
+        "intro": "Elige el tipo de pimiento y dónde lo cultivas, cuántas plantas pones y el marco de plantación. Si ya sabes lo que dan tus plantas, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de pimiento", "tipo": "opciones", "valor": "gr",
+             "opciones": [("gr", "Grande o morrón (California, Lamuyo)"), ("it", "Italiano o de freír"), ("pq", "Pequeño (Padrón, guindilla, picante)"), ("propio", "Mis propios kilos por planta")]},
+            {"id": "kp", "etiqueta": "Kilos por planta", "valor": 2, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"t": {"gr": None, "it": None, "pq": None}}},
+            {"id": "c", "etiqueta": "Dónde se cultiva", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Huerto al aire libre"), ("2", "Invernadero, ciclo largo"), ("0.5", "Maceta o jardinera en el balcón")],
+             "segun": {"t": {"propio": None}}},
+            {"id": "n", "etiqueta": "Número de plantas", "valor": 10, "paso": 1, "min": 0},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 0.7, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre plantas de la fila", "valor": 0.4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio del pimiento en la tienda (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de plantas.";
+var base = {gr: 2, it: 1.5, pq: 1}[v.t], peso = {gr: 0.2, it: 0.08, pq: 0.012, propio: 0}[v.t];
+var kg = v.t === "propio" ? +v.kp : base * Number(v.c);
+if (!(kg > 0)) return "Pon los kilos por planta.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "num"], ["Kilos por planta", kg, "num"]];
+if (peso) r.push(["Pimientos aproximados", tot / peso, "int"]);
+r.push(["Kilos a la semana en las 12 semanas de cosecha", tot / 12, "num"]);
+if (v.mf > 0 && v.ma > 0) {
+  var m2 = v.n * v.mf * v.ma;
+  r.push(["Superficie que ocupan (m²)", m2, "num"], ["Plantas por metro cuadrado", 1 / (v.mf * v.ma), "num"], ["Producción por metro cuadrado (kg/m²)", tot / m2, "num"]);
+}
+if (v.pr > 0) r.push(["Lo que te ahorras en la tienda", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de plantas por los kilos que da cada una. Como referencia orientativa, una planta de pimiento sana en un huerto al aire libre, con riego regular y bien abonada, da en una temporada:</p>
+<ul>
+<li>Pimiento grande o morrón (California, Lamuyo): unos 2 kg, en piezas de unos 200 g.</li>
+<li>Pimiento italiano o de freír: unos 1,5 kg, en piezas de unos 80 g.</li>
+<li>Pimiento pequeño (Padrón, guindilla): alrededor de 1 kg, pero en muchísimas piezas.</li>
+</ul>
+<p>En invernadero con ciclo largo la planta produce durante más meses y se cuenta el doble; en maceta, la mitad.</p>
+<code class="formula">cosecha = plantas × kilos por planta<br>superficie = plantas × distancia entre filas × distancia entre plantas</code>
+<h2>Ejemplo</h2>
+<p>Diez plantas de pimiento morrón al aire libre dan unos <strong>20 kg</strong>, alrededor de 100 pimientos. Con un marco de 0,7 × 0,4 m ocupan 2,8 m² (3,6 plantas por m²), así que salen unos 7,1 kg por metro cuadrado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son valores medios: la variedad, el clima, el riego y las plagas cambian mucho la cosecha. El pimiento necesita calor (por debajo de 15 °C casi no cuaja) y riego constante; si coges los pimientos en verde, la planta produce más que si los dejas madurar en rojo. Apunta lo que te dan tus plantas y usa «Mis propios kilos» en las siguientes temporadas.</p>
+""",
+        "faq": [
+            ("¿Cuántas plantas de pimiento pongo para una familia?", "Para una familia de cuatro que come pimiento a menudo en verano, entre 6 y 10 plantas de pimiento grande o italiano suelen bastar, más 2 o 3 de Padrón si os gustan."),
+            ("¿Qué marco de plantación uso?", "Lo habitual es dejar entre 60 y 80 cm entre filas y entre 35 y 50 cm entre plantas. Las variedades grandes necesitan más espacio y suelen ir entutoradas."),
+            ("¿Cuánto dura la cosecha?", "En el huerto al aire libre, de mediados de verano hasta las primeras heladas o el frío de otoño: unas 10 a 14 semanas."),
+        ],
+        "relacionadas": ["produccion-tomatera-kilos", "huerto-metros-familia", "produccion-huerto", "plantas-por-metro-cuadrado"],
+    },
+    {
+        "slug": "produccion-calabacin-kilos",
+        "titulo": "Cuántos calabacines da una planta y cuántas plantar",
+        "titulo_seo": "Producción de calabacín: kilos por planta y cuántas plantas poner para una familia",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de calabacines dan tus plantas y cuántas matas hacen falta para tu familia según lo que coméis cada semana.",
+        "palabras": ["cuantos calabacines da una planta", "produccion calabacin por planta", "cuantas plantas de calabacin para una familia", "kilos de calabacin por mata", "calabacin huerto produccion", "cuantos calabacines plantar"],
+        "intro": "Pon cuántas plantas tienes o piensas poner, dónde las cultivas y cuántos calabacines coméis en casa. La calculadora te dice la cosecha y cuántas plantas os hacen falta de verdad.",
+        "campos": [
+            {"id": "c", "etiqueta": "Dónde se cultiva", "tipo": "opciones", "valor": "4",
+             "opciones": [("4", "Huerto al aire libre"), ("2", "Maceta grande (40 litros o más)"), ("propio", "Mis propios kilos por planta")]},
+            {"id": "kp", "etiqueta": "Kilos por planta", "valor": 4, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"c": {"4": None, "2": None}}},
+            {"id": "n", "etiqueta": "Número de plantas", "valor": 3, "paso": 1, "min": 0},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Calabacín que come cada persona a la semana", "valor": 0.25, "unidad": "kg", "paso": "any", "min": 0, "ayuda": "Un calabacín mediano pesa unos 250 g."},
+            {"id": "s", "etiqueta": "Semanas de cosecha", "valor": 10, "unidad": "semanas", "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var kg = v.c === "propio" ? +v.kp : Number(v.c), n = +v.n, p = +v.p, cs = +v.cs, s = +v.s;
+if (!(kg > 0)) return "Pon los kilos por planta.";
+if (!(s >= 1)) return "Pon las semanas de cosecha.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var nec = p * cs * s, pl = nec > 0 ? Math.ceil(nec / kg) : 0, tot = n * kg;
+var r = [["Plantas que os hacen falta", pl, "int"], ["Calabacín que coméis en la temporada (kg)", nec, "num"]];
+if (n > 0) {
+  r.push(["Cosecha con tus plantas (kg)", tot, "num"], ["Calabacines medianos aproximados", tot / 0.25, "int"], ["Kilos a la semana", tot / s, "num"]);
+  r.push([tot >= nec ? "Os sobrarán (kg)" : "Os faltarán (kg)", Math.abs(tot - nec), "num"]);
+}
+r.push(["Superficie para las plantas necesarias (m², a 1 × 1 m)", pl, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El calabacín es de las hortalizas más productivas del huerto: una mata sana al aire libre, bien regada y abonada, da como orientación unos 4 kg de calabacines medianos a lo largo del verano (en maceta grande, alrededor de la mitad). La cuenta es:</p>
+<code class="formula">lo que coméis = personas × kg por persona y semana × semanas de cosecha<br>plantas necesarias = lo que coméis ÷ kilos por planta (redondeando hacia arriba)<br>cosecha = plantas × kilos por planta</code>
+<p>Cada planta ocupa alrededor de 1 m², porque sus hojas se abren mucho.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 250 g de calabacín por persona y semana (un calabacín mediano) necesita 10 kg en 10 semanas de cosecha: con 4 kg por planta, <strong>3 plantas</strong> bastan. Con esas 3 plantas, la cosecha es de unos 12 kg, unos 48 calabacines, y os sobran unos 2 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El error más común es plantar demasiados: en pleno verano una sola mata puede dar varios calabacines por semana. Cógelos cuando miden 15-20 cm: así la planta sigue produciendo y no se hacen enormes y fibrosos. Si se cuajan pocos frutos y se pudren pequeños, suele ser falta de polinización.</p>
+""",
+        "faq": [
+            ("¿Cuántas plantas de calabacín pongo para dos personas?", "Con una o dos matas suele bastar. Si os gusta mucho o queréis hacer cremas y conservas, pon tres."),
+            ("¿Cada cuánto se cogen los calabacines?", "En plena temporada, cada dos o tres días. Crecen muy rápido y si se te pasa una semana pueden pesar más de un kilo."),
+            ("¿Se puede cultivar en maceta?", "Sí, en una maceta de 40 litros o más, con riego frecuente. Las variedades compactas o de mata baja van mejor."),
+        ],
+        "relacionadas": ["produccion-tomatera-kilos", "produccion-pimiento-kilos", "huerto-metros-familia", "produccion-huerto"],
+    },
+    {
+        "slug": "lechugas-por-metro-cuadrado",
+        "titulo": "Cuántas lechugas caben por metro cuadrado y cada cuánto sembrar",
+        "titulo_seo": "Lechugas por metro cuadrado: marco de plantación y siembras escalonadas para tener todo el año",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas lechugas caben en tu huerto según el tipo y el marco, y cuántas sembrar en cada tanda para tener lechugas cada semana.",
+        "palabras": ["cuantas lechugas por metro cuadrado", "marco plantacion lechuga", "distancia entre lechugas", "siembra escalonada lechugas", "cada cuanto sembrar lechugas", "lechugas todo el año huerto"],
+        "intro": "Elige el tipo de lechuga (o pon tu marco), la superficie que tienes y cuántas lechugas coméis por semana. Verás cuántas caben y cuántas plantar en cada tanda.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de lechuga", "tipo": "opciones", "valor": "30",
+             "opciones": [("30", "Romana, iceberg o batavia (30 × 30 cm)"), ("25", "Hoja de roble, lollo o similares (25 × 25 cm)"), ("20", "Cogollos o minilechugas (20 × 20 cm)"), ("propio", "Mi propio marco de plantación")]},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 30, "unidad": "cm", "min": 0, "paso": "any", "segun": {"t": {"30": None, "25": None, "20": None}}},
+            {"id": "ma", "etiqueta": "Distancia entre plantas de la fila", "valor": 30, "unidad": "cm", "min": 0, "paso": "any", "segun": {"t": {"30": None, "25": None, "20": None}}},
+            {"id": "sup", "etiqueta": "Superficie para lechugas", "valor": 4, "unidad": "m²", "min": 0, "paso": "any"},
+            {"id": "cons", "etiqueta": "Lechugas que coméis a la semana", "valor": 3, "min": 0, "paso": "any"},
+            {"id": "int", "etiqueta": "Cada cuánto quieres plantar una tanda", "valor": 2, "unidad": "semanas", "min": 1, "paso": 1},
+            {"id": "cic", "etiqueta": "Semanas desde que la plantas hasta que la coges", "valor": 8, "unidad": "semanas", "min": 1, "paso": 1, "ayuda": "Desde el trasplante, unas 6-8 semanas en primavera y verano y 10-12 en invierno."},
+        ],
+        "calculo": r"""
+var a = v.t === "propio" ? +v.mf : Number(v.t), b = v.t === "propio" ? +v.ma : Number(v.t);
+if (!(a > 0 && b > 0)) return "Pon las dos distancias del marco.";
+var dens = 10000 / (a * b), sup = +v.sup, c = +v.cons, it = Math.round(+v.int), cic = Math.round(+v.cic);
+if (!(it >= 1 && cic >= 1)) return "Pon las semanas de cada tanda y del cultivo.";
+var r = [["Lechugas por metro cuadrado", dens, "num"]];
+if (sup > 0) r.push(["Lechugas que caben a la vez", Math.floor(sup * dens), "int"]);
+if (c > 0) {
+  var tanda = Math.ceil(c * it * 1.1), suelo = c * cic, nec = suelo / dens;
+  r.push(["Plantas en cada tanda (con un 10 % de margen)", tanda, "int"], ["Tandas al año", Math.floor(52 / it), "int"],
+    ["Lechugas en la tierra a la vez", Math.ceil(suelo), "int"], ["Superficie que necesitas", nec, "num"]);
+  if (sup > 0) r.push(["¿Te cabe?", sup >= nec ? "Sí, te sobran " + (sup - nec).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " m²" : "No: te faltan " + (nec - sup).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " m²", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada lechuga ocupa un rectángulo igual a la distancia entre filas por la distancia entre plantas. Para tener lechugas todas las semanas se planta una tanda cada pocas semanas, de modo que siempre haya unas creciendo mientras se cogen otras:</p>
+<code class="formula">lechugas por m² = 10.000 ÷ (distancia entre filas en cm × distancia entre plantas en cm)<br>plantas por tanda = lechugas por semana × semanas entre tandas (+10 % de margen)<br>lechugas en la tierra = lechugas por semana × semanas de cultivo<br>superficie = lechugas en la tierra ÷ lechugas por m²</code>
+<h2>Ejemplo</h2>
+<p>Con lechugas romanas a 30 × 30 cm caben <strong>11 por metro cuadrado</strong>, 44 en 4 m². Si coméis 3 a la semana y plantáis cada 2 semanas, cada tanda es de 7 plantas. Con 8 semanas de cultivo tendréis unas 24 lechugas en la tierra a la vez, que ocupan 2,2 m²: os sobra sitio.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las distancias son orientativas: las variedades grandes necesitan más espacio y las de cortar hoja pueden ir mucho más juntas. En verano la lechuga se sube a flor (se espiga) con el calor, así que conviene elegir variedades resistentes y sembrar a la sombra; en invierno crece más despacio, y hay que alargar las semanas de cultivo. El margen del 10 % cubre las plantas que se pierden por babosas, pájaros o fallos de trasplante.</p>
+""",
+        "faq": [
+            ("¿A qué distancia se plantan las lechugas?", "Las romanas, iceberg y batavias, a unos 30 cm en todas direcciones; las de hoja suelta, a unos 25 cm; y los cogollos, a unos 20 cm."),
+            ("¿Cada cuánto siembro lechugas para tener todo el año?", "Lo más práctico es plantar una tanda pequeña cada 2 o 3 semanas. En el semillero, siembra unas semanas antes de cada trasplante."),
+            ("¿Puedo poner lechugas al tresbolillo?", "Sí. Con las plantas al tresbolillo (en triángulo) caben alrededor de un 15 % más en la misma superficie con la misma distancia entre plantas."),
+        ],
+        "relacionadas": ["plantas-por-metro-cuadrado", "huerto-metros-familia", "semillas-huerto-sobres", "rotacion-cultivos-huerto"],
+    },
 ]

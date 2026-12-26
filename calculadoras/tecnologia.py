@@ -6729,4 +6729,49 @@ return [["Lúmenes ANSI recomendados", lm * (1 + mg), "int"], ["Lúmenes sin mar
         ],
         "relacionadas": ["tamano-imagen-proyector", "consumo-proyector-anual", "lux-a-lumenes", "distancia-ideal-television"],
     },
+    {
+        "slug": "coste-web-anual-dominio-hosting",
+        "titulo": "Cuánto cuesta tener una web al año",
+        "titulo_seo": "Coste anual de una web: dominio, hosting, plantilla, plugins y mantenimiento",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Suma lo que cuesta mantener una web al año y al mes: dominio, hosting, plantilla, plugins o licencias, correo y mantenimiento, el primer año y los siguientes.",
+        "palabras": ["cuanto cuesta tener una web", "coste anual pagina web", "precio dominio y hosting al año", "coste mantener web", "cuanto cuesta una web al mes", "gastos de una pagina web", "coste wordpress al año"],
+        "intro": "Pon lo que pagas (o vas a pagar) por cada parte de la web. Usa los precios de renovación, no los de oferta del primer año, para ver lo que te costará de verdad. Deja a 0 lo que no tengas.",
+        "campos": [
+            {"id": "dom", "etiqueta": "Dominio (renovación al año)", "valor": 15, "unidad": "€/año", "min": 0, "paso": "any"},
+            {"id": "host", "etiqueta": "Hosting", "valor": 8, "unidad": "€/mes", "min": 0, "paso": "any"},
+            {"id": "pla", "etiqueta": "Plantilla o diseño (pago único)", "valor": 60, "unidad": "€", "min": 0, "paso": "any"},
+            {"id": "anos", "etiqueta": "Años que piensas usar ese diseño", "valor": 3, "unidad": "años", "min": 1, "paso": 1},
+            {"id": "lic", "etiqueta": "Plugins, licencias y extensiones", "valor": 50, "unidad": "€/año", "min": 0, "paso": "any"},
+            {"id": "mail", "etiqueta": "Correo profesional", "valor": 0, "unidad": "€/mes", "min": 0, "paso": "any"},
+            {"id": "mant", "etiqueta": "Mantenimiento o soporte", "valor": 0, "unidad": "€/mes", "min": 0, "paso": "any"},
+            {"id": "otros", "etiqueta": "Otros gastos (copias de seguridad, CDN, imágenes…)", "valor": 0, "unidad": "€/año", "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var dom = +v.dom || 0, host = +v.host || 0, pla = +v.pla || 0, an = Math.round(+v.anos), lic = +v.lic || 0, mail = +v.mail || 0, mant = +v.mant || 0, ot = +v.otros || 0;
+if (!(an >= 1)) return "Pon cuántos años vas a usar el diseño (1 o más).";
+var fijo = dom + host * 12 + lic + mail * 12 + mant * 12 + ot, anual = fijo + pla / an;
+if (!(anual > 0)) return "Pon al menos un gasto.";
+var partes = [["Dominio", dom], ["Hosting", host * 12], ["Diseño (repartido)", pla / an], ["Plugins y licencias", lic], ["Correo", mail * 12], ["Mantenimiento", mant * 12], ["Otros", ot]];
+var mx = partes.slice().sort(function (a, b) { return b[1] - a[1]; })[0];
+return [["Coste medio al año", anual, "eur"], ["Coste medio al mes", anual / 12, "eur"], ["Primer año (con el diseño entero)", fijo + pla, "eur"],
+  ["Cada año siguiente (sin volver a pagar el diseño)", fijo, "eur"], ["Total en " + an + " años", fijo * an + pla, "eur"],
+  ["Lo que más pesa", mx[0] + " (" + Math.round(mx[1] / anual * 100) + " %)", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se pasan todos los gastos a euros al año y se suman. El diseño o la plantilla, que se paga una vez, se reparte entre los años que lo vas a usar:</p>
+<code class="formula">gasto fijo al año = dominio + hosting × 12 + licencias + correo × 12 + mantenimiento × 12 + otros<br>coste medio al año = gasto fijo + diseño ÷ años de uso<br>primer año = gasto fijo + diseño entero</code>
+<h2>Ejemplo</h2>
+<p>Una web con dominio de 15 € al año, hosting de 8 € al mes, una plantilla de 60 € para 3 años y 50 € de plugins cuesta 161 € fijos al año, más 20 € del diseño repartido: <strong>181 € al año</strong>, unos 15 € al mes. El primer año pagas 221 € y en 3 años, 543 €. Lo que más pesa es el hosting, con 96 € (el 53 %).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Muchos dominios y alojamientos tienen un precio muy bajo el primer año y luego renuevan al doble o al triple: compara siempre el precio de renovación. Si no sabes mantener la web tú mismo, el mantenimiento (actualizaciones, copias y seguridad) suele ser el gasto más alto. Una web hecha a medida por una agencia cuesta mucho más al principio; ponlo en «Plantilla o diseño».</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta un dominio .es o .com?", "Depende del registrador. Fíjate en el precio de renovación, que es el que pagarás cada año, y en si incluye la protección de datos del titular."),
+            ("¿El IVA está incluido?", "Usa los precios con IVA si eres un particular. Si eres una empresa o un autónomo y te deduces el IVA, usa los precios sin IVA."),
+            ("¿Merece la pena un constructor de webs todo incluido?", "Pon su cuota mensual en hosting y deja el resto a 0 salvo el dominio si no va incluido. Suelen ser más caros que un hosting básico, pero no necesitas plantilla ni mantenimiento."),
+        ],
+        "relacionadas": ["trafico-web-hosting", "tarifa-mantenimiento-web", "peso-imagen-web"],
+    },
 ]
