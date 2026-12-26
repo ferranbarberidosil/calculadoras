@@ -27,14 +27,30 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] tarifa-diseno-logo — cuánto cobrar por diseñar un logotipo según las horas, las propuestas y los cambios (trabajo-y-sueldo)
-- [ ] tarifa-fotografo-boda — precio de un reportaje de boda según las horas, la edición y el álbum (trabajo-y-sueldo)
-- [ ] ganancias-profesor-yoga — cuánto gana un profesor de yoga o pilates según las clases, los alumnos y el alquiler de sala (trabajo-y-sueldo)
-- [ ] tarifa-planchado-ropa — cuánto cobrar por planchar ropa a domicilio o por prendas (trabajo-y-sueldo)
-- [ ] ganancias-canguro-noches — cuánto gana una canguro de noche o fines de semana según las horas y los niños (trabajo-y-sueldo)
+- [ ] masa-frixuelos — frixuelos asturianos según las personas (cocina-y-recetas)
+- [ ] masa-quesada-pasiega — quesada pasiega casera según el tamaño del molde (cocina-y-recetas)
+- [ ] masa-bartolillos — bartolillos madrileños rellenos de crema según las unidades (cocina-y-recetas)
+- [ ] masa-miguelitos — miguelitos de hojaldre y crema según las unidades (cocina-y-recetas)
+- [ ] masa-huesos-de-santo — huesos de santo de mazapán con relleno según las unidades (cocina-y-recetas)
+- [ ] masa-roscos-de-vino — roscos de vino caseros según las unidades (cocina-y-recetas)
+- [ ] masa-perrunillas — perrunillas extremeñas según las unidades (cocina-y-recetas)
+- [ ] masa-tejas-almendra — tejas de almendra caseras según las unidades (cocina-y-recetas)
+- [ ] masa-carbayones — carbayones de Oviedo según las unidades (cocina-y-recetas)
+- [ ] masa-tarta-de-santiago — tarta de Santiago según el tamaño del molde (cocina-y-recetas)
+- [ ] tarifa-dj-eventos — cuánto cobrar como DJ en bodas y fiestas según las horas, el equipo y el desplazamiento (trabajo-y-sueldo)
+- [ ] tarifa-tatuador — precio de un tatuaje según las horas, el material y el diseño (trabajo-y-sueldo)
+- [ ] tarifa-maquillaje-novia — cuánto cobrar por maquillar a una novia y a sus invitadas, con prueba y desplazamiento (trabajo-y-sueldo)
+- [ ] ganancias-peluqueria-domicilio — cuánto gana una peluquera a domicilio según los servicios, los precios y los desplazamientos (trabajo-y-sueldo)
+- [ ] tarifa-mudanza-furgoneta — cuánto cobrar por una pequeña mudanza con furgoneta según las horas, los ayudantes y los kilómetros (trabajo-y-sueldo)
 
 ## Hechas
 
+- [x] tarifa-diseno-logo — publicada el 2026-12-26
+- [x] tarifa-fotografo-boda — publicada el 2026-12-26
+- [x] ganancias-profesor-yoga — publicada el 2026-12-26
+- [x] tarifa-planchado-ropa — publicada el 2026-12-26
+- [x] masa-casadielles — publicada el 2026-12-26
+- [x] ganancias-canguro-noches — descartada: repetida, ya existe precio-hora-canguro
 - [x] masa-mona-de-pascua — publicada el 2026-12-26
 - [x] masa-coca-de-sant-joan — publicada el 2026-12-26
 - [x] masa-pan-de-maiz-broa — publicada el 2026-12-26

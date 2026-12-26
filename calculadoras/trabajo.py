@@ -6028,4 +6028,187 @@ return [["Ingresos al mes (media del año)", anual / 12, "eur"], ["Te queda al m
         ],
         "relacionadas": ["ganancias-paseador-perros", "ganancias-cuidador-mascotas-domicilio", "tarifa-freelance", "sueldo-por-hora"],
     },
+    {
+        "slug": "tarifa-diseno-logo",
+        "titulo": "Cuánto cobrar por diseñar un logotipo",
+        "titulo_seo": "Calculadora de precio de un logotipo según las horas, las propuestas y las rondas de cambios",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por diseñar un logo según las horas de briefing, las propuestas, las rondas de cambios, tu tarifa, los imprevistos y la cesión de derechos.",
+        "palabras": ["cuanto cobrar por un logo", "precio diseño logotipo", "presupuesto logotipo", "cuanto cuesta diseñar un logo", "tarifa diseñador grafico logo", "precio logo freelance"],
+        "intro": "Pon las horas que dedicas a cada parte del encargo, tu tarifa por hora y el recargo por imprevistos y por la cesión de derechos. Verás el precio que conviene pedir y cuánto cobrar por cada ronda de cambios extra.",
+        "campos": [
+            {"id": "b", "etiqueta": "Horas de briefing e investigación", "valor": 3, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "np", "etiqueta": "Propuestas iniciales", "valor": 3, "paso": 1, "min": 1},
+            {"id": "hp", "etiqueta": "Horas por propuesta", "valor": 4, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "nr", "etiqueta": "Rondas de cambios incluidas", "valor": 2, "paso": 1, "min": 0},
+            {"id": "hr", "etiqueta": "Horas por ronda de cambios", "valor": 2, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "he", "etiqueta": "Horas de entrega (archivos y manual básico)", "valor": 2, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "t", "etiqueta": "Tu tarifa por hora", "valor": 35, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "imp", "etiqueta": "Margen para imprevistos", "valor": 15, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "ces", "etiqueta": "Recargo por cesión de derechos de uso", "valor": 20, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "g", "etiqueta": "Gastos del encargo (tipografías, imágenes, maquetas)", "valor": 30, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var b = +v.b, np = Math.round(v.np), hp = +v.hp, nr = Math.round(v.nr), hr = +v.hr, he = +v.he, t = +v.t, imp = +v.imp / 100, ces = +v.ces / 100, g = +v.g;
+if (!(np >= 1 && t > 0)) return "Pon al menos una propuesta y tu tarifa por hora.";
+if (!(b >= 0 && hp >= 0 && nr >= 0 && hr >= 0 && he >= 0 && imp >= 0 && ces >= 0 && g >= 0)) return "Las horas, los porcentajes y los gastos no pueden ser negativos.";
+var h = b + np * hp + nr * hr + he, base = h * t * (1 + imp), precio = base * (1 + ces) + g;
+if (!(h > 0)) return "Pon las horas que dedicas al encargo.";
+return [["Precio a pedir (sin IVA)", precio, "eur"], ["Horas de trabajo", h, "num"], ["Trabajo con imprevistos", base, "eur"],
+        ["Recargo por cesión de derechos", base * ces, "eur"], ["Precio de cada ronda de cambios extra", hr * t * (1 + imp), "eur"],
+        ["Lo que cobras por hora en realidad", (precio - g) / h, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman todas las horas del encargo: el briefing y la investigación, las propuestas iniciales, las rondas de cambios incluidas y la entrega de los archivos finales. Se multiplican por tu tarifa y se añade un margen para imprevistos, porque casi todos los logos acaban llevando más trabajo del previsto. Después se suma el recargo por la cesión de derechos de uso, que depende de dónde y cuánto se va a usar la marca, y los gastos que pagas tú.</p>
+<code class="formula">horas = briefing + propuestas × horas por propuesta + rondas × horas por ronda + entrega<br>trabajo = horas × tarifa × (1 + imprevistos)<br>precio = trabajo × (1 + cesión) + gastos</code>
+<h2>Ejemplo</h2>
+<p>Con 3 horas de briefing, 3 propuestas de 4 horas, 2 rondas de cambios de 2 horas y 2 horas de entrega salen 21 horas. A 35 € la hora son 735 €, y con un 15 % de imprevistos, 845,25 €. Con un 20 % por la cesión de derechos y 30 € de gastos, el precio queda en <strong>1.044,30 € sin IVA</strong>. Cada ronda de cambios extra debería costar 80,50 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Deja por escrito en el presupuesto cuántas propuestas y rondas de cambios incluye el precio, y cuánto cuesta cada ronda extra: es lo que más protege tu tarifa. La cesión de derechos debería ser mayor si el cliente quiere exclusividad o usar el logo en todo el mundo y sin límite de tiempo. El precio no incluye impuestos: si facturas como autónomo, añade el IVA que corresponda en la factura.</p>
+""",
+        "faq": [
+            ("¿Cuántas propuestas de logo hay que presentar?", "Lo habitual es entre 2 y 3. Más propuestas no suelen dar mejor resultado y multiplican las horas; es mejor menos opciones y bien pensadas."),
+            ("¿Qué incluye el precio de un logotipo?", "Normalmente el logo en sus versiones principales (color, una tinta, horizontal y vertical), los archivos en los formatos de uso y una guía básica con colores y tipografías."),
+            ("¿Por qué se cobra la cesión de derechos aparte?", "Porque el valor del logo depende del uso que se le dé. No es lo mismo el logo de un pequeño comercio local que el de una marca que se venderá en varios países."),
+        ],
+        "relacionadas": ["tarifa-freelance", "presupuesto-proyecto-freelance", "tarifa-efectiva-proyecto", "clientes-necesarios-freelance"],
+    },
+    {
+        "slug": "tarifa-fotografo-boda",
+        "titulo": "Cuánto cobrar por un reportaje de boda",
+        "titulo_seo": "Calculadora de precio de un fotógrafo de boda según las horas, la edición y el álbum",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el precio de un reportaje de boda según las horas de cobertura, la edición, el segundo fotógrafo, el álbum, el desplazamiento y tus gastos.",
+        "palabras": ["cuanto cobrar por una boda fotografo", "precio reportaje de boda", "presupuesto fotografo boda", "tarifa fotografo bodas", "cuanto cuesta un fotografo de boda", "precio album de boda"],
+        "intro": "Pon las horas de cobertura, las horas de edición por cada hora, tu tarifa, si llevas segundo fotógrafo, el álbum y el desplazamiento. Verás el precio del reportaje y lo que de verdad ganas por cada hora tuya, que son muchas más que las del día de la boda.",
+        "campos": [
+            {"id": "c", "etiqueta": "Horas de cobertura el día de la boda", "valor": 8, "paso": "any", "min": 1, "unidad": "horas"},
+            {"id": "e", "etiqueta": "Horas de edición por cada hora de cobertura", "valor": 3, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "r", "etiqueta": "Horas de reuniones, preboda y entrega", "valor": 4, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "t", "etiqueta": "Tu tarifa por hora", "valor": 30, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "t2", "etiqueta": "Tarifa por hora del segundo fotógrafo (0 si vas solo)", "valor": 20, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "al", "etiqueta": "Coste del álbum impreso (0 si no lleva)", "valor": 250, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ma", "etiqueta": "Margen sobre el álbum", "valor": 30, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "km", "etiqueta": "Kilómetros de desplazamiento (ida y vuelta)", "valor": 100, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "pk", "etiqueta": "Lo que te cuesta cada kilómetro", "valor": 0.3, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "g", "etiqueta": "Otros gastos por boda (seguro, equipo, galería online)", "valor": 150, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var c = +v.c, e = +v.e, r = +v.r, t = +v.t, t2 = +v.t2, al = +v.al, ma = +v.ma / 100, km = +v.km, pk = +v.pk, g = +v.g;
+if (!(c > 0 && t > 0)) return "Pon las horas de cobertura y tu tarifa por hora.";
+if (!(e >= 0 && r >= 0 && t2 >= 0 && al >= 0 && ma >= 0 && km >= 0 && pk >= 0 && g >= 0)) return "Las horas, los costes y los porcentajes no pueden ser negativos.";
+var h = c + c * e + r, tuyo = h * t, seg = c * t2, alb = al * (1 + ma), des = km * pk;
+var precio = tuyo + seg + alb + des + g, gan = precio - seg - al - des - g;
+return [["Precio del reportaje (sin IVA)", precio, "eur"], ["Tus horas de trabajo en total", h, "num"], ["Tu trabajo", tuyo, "eur"],
+        ["Segundo fotógrafo", seg, "eur"], ["Álbum con margen", alb, "eur"], ["Desplazamiento", des, "eur"],
+        ["Te queda tras pagar costes", gan, "eur"], ["Ganancia por cada hora tuya", gan / h, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las horas de la boda son solo una parte del trabajo: por cada hora de cobertura hay que seleccionar y editar las fotos, normalmente entre 2 y 4 horas más, y además están las reuniones con la pareja, la preboda si la hay y la entrega. Todas esas horas se multiplican por tu tarifa. Se suman el segundo fotógrafo durante la cobertura, el álbum con tu margen, el desplazamiento y los gastos que se reparten en cada boda.</p>
+<code class="formula">horas = cobertura × (1 + edición por hora) + reuniones<br>precio = horas × tarifa + cobertura × tarifa del segundo + álbum × (1 + margen) + km × coste por km + gastos</code>
+<h2>Ejemplo</h2>
+<p>Con 8 horas de cobertura, 3 horas de edición por hora y 4 horas de reuniones trabajas 36 horas, que a 30 € son 1.080 €. Con un segundo fotógrafo a 20 € (160 €), un álbum de 250 € con un 30 % de margen (325 €), 100 km a 0,30 € (30 €) y 150 € de gastos, el reportaje sale a <strong>1.745 € sin IVA</strong>. Tras pagar al segundo, el álbum, el desplazamiento y los gastos te quedan 1.155 €: unos <strong>32,08 € por cada hora tuya</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la ganancia por hora sale muy por debajo de tu tarifa, el precio no cubre todo el trabajo. Las bodas se concentran en pocos meses, así que tu tarifa por hora tiene que cubrir también los meses flojos, el equipo y la formación. El resultado es antes de impuestos: si facturas como autónomo, añade el IVA en la factura y descuenta la cuota y el IRPF para saber lo que te queda.</p>
+""",
+        "faq": [
+            ("¿Cuántas horas de edición lleva una boda?", "Depende del estilo y del número de fotos, pero lo normal es entre 2 y 4 horas de selección y edición por cada hora de cobertura."),
+            ("¿Merece la pena llevar segundo fotógrafo?", "En bodas grandes, sí: permite cubrir a la vez los preparativos de los dos novios o distintos ángulos de la ceremonia. Súbelo al precio y cuenta también con las horas de edición de sus fotos."),
+            ("¿Conviene cobrar una señal al reservar la fecha?", "Es lo habitual: una señal al firmar, para reservar el día, y el resto antes o justo después de la boda. Déjalo por escrito en el contrato."),
+        ],
+        "relacionadas": ["tarifa-fotografo-sesion", "tarifa-freelance", "presupuesto-boda", "tarifa-efectiva-proyecto"],
+    },
+    {
+        "slug": "ganancias-profesor-yoga",
+        "titulo": "Cuánto gana un profesor de yoga o pilates",
+        "titulo_seo": "Calculadora de ganancias de un profesor de yoga o pilates según las clases, los alumnos y la sala",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto gana al mes un profesor de yoga o pilates por su cuenta según las clases, los alumnos, el precio, el alquiler de la sala y los gastos.",
+        "palabras": ["cuanto gana un profesor de yoga", "cuanto gana un profesor de pilates", "ganancias clases de yoga", "precio clase de yoga", "alquilar sala para clases de yoga", "es rentable dar clases de yoga"],
+        "intro": "Pon cuántas clases das a la semana, los alumnos que vienen de media, lo que paga cada uno por clase, el alquiler de la sala y tus gastos. Si cobras por bono mensual, divide el bono entre las clases que incluye para tener el precio por clase.",
+        "campos": [
+            {"id": "c", "etiqueta": "Clases a la semana", "valor": 8, "paso": 1, "min": 1},
+            {"id": "a", "etiqueta": "Alumnos por clase de media", "valor": 10, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio por alumno y clase", "valor": 8, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "d", "etiqueta": "Duración de cada clase", "valor": 1, "paso": "any", "min": 0.25, "unidad": "horas"},
+            {"id": "s", "etiqueta": "Alquiler de la sala por hora (0 si es tuya o gratis)", "valor": 15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "x", "etiqueta": "Tiempo extra por clase (preparar, desplazarte)", "valor": 0.5, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "g", "etiqueta": "Gastos al mes (seguro, web, material, música)", "valor": 60, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "sem", "etiqueta": "Semanas con clases al año", "valor": 44, "paso": 1, "min": 1, "max": 52},
+        ],
+        "calculo": r"""
+var c = +v.c, a = +v.a, p = +v.p, d = +v.d, s = +v.s, x = +v.x, g = +v.g, sem = +v.sem;
+if (!(c > 0 && d > 0 && sem > 0 && sem <= 52)) return "Pon las clases, su duración y las semanas con clases (hasta 52).";
+if (!(a >= 0 && p >= 0 && s >= 0 && x >= 0 && g >= 0)) return "Los alumnos, los precios y los gastos no pueden ser negativos.";
+var ing = c * a * p * sem, sala = c * d * s * sem, neto = ing - sala - g * 12, horas = c * (d + x) * sem;
+var r = [["Ingresos al mes (media del año)", ing / 12, "eur"], ["Alquiler de sala al mes", sala / 12, "eur"],
+         ["Te queda al mes tras la sala y los gastos", neto / 12, "eur"], ["Te queda al año", neto, "eur"],
+         ["Ganancia por hora real", neto / horas, "eur"], ["Ingresos por clase", a * p, "eur"], ["Coste de la sala por clase", d * s, "eur"]];
+if (p > 0) r.push(["Alumnos por clase para pagar la sala", Math.ceil(d * s / p - 1e-9), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calculan los ingresos de todo el año con las semanas que de verdad das clase (sin vacaciones ni festivos) y se reparten en 12 meses. Del total se resta el alquiler de la sala, que se paga por cada hora de clase, y los gastos fijos. La ganancia por hora real reparte lo que te queda entre las horas de clase y el tiempo extra de preparar las sesiones y desplazarte.</p>
+<code class="formula">ingresos al año = clases × alumnos × precio × semanas<br>sala al año = clases × duración × alquiler por hora × semanas<br>ganancia por hora real = (ingresos − sala − gastos × 12) ÷ (clases × (duración + tiempo extra) × semanas)</code>
+<h2>Ejemplo</h2>
+<p>Con 8 clases de una hora a la semana, 10 alumnos a 8 € y 44 semanas al año ingresas 28.160 € al año, 2.346,67 € al mes de media. La sala a 15 € la hora cuesta 5.280 € al año, y los gastos, 720 €. Te quedan 22.160 € al año, <strong>1.846,67 € al mes</strong>, que son unos <strong>41,97 € por hora real</strong> contando media hora extra por clase. Con 2 alumnos por clase ya pagas la sala.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El dato que más cambia el resultado es la media de alumnos por clase: unas pocas clases llenas rinden más que muchas medio vacías. El resultado es antes de impuestos: si das clases por tu cuenta de forma habitual, tienes que darte de alta como autónomo y declarar los ingresos. Si trabajas para un centro o gimnasio, lo normal es cobrar por hora o un sueldo, y esta cuenta no aplica.</p>
+""",
+        "faq": [
+            ("¿Cuántos alumnos necesito para que una clase de yoga sea rentable?", "Al menos los que pagan la sala, que es el dato que te da la calculadora, y bastantes más para cubrir tu tiempo. Con 8 a 12 alumnos por clase la mayoría de profesores ya ganan una buena tarifa por hora."),
+            ("¿Es mejor alquilar sala o dar clases en un centro?", "En un centro no arriesgas: cobras por clase aunque vengan pocos alumnos. Con sala propia o alquilada ganas mucho más por clase llena, pero el riesgo de las clases vacías es tuyo."),
+            ("¿Conviene cobrar por bonos o por clase suelta?", "Los bonos mensuales dan ingresos más estables y más constancia a los alumnos. Puedes combinar los dos, con la clase suelta algo más cara."),
+        ],
+        "relacionadas": ["ganancias-profesor-online", "tarifa-freelance", "sueldo-por-hora", "clientes-necesarios-freelance"],
+    },
+    {
+        "slug": "tarifa-planchado-ropa",
+        "titulo": "Cuánto cobrar por planchar ropa",
+        "titulo_seo": "Calculadora de precio de planchado de ropa por horas o por prendas, a domicilio o en casa",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por planchar ropa según las prendas, los minutos por prenda, lo que quieres ganar por hora, el desplazamiento y la luz de la plancha.",
+        "palabras": ["cuanto cobrar por planchar ropa", "precio planchado por prenda", "precio hora planchado a domicilio", "servicio de planchado precio", "cuanto se cobra por planchar una camisa", "tarifa planchado ropa"],
+        "intro": "Pon cuántas prendas son, cuántos minutos tardas de media en cada una, lo que quieres ganar por hora y dónde planchas. Si planchas en tu casa, se suma la luz de la plancha; si vas a casa del cliente, la luz la paga él.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de prendas", "valor": 30, "paso": 1, "min": 1},
+            {"id": "m", "etiqueta": "Minutos de media por prenda", "valor": 4, "paso": "any", "min": 0.5, "unidad": "minutos"},
+            {"id": "t", "etiqueta": "Lo que quieres ganar por hora", "valor": 12, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "lug", "etiqueta": "Dónde planchas", "tipo": "opciones", "valor": "casa",
+             "opciones": [("casa", "En mi casa (recojo y entrego la ropa)"), ("domicilio", "En casa del cliente")]},
+            {"id": "d", "etiqueta": "Desplazamiento (ida y vuelta)", "valor": 30, "paso": "any", "min": 0, "unidad": "minutos"},
+            {"id": "kw", "etiqueta": "Consumo de la plancha por hora de uso", "valor": 1, "paso": "any", "min": 0, "unidad": "kWh",
+             "segun": {"lug": {"domicilio": None}}},
+            {"id": "pl", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh",
+             "segun": {"lug": {"domicilio": None}}},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), m = +v.m, t = +v.t, d = +v.d;
+if (!(n >= 1 && m > 0)) return "Pon las prendas y los minutos por prenda.";
+if (!(t >= 0 && d >= 0)) return "La tarifa y el desplazamiento no pueden ser negativos.";
+var hp = n * m / 60, ht = hp + d / 60, luz = 0;
+if (v.lug !== "domicilio") { var kw = +v.kw, pl = +v.pl; if (!(kw >= 0 && pl >= 0)) return "El consumo y el precio de la luz no pueden ser negativos."; luz = hp * kw * pl; }
+var total = ht * t + luz;
+return [["Precio del servicio", total, "eur"], ["Precio por prenda", total / n, "eur"], ["Horas planchando", hp, "num"],
+        ["Horas en total con desplazamiento", ht, "num"], ["Luz de la plancha", luz, "eur"], ["Equivale por hora de planchado", total / hp, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tiempo de planchado es el número de prendas por los minutos que tardas en cada una. A ese tiempo se suma el desplazamiento, que no planchas pero sí trabajas, y todo se multiplica por lo que quieres ganar por hora. Si planchas en tu casa, se añade la luz: una plancha de 2.000 a 2.400 W gasta alrededor de 1 kWh por hora de uso, porque el termostato la apaga y la enciende.</p>
+<code class="formula">horas planchando = prendas × minutos ÷ 60<br>precio = (horas planchando + desplazamiento) × tarifa + horas planchando × consumo × precio de la luz<br>precio por prenda = precio ÷ prendas</code>
+<h2>Ejemplo</h2>
+<p>Con 30 prendas a 4 minutos se plancha 2 horas, y con media hora de desplazamiento son 2,5 horas. A 12 € la hora son 30 €, y la luz suma 2 × 1 × 0,15 = 0,30 €. El servicio sale a <strong>30,30 €</strong>, unos <strong>1,01 € por prenda</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las camisas y la ropa de vestir llevan más tiempo que las camisetas o las sábanas: si cobras por prenda, pon un precio distinto para cada tipo según lo que tardas. Mide tu tiempo real unos días antes de fijar las tarifas. El resultado es antes de impuestos: si planchas por tu cuenta de forma habitual, tienes que darte de alta como autónomo.</p>
+""",
+        "faq": [
+            ("¿Cuánto se tarda en planchar una camisa?", "Entre 4 y 6 minutos una camisa de manga larga si tienes práctica; una camiseta o un pantalón de chándal, 1 o 2 minutos, y unas sábanas dobladas, unos 3."),
+            ("¿Es mejor cobrar por horas o por prendas?", "Por horas es más justo al empezar, cuando aún no sabes cuánto tardas. Por prendas es más fácil de entender para el cliente y te premia si planchas rápido."),
+            ("¿Cuánta luz gasta una plancha?", "Una plancha normal de 2.000 a 2.400 W gasta alrededor de 1 kWh por hora de uso; un centro de planchado con calderín, algo más."),
+        ],
+        "relacionadas": ["ganancias-limpieza-domicilio", "consumo-plancha-ropa-anual", "sueldo-por-hora", "tarifa-freelance"],
+    },
 ]

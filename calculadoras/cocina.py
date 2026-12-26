@@ -7142,4 +7142,40 @@ return [["Huevos (unidades)", H * 2 / 50, "num"], ["Azúcar (g)", H, "int"], ["H
         ],
         "relacionadas": ["bizcocho-molde-cantidades", "masa-sobaos", "magdalenas-caseras-cantidades", "galletas-caseras-cantidades"],
     },
+    {
+        "slug": "masa-casadielles",
+        "titulo": "Calculadora de casadielles asturianas",
+        "titulo_seo": "Ingredientes para casadielles asturianas de nuez según cuántas quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el vino blanco, el aceite, las nueces, el azúcar y el anís para hacer casadielles asturianas rellenas de nuez según las unidades.",
+        "palabras": ["casadielles receta", "casadielles asturianas", "casadielles de nuez", "casadielles cantidades", "como hacer casadielles", "casadielles fritas"],
+        "intro": "Pon cuántas casadielles quieres. Son las empanadillas dulces de Asturias rellenas de nuez, azúcar y anís, fritas y rebozadas en azúcar, típicas del Antroxu. Cada casadiella lleva unos 30 g de masa y 20 g de relleno.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de casadielles", "valor": 12, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántas casadielles quieres.";
+var M = n * 30, H = M / 1.71, R = n * 20;
+return [["Harina de trigo (g)", H, "int"], ["Vino blanco (ml)", H * 0.25, "int"], ["Aceite de girasol u oliva suave (ml)", H * 0.25, "int"],
+        ["Agua (ml)", H * 0.2, "int"], ["Sal (g)", H * 0.01, "num"], ["Nueces peladas y picadas (g)", R * 0.6, "int"],
+        ["Azúcar para el relleno (g)", R * 0.3, "int"], ["Anís dulce para el relleno (ml)", R * 0.1, "int"],
+        ["Azúcar para rebozar (g)", n * 4, "int"], ["Masa total (g)", M, "int"], ["Relleno total (g)", R, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada casadiella lleva unos 30 g de masa y 20 g de relleno. La masa va en porcentaje sobre la harina: por cada 100 g de harina, <strong>25 ml de vino blanco, 25 ml de aceite y 20 ml de agua</strong>, con 1 g de sal. El relleno es un 60 % de nuez picada, un 30 % de azúcar y un 10 % de anís. Para rebozarlas, unos 4 g de azúcar por casadiella.</p>
+<code class="formula">masa = casadielles × 30 g<br>harina = masa ÷ 1,71<br>relleno = casadielles × 20 g</code>
+<h2>Ejemplo</h2>
+<p>Para 12 casadielles hacen falta 360 g de masa y 240 g de relleno: <strong>211 g de harina, 53 ml de vino, 53 ml de aceite y 42 ml de agua</strong>, con 2 g de sal. El relleno lleva 144 g de nueces, 72 g de azúcar y 24 ml de anís, y para rebozarlas, 48 g de azúcar.</p>
+<h2>Consejos</h2>
+<p>Mezcla los líquidos con la sal, añade la harina poco a poco hasta tener una masa suave que no se pegue y déjala reposar media hora tapada. Pica las nueces muy finas y mézclalas con el azúcar y el anís hasta que la pasta se pueda moldear. Estira la masa fina, corta rectángulos de unos 10 × 8 cm, pon un cilindro de relleno, enrolla y cierra los extremos apretando con un tenedor. Fríelas en abundante aceite caliente hasta que estén doradas y rebózalas en azúcar todavía templadas.</p>
+""",
+        "faq": [
+            ("¿Cuándo se comen las casadielles?", "Son típicas del Antroxu, el Carnaval asturiano, aunque hoy se hacen todo el año en las confiterías de Asturias."),
+            ("¿Se pueden hacer casadielles al horno?", "Sí: píntalas con huevo y hornéalas a 180 °C unos 20 minutos, hasta que estén doradas. Quedan más secas que las fritas."),
+            ("¿Se pueden hacer con hojaldre?", "Sí, hay quien usa masa de hojaldre o de empanadilla comprada. La masa tradicional casera es la de vino y aceite."),
+        ],
+        "relacionadas": ["masa-pestinos", "masa-rosquillas-fritas", "masa-bunuelos-cantidades", "masa-filloas"],
+    },
 ]
