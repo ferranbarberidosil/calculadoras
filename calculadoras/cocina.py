@@ -7640,4 +7640,148 @@ return [["Más barato", gana, "texto"], ["Coste en la freidora de aire", kf * p,
         ],
         "relacionadas": ["freidora-de-aire", "coste-luz-por-receta-horno", "consumo-freidora-aire-anual", "coste-cocinar-induccion-gas"],
     },
+    {
+        "slug": "coste-luz-olla-lenta-receta",
+        "titulo": "Cuánto cuesta en luz un guiso en la olla lenta frente a la vitrocerámica",
+        "titulo_seo": "Olla lenta o vitrocerámica: cuánto cuesta en luz un guiso y cuál gasta menos",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Compara cuánto cuesta en luz un guiso de horas en la olla lenta (slow cooker) y en la vitrocerámica o la inducción, y cuánto ahorras al año.",
+        "palabras": ["olla lenta consumo", "cuanto gasta una olla lenta", "slow cooker consumo luz", "olla lenta o vitroceramica", "coste luz guiso", "crock pot consumo", "olla de coccion lenta gasta mucho"],
+        "intro": "Pon la potencia y las horas de la olla lenta, y lo que tardarías con el mismo guiso en el fuego. Si cocinas con inducción, cambia la potencia y el porcentaje de tiempo encendido.",
+        "campos": [
+            {"id": "wo", "etiqueta": "Potencia de la olla lenta", "valor": 200, "paso": "any", "min": 0, "unidad": "W", "ayuda": "La que pone la etiqueta para el modo que uses: suele ser de 150 a 250 W en bajo y de 250 a 350 W en alto."},
+            {"id": "ho", "etiqueta": "Horas en la olla lenta", "valor": 8, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "wv", "etiqueta": "Potencia del fuego de la vitrocerámica", "valor": 1800, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "cv", "etiqueta": "Minutos a toda potencia para que rompa a hervir", "valor": 10, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "mv", "etiqueta": "Minutos de cocción a fuego lento", "valor": 120, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "fv", "etiqueta": "Tiempo encendido a fuego lento", "valor": 40, "paso": "any", "min": 1, "max": 100, "unidad": "%", "ayuda": "A fuego bajo el fuego se enciende y apaga solo; un 30-40 % es lo habitual."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "n", "etiqueta": "Guisos al mes", "valor": 4, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+var wo = +v.wo, ho = +v.ho, wv = +v.wv, cv = +v.cv || 0, mv = +v.mv, fv = +v.fv / 100, p = +v.p, n = +v.n || 0;
+if (!(wo > 0) || !(ho > 0)) return "Pon la potencia y las horas de la olla lenta.";
+if (!(wv > 0) || !(mv > 0)) return "Pon la potencia del fuego y los minutos de cocción.";
+if (!(fv > 0 && fv <= 1)) return "El tiempo encendido tiene que estar entre el 1 y el 100 %.";
+if (cv < 0 || !(p >= 0) || n < 0) return "Los minutos, el precio y los guisos no pueden ser negativos.";
+var ko = wo / 1000 * ho * 0.8, kv = wv / 1000 * (cv + fv * mv) / 60, d = (kv - ko) * p;
+return [["Más barato", ko < kv ? "La olla lenta" : ko > kv ? "La vitrocerámica" : "Gastan lo mismo", "texto"],
+  ["Coste en la olla lenta", ko * p, "eur"], ["Coste en la vitrocerámica", kv * p, "eur"],
+  [d >= 0 ? "Ahorro por guiso con la olla lenta" : "Ahorro por guiso con la vitrocerámica", Math.abs(d), "eur"],
+  ["Consumo de la olla lenta (kWh)", ko, "num"], ["Consumo de la vitrocerámica (kWh)", kv, "num"],
+  ["Diferencia al año", Math.abs(d) * n * 12, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh de la olla lenta = potencia ÷ 1.000 × horas × 0,8<br>kWh de la vitrocerámica = potencia ÷ 1.000 × (minutos hasta hervir + % encendido × minutos a fuego lento) ÷ 60<br>coste = kWh × precio de la luz</code>
+<p>La olla lenta tiene poca potencia pero está muchas horas encendida. Se toma que, de media, consume un 80 % de su potencia nominal, porque al llegar a temperatura muchas regulan o pasan a mantener caliente. En la vitrocerámica, el fuego va a tope hasta que rompe a hervir y luego se enciende y apaga solo para mantener el hervor suave.</p>
+<h2>Ejemplo</h2>
+<p>Un cocido de 8 horas en una olla lenta de 200 W gasta 0,2 × 8 × 0,8 = 1,28 kWh: <strong>19 céntimos</strong>. En un fuego de 1.800 W, 10 minutos a tope y 2 horas a fuego lento con el 40 % del tiempo encendido gastan 1,8 × (10 + 48) ÷ 60 = 1,74 kWh: <strong>26 céntimos</strong>. La olla lenta ahorra unos 7 céntimos por guiso, unos 3,3 € al año con cuatro guisos al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La diferencia de luz es pequeña: la ventaja de la olla lenta es sobre todo que se queda sola mientras trabajas. Si el guiso es corto (una hora en el fuego) o usas la olla en alto muchas horas, puede salir más cara. La olla exprés es la que menos gasta, porque reduce el tiempo a la tercera parte. Para saber lo que gastan tus aparatos de verdad, usa un enchufe medidor.</p>
+""",
+        "faq": [
+            ("¿Gasta mucho una olla lenta?", "No. Con 150 a 250 W en bajo, un guiso de 8 horas gasta de 1 a 1,6 kWh, entre 15 y 25 céntimos con la luz a 0,15 €/kWh."),
+            ("¿Qué gasta más, la olla lenta en alto o en bajo?", "En alto consume más por hora pero el guiso tarda menos. Al final la energía es parecida; en bajo la carne suele quedar más tierna."),
+            ("¿Y la olla exprés?", "Gasta menos que las dos, porque cocina el mismo guiso en la tercera o la cuarta parte del tiempo."),
+        ],
+        "relacionadas": ["coste-luz-por-receta-horno", "coste-cocinar-induccion-gas", "consumo-vitroceramica-anual", "coste-luz-freidora-aire-receta"],
+    },
+    {
+        "slug": "coste-luz-panificadora-pan",
+        "titulo": "Cuánto cuesta hacer pan en la panificadora frente a comprarlo",
+        "titulo_seo": "Panificadora: cuánto cuesta en luz e ingredientes cada pan y cuánto ahorras frente a comprarlo",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto cuesta un pan hecho en la panificadora con la luz y los ingredientes, cuánto ahorras frente al pan comprado y cuándo amortizas la máquina.",
+        "palabras": ["cuanto gasta una panificadora", "panificadora consumo luz", "sale a cuenta la panificadora", "coste pan casero panificadora", "pan casero o comprado precio", "panificadora ahorro", "cuanto cuesta hacer pan en casa"],
+        "intro": "Pon lo que gasta tu panificadora en un ciclo completo, los ingredientes de un pan y lo que pagas por el pan que compras.",
+        "campos": [
+            {"id": "kw", "etiqueta": "Consumo de un ciclo completo", "valor": 0.4, "paso": "any", "min": 0, "unidad": "kWh", "ayuda": "Muchas panificadoras gastan de 0,3 a 0,6 kWh por pan: amasado, levado y horneado. Lo puedes medir con un enchufe medidor."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "h", "etiqueta": "Harina por pan", "valor": 500, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "ph", "etiqueta": "Precio de la harina", "valor": 0.9, "paso": "any", "min": 0, "unidad": "€/kg"},
+            {"id": "o", "etiqueta": "Resto de ingredientes por pan (levadura, sal, aceite…)", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pp", "etiqueta": "Peso del pan que sale", "valor": 750, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "pc", "etiqueta": "Precio del pan que compras", "valor": 3, "paso": "any", "min": 0, "unidad": "€/kg"},
+            {"id": "s", "etiqueta": "Panes a la semana", "valor": 2, "paso": "any", "min": 0},
+            {"id": "m", "etiqueta": "Precio de la panificadora", "valor": 90, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var kw = +v.kw, p = +v.p, h = +v.h / 1000, ph = +v.ph, o = +v.o || 0, pp = +v.pp / 1000, pc = +v.pc, s = +v.s || 0, m = +v.m || 0;
+if (!(kw >= 0) || !(p >= 0)) return "El consumo y el precio de la luz no pueden ser negativos.";
+if (!(h > 0) || !(ph >= 0) || o < 0) return "Pon la harina por pan y su precio.";
+if (!(pp > 0)) return "Pon el peso del pan que sale.";
+if (!(pc >= 0)) return "Pon el precio del pan que compras.";
+var luz = kw * p, ing = h * ph + o, c = luz + ing, cc = pp * pc, d = cc - c;
+var r = [["Coste de un pan en la panificadora", c, "eur"], ["Precio del mismo peso de pan comprado", cc, "eur"],
+  [d >= 0 ? "Ahorro por pan" : "Sobrecoste por pan", Math.abs(d), "eur"], ["Coste por kilo del pan casero", c / pp, "eur"],
+  ["De ese coste, luz", luz, "eur"], ["De ese coste, ingredientes", ing, "eur"]];
+if (s > 0) r.push([d >= 0 ? "Ahorro al año" : "Sobrecoste al año", Math.abs(d) * s * 52, "eur"]);
+if (m > 0 && d > 0) { r.push(["Panes para amortizar la máquina", Math.ceil(m / d), "int"]); if (s > 0) r.push(["Semanas para amortizarla", m / d / s, "num"]); }
+else if (m > 0) r.push(["Amortización", "Con estos precios la máquina no se amortiza", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">luz = kWh del ciclo × precio de la luz<br>coste del pan = luz + harina × precio de la harina + resto de ingredientes<br>ahorro = peso del pan × precio del pan comprado − coste del pan<br>panes para amortizar = precio de la máquina ÷ ahorro por pan</code>
+<p>Un ciclo de una panificadora dura de 2,5 a 3,5 horas, pero la resistencia solo funciona a tope durante el horneado, así que el gasto real suele quedarse entre 0,3 y 0,6 kWh por pan.</p>
+<h2>Ejemplo</h2>
+<p>Un pan de 750 g con 500 g de harina a 0,90 €/kg: 0,45 € de harina, 0,15 € del resto y 0,4 kWh × 0,15 = 0,06 € de luz. En total, <strong>0,66 €</strong> (0,88 € el kilo). El mismo peso de pan a 3 €/kg cuesta 2,25 €: se ahorran 1,59 € por pan, unos 165 € al año con dos panes a la semana. Una panificadora de 90 € se amortiza en 57 panes, unas 28 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La luz es la parte más pequeña del coste: lo que más pesa es la harina. El ahorro depende sobre todo del pan con el que compares: frente a una barra de supermercado a 1-1,5 €/kg apenas hay diferencia, pero frente a un pan de panadería o de molde especial a 3-5 €/kg sí. Si haces pan integral o de semillas, sube el precio de la harina y del resto de ingredientes.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta una panificadora?", "Entre 0,3 y 0,6 kWh por pan en un ciclo completo, de 5 a 9 céntimos con la luz a 0,15 €/kWh."),
+            ("¿Sale más barato hacer pan en la panificadora o en el horno?", "Para un solo pan, la panificadora suele gastar menos luz que el horno, que tiene que calentar un espacio mucho mayor. Si horneas varios panes a la vez, el horno se iguala."),
+            ("¿Cuánto tarda en amortizarse una panificadora?", "Depende del pan con el que compares y de cuántos hagas. Haciendo dos panes a la semana y comparando con pan de panadería, suele amortizarse en menos de un año."),
+        ],
+        "relacionadas": ["masa-pan-de-molde-cantidades", "coste-luz-por-receta-horno", "coste-luz-olla-lenta-receta", "porcentaje-panadero"],
+    },
+    {
+        "slug": "coste-luz-yogurtera-yogur",
+        "titulo": "Cuánto cuesta hacer yogur en la yogurtera y el precio por yogur",
+        "titulo_seo": "Yogurtera: cuánto cuesta en luz cada tanda y el precio por yogur frente a comprarlos",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto gasta en luz la yogurtera, el precio de cada yogur casero con la leche y el fermento, y cuánto ahorras frente a comprarlos.",
+        "palabras": ["cuanto gasta una yogurtera", "yogurtera consumo luz", "precio yogur casero", "sale a cuenta hacer yogur", "coste yogur casero yogurtera", "yogur casero o comprado", "ahorro yogurtera"],
+        "intro": "Pon la potencia de la yogurtera, las horas de fermentación, la leche que usas y lo que te cuesta cada yogur comprado.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de la yogurtera", "valor": 20, "paso": "any", "min": 0, "unidad": "W", "ayuda": "Suele ser de 10 a 40 W; la pone la etiqueta de debajo."},
+            {"id": "hh", "etiqueta": "Horas de fermentación", "valor": 9, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "l", "etiqueta": "Leche por tanda", "valor": 1, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "pl", "etiqueta": "Precio de la leche", "valor": 1, "paso": "any", "min": 0, "unidad": "€/L"},
+            {"id": "f", "etiqueta": "Fermento por tanda (un yogur o un sobre)", "valor": 0.3, "paso": "any", "min": 0, "unidad": "€", "ayuda": "Pon 0 si usas un yogur de la tanda anterior."},
+            {"id": "y", "etiqueta": "Yogures por tanda", "valor": 8, "paso": 1, "min": 1},
+            {"id": "pc", "etiqueta": "Precio de un yogur comprado", "valor": 0.25, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "s", "etiqueta": "Tandas al mes", "valor": 4, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var w = +v.w, hh = +v.hh, p = +v.p, l = +v.l, pl = +v.pl, f = +v.f || 0, y = Math.round(+v.y), pc = +v.pc, s = +v.s || 0;
+if (!(w >= 0) || !(hh >= 0) || !(p >= 0)) return "La potencia, las horas y el precio de la luz no pueden ser negativos.";
+if (!(l > 0) || !(pl >= 0) || f < 0) return "Pon la leche por tanda y su precio.";
+if (!(y >= 1)) return "Pon cuántos yogures salen en cada tanda.";
+if (!(pc >= 0)) return "Pon el precio de un yogur comprado.";
+var kwh = w / 1000 * hh, luz = kwh * p, t = luz + l * pl + f, u = t / y, d = pc - u;
+var r = [["Precio de cada yogur casero", u, "eur"], ["Coste de una tanda", t, "eur"], ["De ella, luz", luz, "eur"], ["Consumo de una tanda (kWh)", kwh, "num"],
+  ["Precio de los mismos yogures comprados", pc * y, "eur"], [d >= 0 ? "Ahorro por yogur" : "Sobrecoste por yogur", Math.abs(d), "eur"]];
+if (s > 0) r.push([d >= 0 ? "Ahorro al año" : "Sobrecoste al año", Math.abs(d) * y * s * 12, "eur"], ["Yogures al año", y * s * 12, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh de una tanda = potencia ÷ 1.000 × horas<br>coste de la tanda = kWh × precio de la luz + litros de leche × precio + fermento<br>precio por yogur = coste de la tanda ÷ yogures</code>
+<p>Una yogurtera solo mantiene la leche a unos 40-45 °C, así que tiene muy poca potencia y se toma que funciona todo el tiempo a la de la etiqueta.</p>
+<h2>Ejemplo</h2>
+<p>Una yogurtera de 20 W durante 9 horas gasta 0,18 kWh: menos de <strong>3 céntimos</strong>. Con 1 litro de leche a 1 € y un yogur de 0,30 € como fermento, la tanda de 8 yogures cuesta 1,33 €: <strong>0,17 € por yogur</strong>. Frente a un yogur comprado de 0,25 €, se ahorran 8 céntimos por yogur, unos 32 € al año con cuatro tandas al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el yogur casero casi todo el coste es la leche: la luz apenas cuenta. El ahorro crece si usas un yogur de la tanda anterior como fermento o si comparas con yogures griegos, ecológicos o bebibles, que son más caros. Si quieres un yogur más espeso, añade leche en polvo y súmala al resto del coste.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta una yogurtera?", "Muy poca: con 10 a 40 W durante 8 a 12 horas, entre 0,1 y 0,5 kWh por tanda, menos de 8 céntimos con la luz a 0,15 €/kWh."),
+            ("¿Se puede usar un yogur casero como fermento para la siguiente tanda?", "Sí, durante varias tandas. Con el tiempo el fermento pierde fuerza y conviene empezar con un yogur comprado o un sobre nuevo."),
+            ("¿Cuántos yogures salen con un litro de leche?", "Unos 8 yogures de 125 g, que es lo que suelen tener las yogurteras de vasitos."),
+        ],
+        "relacionadas": ["coste-luz-panificadora-pan", "coste-luz-olla-lenta-receta", "coste-receta-racion", "coste-luz-por-receta-horno"],
+    },
 ]

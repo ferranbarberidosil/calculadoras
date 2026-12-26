@@ -7041,4 +7041,100 @@ return r;
         ],
         "relacionadas": ["pozo-agua-litros", "caudal-bomba-riego-altura", "presion-riego-deposito-elevado", "coste-agua-riego-jardin"],
     },
+    {
+        "slug": "produccion-brocoli-coliflor-kilos",
+        "titulo": "Cuántos kilos de brócoli o coliflor da un metro cuadrado y cuántas plantas poner",
+        "titulo_seo": "Producción de brócoli y coliflor: kilos por metro cuadrado y cuántas plantas poner",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de brócoli o coliflor salen de tu bancal, cuántas plantas caben y cuántos metros necesitas para tu familia.",
+        "palabras": ["cuantos brocolis por metro cuadrado", "produccion brocoli por m2", "kilos de coliflor por planta", "marco plantacion brocoli", "cuantas coliflores plantar", "produccion coliflor huerto", "cuanto produce una planta de brocoli"],
+        "intro": "Elige el cultivo, pon los metros cuadrados que tienes, cuántos sois en casa, cuánto coméis a la semana y cuántas semanas quieres cubrir.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "brocoli", "opciones": [["brocoli", "Brócoli (pella principal y rebrotes)"], ["coliflor", "Coliflor"], ["romanesco", "Romanesco"]]},
+            {"id": "rd", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "1", "opciones": [["1", "Huerto familiar con buen suelo y riego"], ["0.7", "Suelo pobre, poco riego o calor"]]},
+            {"id": "m2", "etiqueta": "Superficie que tienes", "valor": 4, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Lo que come cada persona a la semana", "valor": 200, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 8, "unidad": "semanas", "paso": 1, "min": 1, "ayuda": "La cosecha se concentra en pocas semanas; para alargarla, planta en varias tandas."},
+        ],
+        "calculo": r"""
+var D = {brocoli: [3, 0.5, "50 × 60 cm"], coliflor: [2.5, 0.8, "60 × 70 cm"], romanesco: [2.5, 0.7, "60 × 70 cm"]};
+var d = D[v.c]; if (!d) return "Elige el cultivo.";
+var rd = Number(v.rd), m2 = +v.m2, p = +v.p, cs = +v.cs / 1000, s = +v.s;
+if (!(rd > 0)) return "Elige el rendimiento.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "Lo que coméis no puede ser negativo.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+var kp = d[1] * rd, km = d[0] * kp, kg = p * cs * s, pl = Math.ceil(kg / kp * 1.1);
+var r = [["Plantas que necesitáis (con un 10 % de reserva)", pl, "int"], ["Superficie para esas plantas (m²)", pl / d[0], "num"],
+  ["Kilos que coméis en ese tiempo", kg, "num"], ["Kilos por planta", kp, "num"], ["Kilos por metro cuadrado", km, "num"], ["Marco de plantación orientativo", d[2], "texto"]];
+if (m2 > 0) { var np = Math.floor(m2 * d[0]), tot = np * kp;
+  r.push(["Plantas que caben en tu superficie", np, "int"], ["Cosecha con tu superficie (kg)", tot, "num"], ["Semanas que os dura", p * cs > 0 ? tot / (p * cs) : 0, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El brócoli se suele plantar a unos 50 × 60 cm (unas 3 plantas por metro cuadrado) y la coliflor y el romanesco, que hacen plantas más grandes, a unos 60 × 70 cm (unas 2,5). Como orientación para un huerto familiar se toma:</p>
+<code class="formula">brócoli: 0,5 kg por planta (pella principal de 300-400 g y los rebrotes laterales)<br>coliflor: 0,8 kg por planta · romanesco: 0,7 kg por planta<br>plantas = kilos que coméis ÷ kilos por planta × 1,1</code>
+<p>El 10 % de más cubre las plantas que se espigan o no llegan a formar pella. Con suelo pobre o calor se multiplica la cosecha por 0,7.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 200 g de brócoli por persona a la semana durante 8 semanas necesita 6,4 kg. A 0,5 kg por planta son <strong>15 plantas</strong> con la reserva, unos 5 m². En 4 m² caben 12 plantas y salen unos 6 kg, para 7,5 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son coles de otoño e invierno: se siembran en semillero a finales de primavera o en verano y se trasplantan cuando tienen 4-5 hojas. El calor las hace espigarse antes de formar una buena pella. En el brócoli, después de cortar la pella principal salen brotes laterales durante semanas; la coliflor, en cambio, da una sola pella. Son valores orientativos: la variedad, el suelo y el clima cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántos brócolis caben en un metro cuadrado?", "Unas 3 plantas a un marco de 50 × 60 cm. Si las juntas más, las pellas salen más pequeñas."),
+            ("¿Cuánto produce una planta de brócoli?", "La pella principal pesa de 300 a 500 g, y luego da brotes laterales más pequeños; en total, alrededor de medio kilo."),
+            ("¿Por qué la coliflor no forma pella?", "Suele ser por calor, falta de agua o de nitrógeno, o por trasplantarla demasiado grande. Para que la pella quede blanca, se tapa con sus propias hojas cuando empieza a formarse."),
+        ],
+        "relacionadas": ["produccion-col-repollo-kilos", "huerto-metros-familia", "densidad-siembra-cultivos", "produccion-puerro-kilos"],
+    },
+    {
+        "slug": "produccion-col-repollo-kilos",
+        "titulo": "Cuántos kilos de coles o repollos da un metro cuadrado y cuántas plantas poner",
+        "titulo_seo": "Producción de col y repollo: kilos por metro cuadrado y cuántas plantas poner",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de repollo, lombarda, col de Bruselas o berza salen de tu bancal y cuántas plantas necesitas para tu familia.",
+        "palabras": ["cuantos repollos por metro cuadrado", "produccion col por m2", "kilos de repollo por planta", "marco plantacion repollo", "cuantas coles plantar", "produccion col de bruselas", "cuanto produce una berza"],
+        "intro": "Elige la col, pon los metros cuadrados que tienes, cuántos sois en casa, cuánto coméis a la semana y cuántas semanas quieres cubrir.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "repollo", "opciones": [["repollo", "Repollo o col de hoja lisa"], ["lombarda", "Lombarda"], ["bruselas", "Col de Bruselas"], ["berza", "Berza, col rizada o kale"]]},
+            {"id": "rd", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "1", "opciones": [["1", "Huerto familiar con buen suelo y riego"], ["0.7", "Suelo pobre, poco riego o plagas"]]},
+            {"id": "m2", "etiqueta": "Superficie que tienes", "valor": 4, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Lo que come cada persona a la semana", "valor": 250, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 10, "unidad": "semanas", "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var D = {repollo: [3, 1.2, "50 × 60 cm"], lombarda: [3, 1, "50 × 60 cm"], bruselas: [2.5, 0.6, "60 × 70 cm"], berza: [3, 0.8, "50 × 60 cm"]};
+var d = D[v.c]; if (!d) return "Elige el cultivo.";
+var rd = Number(v.rd), m2 = +v.m2, p = +v.p, cs = +v.cs / 1000, s = +v.s;
+if (!(rd > 0)) return "Elige el rendimiento.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "Lo que coméis no puede ser negativo.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+var kp = d[1] * rd, km = d[0] * kp, kg = p * cs * s, pl = Math.ceil(kg / kp * 1.1);
+var r = [["Plantas que necesitáis (con un 10 % de reserva)", pl, "int"], ["Superficie para esas plantas (m²)", pl / d[0], "num"],
+  ["Kilos que coméis en ese tiempo", kg, "num"], ["Kilos por planta", kp, "num"], ["Kilos por metro cuadrado", km, "num"], ["Marco de plantación orientativo", d[2], "texto"]];
+if (m2 > 0) { var np = Math.floor(m2 * d[0]), tot = np * kp;
+  r.push(["Plantas que caben en tu superficie", np, "int"], ["Cosecha con tu superficie (kg)", tot, "num"], ["Semanas que os dura", p * cs > 0 ? tot / (p * cs) : 0, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un huerto familiar, el repollo, la lombarda y la berza se suelen plantar a unos 50 × 60 cm (unas 3 plantas por metro cuadrado) y la col de Bruselas, que crece más alta, a unos 60 × 70 cm (unas 2,5). Como orientación se toma:</p>
+<code class="formula">repollo: 1,2 kg por planta · lombarda: 1 kg · col de Bruselas: 0,6 kg de cogollitos · berza o kale: 0,8 kg de hojas en varias cosechas<br>plantas = kilos que coméis ÷ kilos por planta × 1,1</code>
+<p>El 10 % de más cubre las plantas que se pierden por plagas o se espigan. Con suelo pobre se multiplica la cosecha por 0,7.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 250 g de repollo por persona a la semana durante 10 semanas necesita 10 kg. A 1,2 kg por planta son <strong>10 plantas</strong> con la reserva, unos 3,3 m². En 4 m² caben 12 plantas y salen unos 14,4 kg, para más de 14 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las coles son exigentes en abono y agua y les gusta el fresco. El repollo y la lombarda se cosechan cuando el cogollo está duro; la col de Bruselas, de abajo arriba a medida que engordan los cogollitos, y la berza y la kale, hoja a hoja durante meses. La oruga de la mariposa de la col es su principal plaga: revisa el envés de las hojas. Son valores orientativos: la variedad, el suelo y el clima cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántos repollos caben en un metro cuadrado?", "Unos 3 a un marco de 50 × 60 cm. Las variedades pequeñas o de primavera se pueden poner algo más juntas."),
+            ("¿Cuánto pesa un repollo de huerto?", "Entre 1 y 2 kg según la variedad. Las de invierno suelen hacer cogollos más grandes que las de primavera."),
+            ("¿Cuántas coles de Bruselas da una planta?", "Entre 40 y 60 cogollitos a lo largo del tallo, unos 500-800 g, que se recogen poco a poco durante el invierno."),
+        ],
+        "relacionadas": ["produccion-brocoli-coliflor-kilos", "huerto-metros-familia", "densidad-siembra-cultivos", "produccion-espinaca-acelga-kilos"],
+    },
 ]

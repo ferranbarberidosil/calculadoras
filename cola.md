@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] coste-luz-olla-lenta-receta — cuánto cuesta en luz un guiso en la olla lenta frente a la vitrocerámica (cocina-y-recetas)
-- [ ] coste-luz-panificadora-pan — cuánto cuesta en luz hacer pan en la panificadora frente a comprarlo (cocina-y-recetas)
-- [ ] coste-luz-yogurtera-yogur — cuánto cuesta en luz hacer yogur en la yogurtera y el precio por yogur (cocina-y-recetas)
-- [ ] produccion-brocoli-coliflor-kilos — kilos de brócoli o coliflor por metro cuadrado y cuántas plantas poner (jardin-y-campo)
-- [ ] produccion-col-repollo-kilos — kilos de coles o repollos por metro cuadrado y cuántas plantas poner (jardin-y-campo)
 - [ ] produccion-remolacha-rabanos-kilos — kilos de remolachas o rábanos por metro cuadrado y cuánta semilla sembrar (jardin-y-campo)
 - [ ] tiempo-aquabike — tiempo total de un aquabike (natación y bici) con las distancias de World Triathlon (deporte-y-entrenamiento)
 - [ ] tiempo-cuadriatlon — tiempo total de un cuadriatlón con natación, kayak, bici y carrera (deporte-y-entrenamiento)
@@ -40,6 +35,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] produccion-col-repollo-kilos — publicada el 2026-12-26
+- [x] produccion-brocoli-coliflor-kilos — publicada el 2026-12-26
+- [x] coste-luz-yogurtera-yogur — publicada el 2026-12-26
+- [x] coste-luz-panificadora-pan — publicada el 2026-12-26
+- [x] coste-luz-olla-lenta-receta — publicada el 2026-12-26
 - [x] linea-acumulacion-distribucion-ad — publicada el 2026-12-26
 - [x] media-adaptativa-kaufman-kama — publicada el 2026-12-26
 - [x] curva-coppock-indicador — publicada el 2026-12-26

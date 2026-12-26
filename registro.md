@@ -353,3 +353,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Jardín y Día a día: producción de puerro, de zanahoria y de espinacas o acelgas, consumo de la bomba del pozo y de la nevera de bebidas o vinoteca; añadidas 15 ideas nuevas a cola.md) | 1721 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 15 ideas nuevas a cola.md) | 1721 |
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión: Elder Ray, Force Index de Elder, curva de Coppock, media adaptativa de Kaufman KAMA y línea de acumulación/distribución) | 1726 |
+| 2026-12-26 | 5 (publicadas directamente, Cocina y Jardín: coste de luz de la olla lenta frente a la vitrocerámica, pan en la panificadora frente a comprarlo, yogur en la yogurtera, producción de brócoli y coliflor y de coles y repollos) | 1731 |
