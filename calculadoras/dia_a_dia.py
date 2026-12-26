@@ -7209,4 +7209,94 @@ return r;
         ],
         "relacionadas": ["litros-piscina", "consumo-depuradora-piscina-anual", "calor-especifico", "precio-hora-luz"],
     },
+    {
+        "slug": "consumo-hervidor-agua-anual",
+        "titulo": "Cuánta luz gasta el hervidor de agua",
+        "titulo_seo": "Consumo del hervidor de agua: kWh y euros al año según cuántas veces lo usas",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año el hervidor de agua según cuántas veces lo pones al día y cuánta agua hierves, y cuánto ahorras hirviendo solo la que usas.",
+        "palabras": ["cuanto gasta un hervidor de agua", "consumo hervidor agua", "cuanta luz gasta un hervidor", "hervidor electrico consumo al año", "coste hervir agua hervidor", "hervidor gasta mucha luz", "consumo tetera electrica"],
+        "intro": "Pon cuántas veces pones el hervidor al día, cuánta agua sueles echar y cuánta usas de verdad (por ejemplo, una taza son unos 0,25 litros). La potencia solo sirve para calcular cuánto tarda.",
+        "campos": [
+            {"id": "n", "etiqueta": "Veces que lo pones al día", "valor": 3, "paso": "any", "min": 0},
+            {"id": "l", "etiqueta": "Agua que echas cada vez", "valor": 0.5, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "lu", "etiqueta": "Agua que usas de verdad cada vez", "valor": 0.25, "paso": "any", "min": 0, "unidad": "L", "ayuda": "Una taza grande son unos 0,25 L; muchos hervidores piden un mínimo de 0,3 a 0,5 L."},
+            {"id": "t", "etiqueta": "Temperatura del agua del grifo", "valor": 15, "paso": "any", "min": 0, "max": 99, "unidad": "°C", "ayuda": "En invierno, de 8 a 12 °C; en verano, de 18 a 25 °C."},
+            {"id": "w", "etiqueta": "Potencia del hervidor", "valor": 2200, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var n = +v.n, l = +v.l, lu = +v.lu, t = +v.t, w = +v.w, p = +v.p, ef = 0.85;
+if (!(n > 0)) return "Pon cuántas veces usas el hervidor al día.";
+if (!(l > 0)) return "Pon cuánta agua echas cada vez.";
+if (!(lu >= 0) || lu > l) return "El agua que usas no puede ser más que la que echas.";
+if (!(t >= 0 && t < 100)) return "La temperatura del grifo tiene que estar entre 0 y 99 °C.";
+if (!(w > 0)) return "Pon la potencia del hervidor en vatios.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var kv = l * 4.186 * (100 - t) / 3600 / ef, k = kv * n * 365, kj = lu * 4.186 * (100 - t) / 3600 / ef * n * 365;
+return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Coste al mes", k * p / 12, "eur"], ["Coste de cada hervida", kv * p, "eur"],
+  ["Energía de cada hervida (kWh)", kv, "num"], ["Minutos que tarda en hervir", kv * 1000 / w * 60, "num"],
+  ["Coste al año hirviendo solo el agua que usas", kj * p, "eur"], ["Ahorro al año hirviendo solo lo que usas", (k - kj) * p, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La energía para hervir agua depende de cuánta agua es y de cuántos grados hay que subirla, no de la potencia del hervidor: uno más potente tarda menos, pero gasta lo mismo.</p>
+<code class="formula">kWh por hervida = litros × 4,186 × (100 − temperatura del grifo) ÷ 3.600 ÷ 0,85<br>kWh al año = kWh por hervida × veces al día × 365<br>minutos = kWh por hervida × 1.000 ÷ potencia (W) × 60</code>
+<p>4,186 kJ es lo que cuesta subir un grado un litro de agua, y 3.600 kJ son 1 kWh. Se supone que el hervidor aprovecha el 85 % de la electricidad: el resto calienta la jarra y se escapa en el vapor.</p>
+<h2>Ejemplo</h2>
+<p>Tres hervidas al día de medio litro con agua del grifo a 15 °C: 0,5 × 4,186 × 85 ÷ 3.600 ÷ 0,85 = 0,058 kWh cada una. Al año, 0,058 × 3 × 365 = 63,7 kWh: <strong>unos 9,55 € al año</strong> a 0,15 €/kWh. Si solo usas un cuarto de litro cada vez, la mitad del agua se calienta para nada, y hervir solo lo que usas ahorraría unos 4,77 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El hervidor es de las formas más eficientes de calentar agua, porque la resistencia está en contacto directo con ella. Lo que más gasta es hervir más agua de la que vas a usar o volver a hervir el agua que se ha enfriado. Usa la escala de la jarra y respeta el mínimo que marca, que protege la resistencia. Para un té verde o una infusión no hace falta llegar a 100 °C: algunos hervidores dejan elegir la temperatura.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz el hervidor de agua?", "Poca: hervir medio litro cuesta menos de un céntimo. Aunque su potencia es alta (2.000-3.000 W), funciona solo dos o tres minutos cada vez."),
+            ("¿Gasta menos un hervidor de menos potencia?", "No: para la misma agua gasta casi la misma energía, solo que tarda más. La potencia cambia el tiempo, no el consumo."),
+            ("¿Es mejor el hervidor o el microondas para calentar agua?", "Para hervir agua, el hervidor suele gastar menos y tardar menos que el microondas, que aprovecha peor la electricidad."),
+        ],
+        "relacionadas": ["hervidor-o-microondas-calentar-agua", "consumo-microondas-anual", "consumo-electrodomesticos", "consumo-standby"],
+    },
+    {
+        "slug": "consumo-freidora-aire-anual",
+        "titulo": "Cuánta luz gasta la freidora de aire",
+        "titulo_seo": "Consumo de la freidora de aire: kWh y euros al año según la potencia y los minutos",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año usar la freidora de aire según su potencia, los minutos de cada uso, el precalentado y cuántas veces la usas a la semana.",
+        "palabras": ["cuanto gasta una freidora de aire", "consumo freidora de aire", "cuanta luz gasta una airfryer", "freidora sin aceite consumo", "freidora de aire gasta mucha luz", "consumo airfryer al año", "coste freidora de aire"],
+        "intro": "Pon la potencia de la freidora (viene en la etiqueta de debajo o en la caja), cuántos minutos la tienes funcionando cada vez y cuántas veces la usas a la semana.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de la freidora", "valor": 1500, "paso": "any", "min": 0, "unidad": "W", "ayuda": "Las de 3-5 litros suelen tener 1.300-1.700 W; las grandes o de dos cestas, 1.700-2.400 W."},
+            {"id": "pre", "etiqueta": "Minutos de precalentado", "valor": 3, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "m", "etiqueta": "Minutos de cocción cada vez", "valor": 20, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "fr", "etiqueta": "Temperatura a la que cocinas", "tipo": "opciones", "valor": "0.7", "opciones": [("0.55", "Baja: 150-170 °C (resistencia encendida alrededor del 55 % del tiempo)"), ("0.7", "Media: 180-200 °C (alrededor del 70 %)"), ("0.85", "Alta: 200 °C o más (alrededor del 85 %)")]},
+            {"id": "s", "etiqueta": "Veces que la usas a la semana", "valor": 4, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = +v.w, pre = +v.pre || 0, m = +v.m, f = Number(v.fr), s = +v.s, p = +v.p;
+if (!(w > 0)) return "Pon la potencia de la freidora en vatios.";
+if (pre < 0) return "El precalentado no puede ser negativo.";
+if (!(m > 0)) return "Pon los minutos de cocción.";
+if (!(f > 0)) return "Elige la temperatura.";
+if (!(s > 0)) return "Pon cuántas veces la usas a la semana.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var ku = w / 1000 * pre / 60 + w / 1000 * f * m / 60, k = ku * s * 52;
+return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Coste al mes", k * p / 12, "eur"], ["Coste de cada uso", ku * p, "eur"],
+  ["Consumo de cada uso (kWh)", ku, "num"], ["Potencia media mientras cocina (W)", w * f, "int"], ["Coste de una hora a máxima potencia", w / 1000 * p, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh por uso = potencia (W) ÷ 1.000 × [minutos de precalentado + fracción encendida × minutos de cocción] ÷ 60<br>kWh al año = kWh por uso × veces a la semana × 52</code>
+<p>La freidora de aire es un horno pequeño con un ventilador potente. Mientras precalienta, la resistencia va a toda potencia; después, el termostato la enciende y la apaga para mantener la temperatura, y el ventilador sigue en marcha. La fracción elegida es una aproximación de ese tiempo encendida: cuanto más alta la temperatura, más tiempo pasa encendida.</p>
+<h2>Ejemplo</h2>
+<p>Una freidora de 1.500 W usada 4 veces a la semana, con 3 minutos de precalentado y 20 de cocción a 180-200 °C: 1,5 × (3 + 0,7 × 20) ÷ 60 = 0,425 kWh por uso. Al año, 0,425 × 4 × 52 = 88,4 kWh: <strong>unos 13,26 € al año</strong> a 0,15 €/kWh, unos 6 céntimos cada vez.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para raciones pequeñas, la freidora de aire gasta bastante menos que el horno, porque calienta un espacio mucho más pequeño y tarda menos. Si tienes que hacer varias tandas porque no cabe todo, la ventaja se reduce. Muchas recetas no necesitan precalentado, y no llenar demasiado la cesta hace que el aire circule y la comida se haga antes. Para medir el consumo real puedes usar un enchufe medidor.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz la freidora de aire?", "Menos de lo que parece: una de 1.500 W usada 20 minutos gasta unos 0,4 kWh, alrededor de 6 céntimos a 0,15 €/kWh."),
+            ("¿Gasta la freidora de aire toda su potencia todo el rato?", "No. La potencia de la etiqueta es la máxima; cuando llega a la temperatura, la resistencia se enciende y se apaga, así que la media es menor."),
+            ("¿Qué gasta más, la freidora de aire o el horno?", "Para la misma receta pequeña, el horno suele gastar dos o tres veces más, porque tiene más potencia, más espacio que calentar y más precalentado."),
+        ],
+        "relacionadas": ["coste-luz-freidora-aire-receta", "freidora-de-aire", "consumo-horno-electrico-anual", "consumo-electrodomesticos"],
+    },
 ]

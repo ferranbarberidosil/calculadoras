@@ -6139,4 +6139,66 @@ return r;
         ],
         "relacionadas": ["tiempo-triatlon", "tiempo-duatlon", "ritmo-natacion", "tiempo-natacion-aguas-abiertas"],
     },
+    {
+        "slug": "tiempo-swimrun",
+        "titulo": "Calculadora de tiempo de swimrun",
+        "titulo_seo": "Calculadora de swimrun: tiempo total según los tramos de nado y de carrera",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu tiempo en un swimrun tramo a tramo según los kilómetros de carrera, los de nado, tus ritmos y lo que pierdes al entrar y salir del agua.",
+        "palabras": ["calculadora swimrun", "tiempo swimrun", "swimrun ritmo", "cuanto se tarda en un swimrun", "swimrun distancias", "swimrun tramos", "ritmo nado swimrun"],
+        "intro": "Escribe los tramos en orden: «c» para carrera y «n» para nado, seguidos de los kilómetros, separados por punto y coma. Pon tus ritmos con las zapatillas y el neopreno puestos, que en un swimrun no se cambian.",
+        "campos": [
+            {"id": "tr", "etiqueta": "Tramos: c km o n km; …", "tipo": "texto", "valor": "c 6; n 0.6; c 4; n 1; c 3.5; n 0.4; c 5", "ejemplo": "Por ejemplo: c 6; n 0.6; c 4; n 1"},
+            {"id": "mc", "etiqueta": "Ritmo corriendo: minutos por km", "valor": 6, "paso": 1, "min": 0, "unidad": "min", "ayuda": "Con neopreno y por sendero se suele ir de 30 segundos a un minuto por km más lento que en asfalto."},
+            {"id": "sc", "etiqueta": "Ritmo corriendo: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "mn", "etiqueta": "Ritmo nadando: minutos por 100 m", "valor": 2, "paso": 1, "min": 0, "unidad": "min", "ayuda": "Con zapatillas se suele nadar algo más lento, aunque las palas y el pull buoy compensan."},
+            {"id": "sn", "etiqueta": "Ritmo nadando: segundos", "valor": 30, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "t", "etiqueta": "Tiempo en cada entrada o salida del agua", "valor": 30, "paso": "any", "min": 0, "unidad": "s"},
+        ],
+        "calculo": r"""
+var filas = String(v.tr || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+if (!filas.length) return "Escribe los tramos, por ejemplo: c 6; n 0.6; c 4.";
+var T = [], i;
+for (i = 0; i < filas.length; i++) {
+  var m = filas[i].match(/^([cnCN])\s*([0-9]+(?:[.,][0-9]+)?)$/);
+  if (!m) return "El tramo " + (i + 1) + " («" + filas[i] + "») tiene que ser «c» o «n» seguido de los kilómetros.";
+  var km = parseFloat(m[2].replace(",", "."));
+  if (!(km > 0)) return "El tramo " + (i + 1) + " tiene que tener más de 0 km.";
+  T.push([m[1].toLowerCase(), km]);
+}
+var rc = v.mc * 60 + +v.sc, rn = v.mn * 60 + +v.sn, tt = +v.t || 0;
+var kc = 0, kn = 0, cambios = 0;
+for (i = 0; i < T.length; i++) { if (T[i][0] === "c") kc += T[i][1]; else kn += T[i][1]; if (i > 0 && T[i][0] !== T[i - 1][0]) cambios++; }
+if (kc > 0 && !(rc > 0)) return "Pon tu ritmo corriendo.";
+if (kn > 0 && !(rn > 0)) return "Pon tu ritmo nadando.";
+if (tt < 0) return "El tiempo de cada cambio no puede ser negativo.";
+var sc = kc * rc, sn = kn * 10 * rn, st = cambios * tt, tot = sc + sn + st;
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; };
+var r = [["Tiempo total", hms(tot), "texto"], ["Corriendo (" + String(Math.round(kc * 100) / 100).replace(".", ",") + " km)", hms(sc), "texto"],
+  ["Nadando (" + String(Math.round(kn * 100) / 100).replace(".", ",") + " km)", hms(sn), "texto"], ["Entradas y salidas del agua (" + cambios + ")", hms(st), "texto"],
+  ["Distancia total (km)", kc + kn, "num"], ["Peso del nado en el tiempo total", sn / tot * 100, "pct"]];
+var acc = 0;
+for (i = 0; i < T.length && T.length <= 30; i++) {
+  acc += T[i][0] === "c" ? T[i][1] * rc : T[i][1] * 10 * rn;
+  if (i > 0 && T[i][0] !== T[i - 1][0]) acc += tt;
+  r.push(["Paso al acabar el tramo " + (i + 1) + " (" + (T[i][0] === "c" ? "carrera" : "nado") + ")", hms(acc), "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">tiempo corriendo = km de carrera × ritmo por km<br>tiempo nadando = km de nado × 10 × ritmo por 100 m<br>total = carrera + nado + cambios × tiempo de cada entrada o salida</code>
+<p>En un swimrun se alterna nadar y correr muchas veces sin cambiarse: se corre con el neopreno y se nada con las zapatillas. No hay boxes, pero en cada entrada al agua (ponerse las gafas, colocar el pull buoy) y en cada salida (quitarse las gafas, subir por rocas) se pierden unos segundos, que es el tiempo de cada cambio.</p>
+<h2>Ejemplo</h2>
+<p>Siete tramos con 18,5 km corriendo y 2 km nadando, a 6:00 el km y 2:30 los 100 m, con 30 segundos en cada uno de los 6 cambios: 18,5 × 6:00 = 1:51:00 corriendo, 20 × 2:30 = 50:00 nadando y 3:00 en cambios. En total, <strong>2:44:00</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada swimrun tiene su recorrido: los hay cortos de 10-15 km y largos de más de 50 km, casi siempre con mucha más carrera que nado. Los tiempos reales dependen mucho del terreno (rocas, barro, desnivel), del agua (corrientes, olas, frío) y de la orientación. Muchas pruebas se corren por parejas que tienen que ir juntas: usa el ritmo del más lento. Revisa también los tiempos de corte de la organización con los pasos por cada tramo.</p>
+""",
+        "faq": [
+            ("¿Qué es un swimrun?", "Una prueba de resistencia en la naturaleza en la que se alternan tramos de carrera y de natación, normalmente en aguas abiertas, sin cambiarse de ropa ni de calzado. Nació en Suecia en 2006 con la ÖtillÖ."),
+            ("¿Cuánto más lento se nada con zapatillas?", "Depende del nadador y de las zapatillas: muchos pierden entre 5 y 15 segundos cada 100 m. El pull buoy y las palas, permitidos en la mayoría de pruebas, ayudan a compensarlo."),
+            ("¿Qué proporción de nado y carrera tiene un swimrun?", "Varía con cada prueba, pero lo habitual es que se corra entre 6 y 10 veces más distancia de la que se nada."),
+        ],
+        "relacionadas": ["tiempo-acuatlon", "tiempo-triatlon", "tiempo-natacion-aguas-abiertas", "ritmo-natacion"],
+    },
 ]

@@ -6810,4 +6810,56 @@ return [["Presión del gas real (Van der Waals)", pr, "num"], ["Presión si fuer
         ],
         "relacionadas": ["ley-gases-ideales", "clausius-clapeyron-presion-vapor", "ley-raoult-presion-vapor-disolucion", "masa-molar"],
     },
+    {
+        "slug": "temperatura-final-mezcla-calorimetria",
+        "titulo": "Calculadora de temperatura final de una mezcla (equilibrio térmico)",
+        "titulo_seo": "Temperatura final al mezclar dos líquidos o un sólido y un líquido: equilibrio térmico",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la temperatura de equilibrio al mezclar dos cuerpos a distinta temperatura (dos líquidos o un metal en agua) con su masa y su calor específico.",
+        "palabras": ["temperatura final mezcla", "temperatura de equilibrio", "equilibrio termico ejercicios", "calorimetria temperatura final", "mezclar agua caliente y fria temperatura", "temperatura final metal en agua", "q m c delta t"],
+        "intro": "Pon la masa, el material y la temperatura de cada uno de los dos cuerpos. La calculadora supone que no se pierde calor hacia fuera y que ninguno cambia de estado (no hierve ni se congela).",
+        "campos": [
+            {"id": "m1", "etiqueta": "Masa del primer cuerpo", "valor": 200, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "a1", "etiqueta": "Material del primer cuerpo (calor específico en J/g·°C)", "tipo": "opciones", "valor": "hierro", "opciones": [("agua", "Agua (4,186)"), ("leche", "Leche (3,93)"), ("aceite", "Aceite de oliva (1,97)"), ("etanol", "Alcohol etílico (2,44)"), ("aluminio", "Aluminio (0,897)"), ("hierro", "Hierro (0,449)"), ("acero", "Acero inoxidable (0,50)"), ("cobre", "Cobre (0,385)"), ("plomo", "Plomo (0,129)"), ("vidrio", "Vidrio (0,84)"), ("granito", "Granito o piedra (0,79)"), ("propio", "Otro: pongo su calor específico")]},
+            {"id": "c1", "etiqueta": "Calor específico del primer cuerpo", "valor": 1, "paso": "any", "min": 0, "unidad": "J/(g·°C)", "segun": {"a1": {"agua": None, "leche": None, "aceite": None, "etanol": None, "aluminio": None, "hierro": None, "acero": None, "cobre": None, "plomo": None, "vidrio": None, "granito": None}}},
+            {"id": "t1", "etiqueta": "Temperatura del primer cuerpo", "valor": 150, "paso": "any", "unidad": "°C"},
+            {"id": "m2", "etiqueta": "Masa del segundo cuerpo", "valor": 500, "paso": "any", "min": 0, "unidad": "g", "ayuda": "Medio litro de agua son unos 500 g."},
+            {"id": "a2", "etiqueta": "Material del segundo cuerpo (calor específico en J/g·°C)", "tipo": "opciones", "valor": "agua", "opciones": [("agua", "Agua (4,186)"), ("leche", "Leche (3,93)"), ("aceite", "Aceite de oliva (1,97)"), ("etanol", "Alcohol etílico (2,44)"), ("aluminio", "Aluminio (0,897)"), ("hierro", "Hierro (0,449)"), ("acero", "Acero inoxidable (0,50)"), ("cobre", "Cobre (0,385)"), ("plomo", "Plomo (0,129)"), ("vidrio", "Vidrio (0,84)"), ("granito", "Granito o piedra (0,79)"), ("propio", "Otro: pongo su calor específico")]},
+            {"id": "c2", "etiqueta": "Calor específico del segundo cuerpo", "valor": 1, "paso": "any", "min": 0, "unidad": "J/(g·°C)", "segun": {"a2": {"agua": None, "leche": None, "aceite": None, "etanol": None, "aluminio": None, "hierro": None, "acero": None, "cobre": None, "plomo": None, "vidrio": None, "granito": None}}},
+            {"id": "t2", "etiqueta": "Temperatura del segundo cuerpo", "valor": 20, "paso": "any", "unidad": "°C"},
+        ],
+        "calculo": r"""
+var CE = { agua: 4.186, leche: 3.93, aceite: 1.97, etanol: 2.44, aluminio: 0.897, hierro: 0.449, acero: 0.50, cobre: 0.385, plomo: 0.129, vidrio: 0.84, granito: 0.79 };
+var c1 = v.a1 === "propio" ? +v.c1 : CE[v.a1], c2 = v.a2 === "propio" ? +v.c2 : CE[v.a2];
+var m1 = +v.m1, m2 = +v.m2, t1 = +v.t1, t2 = +v.t2;
+if (!(m1 > 0) || !(m2 > 0)) return "Pon la masa de los dos cuerpos.";
+if (!(c1 > 0) || !(c2 > 0)) return "El calor específico tiene que ser mayor que cero.";
+if (t1 < -273.15 || t2 < -273.15) return "Ninguna temperatura puede estar por debajo del cero absoluto (−273,15 °C).";
+var C1 = m1 * c1, C2 = m2 * c2, tf = (C1 * t1 + C2 * t2) / (C1 + C2), q = C1 * Math.abs(t1 - tf);
+var r = [["Temperatura final (°C)", tf, "num"], ["Calor que pasa del cuerpo caliente al frío (kJ)", q / 1000, "num"],
+  ["Cambio de temperatura del primer cuerpo (°C)", tf - t1, "num"], ["Cambio de temperatura del segundo cuerpo (°C)", tf - t2, "num"],
+  ["Capacidad calorífica del primer cuerpo (J/°C)", C1, "num"], ["Capacidad calorífica del segundo cuerpo (J/°C)", C2, "num"]];
+var liq = { agua: 1, leche: 1 }, av = [];
+[[v.a1, t1], [v.a2, t2]].forEach(function (x) { if (liq[x[0]] && (x[1] < 0 || x[1] > 100)) av.push("hay agua o leche por debajo de 0 °C o por encima de 100 °C"); });
+if ((liq[v.a1] || liq[v.a2]) && (tf < 0 || tf > 100)) av.push("la temperatura final de la mezcla con agua está fuera de 0-100 °C");
+if (av.length) r.push(["Aviso", "El resultado no vale tal cual: " + av[0] + ", así que habría cambio de estado (hielo o vapor). Para hielo usa la calculadora de mezcla de hielo y agua.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cuando dos cuerpos a distinta temperatura se tocan, el caliente cede calor al frío hasta que los dos quedan a la misma temperatura. Si no se pierde calor hacia fuera, lo que pierde uno lo gana el otro:</p>
+<code class="formula">m₁ · c₁ · (T₁ − T) = m₂ · c₂ · (T − T₂)<br>T final = (m₁ · c₁ · T₁ + m₂ · c₂ · T₂) ÷ (m₁ · c₁ + m₂ · c₂)</code>
+<p>m es la masa, c el calor específico (la energía que hace falta para subir un grado un gramo de ese material) y m · c, la capacidad calorífica. Los calores específicos de la lista son valores habituales a temperatura ambiente, en J/(g·°C).</p>
+<h2>Ejemplo</h2>
+<p>Una pieza de hierro de 200 g a 150 °C en medio litro de agua a 20 °C: (200 × 0,449 × 150 + 500 × 4,186 × 20) ÷ (200 × 0,449 + 500 × 4,186) = 55.330 ÷ 2.182,8 = <strong>25,3 °C</strong>. El hierro baja casi 125 grados y el agua solo sube 5,3, porque su capacidad calorífica es unas 23 veces mayor. Pasan unos 11,2 kJ de calor.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La temperatura final siempre queda entre las dos iniciales, más cerca de la del cuerpo con más capacidad calorífica. Por eso el agua, con un calor específico muy alto, cambia poco de temperatura. En la realidad el recipiente y el aire también se llevan algo de calor, así que el resultado es un poco distinto. La fórmula no vale si algún cuerpo cambia de estado: el hielo que se funde o el agua que hierve absorben mucho calor sin cambiar de temperatura.</p>
+""",
+        "faq": [
+            ("¿Qué temperatura sale al mezclar agua caliente y fría?", "Con agua en los dos lados el calor específico se anula y queda una media ponderada por la masa: 1 litro a 80 °C y 1 litro a 20 °C dan 50 °C; 1 litro a 80 °C y 3 litros a 20 °C, 35 °C."),
+            ("¿Qué es el calor específico?", "La energía necesaria para subir un grado un gramo de un material. El agua necesita 4,186 J, el hierro 0,449 J y el cobre 0,385 J: con la misma energía, el cobre se calienta unas once veces más que el agua."),
+            ("¿Sirve para calcular la temperatura de la leche del biberón o del café?", "Sí, para mezclar líquidos sirve bien. Ten en cuenta que la taza y el aire enfrían algo más la mezcla."),
+        ],
+        "relacionadas": ["calor-especifico", "fusion-hielo-agua-mezcla", "calor-latente", "ley-enfriamiento-newton"],
+    },
 ]

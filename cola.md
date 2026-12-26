@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] temperatura-final-mezcla-calorimetria — temperatura final al mezclar dos líquidos o un sólido y un líquido a distinta temperatura (ciencia)
-- [ ] consumo-hervidor-agua-anual — cuánta luz gasta el hervidor de agua al año según las tazas al día (dia-a-dia)
-- [ ] consumo-freidora-aire-anual — cuánta luz gasta la freidora de aire al año según la potencia y los minutos (dia-a-dia)
-- [ ] coste-luz-freidora-aire-receta — cuánto cuesta en luz una receta en la freidora de aire frente al horno (cocina-y-recetas)
-- [ ] tiempo-swimrun — tiempo total de un swimrun según los tramos de nado y de carrera (deporte-y-entrenamiento)
 - [ ] produccion-puerro-kilos — kilos de puerros por metro cuadrado y cuántos plantones poner (jardin-y-campo)
 - [ ] produccion-zanahoria-kilos — kilos de zanahorias por metro cuadrado y cuántas semillas sembrar (jardin-y-campo)
 - [ ] produccion-espinaca-acelga-kilos — kilos de espinacas o acelgas por metro cuadrado y cuántas plantas poner (jardin-y-campo)
@@ -40,6 +35,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] tiempo-swimrun — publicada el 2026-12-26
+- [x] coste-luz-freidora-aire-receta — publicada el 2026-12-26
+- [x] consumo-freidora-aire-anual — publicada el 2026-12-26
+- [x] consumo-hervidor-agua-anual — publicada el 2026-12-26
+- [x] temperatura-final-mezcla-calorimetria — publicada el 2026-12-26
 - [x] media-movil-hull-hma — publicada el 2026-12-26
 - [x] awesome-oscillator-ao — publicada el 2026-12-26
 - [x] mfi-money-flow-index — publicada el 2026-12-26

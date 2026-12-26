@@ -7593,4 +7593,51 @@ return [["Coste de la receta", k * p, "eur"], ["Coste por ración", k * p / rac,
         ],
         "relacionadas": ["consumo-horno-electrico-anual", "coste-receta-racion", "horno-convencional-ventilador", "coste-cocinar-induccion-gas"],
     },
+    {
+        "slug": "coste-luz-freidora-aire-receta",
+        "titulo": "Cuánto cuesta en luz una receta en la freidora de aire frente al horno",
+        "titulo_seo": "Freidora de aire u horno: cuánto cuesta en luz cada receta y cuánto ahorras",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Compara cuánto cuesta en luz hacer una receta en la freidora de aire y en el horno eléctrico, con el precalentado y las tandas, y cuánto ahorras con cada uno.",
+        "palabras": ["freidora de aire o horno que gasta mas", "coste luz freidora de aire receta", "freidora de aire vs horno consumo", "cuanto cuesta usar la airfryer", "ahorro freidora de aire horno", "airfryer o horno luz", "freidora de aire ahorra luz"],
+        "intro": "Pon la potencia y los minutos de la receta en cada aparato. Si en la freidora no cabe todo de una vez, pon cuántas tandas tienes que hacer.",
+        "campos": [
+            {"id": "wf", "etiqueta": "Potencia de la freidora de aire", "valor": 1500, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "pf", "etiqueta": "Precalentado de la freidora", "valor": 3, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "mf", "etiqueta": "Minutos de cada tanda en la freidora", "valor": 15, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "tf", "etiqueta": "Tandas en la freidora", "valor": 1, "paso": 1, "min": 1},
+            {"id": "wh", "etiqueta": "Potencia del horno", "valor": 2500, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "ph", "etiqueta": "Precalentado del horno", "valor": 10, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "mh", "etiqueta": "Minutos de cocción en el horno", "valor": 25, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var wf = +v.wf, pf = +v.pf || 0, mf = +v.mf, tf = Math.round(+v.tf), wh = +v.wh, ph = +v.ph || 0, mh = +v.mh, p = +v.p;
+if (!(wf > 0) || !(wh > 0)) return "Pon la potencia de la freidora y la del horno.";
+if (!(mf > 0) || !(mh > 0)) return "Pon los minutos de la receta en cada aparato.";
+if (!(tf >= 1)) return "Las tandas tienen que ser al menos 1.";
+if (pf < 0 || ph < 0) return "El precalentado no puede ser negativo.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var kf = wf / 1000 * (pf + 0.7 * mf * tf) / 60, kh = wh / 1000 * (ph + 0.5 * mh) / 60, d = (kh - kf) * p;
+var gana = kf < kh ? "La freidora de aire" : kf > kh ? "El horno" : "Gastan lo mismo";
+return [["Más barato", gana, "texto"], ["Coste en la freidora de aire", kf * p, "eur"], ["Coste en el horno", kh * p, "eur"],
+  [d >= 0 ? "Ahorro con la freidora" : "Ahorro con el horno", Math.abs(d), "eur"], ["Diferencia de consumo", kh > 0 ? Math.abs(kh - kf) / Math.max(kh, kf) * 100 : 0, "pct"],
+  ["Consumo de la freidora (kWh)", kf, "num"], ["Consumo del horno (kWh)", kh, "num"], ["Ahorro al año si la haces una vez a la semana", Math.abs(d) * 52, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh de la freidora = potencia ÷ 1.000 × (precalentado + 0,7 × minutos × tandas) ÷ 60<br>kWh del horno = potencia ÷ 1.000 × (precalentado + 0,5 × minutos) ÷ 60</code>
+<p>Durante el precalentado los dos van a toda potencia. Después, el termostato enciende y apaga la resistencia: se supone que en la freidora está encendida alrededor del 70 % del tiempo y en el horno, a 180-200 °C, alrededor del 50 %. La freidora pierde más calor en proporción por su ventilador y su cesta abierta, pero calienta un espacio mucho más pequeño y en menos tiempo.</p>
+<h2>Ejemplo</h2>
+<p>Unas patatas o unos nuggets: 15 minutos en una freidora de 1.500 W con 3 de precalentado gastan 1,5 × (3 + 0,7 × 15) ÷ 60 = 0,34 kWh, unos 5 céntimos. En un horno de 2.500 W, 25 minutos con 10 de precalentado gastan 2,5 × (10 + 0,5 × 25) ÷ 60 = 0,94 kWh, unos 14 céntimos. La freidora <strong>ahorra unos 9 céntimos</strong>, un 64 % menos de luz.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para raciones de una o dos personas, la freidora de aire casi siempre gana. Si para una familia tienes que hacer tres o cuatro tandas, o si la receta necesita un molde grande, el horno puede salir igual o más barato, sobre todo si aprovechas para hornear varias cosas a la vez. Son estimaciones: con un enchufe medidor puedes ver el consumo real de tus aparatos.</p>
+""",
+        "faq": [
+            ("¿Ahorra luz la freidora de aire frente al horno?", "Sí, para cantidades pequeñas: suele gastar entre la mitad y un tercio, porque tiene menos potencia, precalienta antes y cocina más rápido."),
+            ("¿Cuándo sale más barato el horno?", "Cuando hay que hacer muchas tandas en la freidora o cuando el horno se aprovecha para varias bandejas a la vez."),
+            ("¿Cómo paso una receta del horno a la freidora de aire?", "Como regla general, baja unos 20 °C la temperatura y acorta el tiempo entre un 20 y un 25 %. En la calculadora de horno a freidora de aire lo tienes paso a paso."),
+        ],
+        "relacionadas": ["freidora-de-aire", "coste-luz-por-receta-horno", "consumo-freidora-aire-anual", "coste-cocinar-induccion-gas"],
+    },
 ]
