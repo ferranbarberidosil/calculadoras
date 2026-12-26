@@ -79,7 +79,10 @@ CATS_ACTIVAS = None
 
 
 def cabecera(titulo, descripcion, url, prefijo, extra_head=""):
-    verif = f'<meta name="google-site-verification" content="{esc(config.GOOGLE_VERIFICATION)}">' if config.GOOGLE_VERIFICATION else ""
+    codigos = config.GOOGLE_VERIFICATION
+    if isinstance(codigos, str):
+        codigos = [codigos] if codigos else []
+    verif = "".join(f'<meta name="google-site-verification" content="{esc(c)}">' for c in codigos)
     nav = "".join(
         f'<a href="{prefijo}categoria/{k}/">{esc(v[0])}</a>' for k, v in config.CATEGORIAS.items()
         if CATS_ACTIVAS is None or k in CATS_ACTIVAS
