@@ -7071,4 +7071,142 @@ return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["
         ],
         "relacionadas": ["hervidor-o-microondas-calentar-agua", "microondas-potencia", "consumo-standby", "consumo-electrodomesticos"],
     },
+    {
+        "slug": "consumo-vitroceramica-anual",
+        "titulo": "Cuánta luz gasta la vitrocerámica o la inducción",
+        "titulo_seo": "Consumo de la vitrocerámica o la placa de inducción: kWh y euros al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año cocinar con vitrocerámica o placa de inducción según la potencia de los fuegos, el nivel y los minutos al día.",
+        "palabras": ["cuanto gasta una vitroceramica", "consumo vitroceramica", "cuanto gasta una placa de induccion", "consumo induccion al año", "vitroceramica gasta mucha luz", "consumo placa induccion kwh", "coste cocinar vitroceramica"],
+        "intro": "Pon la potencia de los fuegos que más usas (viene en la etiqueta de debajo de la placa o en el manual), cuántos sueles tener encendidos a la vez y cuántos minutos cocinas al día.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de cada fuego", "valor": 1800, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Los fuegos pequeños suelen tener 1.200-1.400 W; los medianos, 1.800-2.000 W, y los grandes, 2.300-3.000 W."},
+            {"id": "f", "etiqueta": "Fuegos encendidos a la vez, de media", "valor": 1.5, "paso": "any", "min": 0},
+            {"id": "niv", "etiqueta": "Nivel de potencia al que cocinas", "tipo": "opciones", "valor": "0.5",
+             "opciones": [("0.3", "Bajo: fuego lento, guisos y mantener (alrededor del 30 %)"), ("0.5", "Medio: lo normal (alrededor del 50 %)"), ("0.7", "Alto: freír, hervir, plancha (alrededor del 70 %)")]},
+            {"id": "m", "etiqueta": "Minutos al día con la placa encendida", "valor": 45, "paso": "any", "min": 0, "max": 1440, "unidad": "min"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = +v.w, f = +v.f, nv = Number(v.niv), m = +v.m, p = +v.p;
+if (!(w > 0)) return "Pon la potencia de cada fuego en vatios.";
+if (!(f > 0)) return "Pon cuántos fuegos usas a la vez.";
+if (!(nv > 0)) return "Elige el nivel de potencia.";
+if (!(m > 0 && m <= 1440)) return "Los minutos al día tienen que estar entre 0 y 1.440.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var kd = w * f * nv / 1000 * m / 60, k = kd * 365;
+return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Consumo al día (kWh)", kd, "num"], ["Coste al día", kd * p, "eur"],
+  ["Coste al mes", k * p / 12, "eur"], ["Potencia media mientras cocinas (W)", w * f * nv, "int"], ["Coste de una hora con un fuego al máximo", w / 1000 * p, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">potencia media = potencia de cada fuego × fuegos a la vez × nivel<br>kWh al año = potencia media (W) ÷ 1.000 × minutos al día ÷ 60 × 365</code>
+<p>La potencia de la etiqueta es la del fuego al máximo. Casi nunca se cocina así: en los niveles intermedios, la vitrocerámica enciende y apaga la resistencia, y la inducción baja la potencia, de modo que de media se gasta una fracción. El nivel elegido es esa fracción aproximada.</p>
+<h2>Ejemplo</h2>
+<p>Fuegos de 1.800 W, 1,5 a la vez de media, a nivel medio (50 %) y 45 minutos al día: la potencia media es 1.350 W y el consumo, 1,35 × 0,75 = 1,01 kWh al día, unos 370 kWh al año. A 0,15 €/kWh, <strong>unos 55 € al año</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con la misma potencia en la etiqueta, la inducción calienta más rápido porque genera el calor directamente en el recipiente y pierde menos por el cristal, así que suele estar menos minutos encendida y gasta algo menos para el mismo plato. Tapar las ollas, usar el fuego del tamaño del recipiente y aprovechar el calor residual de la vitrocerámica en los últimos minutos son los ahorros más fáciles.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz la vitrocerámica?", "Es uno de los aparatos que más potencia tiene, pero se usa poco tiempo: en una casa normal, entre 250 y 500 kWh al año, de 40 a 75 € a 0,15 €/kWh."),
+            ("¿Qué gasta menos, la vitrocerámica o la inducción?", "La inducción, porque calienta el recipiente directamente y tarda menos. La diferencia depende de cómo cocines, pero suele notarse en el tiempo encendida."),
+            ("¿Cuánto cuesta una hora de vitrocerámica?", "Un fuego de 1.800 W al máximo durante una hora gasta 1,8 kWh, unos 27 céntimos a 0,15 €/kWh. A nivel medio, aproximadamente la mitad."),
+        ],
+        "relacionadas": ["coste-cocinar-induccion-gas", "consumo-horno-electrico-anual", "consumo-electrodomesticos", "precio-hora-luz"],
+    },
+    {
+        "slug": "consumo-plancha-pelo-anual",
+        "titulo": "Cuánta luz gastan la plancha del pelo y el rizador",
+        "titulo_seo": "Consumo de la plancha del pelo o el rizador: kWh y euros al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año usar la plancha del pelo, el rizador o el cepillo térmico según su potencia, los minutos y las veces por semana.",
+        "palabras": ["cuanto gasta una plancha de pelo", "consumo plancha pelo", "cuanta luz gasta el rizador", "consumo rizador pelo", "plancha de pelo gasta mucha luz", "consumo cepillo alisador", "vatios plancha pelo"],
+        "intro": "Mira los vatios en el mango o en la caja de la plancha o del rizador, y pon cuánto tiempo está enchufado cada vez, contando lo que tarda en calentarse.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia del aparato", "valor": 50, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Planchas y rizadores suelen tener entre 25 y 70 W; los cepillos de aire caliente, de 800 a 1.200 W, como un secador."},
+            {"id": "m", "etiqueta": "Minutos enchufado cada vez", "valor": 20, "paso": "any", "min": 0, "max": 1440, "unidad": "min"},
+            {"id": "u", "etiqueta": "Veces por semana (contando a todos en casa)", "valor": 4, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = +v.w, m = +v.m, u = +v.u, p = +v.p;
+if (!(w > 0)) return "Pon la potencia en vatios.";
+if (!(m > 0 && m <= 1440)) return "Los minutos cada vez tienen que estar entre 0 y 1.440.";
+if (!(u > 0)) return "Pon cuántas veces a la semana se usa.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var kv = w / 1000 * m / 60, k = kv * u * 52;
+return [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Energía cada vez (kWh)", kv, "num"], ["Coste cada vez", kv * p, "eur"],
+  ["Coste al mes", k * p / 12, "eur"], ["Usos que salen por 1 €", p > 0 ? 1 / (kv * p) : 0, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh cada vez = potencia (W) ÷ 1.000 × minutos ÷ 60<br>kWh al año = kWh cada vez × veces por semana × 52</code>
+<p>Las planchas y los rizadores tienen un termostato que mantiene las placas o el tubo a la temperatura elegida, así que, una vez calientes, gastan algo menos de su potencia nominal. Usar la potencia de la etiqueta da un resultado un poco por encima del real, que es lo prudente.</p>
+<h2>Ejemplo</h2>
+<p>Una plancha de 50 W enchufada 20 minutos, 4 veces por semana: 0,05 × 20 ÷ 60 = 0,0167 kWh cada vez y 0,0167 × 4 × 52 = 3,47 kWh al año. A 0,15 €/kWh, <strong>unos 52 céntimos al año</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La plancha y el rizador gastan muy poco, mucho menos que el secador, que tiene veinte o treinta veces más potencia. Los cepillos de aire caliente son otra cosa: funcionan como un secador y gastan como él. Lo que más conviene vigilar con la plancha no es la factura, sino desenchufarla al terminar.</p>
+""",
+        "faq": [
+            ("¿Gasta mucha luz la plancha del pelo?", "No: con un uso normal, menos de 5 kWh al año, menos de 1 € a 0,15 €/kWh. Cada uso cuesta en torno a un cuarto de céntimo."),
+            ("¿Cuántos vatios tiene una plancha de pelo?", "La mayoría tienen entre 25 y 70 W. Algunas profesionales llegan a 100 W o más para calentar antes."),
+            ("¿Gasta más el secador que la plancha?", "Mucho más: un secador de 2.000 W gasta en 10 minutos lo mismo que una plancha de 50 W en más de 6 horas."),
+        ],
+        "relacionadas": ["consumo-secador-pelo-anual", "consumo-plancha-ropa-anual", "consumo-electrodomesticos", "precio-hora-luz"],
+    },
+    {
+        "slug": "coste-bomba-calor-piscina",
+        "titulo": "Cuánto cuesta calentar la piscina con bomba de calor",
+        "titulo_seo": "Coste de calentar la piscina con bomba de calor: kWh, euros y horas según el COP",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la energía, el coste y las horas para calentar la piscina con una bomba de calor según el volumen, los grados que quieres subir y el COP.",
+        "palabras": ["coste calentar piscina bomba de calor", "cuanto gasta una bomba de calor piscina", "consumo bomba de calor piscina", "calentar piscina cuanto cuesta", "bomba de calor piscina cop", "cuanto tarda en calentar una piscina", "climatizar piscina coste"],
+        "intro": "Pon los metros cúbicos de agua de la piscina, a qué temperatura está y a cuál la quieres, y el COP y la potencia térmica de la bomba de calor (vienen en su ficha).",
+        "campos": [
+            {"id": "vol", "etiqueta": "Volumen de agua", "valor": 40, "paso": "any", "min": 0, "unidad": "m³",
+             "ayuda": "Largo × ancho × profundidad media, en metros. 1 m³ son 1.000 litros."},
+            {"id": "t0", "etiqueta": "Temperatura actual del agua", "valor": 18, "paso": "any", "unidad": "°C"},
+            {"id": "t1", "etiqueta": "Temperatura que quieres", "valor": 27, "paso": "any", "unidad": "°C"},
+            {"id": "cop", "etiqueta": "COP de la bomba de calor", "valor": 5, "paso": "any", "min": 0,
+             "ayuda": "El COP dice cuántos kWh de calor da por cada kWh de luz. Con el aire templado suele estar entre 4 y 6; con frío, baja."},
+            {"id": "pt", "etiqueta": "Potencia térmica de la bomba", "valor": 9, "paso": "any", "min": 0, "unidad": "kW"},
+            {"id": "per", "etiqueta": "Grados que pierde el agua al día", "valor": 1, "paso": "any", "min": 0, "unidad": "°C",
+             "ayuda": "Sin manta térmica, de 1 a 3 °C por noche según el viento y la temperatura; con manta, mucho menos. Pon 0 si solo quieres el primer calentamiento."},
+            {"id": "d", "etiqueta": "Días que la mantienes caliente", "valor": 90, "paso": 1, "min": 0, "unidad": "días"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var V = +v.vol, t0 = +v.t0, t1 = +v.t1, cop = +v.cop, pt = +v.pt, per = +v.per || 0, d = +v.d || 0, p = +v.p;
+if (!(V > 0)) return "Pon el volumen de agua en metros cúbicos.";
+if (!(t1 > t0)) return "La temperatura que quieres tiene que ser mayor que la actual.";
+if (!(cop > 0)) return "Pon el COP de la bomba de calor.";
+if (!(pt > 0)) return "Pon la potencia térmica de la bomba en kW.";
+if (per < 0 || d < 0) return "Las pérdidas y los días no pueden ser negativos.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var kc = 1.163;
+var q1 = V * (t1 - t0) * kc, e1 = q1 / cop, qm = V * per * kc * d, em = qm / cop;
+var r = [["Coste del primer calentamiento", e1 * p, "eur"], ["Luz del primer calentamiento (kWh)", e1, "num"], ["Calor que necesita el agua (kWh)", q1, "num"],
+  ["Horas que tarda en calentarla", q1 / pt, "horas"], ["Potencia eléctrica aproximada (kW)", pt / cop, "num"]];
+if (qm > 0) r.push(["Coste de mantenerla los " + d + " días", em * p, "eur"], ["Luz para mantenerla (kWh)", em, "num"], ["Horas al día de funcionamiento para mantenerla", V * per * kc / pt, "horas"], ["Coste total de la temporada", (e1 + em) * p, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Calentar un metro cúbico de agua un grado necesita 1.000 kg × 4,186 kJ/(kg·°C) = 4.186 kJ, que son 1,163 kWh de calor. La bomba de calor saca ese calor del aire y, por cada kWh de luz, da tantos kWh de calor como indica su COP:</p>
+<code class="formula">calor (kWh) = m³ × grados × 1,163<br>luz (kWh) = calor ÷ COP<br>horas = calor ÷ potencia térmica (kW)</code>
+<p>Para mantener la temperatura, la bomba tiene que reponer cada día los grados que pierde el agua por la noche, por evaporación y por el viento.</p>
+<h2>Ejemplo</h2>
+<p>Una piscina de 40 m³ que se quiere subir de 18 a 27 °C necesita 40 × 9 × 1,163 = 418,7 kWh de calor. Con un COP de 5 son 83,7 kWh de luz, <strong>unos 12,56 €</strong> a 0,15 €/kWh, y con una bomba de 9 kW tarda unas 46,5 horas. Si pierde 1 °C al día, mantenerla 90 días cuesta otros 125,60 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El primer calentamiento es barato; lo que encarece la temporada son las pérdidas diarias. Una manta térmica por la noche puede reducirlas a la mitad o menos, porque la mayor parte del calor se va por la evaporación de la superficie. El COP de la ficha suele medirse con el aire a 26 °C y el agua a 26 °C; en primavera u otoño, con el aire más frío, el COP real baja y el coste sube.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta calentar una piscina con bomba de calor?", "Subir 10 °C una piscina de 40 m³ necesita unos 465 kWh de calor: con un COP de 5, unos 93 kWh de luz, alrededor de 14 € a 0,15 €/kWh. Mantenerla caliente cuesta más que el primer calentamiento."),
+            ("¿Cuánto tarda una bomba de calor en calentar la piscina?", "Depende de su potencia térmica: una de 9 kW sube 1 °C una piscina de 40 m³ en unas 5 horas. Por eso suele tardar de 2 a 4 días en el primer calentamiento."),
+            ("¿Qué es el COP de una bomba de calor?", "El coeficiente de rendimiento: los kWh de calor que da por cada kWh de luz que gasta. Un COP de 5 significa que con 1 kWh de luz calienta el agua con 5 kWh."),
+        ],
+        "relacionadas": ["litros-piscina", "consumo-depuradora-piscina-anual", "calor-especifico", "precio-hora-luz"],
+    },
 ]

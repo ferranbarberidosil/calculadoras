@@ -7749,4 +7749,61 @@ return r;
         ],
         "relacionadas": ["canales-keltner-calcular", "bandas-bollinger-calcular", "puntos-pivote-trading", "atr-volatilidad-stop-loss"],
     },
+    {
+        "slug": "aroon-indicador-calcular",
+        "titulo": "Calculadora del Aroon",
+        "titulo_seo": "Calculadora del indicador Aroon: Aroon arriba, Aroon abajo y oscilador Aroon",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Aroon arriba, el Aroon abajo y el oscilador Aroon a partir de máximos y mínimos: cuánto hace del último máximo y del último mínimo.",
+        "palabras": ["aroon", "indicador aroon", "calcular aroon", "aroon up", "aroon down", "oscilador aroon", "aroon 25", "aroon chande"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo y el mínimo separados por un espacio (si añades el cierre, se ignora), y separa las sesiones con punto y coma. Con periodo 25 hacen falta al menos 26 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo; …", "tipo": "texto", "valor": "50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 51.74 50.8; 51.59 50.75"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 25, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length < 2 || t.length > 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo y el mínimo.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  H.push(t[0]); L.push(t[1]);
+}
+var n = Math.round(+v.n), N = H.length;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " sesiones; has puesto " + N + ".";
+function aroon(fin) {
+  var ih = fin - n, il = fin - n;
+  for (var j = fin - n; j <= fin; j++) { if (H[j] >= H[ih]) ih = j; if (L[j] <= L[il]) il = j; }
+  return [fin - ih, fin - il, H[ih], L[il]];
+}
+var a = aroon(N - 1), up = 100 * (n - a[0]) / n, dn = 100 * (n - a[1]) / n, os = up - dn;
+var lec = up >= 70 && dn <= 30 ? "Tendencia alcista fuerte" : dn >= 70 && up <= 30 ? "Tendencia bajista fuerte" : up > dn ? "Predominio alcista, sin tendencia fuerte" : dn > up ? "Predominio bajista, sin tendencia fuerte" : "Sin dirección clara";
+var r = [["Aroon arriba", up, "num"], ["Aroon abajo", dn, "num"], ["Oscilador Aroon", os, "num"], ["Lectura", lec, "texto"],
+  ["Sesiones desde el máximo (" + a[2] + ")", a[0], "int"], ["Sesiones desde el mínimo (" + a[3] + ")", a[1], "int"]];
+if (N >= n + 2) {
+  var b = aroon(N - 2), up0 = 100 * (n - b[0]) / n, dn0 = 100 * (n - b[1]) / n;
+  if (up0 <= dn0 && up > dn) r.push(["Cruce", "Alcista en la última sesión: el Aroon arriba pasa por encima del Aroon abajo", "texto"]);
+  else if (up0 >= dn0 && up < dn) r.push(["Cruce", "Bajista en la última sesión: el Aroon abajo pasa por encima del Aroon arriba", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Aroon, de Tushar Chande (1995), mide cuánto tiempo ha pasado desde el último máximo y desde el último mínimo del periodo:</p>
+<code class="formula">Aroon arriba = 100 × (n − sesiones desde el máximo más alto) ÷ n<br>Aroon abajo = 100 × (n − sesiones desde el mínimo más bajo) ÷ n<br>oscilador Aroon = Aroon arriba − Aroon abajo</code>
+<p>Se miran la última sesión y las n anteriores. Si el máximo es de hoy, el Aroon arriba vale 100; si es de hace n sesiones, vale 0. Si el máximo se repite, cuenta el más reciente.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 25, el máximo más alto (66,55) es de hace 1 sesión y el mínimo más bajo (51,89) es de hace 25. El Aroon arriba es 100 × 24 ÷ 25 = <strong>96</strong>, el Aroon abajo, 0, y el oscilador, 96: una tendencia alcista fuerte.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un Aroon arriba por encima de 70 con el Aroon abajo por debajo de 30 indica una tendencia alcista fuerte, y al revés, bajista. Cuando los dos están bajos, el mercado no marca máximos ni mínimos nuevos: está lateral. El oscilador va de −100 a 100 y resume las dos líneas en una. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en el Aroon?", "Chande propuso 25 sesiones, que es el valor por defecto en casi todas las plataformas. Con 14 reacciona antes."),
+            ("¿Qué significa que el Aroon arriba esté en 100?", "Que la sesión de hoy ha marcado el máximo más alto del periodo. Si se mantiene cerca de 100, el precio sigue marcando máximos nuevos."),
+            ("¿Qué es el cruce del Aroon?", "Cuando el Aroon arriba pasa por encima del Aroon abajo, los máximos son más recientes que los mínimos, y se lee como posible inicio de tendencia alcista."),
+        ],
+        "relacionadas": ["adx-indice-direccional-medio", "canales-donchian-calcular", "oscilador-estocastico-calcular", "parabolic-sar-indicador"],
+    },
 ]

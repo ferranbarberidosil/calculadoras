@@ -6759,4 +6759,55 @@ return [["Presión de vapor de la disolución (kPa)", P1, "num"], ["Fracción mo
         ],
         "relacionadas": ["molalidad-fraccion-molar", "descenso-crioscopico-ebulloscopico", "presion-osmotica", "ley-de-henry-solubilidad"],
     },
+    {
+        "slug": "ecuacion-van-der-waals-gas-real",
+        "titulo": "Calculadora de la ecuación de Van der Waals",
+        "titulo_seo": "Ecuación de Van der Waals: presión de un gas real frente al gas ideal",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la presión de un gas real con la ecuación de Van der Waals y compárala con la del gas ideal, con las constantes a y b de los gases más comunes.",
+        "palabras": ["ecuacion de van der waals", "van der waals calculadora", "gas real presion", "constantes a y b van der waals", "gas real vs gas ideal", "factor de compresibilidad", "van der waals co2"],
+        "intro": "Elige el gas (o pon tus propias constantes a y b), y la cantidad en moles, el volumen del recipiente y la temperatura.",
+        "campos": [
+            {"id": "g", "etiqueta": "Gas", "tipo": "opciones", "valor": "co2",
+             "opciones": [("co2", "Dióxido de carbono (CO₂)"), ("n2", "Nitrógeno (N₂)"), ("o2", "Oxígeno (O₂)"), ("h2", "Hidrógeno (H₂)"), ("he", "Helio (He)"), ("ar", "Argón (Ar)"), ("ch4", "Metano (CH₄)"), ("nh3", "Amoniaco (NH₃)"), ("h2o", "Vapor de agua (H₂O)"), ("propio", "Otro: pongo a y b")]},
+            {"id": "a", "etiqueta": "Constante a", "valor": 3.64, "paso": "any", "min": 0, "unidad": "L²·bar/mol²", "segun": {"g": {"co2": None, "n2": None, "o2": None, "h2": None, "he": None, "ar": None, "ch4": None, "nh3": None, "h2o": None}}},
+            {"id": "b", "etiqueta": "Constante b", "valor": 0.04267, "paso": "any", "min": 0, "unidad": "L/mol", "segun": {"g": {"co2": None, "n2": None, "o2": None, "h2": None, "he": None, "ar": None, "ch4": None, "nh3": None, "h2o": None}}},
+            {"id": "n", "etiqueta": "Cantidad de gas", "valor": 1, "paso": "any", "min": 0, "unidad": "mol"},
+            {"id": "vol", "etiqueta": "Volumen del recipiente", "valor": 1, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "t", "etiqueta": "Temperatura", "valor": 25, "paso": "any", "unidad": "°C"},
+        ],
+        "calculo": r"""
+var G = { co2: [3.640, 0.04267], n2: [1.370, 0.0387], o2: [1.382, 0.03186], h2: [0.2476, 0.02661], he: [0.0346, 0.0238], ar: [1.355, 0.03201], ch4: [2.283, 0.04278], nh3: [4.225, 0.0371], h2o: [5.536, 0.03049] };
+var c = v.g === "propio" ? [+v.a, +v.b] : G[v.g];
+if (!c) return "Elige el gas.";
+var a = c[0], b = c[1], n = +v.n, V = +v.vol, T = +v.t + 273.15, R = 0.0831446;
+if (!(a >= 0 && b >= 0)) return "Las constantes a y b no pueden ser negativas.";
+if (!(n > 0)) return "Pon la cantidad de gas en moles.";
+if (!(V > 0)) return "Pon el volumen del recipiente.";
+if (!(T > 0)) return "La temperatura tiene que estar por encima del cero absoluto (−273,15 °C).";
+if (!(V > n * b)) return "El volumen es demasiado pequeño: tiene que ser mayor que n × b = " + (n * b).toFixed(4) + " L, el volumen que ocupan las propias moléculas.";
+var pi = n * R * T / V, pr = n * R * T / (V - n * b) - a * n * n / (V * V), z = pr * V / (n * R * T);
+return [["Presión del gas real (Van der Waals)", pr, "num"], ["Presión si fuera un gas ideal (bar)", pi, "num"], ["Diferencia con el gas ideal", (pr / pi - 1) * 100, "pct"],
+  ["Presión real en atmósferas", pr / 1.01325, "num"], ["Presión real en kilopascales", pr * 100, "num"], ["Factor de compresibilidad Z", z, "num"],
+  ["Corrección por el volumen de las moléculas (bar)", n * R * T / (V - n * b) - pi, "num"], ["Corrección por la atracción entre moléculas (bar)", -a * n * n / (V * V), "num"],
+  ["Volumen molar (L/mol)", V / n, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Johannes van der Waals (1873) corrigió la ecuación de los gases ideales con dos constantes propias de cada gas:</p>
+<code class="formula">(P + a·n² ÷ V²) × (V − n·b) = n·R·T<br>P = n·R·T ÷ (V − n·b) − a·n² ÷ V²</code>
+<p>La constante <strong>b</strong> es el volumen que ocupan las propias moléculas por mol: el espacio libre es menor que el del recipiente y eso sube la presión. La constante <strong>a</strong> mide la atracción entre moléculas, que las frena al chocar con las paredes y baja la presión. R = 0,0831446 L·bar/(mol·K) y la temperatura va en kelvin. Las constantes son las del <em>CRC Handbook of Chemistry and Physics</em>, en L²·bar/mol² y L/mol.</p>
+<p>El factor de compresibilidad Z = P·V ÷ (n·R·T) vale 1 en un gas ideal. Por debajo de 1 dominan las atracciones, y por encima, el volumen de las moléculas.</p>
+<h2>Ejemplo</h2>
+<p>Un mol de CO₂ en un litro a 25 °C: el gas ideal daría 0,0831446 × 298,15 ÷ 1 = 24,79 bar. Con Van der Waals, 24,79 ÷ (1 − 0,04267) − 3,640 = 25,89 − 3,64 = <strong>22,25 bar</strong>, un 10 % menos. Z = 0,90.</p>
+<h2>Cómo interpretarlo</h2>
+<p>A presiones bajas y temperaturas altas los gases reales se parecen mucho al ideal y la diferencia es pequeña. Se separan cuando el gas está comprimido o frío, cerca de condensarse. La ecuación de Van der Waals es una aproximación: para cálculos de ingeniería a altas presiones se usan ecuaciones más precisas, como las de Peng-Robinson o Redlich-Kwong.</p>
+""",
+        "faq": [
+            ("¿Qué significan a y b en la ecuación de Van der Waals?", "a mide la atracción entre moléculas y b el volumen que ocupan. Los gases que se licúan con facilidad, como el amoniaco o el vapor de agua, tienen una a grande."),
+            ("¿Cuándo se parece un gas real a un gas ideal?", "A baja presión y alta temperatura, cuando las moléculas están muy separadas y se mueven deprisa. El helio y el hidrógeno se parecen al ideal casi siempre."),
+            ("¿Por qué sale un aviso de volumen demasiado pequeño?", "Porque la ecuación no tiene sentido si el volumen es menor que n × b: sería meter las moléculas en menos espacio del que ocupan."),
+        ],
+        "relacionadas": ["ley-gases-ideales", "clausius-clapeyron-presion-vapor", "ley-raoult-presion-vapor-disolucion", "masa-molar"],
+    },
 ]

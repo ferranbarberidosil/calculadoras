@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuación de Van der Waals: presión de un gas real frente al gas ideal | TodoCalcula</title>
+<meta name="description" content="Calcula la presión de un gas real con la ecuación de Van der Waals y compárala con la del gas ideal, con las constantes a y b de los gases más comunes.">
+<link rel="canonical" href="https://todocalcula.es/ecuacion-van-der-waals-gas-real/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ecuación de Van der Waals: presión de un gas real frente al gas ideal | TodoCalcula">
+<meta property="og:description" content="Calcula la presión de un gas real con la ecuación de Van der Waals y compárala con la del gas ideal, con las constantes a y b de los gases más comunes.">
+<meta property="og:url" content="https://todocalcula.es/ecuacion-van-der-waals-gas-real/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ecuación de Van der Waals", "url": "https://todocalcula.es/ecuacion-van-der-waals-gas-real/", "description": "Calcula la presión de un gas real con la ecuación de Van der Waals y compárala con la del gas ideal, con las constantes a y b de los gases más comunes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significan a y b en la ecuación de Van der Waals?", "acceptedAnswer": {"@type": "Answer", "text": "a mide la atracción entre moléculas y b el volumen que ocupan. Los gases que se licúan con facilidad, como el amoniaco o el vapor de agua, tienen una a grande."}}, {"@type": "Question", "name": "¿Cuándo se parece un gas real a un gas ideal?", "acceptedAnswer": {"@type": "Answer", "text": "A baja presión y alta temperatura, cuando las moléculas están muy separadas y se mueven deprisa. El helio y el hidrógeno se parecen al ideal casi siempre."}}, {"@type": "Question", "name": "¿Por qué sale un aviso de volumen demasiado pequeño?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la ecuación no tiene sentido si el volumen es menor que n × b: sería meter las moléculas en menos espacio del que ocupan."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ecuación de Van der Waals", "item": "https://todocalcula.es/ecuacion-van-der-waals-gas-real/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ecuación de Van der Waals</span></nav>
+  <h1>Calculadora de la ecuación de Van der Waals</h1>
+  <p class="intro">Elige el gas (o pon tus propias constantes a y b), y la cantidad en moles, el volumen del recipiente y la temperatura.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="g"><span class="et">Gas</span><select id="g" name="g"><option value="co2" selected>Dióxido de carbono (CO₂)</option><option value="n2">Nitrógeno (N₂)</option><option value="o2">Oxígeno (O₂)</option><option value="h2">Hidrógeno (H₂)</option><option value="he">Helio (He)</option><option value="ar">Argón (Ar)</option><option value="ch4">Metano (CH₄)</option><option value="nh3">Amoniaco (NH₃)</option><option value="h2o">Vapor de agua (H₂O)</option><option value="propio">Otro: pongo a y b</option></select></label><label class="campo" for="a" data-segun="{&quot;g&quot;: {&quot;co2&quot;: null, &quot;n2&quot;: null, &quot;o2&quot;: null, &quot;h2&quot;: null, &quot;he&quot;: null, &quot;ar&quot;: null, &quot;ch4&quot;: null, &quot;nh3&quot;: null, &quot;h2o&quot;: null}}"><span class="et">Constante a</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="3.64"><span>L²·bar/mol²</span></div></label><label class="campo" for="b" data-segun="{&quot;g&quot;: {&quot;co2&quot;: null, &quot;n2&quot;: null, &quot;o2&quot;: null, &quot;h2&quot;: null, &quot;he&quot;: null, &quot;ar&quot;: null, &quot;ch4&quot;: null, &quot;nh3&quot;: null, &quot;h2o&quot;: null}}"><span class="et">Constante b</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="b" name="b" value="0.04267"><span>L/mol</span></div></label><label class="campo" for="n"><span class="et">Cantidad de gas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="n" name="n" value="1"><span>mol</span></div></label><label class="campo" for="vol"><span class="et">Volumen del recipiente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vol" name="vol" value="1"><span>L</span></div></label><label class="campo" for="t"><span class="et">Temperatura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="t" name="t" value="25"><span>°C</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Johannes van der Waals (1873) corrigió la ecuación de los gases ideales con dos constantes propias de cada gas:</p>
+<code class="formula">(P + a·n² ÷ V²) × (V − n·b) = n·R·T<br>P = n·R·T ÷ (V − n·b) − a·n² ÷ V²</code>
+<p>La constante <strong>b</strong> es el volumen que ocupan las propias moléculas por mol: el espacio libre es menor que el del recipiente y eso sube la presión. La constante <strong>a</strong> mide la atracción entre moléculas, que las frena al chocar con las paredes y baja la presión. R = 0,0831446 L·bar/(mol·K) y la temperatura va en kelvin. Las constantes son las del <em>CRC Handbook of Chemistry and Physics</em>, en L²·bar/mol² y L/mol.</p>
+<p>El factor de compresibilidad Z = P·V ÷ (n·R·T) vale 1 en un gas ideal. Por debajo de 1 dominan las atracciones, y por encima, el volumen de las moléculas.</p>
+<h2>Ejemplo</h2>
+<p>Un mol de CO₂ en un litro a 25 °C: el gas ideal daría 0,0831446 × 298,15 ÷ 1 = 24,79 bar. Con Van der Waals, 24,79 ÷ (1 − 0,04267) − 3,640 = 25,89 − 3,64 = <strong>22,25 bar</strong>, un 10 % menos. Z = 0,90.</p>
+<h2>Cómo interpretarlo</h2>
+<p>A presiones bajas y temperaturas altas los gases reales se parecen mucho al ideal y la diferencia es pequeña. Se separan cuando el gas está comprimido o frío, cerca de condensarse. La ecuación de Van der Waals es una aproximación: para cálculos de ingeniería a altas presiones se usan ecuaciones más precisas, como las de Peng-Robinson o Redlich-Kwong.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significan a y b en la ecuación de Van der Waals?</summary><p>a mide la atracción entre moléculas y b el volumen que ocupan. Los gases que se licúan con facilidad, como el amoniaco o el vapor de agua, tienen una a grande.</p></details><details><summary>¿Cuándo se parece un gas real a un gas ideal?</summary><p>A baja presión y alta temperatura, cuando las moléculas están muy separadas y se mueven deprisa. El helio y el hidrógeno se parecen al ideal casi siempre.</p></details><details><summary>¿Por qué sale un aviso de volumen demasiado pequeño?</summary><p>Porque la ecuación no tiene sentido si el volumen es menor que n × b: sería meter las moléculas en menos espacio del que ocupan.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-gases-ideales/"><strong>Calculadora de la ley de los gases ideales (PV = nRT)</strong><span>Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.</span></a><a class="tarjeta" href="../clausius-clapeyron-presion-vapor/"><strong>Calculadora de la ecuación de Clausius-Clapeyron</strong><span>Calcula con la ecuación de Clausius-Clapeyron la presión de vapor de un líquido a otra temperatura, o su entalpía de vaporización a partir de dos medidas.</span></a><a class="tarjeta" href="../ley-raoult-presion-vapor-disolucion/"><strong>Calculadora de la ley de Raoult</strong><span>Calcula con la ley de Raoult la presión de vapor de una disolución con un soluto no volátil, o de una mezcla de dos líquidos y la composición del vapor.</span></a><a class="tarjeta" href="../masa-molar/"><strong>Calculadora de masa molar</strong><span>Calcula la masa molar de una fórmula química (H2SO4, Ca(OH)2, CuSO4·5H2O…) y el porcentaje en masa de cada elemento.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "g", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "vol", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var G = { co2: [3.640, 0.04267], n2: [1.370, 0.0387], o2: [1.382, 0.03186], h2: [0.2476, 0.02661], he: [0.0346, 0.0238], ar: [1.355, 0.03201], ch4: [2.283, 0.04278], nh3: [4.225, 0.0371], h2o: [5.536, 0.03049] };
+var c = v.g === "propio" ? [+v.a, +v.b] : G[v.g];
+if (!c) return "Elige el gas.";
+var a = c[0], b = c[1], n = +v.n, V = +v.vol, T = +v.t + 273.15, R = 0.0831446;
+if (!(a >= 0 && b >= 0)) return "Las constantes a y b no pueden ser negativas.";
+if (!(n > 0)) return "Pon la cantidad de gas en moles.";
+if (!(V > 0)) return "Pon el volumen del recipiente.";
+if (!(T > 0)) return "La temperatura tiene que estar por encima del cero absoluto (−273,15 °C).";
+if (!(V > n * b)) return "El volumen es demasiado pequeño: tiene que ser mayor que n × b = " + (n * b).toFixed(4) + " L, el volumen que ocupan las propias moléculas.";
+var pi = n * R * T / V, pr = n * R * T / (V - n * b) - a * n * n / (V * V), z = pr * V / (n * R * T);
+return [["Presión del gas real (Van der Waals)", pr, "num"], ["Presión si fuera un gas ideal (bar)", pi, "num"], ["Diferencia con el gas ideal", (pr / pi - 1) * 100, "pct"],
+  ["Presión real en atmósferas", pr / 1.01325, "num"], ["Presión real en kilopascales", pr * 100, "num"], ["Factor de compresibilidad Z", z, "num"],
+  ["Corrección por el volumen de las moléculas (bar)", n * R * T / (V - n * b) - pi, "num"], ["Corrección por la atracción entre moléculas (bar)", -a * n * n / (V * V), "num"],
+  ["Volumen molar (L/mol)", V / n, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

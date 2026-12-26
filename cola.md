@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] aroon-indicador-calcular — Aroon arriba, Aroon abajo y oscilador Aroon (ahorro-e-inversion)
-- [ ] ecuacion-van-der-waals-gas-real — ecuación de Van der Waals: presión de un gas real frente al gas ideal (ciencia)
-- [ ] consumo-vitroceramica-anual — cuánto gasta al año la vitrocerámica o la placa de inducción según las horas de uso (dia-a-dia)
-- [ ] consumo-plancha-pelo-anual — cuánta luz gastan la plancha del pelo y el rizador al año (dia-a-dia)
-- [ ] coste-bomba-calor-piscina — cuánto cuesta calentar la piscina con una bomba de calor según el COP y los grados (dia-a-dia)
 - [ ] consumo-nas-anual — cuánta luz gasta un NAS encendido todo el año según los discos (tecnologia-e-informatica)
 - [ ] tiempo-acuatlon — tiempo total de un acuatlón con las dos carreras, la natación y la transición (deporte-y-entrenamiento)
 - [ ] produccion-ajo-kilos — kilos de ajos por metro cuadrado y cuántos dientes plantar para todo el año (jardin-y-campo)
@@ -40,12 +35,16 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] aroon-indicador-calcular — publicada el 2026-12-26
+- [x] ecuacion-van-der-waals-gas-real — publicada el 2026-12-26
+- [x] consumo-vitroceramica-anual — publicada el 2026-12-26
+- [x] consumo-plancha-pelo-anual — publicada el 2026-12-26
+- [x] coste-bomba-calor-piscina — publicada el 2026-12-26
 - [x] trix-indicador-triple-ema — publicada el 2026-12-26
 - [x] momentum-tasa-cambio-roc — publicada el 2026-12-26
 - [x] parabolic-sar-indicador — publicada el 2026-12-26
 - [x] canales-keltner-calcular — publicada el 2026-12-26
 - [x] canales-donchian-calcular — publicada el 2026-12-26
-
 - [x] consumo-microondas-anual — publicada el 2026-12-26
 - [x] consumo-tostadora-anual — publicada el 2026-12-26
 - [x] consumo-robot-cocina-anual — publicada el 2026-12-26
