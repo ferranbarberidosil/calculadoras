@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] masa-frixuelos — frixuelos asturianos según las personas (cocina-y-recetas)
-- [ ] masa-quesada-pasiega — quesada pasiega casera según el tamaño del molde (cocina-y-recetas)
-- [ ] masa-bartolillos — bartolillos madrileños rellenos de crema según las unidades (cocina-y-recetas)
-- [ ] masa-miguelitos — miguelitos de hojaldre y crema según las unidades (cocina-y-recetas)
-- [ ] masa-huesos-de-santo — huesos de santo de mazapán con relleno según las unidades (cocina-y-recetas)
 - [ ] masa-roscos-de-vino — roscos de vino caseros según las unidades (cocina-y-recetas)
 - [ ] masa-perrunillas — perrunillas extremeñas según las unidades (cocina-y-recetas)
 - [ ] masa-tejas-almendra — tejas de almendra caseras según las unidades (cocina-y-recetas)
@@ -45,6 +40,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] masa-frixuelos — publicada el 2026-12-26
+- [x] masa-quesada-pasiega — publicada el 2026-12-26
+- [x] masa-bartolillos — publicada el 2026-12-26
+- [x] masa-miguelitos — publicada el 2026-12-26
+- [x] masa-huesos-de-santo — publicada el 2026-12-26
 - [x] tarifa-diseno-logo — publicada el 2026-12-26
 - [x] tarifa-fotografo-boda — publicada el 2026-12-26
 - [x] ganancias-profesor-yoga — publicada el 2026-12-26

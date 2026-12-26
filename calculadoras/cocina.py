@@ -7178,4 +7178,190 @@ return [["Harina de trigo (g)", H, "int"], ["Vino blanco (ml)", H * 0.25, "int"]
         ],
         "relacionadas": ["masa-pestinos", "masa-rosquillas-fritas", "masa-bunuelos-cantidades", "masa-filloas"],
     },
+    {
+        "slug": "masa-frixuelos",
+        "titulo": "Calculadora de frixuelos asturianos",
+        "titulo_seo": "Ingredientes para frixuelos asturianos según las personas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, los huevos, la mantequilla, el azúcar y el anís para hacer frixuelos asturianos según las personas y cuántos come cada una.",
+        "palabras": ["frixuelos receta", "frixuelos asturianos", "frisuelos cantidades", "masa de frixuelos", "como hacer frixuelos", "frixuelos para 4 personas"],
+        "intro": "Pon cuántas personas sois y cuántos frixuelos come cada una. Los frixuelos (o frisuelos) son las tortitas finas de Asturias y León, parecidas a las crepes, que se toman con azúcar, miel o crema. Cada frixuelo de sartén mediana lleva unos 55 g de masa.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "u", "etiqueta": "Frixuelos por persona", "valor": 3, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var p = Math.round(v.p), u = Math.round(v.u);
+if (!(p >= 1 && u >= 1)) return "Pon las personas y los frixuelos por persona.";
+var n = p * u, M = n * 55, H = M / 3.79;
+return [["Frixuelos", n, "int"], ["Harina de trigo (g)", H, "int"], ["Leche (ml)", H * 2, "int"], ["Huevos (unidades)", H * 0.6 / 50, "num"],
+        ["Mantequilla derretida (g)", H * 0.1, "int"], ["Azúcar para la masa (g)", H * 0.04, "num"], ["Anís (ml)", H * 0.04, "num"],
+        ["Sal (g)", H * 0.008, "num"], ["Azúcar para espolvorear (g)", n * 5, "int"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada frixuelo de una sartén de unos 22 cm lleva unos 55 g de masa. La masa va en proporción a la harina: por cada 100 g de harina, <strong>200 ml de leche, 60 g de huevo (algo más de un huevo), 10 g de mantequilla derretida</strong>, 4 g de azúcar, 4 ml de anís y una pizca de sal. Es la receta de casa de 250 g de harina, medio litro de leche y 3 huevos, que da unos 17 frixuelos. Para espolvorear, unos 5 g de azúcar por frixuelo.</p>
+<code class="formula">frixuelos = personas × frixuelos por persona<br>masa = frixuelos × 55 g<br>harina = masa ÷ 3,79<br>leche = harina × 2</code>
+<h2>Ejemplo</h2>
+<p>Para 4 personas a 3 frixuelos son 12 frixuelos y 660 g de masa: <strong>174 g de harina, 348 ml de leche y 2,1 huevos</strong>, con 17 g de mantequilla, 7 g de azúcar, 7 ml de anís y 1,4 g de sal. Para espolvorear, 60 g de azúcar.</p>
+<h2>Consejos</h2>
+<p>Bate los huevos con la leche, el anís, el azúcar y la sal, añade la harina poco a poco para que no se formen grumos y, al final, la mantequilla derretida. Deja reposar la masa en la nevera al menos media hora: así se cuajan mejor y no se rompen. Unta una sartén con un poco de mantequilla o tocino, echa un cucharón, muévela para que la masa cubra todo el fondo y dale la vuelta cuando los bordes se despeguen.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre frixuelos y crepes?", "Son casi iguales. Los frixuelos llevan algo más de huevo, a menudo un chorrito de anís, y se fríen en una sartén untada con mantequilla o tocino; se toman sobre todo dulces, con azúcar o miel."),
+            ("¿Por qué se me rompen los frixuelos?", "Suele ser porque la masa no ha reposado, la sartén no está bastante caliente o está muy espesa. Deja reposar la masa media hora y, si la notas espesa, añade un poco de leche."),
+            ("¿Se pueden rellenar?", "Sí, de crema pastelera, de nata, de mermelada o de chocolate. Los tradicionales se toman enrollados con azúcar por encima."),
+        ],
+        "relacionadas": ["masa-crepes-cantidades", "masa-filloas", "masa-tortitas-pancakes", "masa-casadielles"],
+    },
+    {
+        "slug": "masa-quesada-pasiega",
+        "titulo": "Calculadora de quesada pasiega según el molde",
+        "titulo_seo": "Ingredientes para quesada pasiega casera según el tamaño del molde",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el queso fresco, el azúcar, los huevos, la mantequilla, la harina y la leche para hacer una quesada pasiega casera según el tamaño del molde.",
+        "palabras": ["quesada pasiega receta", "quesada pasiega casera", "quesada cantidades molde", "receta quesada cantabria", "como hacer quesada pasiega", "quesada de queso fresco"],
+        "intro": "Elige la forma del molde y pon sus medidas. La quesada es el postre de los valles pasiegos de Cantabria, hecho con queso fresco o cuajada, huevo, azúcar y mantequilla, aromatizado con limón y canela. La receta de base es para un molde redondo de 22 cm y unos 4 cm de alto.",
+        "campos": [
+            {"id": "f", "etiqueta": "Forma del molde", "tipo": "opciones", "valor": "red",
+             "opciones": [("red", "Redondo"), ("rect", "Cuadrado o rectangular")]},
+            {"id": "d", "etiqueta": "Diámetro", "valor": 22, "paso": "any", "min": 1, "unidad": "cm",
+             "segun": {"f": {"rect": "Largo"}}},
+            {"id": "a", "etiqueta": "Ancho", "valor": 20, "paso": "any", "min": 1, "unidad": "cm",
+             "segun": {"f": {"red": None}}},
+        ],
+        "calculo": r"""
+var d = +v.d, a = +v.a, area;
+if (v.f === "rect") { if (!(d > 0 && a > 0)) return "Pon el largo y el ancho del molde."; area = d * a; }
+else { if (!(d > 0)) return "Pon el diámetro del molde."; area = Math.PI * d * d / 4; }
+var k = area / (Math.PI * 121);
+return [["Queso fresco o requesón (g)", 500 * k, "int"], ["Azúcar (g)", 150 * k, "int"], ["Huevos (unidades)", 3 * k, "num"],
+        ["Mantequilla derretida (g)", 75 * k, "int"], ["Harina de trigo (g)", 50 * k, "int"], ["Leche entera (ml)", 100 * k, "int"],
+        ["Canela molida (g)", 2 * k, "num"], ["Ralladura de limón (limones)", k, "num"], ["Superficie del molde (cm²)", area, "int"],
+        ["Veces la receta base (molde de 22 cm)", k, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta de base es para un molde redondo de 22 cm, que tiene 380 cm² de superficie: <strong>500 g de queso fresco, 150 g de azúcar, 3 huevos, 75 g de mantequilla, 50 g de harina y 100 ml de leche</strong>, con 2 g de canela y la ralladura de un limón. Para otro molde, todos los ingredientes se multiplican por la relación entre su superficie y la del molde de base, de modo que la quesada sale con la misma altura, unos 3,5 cm.</p>
+<code class="formula">superficie redonda = π × diámetro² ÷ 4<br>superficie rectangular = largo × ancho<br>factor = superficie ÷ 380,1 cm²</code>
+<h2>Ejemplo</h2>
+<p>Un molde rectangular de 22 × 20 cm tiene 440 cm², 1,16 veces el de base: lleva <strong>579 g de queso, 174 g de azúcar, 3,5 huevos, 87 g de mantequilla, 58 g de harina y 116 ml de leche</strong>.</p>
+<h2>Consejos</h2>
+<p>Lo ideal es el queso fresco pasiego o una cuajada escurrida; si no tienes, sirve el requesón o un queso fresco de Burgos bien escurrido. Bate el queso con el azúcar y los huevos hasta que no quede ningún grumo, añade la mantequilla derretida, la leche, la ralladura y la canela, y por último la harina. Hornea a 180 °C unos 45-50 minutos, hasta que esté dorada por arriba y al pinchar en el centro salga casi limpio. Déjala enfriar del todo antes de desmoldar: se asienta al enfriarse.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre la quesada y la tarta de queso?", "La quesada pasiega se hace con queso fresco o cuajada, que es menos graso que el queso crema, y lleva canela y limón. Queda más densa y menos cremosa que una tarta de queso tipo New York."),
+            ("¿Se puede hacer con requesón?", "Sí, es el sustituto más habitual del queso pasiego. Escúrrelo bien en un colador si suelta suero, o la quesada quedará húmeda."),
+            ("¿Cuánto dura la quesada en la nevera?", "Unos 3 o 4 días bien tapada. Está más rica a temperatura ambiente, así que sácala un rato antes de servirla."),
+        ],
+        "relacionadas": ["tarta-de-queso-molde-cantidades", "cambiar-molde-receta", "masa-sobaos", "bizcocho-molde-cantidades"],
+    },
+    {
+        "slug": "masa-bartolillos",
+        "titulo": "Calculadora de bartolillos madrileños",
+        "titulo_seo": "Ingredientes para bartolillos madrileños rellenos de crema según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el vino, el aceite, la leche, las yemas, el azúcar y la maicena para hacer bartolillos madrileños rellenos de crema según las unidades.",
+        "palabras": ["bartolillos receta", "bartolillos madrileños", "bartolillos de crema", "bartolillos cantidades", "como hacer bartolillos", "dulces de cuaresma madrid"],
+        "intro": "Pon cuántos bartolillos quieres. Son las empanadillas dulces fritas de Madrid, rellenas de crema pastelera y rebozadas en azúcar, típicas de Cuaresma y Semana Santa. Cada bartolillo lleva unos 22 g de masa y 30 g de crema.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de bartolillos", "valor": 16, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos bartolillos quieres.";
+var M = n * 22, H = M / 1.61, C = n * 30, L = C / 1.3;
+return [["Harina de trigo (g)", H, "int"], ["Vino blanco (ml)", H * 0.2, "int"], ["Aceite de oliva suave (ml)", H * 0.2, "int"],
+        ["Agua (ml)", H * 0.2, "int"], ["Sal (g)", H * 0.01, "num"], ["Leche para la crema (ml)", L, "int"],
+        ["Yemas de huevo para la crema", L / 125, "num"], ["Azúcar para la crema (g)", L * 0.2, "int"], ["Maicena (g)", L * 0.08, "int"],
+        ["Azúcar para rebozar (g)", n * 4, "int"], ["Masa total (g)", M, "int"], ["Crema total (g)", C, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada bartolillo lleva unos 22 g de masa y 30 g de crema. La masa va en proporción a la harina: por cada 100 g de harina, <strong>20 ml de vino blanco, 20 ml de aceite y 20 ml de agua</strong>, con 1 g de sal. La crema pastelera se hace con 4 yemas, 100 g de azúcar y 40 g de maicena por cada medio litro de leche; al espesar pierde agua, así que se calcula que salen unos 1,3 g de crema por cada mililitro de leche. Para rebozarlos, unos 4 g de azúcar por bartolillo.</p>
+<code class="formula">harina = bartolillos × 22 ÷ 1,61<br>leche = bartolillos × 30 ÷ 1,3<br>yemas = leche ÷ 125</code>
+<h2>Ejemplo</h2>
+<p>Para 16 bartolillos hacen falta 352 g de masa: <strong>219 g de harina, 44 ml de vino, 44 ml de aceite y 44 ml de agua</strong>. La crema lleva 369 ml de leche, 3 yemas, 74 g de azúcar y 30 g de maicena. Para rebozarlos, 64 g de azúcar.</p>
+<h2>Consejos</h2>
+<p>Haz la crema primero y déjala enfriar del todo tapada con film a piel, porque tiene que estar firme para rellenar. Para la masa, calienta el aceite con una piel de limón, déjalo templar y mézclalo con el vino, el agua y la sal; añade la harina hasta tener una masa lisa y déjala reposar media hora. Estírala muy fina, corta cuadrados o círculos, pon una cucharada de crema, cierra en triángulo o media luna sellando bien los bordes y fríelos en aceite caliente. Escúrrelos y rebózalos en azúcar.</p>
+""",
+        "faq": [
+            ("¿Cuándo se comen los bartolillos?", "Son un dulce tradicional de Madrid de Cuaresma y Semana Santa, junto con las torrijas y los buñuelos, aunque algunas pastelerías los hacen todo el año."),
+            ("¿Por qué se abren al freírlos?", "Porque los bordes no están bien sellados o hay demasiada crema. Humedece los bordes con un poco de agua o clara, aprieta con un tenedor y no los llenes en exceso."),
+            ("¿Se pueden hacer al horno?", "Sí: píntalos con huevo batido y hornéalos a 190 °C unos 15-20 minutos. Quedan más ligeros, pero menos crujientes que fritos."),
+        ],
+        "relacionadas": ["masa-casadielles", "masa-empanadillas-obleas", "cantidad-crema-catalana-natillas", "cantidad-torrijas-personas"],
+    },
+    {
+        "slug": "masa-miguelitos",
+        "titulo": "Calculadora de miguelitos de hojaldre y crema",
+        "titulo_seo": "Ingredientes para miguelitos de La Roda caseros según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el hojaldre, la leche, las yemas, el azúcar, la maicena y el azúcar glas para hacer miguelitos de La Roda caseros según las unidades.",
+        "palabras": ["miguelitos receta", "miguelitos de la roda", "miguelitos caseros", "miguelitos cantidades", "como hacer miguelitos", "hojaldre con crema y azucar glas"],
+        "intro": "Pon cuántos miguelitos quieres. Son los pastelitos de hojaldre rellenos de crema y cubiertos de azúcar glas de La Roda (Albacete). Cada miguelito, de unos 6 × 5 cm, lleva unos 20 g de hojaldre y 25 g de crema.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de miguelitos", "valor": 20, "paso": 1, "min": 1},
+            {"id": "lam", "etiqueta": "Peso de una lámina de hojaldre", "valor": 275, "paso": "any", "min": 1, "unidad": "g"},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), lam = +v.lam;
+if (!(n >= 1 && lam > 0)) return "Pon cuántos miguelitos quieres y el peso de la lámina de hojaldre.";
+var Hj = n * 20, C = n * 25, L = C / 1.3;
+return [["Hojaldre (g)", Hj, "int"], ["Láminas de hojaldre", Math.ceil(Hj / lam - 1e-9), "int"], ["Leche para la crema (ml)", L, "int"],
+        ["Yemas de huevo para la crema", L / 125, "num"], ["Azúcar para la crema (g)", L * 0.2, "int"], ["Maicena (g)", L * 0.08, "int"],
+        ["Azúcar glas para cubrir (g)", n * 4, "int"], ["Crema total (g)", C, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada miguelito lleva unos 20 g de hojaldre y 25 g de crema pastelera. Las láminas de hojaldre que se venden en el supermercado pesan entre 230 y 275 g, y se redondea hacia arriba. La crema se hace con 4 yemas, 100 g de azúcar y 40 g de maicena por cada medio litro de leche, que dan unos 1,3 g de crema por mililitro de leche. Para cubrirlos, unos 4 g de azúcar glas por miguelito.</p>
+<code class="formula">hojaldre = miguelitos × 20 g<br>leche = miguelitos × 25 ÷ 1,3<br>yemas = leche ÷ 125</code>
+<h2>Ejemplo</h2>
+<p>Para 20 miguelitos hacen falta <strong>400 g de hojaldre (2 láminas de 275 g)</strong> y 500 g de crema, que se hace con 385 ml de leche, 3,1 yemas, 77 g de azúcar y 31 g de maicena. Para cubrirlos, 80 g de azúcar glas.</p>
+<h2>Consejos</h2>
+<p>Corta el hojaldre en rectángulos de unos 6 × 5 cm, pínchalos con un tenedor y hornéalos a 200 °C unos 15 minutos con otra bandeja encima, para que suban poco y de forma pareja. Cuando estén fríos, ábrelos por la mitad con un cuchillo, rellénalos con la crema fría con una manga pastelera y cúbrelos con abundante azúcar glas. Se comen el mismo día: con la humedad de la crema, el hojaldre se ablanda.</p>
+""",
+        "faq": [
+            ("¿De dónde son los miguelitos?", "De La Roda, en Albacete, donde se elaboran desde los años sesenta. Son uno de los dulces más conocidos de Castilla-La Mancha."),
+            ("¿Se pueden rellenar de otra cosa?", "La receta tradicional es de crema pastelera, pero también se hacen de chocolate, de nata o de cabello de ángel."),
+            ("¿Por qué el hojaldre sube demasiado?", "Porque no se ha pinchado o no lleva peso encima. Para los miguelitos interesa que suba poco y quede crujiente: hornéalo con una bandeja o papel de horno y un peso encima."),
+        ],
+        "relacionadas": ["masa-croissant-hojaldre", "masa-bartolillos", "cantidad-crema-catalana-natillas", "masa-pasta-choux-profiteroles"],
+    },
+    {
+        "slug": "masa-huesos-de-santo",
+        "titulo": "Calculadora de huesos de santo caseros",
+        "titulo_seo": "Ingredientes para huesos de santo de mazapán y yema según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la almendra molida, el azúcar, el agua, las yemas y el azúcar glas para hacer huesos de santo de mazapán rellenos de yema según las unidades.",
+        "palabras": ["huesos de santo receta", "huesos de santo caseros", "huesos de santo cantidades", "mazapan huesos de santo", "dulce de todos los santos", "como hacer huesos de santo"],
+        "intro": "Pon cuántos huesos de santo quieres. Son los canutillos de mazapán rellenos de yema dulce que se comen el día de Todos los Santos. Cada hueso, de unos 7 cm, lleva unos 15 g de mazapán y 8 g de relleno.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de huesos de santo", "valor": 24, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos huesos de santo quieres.";
+var M = n * 15, R = n * 8, G = n * 4;
+return [["Almendra molida cruda (g)", M * 0.44, "int"], ["Azúcar para el mazapán (g)", M * 0.44, "int"], ["Agua para el mazapán (ml)", M * 0.12, "int"],
+        ["Yemas de huevo para el relleno", R * 0.5 / 18, "num"], ["Azúcar para el relleno (g)", R * 0.35, "int"], ["Agua para el relleno (ml)", R * 0.15, "int"],
+        ["Azúcar glas para el baño (g)", G, "int"], ["Agua o zumo de limón para el baño (ml)", G * 0.2, "num"],
+        ["Mazapán total (g)", M, "int"], ["Relleno total (g)", R, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada hueso de santo lleva unos 15 g de mazapán y 8 g de relleno de yema. El mazapán va a partes iguales de <strong>almendra molida y azúcar</strong>, que se hace almíbar con agua: un 44 % de almendra, un 44 % de azúcar y un 12 % de agua. El relleno es la mitad de su peso en yema (una yema pesa unos 18 g), con un 35 % de azúcar y un 15 % de agua para el almíbar. El baño lleva unos 4 g de azúcar glas por hueso, desleído con un poco de agua o limón.</p>
+<code class="formula">mazapán = huesos × 15 g → almendra = azúcar = 44 %<br>relleno = huesos × 8 g → yemas = relleno × 0,5 ÷ 18</code>
+<h2>Ejemplo</h2>
+<p>Para 24 huesos de santo hacen falta 360 g de mazapán: <strong>158 g de almendra molida, 158 g de azúcar y 43 ml de agua</strong>. El relleno lleva 5,3 yemas, 67 g de azúcar y 29 ml de agua, y el baño, 96 g de azúcar glas.</p>
+<h2>Consejos</h2>
+<p>Haz un almíbar con el azúcar y el agua, añade la almendra fuera del fuego y mezcla hasta tener una pasta; déjala reposar en la nevera unas horas. Para el relleno, haz otro almíbar, déjalo templar, échalo sobre las yemas batidas sin dejar de remover y espésalo a fuego muy suave. Estira el mazapán entre dos papeles, corta rectángulos de 7 × 5 cm, enróllalos en un palo redondo y déjalos secar un día. Rellénalos con una manga y báñalos en el glaseado.</p>
+""",
+        "faq": [
+            ("¿Cuándo se comen los huesos de santo?", "En torno al 1 de noviembre, el día de Todos los Santos, sobre todo en Madrid y el centro de España, junto con los buñuelos de viento y los panellets en Cataluña."),
+            ("¿Por qué se agrieta el mazapán al enrollarlo?", "Porque está demasiado seco o frío. Amásalo un poco con las manos para que se temple y, si sigue agrietándose, añade unas gotas de agua o clara."),
+            ("¿Se pueden rellenar de otra cosa?", "Sí: además de la yema, se hacen de chocolate, de crema de castaña, de fresa o de coco."),
+        ],
+        "relacionadas": ["mazapan-casero-cantidades", "masa-panellets", "masa-bunuelos-cantidades", "turron-casero-proporciones"],
+    },
 ]
