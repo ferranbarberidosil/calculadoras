@@ -321,3 +321,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Trabajo y sueldo: cuánto cobrar como DJ, precio de un tatuaje, maquillaje de novia e invitadas, ganancias de una peluquera a domicilio y precio de una mudanza con furgoneta; añadidas 11 ideas nuevas a cola.md) | 1601 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 11 ideas nuevas a cola.md) | 1601 |
 | 2026-12-26 | 5 (publicadas directamente, Préstamos e hipotecas: coste mensual de tener la casa en propiedad, primera cuota de la hipoteca según la firma, comisión de apertura financiada o aparte, ahorrar o pedir un préstamo y cuándo pagas la mitad de la hipoteca; descartadas 8 ideas repetidas) | 1606 |
+| 2026-12-26 | 5 (publicadas directamente, Día a día: consumo de una manta eléctrica, coste por taza de café de cápsulas o grano, agua embotellada o del grifo, pilas recargables o desechables y tupper o comer fuera) | 1611 |

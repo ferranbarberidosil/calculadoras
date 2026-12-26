@@ -6007,4 +6007,246 @@ return [["En casa, al año", casa * n, "eur"], ["En el túnel de lavado, al año
         ],
         "relacionadas": ["coste-coche-al-ano", "coste-por-kilometro-coche", "consumo-agua-casa"],
     },
+    {
+        "slug": "consumo-manta-electrica-anual",
+        "titulo": "Cuánta luz gasta una manta eléctrica o un calientacamas",
+        "titulo_seo": "Consumo de una manta eléctrica o un calientacamas: kWh y euros al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kWh y lo que cuesta al año usar una manta eléctrica, un calientacamas o un cojín eléctrico según la potencia, las horas y el nivel de calor.",
+        "palabras": ["cuanto gasta una manta electrica", "consumo manta electrica", "calientacamas consumo", "manta electrica gasta mucho", "coste manta electrica al mes", "manta electrica o calefactor"],
+        "intro": "Mira la potencia en la etiqueta de la manta o del mando (suele estar entre 60 y 150 W) y pon cuántas horas la usas. El nivel de calor cuenta: con el termostato, la resistencia no está encendida todo el rato.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de la manta", "valor": 100, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "h", "etiqueta": "Horas de uso al día", "valor": 2, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "d", "etiqueta": "Días al año que la usas", "valor": 120, "paso": 1, "min": 0, "max": 366, "unidad": "días"},
+            {"id": "niv", "etiqueta": "Tiempo que calienta la resistencia", "valor": 70, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "ayuda": "A máxima potencia, el 100 %. En niveles bajos o cuando ya está caliente, el termostato la apaga a ratos: un 50-70 % es un valor razonable."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = +v.w, h = +v.h, d = +v.d, n = +v.niv / 100, p = +v.p;
+if (!(w > 0)) return "Pon la potencia de la manta en vatios.";
+if (!(h > 0 && h <= 24)) return "Las horas al día tienen que estar entre 0 y 24.";
+if (!(d > 0)) return "Pon cuántos días al año la usas.";
+if (!(n > 0 && n <= 1)) return "El tiempo que calienta tiene que estar entre 1 y 100 %.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var kwhDia = w / 1000 * h * n, kwh = kwhDia * d;
+var cal = 2 * h * d * p;
+return [["Coste al año", kwh * p, "eur"], ["Consumo al año", kwh, "num"], ["Coste por día de uso", kwhDia * p, "eur"],
+        ["Coste al mes (30 días de uso)", kwhDia * 30 * p, "eur"],
+        ["Lo que costaría un calefactor de 2.000 W las mismas horas", cal, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh al día = potencia (W) ÷ 1.000 × horas × % de tiempo que calienta<br>coste al año = kWh al día × días × precio del kWh</code>
+<p>La comparación con el calefactor supone uno de 2.000 W funcionando a plena potencia las mismas horas, para que veas el orden de magnitud.</p>
+<h2>Ejemplo</h2>
+<p>Una manta de 100 W usada 2 horas al día, 120 días al año, calentando el 70 % del tiempo: 0,1 × 2 × 0,7 = 0,14 kWh al día, 16,8 kWh al año. Con la luz a 0,15 €/kWh, <strong>unos 2,52 € al año</strong>, poco más de 2 céntimos por noche. Un calefactor de 2.000 W las mismas horas gastaría unos 72 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una manta eléctrica gasta muy poco porque calienta tu cuerpo directamente y no el aire de la habitación. Por eso es de las formas más baratas de no pasar frío en la cama o en el sofá. Para dormir, lo más seguro es calentar la cama antes y apagarla o usar el temporizador; sigue siempre las instrucciones del fabricante y no la uses si el cable o la tela están dañados.</p>
+""",
+        "faq": [
+            ("¿Gasta mucho una manta eléctrica?", "No: una manta de 100 W un par de horas al día cuesta unos céntimos por noche y pocos euros por invierno."),
+            ("¿Qué gasta más, una manta eléctrica o un calefactor?", "El calefactor, con mucha diferencia: suele tener entre 1.000 y 2.000 W, de 10 a 20 veces más que una manta."),
+            ("¿Cuántos vatios tiene una manta eléctrica?", "Las individuales suelen tener entre 60 y 100 W y las de matrimonio, de 100 a 150 W. Mira la etiqueta."),
+        ],
+        "relacionadas": ["consumo-calefactor-electrico-anual", "consumo-electrodomesticos", "precio-hora-luz", "gasto-calefaccion"],
+    },
+    {
+        "slug": "coste-taza-cafe-capsulas",
+        "titulo": "Cuánto cuesta cada taza de café: cápsulas, grano o molido",
+        "titulo_seo": "Coste por taza de café: cápsulas, cafetera superautomática o de goteo frente al bar",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula lo que te cuesta cada café en casa con cápsulas o con café en grano o molido, contando la cafetera, y cuánto ahorras frente a tomarlo en el bar.",
+        "palabras": ["cuanto cuesta un cafe de capsula", "precio por taza cafe", "capsulas o cafetera superautomatica", "coste cafe en casa al año", "cafe en casa o en el bar", "precio kilo cafe capsulas"],
+        "intro": "Elige cómo haces el café, pon lo que pagas por las cápsulas o por el paquete y lo que te costó la cafetera. Los precios que vienen puestos son orientativos.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Cómo haces el café", "tipo": "opciones", "valor": "cap",
+             "opciones": [("cap", "Con cápsulas"), ("gra", "Con café en grano o molido (superautomática, goteo, italiana…)")]},
+            {"id": "pc", "etiqueta": "Precio de cada cápsula", "valor": 0.35, "paso": "any", "min": 0, "unidad": "€",
+             "segun": {"tipo": {"cap": "Precio de cada cápsula", "gra": None}}},
+            {"id": "kg", "etiqueta": "Precio del café", "valor": 15, "paso": "any", "min": 0, "unidad": "€/kg",
+             "segun": {"tipo": {"cap": None, "gra": "Precio del café"}}},
+            {"id": "g", "etiqueta": "Gramos de café por taza", "valor": 7, "paso": "any", "min": 0, "unidad": "g",
+             "ayuda": "Un espresso lleva de 7 a 9 g; una taza de café de goteo, unos 10 g. Una cápsula suele llevar de 5 a 7 g."},
+            {"id": "maq", "etiqueta": "Precio de la cafetera", "valor": 100, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vida", "etiqueta": "Años que te durará", "valor": 4, "paso": "any", "min": 0.5, "unidad": "años"},
+            {"id": "t", "etiqueta": "Cafés al día", "valor": 2, "paso": "any", "min": 0},
+            {"id": "bar", "etiqueta": "Precio del café en el bar, para comparar", "valor": 1.5, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var cap = v.tipo !== "gra", g = +v.g, t = +v.t, maq = +v.maq, vida = +v.vida, bar = +v.bar;
+if (!(t > 0)) return "Pon cuántos cafés tomas al día.";
+if (!(g > 0)) return "Pon los gramos de café por taza.";
+if (!(vida > 0)) return "Pon los años que te durará la cafetera.";
+if (!(maq >= 0 && bar >= 0)) return "Los precios no pueden ser negativos.";
+var cafe;
+if (cap) { cafe = +v.pc; if (!(cafe > 0)) return "Pon el precio de cada cápsula."; }
+else { if (!(+v.kg > 0)) return "Pon el precio del kilo de café."; cafe = +v.kg * g / 1000; }
+var tazasAnio = t * 365, amort = maq / (vida * tazasAnio), taza = cafe + amort;
+var r = [["Coste por taza", taza, "eur"], ["Café de cada taza", cafe, "eur"], ["Parte de la cafetera en cada taza", amort, "eur"],
+         ["Coste al año", taza * tazasAnio, "eur"], ["Coste al año tomándolo en el bar", bar * tazasAnio, "eur"],
+         ["Ahorro al año frente al bar", (bar - taza) * tazasAnio, "eur"]];
+if (cap) r.push(["Precio del café de las cápsulas por kilo", cafe / g * 1000, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada taza cuesta el café que lleva más la parte de la cafetera que «gastas» en ella:</p>
+<code class="formula">café por taza = precio de la cápsula, o precio del kilo × gramos ÷ 1.000<br>cafetera por taza = precio de la cafetera ÷ (años × cafés al día × 365)</code>
+<p>La luz que gasta la cafetera es de unos pocos céntimos por día y no cambia la comparación; si quieres calcularla, usa la calculadora de consumo de una cafetera. Tampoco se cuentan la leche ni el azúcar, que valen igual en todos los casos.</p>
+<h2>Ejemplo</h2>
+<p>Con cápsulas a 0,35 € y una cafetera de 100 € que dura 4 años, tomando 2 cafés al día: 100 ÷ (4 × 730) = 0,034 € de cafetera por taza, <strong>0,38 € por café</strong> y unos 280 € al año. En el bar a 1,50 € serían 1.095 €. Y esas cápsulas de 7 g salen a 50 € el kilo de café.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las cápsulas son cómodas pero el café sale mucho más caro por kilo. Con café en grano, aunque la cafetera superautomática cueste más, cada taza suele salir más barata si tomas varios cafés al día, porque la máquina se reparte entre más tazas. Si tomas un café al día o menos, una cafetera barata (italiana, de goteo o de émbolo) es lo que menos cuesta.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta un café de cápsula?", "Entre 0,25 y 0,50 € por cápsula, según la marca, más unos céntimos de la cafetera."),
+            ("¿Qué sale más barato, cápsulas o cafetera superautomática?", "Si tomas varios cafés al día, normalmente la superautomática, porque el café en grano cuesta mucho menos por kilo que el de las cápsulas."),
+            ("¿Cuánto ahorro haciendo el café en casa?", "Con 2 cafés al día y el café del bar a 1,50 €, normalmente entre 700 y 900 € al año."),
+        ],
+        "relacionadas": ["consumo-cafetera-anual", "cafe-gramos-por-taza", "proporcion-cafe-agua", "coste-por-uso"],
+    },
+    {
+        "slug": "agua-embotellada-o-grifo",
+        "titulo": "¿Cuánto ahorras bebiendo agua del grifo en vez de embotellada?",
+        "titulo_seo": "Agua embotellada o del grifo con filtro: coste al año y botellas que te ahorras",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara lo que gastas al año en agua embotellada con beber agua del grifo, con jarra filtrante u ósmosis, y cuántas botellas de plástico te ahorras.",
+        "palabras": ["agua embotellada o del grifo", "cuanto cuesta el agua embotellada al año", "ahorro agua del grifo", "jarra filtrante compensa", "osmosis o agua embotellada", "precio litro agua grifo"],
+        "intro": "Pon cuánta agua bebéis en casa, lo que te cuesta el litro embotellado y el precio del agua de tu factura. Si usas jarra filtrante u ósmosis, suma lo que gastas al año en filtros.",
+        "campos": [
+            {"id": "l", "etiqueta": "Agua que bebe cada persona al día", "valor": 1.5, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "n", "etiqueta": "Personas en casa", "valor": 3, "paso": 1, "min": 1},
+            {"id": "pb", "etiqueta": "Precio del agua embotellada", "valor": 0.2, "paso": "any", "min": 0, "unidad": "€/litro",
+             "ayuda": "En garrafas grandes suele estar entre 0,10 y 0,20 € el litro; en botellas de 1,5 litros, entre 0,20 y 0,40 €."},
+            {"id": "pg", "etiqueta": "Precio del agua del grifo (con saneamiento)", "valor": 2, "paso": "any", "min": 0, "unidad": "€/m³"},
+            {"id": "fil", "etiqueta": "Gasto en filtros o mantenimiento al año", "valor": 60, "paso": "any", "min": 0, "unidad": "€/año",
+             "ayuda": "Pon 0 si bebes el agua del grifo tal cual. Una jarra filtrante con un cartucho al mes cuesta unos 50-70 € al año."},
+        ],
+        "calculo": r"""
+var l = +v.l, n = Math.round(+v.n), pb = +v.pb, pg = +v.pg, fil = +v.fil;
+if (!(l > 0 && n >= 1)) return "Pon cuánta agua bebe cada persona y cuántas personas sois.";
+if (!(pb >= 0 && pg >= 0 && fil >= 0)) return "Los precios no pueden ser negativos.";
+var litros = l * n * 365, emb = litros * pb, gri = litros / 1000 * pg + fil;
+return [["Ahorro al año bebiendo agua del grifo", emb - gri, "eur"], ["Agua embotellada al año", emb, "eur"],
+        ["Agua del grifo al año (con filtros)", gri, "eur"], ["Litros que bebéis al año", litros, "int"],
+        ["Botellas de 1,5 litros que te ahorras al año", litros / 1.5, "int"],
+        ["Precio por litro del grifo con filtros", gri / litros, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">litros al año = litros por persona al día × personas × 365<br>embotellada = litros × precio por litro<br>grifo = litros ÷ 1.000 × precio del m³ + filtros al año</code>
+<p>El agua del grifo se paga por metros cúbicos (1 m³ = 1.000 litros), así que cada litro cuesta una fracción de céntimo aunque sumes la depuración y el alcantarillado.</p>
+<h2>Ejemplo</h2>
+<p>Tres personas que beben 1,5 litros al día son 1.642,5 litros al año. Embotellada a 0,20 € el litro cuesta 328,50 €. Del grifo, a 2 €/m³, son 3,29 €; con una jarra filtrante de 60 € al año, 63,29 €. <strong>Ahorras unos 265 € al año</strong> y unas 1.095 botellas de plástico.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En España el agua del grifo es apta para el consumo y está controlada por las autoridades sanitarias; si no te gusta el sabor, normalmente se debe al cloro o a la cal, y una jarra filtrante o dejarla reposar en la nevera lo mejora. Si el filtro cuesta más que el agua embotellada que bebes, no compensa. En viviendas con tuberías muy antiguas, pregunta a tu ayuntamiento o a la empresa del agua por la calidad en tu zona.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta un litro de agua del grifo?", "Con el agua a unos 2 € el metro cúbico, unos 0,2 céntimos el litro: cien veces menos que la embotellada."),
+            ("¿Compensa una jarra filtrante?", "En dinero sí frente al agua embotellada, aunque cuesta más que beberla del grifo tal cual. Cambia el cartucho cuando indique el fabricante."),
+            ("¿Cuánto gasta una familia en agua embotellada al año?", "Tres personas que beben 1,5 litros al día gastan entre 160 y 650 € al año, según compren garrafas o botellas pequeñas."),
+        ],
+        "relacionadas": ["consumo-agua-casa", "agua-diaria", "coste-por-uso", "presupuesto-mensual"],
+    },
+    {
+        "slug": "pilas-recargables-o-desechables",
+        "titulo": "¿Compensan las pilas recargables? Ahorro frente a las desechables",
+        "titulo_seo": "Pilas recargables o desechables: cuánto ahorras y cuándo compensan",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto te ahorras con pilas recargables y cargador frente a comprar pilas desechables, y en cuántos meses recuperas lo que cuestan.",
+        "palabras": ["compensan las pilas recargables", "pilas recargables o alcalinas", "ahorro pilas recargables", "cuantas veces se recarga una pila", "pilas recargables merece la pena", "coste pilas al año"],
+        "intro": "Pon cuántas pilas desechables gastas al año y lo que te cuestan, y el precio de las recargables y del cargador. Los precios que vienen puestos son orientativos.",
+        "campos": [
+            {"id": "n", "etiqueta": "Pilas desechables que gastas al año", "valor": 20, "paso": 1, "min": 0},
+            {"id": "pd", "etiqueta": "Precio de cada pila desechable", "valor": 0.6, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pr", "etiqueta": "Precio de cada pila recargable", "valor": 3, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "car", "etiqueta": "Precio del cargador", "valor": 15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "k", "etiqueta": "Pilas que necesitas a la vez", "valor": 4, "paso": 1, "min": 1,
+             "ayuda": "Las que llevan a la vez tus aparatos que más gastan (mando, juguetes, ratón…). Es el mínimo de recargables que tendrás que comprar."},
+            {"id": "dur", "etiqueta": "Duración de una carga frente a una desechable", "valor": 100, "paso": "any", "min": 1, "unidad": "%",
+             "ayuda": "En aparatos que gastan mucho (cámaras, juguetes con motor), una recargable aguanta lo mismo o más; en los de poco consumo, algo menos."},
+            {"id": "ci", "etiqueta": "Recargas que aguanta cada pila", "valor": 300, "paso": 1, "min": 1,
+             "ayuda": "Los fabricantes anuncian de 500 a 2.000 ciclos, pero en uso real conviene contar con menos."},
+            {"id": "a", "etiqueta": "Años de la comparación", "valor": 5, "paso": "any", "min": 0.5, "unidad": "años"},
+        ],
+        "calculo": r"""
+var n = +v.n, pd = +v.pd, pr = +v.pr, car = +v.car, k = Math.round(+v.k), dur = +v.dur / 100, ci = Math.round(+v.ci), a = +v.a;
+if (!(n > 0)) return "Pon cuántas pilas desechables gastas al año.";
+if (!(pd >= 0 && pr >= 0 && car >= 0)) return "Los precios no pueden ser negativos.";
+if (!(k >= 1 && dur > 0 && ci >= 1 && a > 0)) return "Revisa las pilas a la vez, la duración, las recargas y los años.";
+var desech = n * a * pd;
+var cargas = n * a / dur;
+var compradas = Math.max(k, Math.ceil(cargas / ci));
+var luz = cargas * 0.004 * 0.15;
+var rec = compradas * pr + car + luz;
+var gastoMes = n * pd / 12, inicial = k * pr + car;
+var r = [["Ahorro con recargables en " + String(a).replace(".", ",") + " años", desech - rec, "eur"],
+         ["Gasto con pilas desechables", desech, "eur"], ["Gasto con recargables y cargador", rec, "eur"],
+         ["Pilas recargables que tendrás que comprar", compradas, "int"], ["Recargas que harás en total", cargas, "int"]];
+if (gastoMes > 0) r.push(["Meses para recuperar lo que cuestan", Math.ceil(inicial / gastoMes), "meses"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuenta cuántas pilas desechables gastarías en esos años y cuántas cargas de recargable harían falta para dar el mismo uso:</p>
+<code class="formula">desechables = pilas al año × años × precio<br>cargas = pilas al año × años ÷ duración relativa<br>recargables a comprar = el mayor entre las que usas a la vez y cargas ÷ recargas que aguanta cada una<br>coste recargables = recargables × precio + cargador + luz</code>
+<p>La luz de cada recarga es despreciable: una pila AA de 2.000 mAh guarda unos 2,4 Wh, así que se cuentan unos 4 Wh por carga con las pérdidas del cargador y la luz a 0,15 €/kWh, menos de un céntimo.</p>
+<h2>Ejemplo</h2>
+<p>Con 20 pilas al año a 0,60 €, en 5 años gastarías 60 € en desechables. Con 4 recargables de 3 € y un cargador de 15 €, que aguantan de sobra las 100 cargas, gastas unos 27 €: <strong>ahorras unos 33 €</strong> y recuperas lo que cuestan en unos 27 meses.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las recargables compensan en aparatos que gastan pilas a menudo: mandos de consola, juguetes, ratones y teclados inalámbricos, flashes o linternas. En aparatos que gastan muy poco (relojes de pared, mandos de la tele), una alcalina dura años y la recargable se descarga sola con el tiempo, así que no merece la pena. Las pilas usadas, de los dos tipos, se llevan a un punto de recogida.</p>
+""",
+        "faq": [
+            ("¿Compensan las pilas recargables?", "Sí en aparatos que gastan muchas pilas: con unas 20 pilas al año recuperas lo que cuestan en un par de años."),
+            ("¿Cuántas veces se puede recargar una pila?", "Las de níquel-metal hidruro (NiMH) se anuncian para 500 a 2.000 recargas; en uso real suelen durar varios cientos."),
+            ("¿Dónde no conviene usar pilas recargables?", "En aparatos que gastan muy poco, como relojes o mandos de televisión, porque las recargables se descargan solas con el tiempo."),
+        ],
+        "relacionadas": ["coste-por-uso", "consumo-electrodomesticos", "presupuesto-mensual"],
+    },
+    {
+        "slug": "tupper-o-comer-fuera",
+        "titulo": "¿Cuánto ahorras llevando tupper al trabajo en vez de comer fuera?",
+        "titulo_seo": "Llevar tupper o comer fuera: ahorro al mes y al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto gastas al año comiendo fuera en el trabajo y cuánto ahorras llevando tupper unos días o todos, según el menú y lo que te cuesta cocinar.",
+        "palabras": ["cuanto ahorro llevando tupper", "tupper o comer fuera", "ahorro comer en casa trabajo", "gasto comer fuera al mes", "cuanto cuesta un tupper", "comer de tupper al año"],
+        "intro": "Pon cuántos días comes en el trabajo, cuántos de ellos llevas tupper, lo que te cuesta comer fuera y lo que te sale cada tupper en ingredientes.",
+        "campos": [
+            {"id": "d", "etiqueta": "Días a la semana que comes en el trabajo", "valor": 5, "paso": 1, "min": 1, "max": 7},
+            {"id": "t", "etiqueta": "De esos días, cuántos llevas tupper", "valor": 3, "paso": 1, "min": 0, "max": 7},
+            {"id": "pf", "etiqueta": "Lo que pagas por comer fuera", "valor": 12, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pt", "etiqueta": "Coste de cada tupper en ingredientes", "valor": 2.5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "s", "etiqueta": "Semanas de trabajo al año", "valor": 46, "paso": 1, "min": 1, "max": 52,
+             "ayuda": "Las 52 semanas menos las vacaciones y los festivos. Con un mes de vacaciones y los festivos, unas 46."},
+        ],
+        "calculo": r"""
+var d = Math.round(+v.d), t = Math.round(+v.t), pf = +v.pf, pt = +v.pt, s = Math.round(+v.s);
+if (!(d >= 1 && d <= 7)) return "Los días que comes en el trabajo tienen que estar entre 1 y 7.";
+if (!(t >= 0 && t <= d)) return "Los días con tupper no pueden ser más que los días que comes en el trabajo.";
+if (!(pf >= 0 && pt >= 0)) return "Los precios no pueden ser negativos.";
+if (!(s >= 1 && s <= 52)) return "Las semanas tienen que estar entre 1 y 52.";
+var act = s * (t * pt + (d - t) * pf), fuera = s * d * pf, tup = s * d * pt;
+return [["Lo que gastas ahora al año", act, "eur"], ["Ahorro actual frente a comer siempre fuera", fuera - act, "eur"],
+        ["Ahorro extra si llevas tupper todos los días", act - tup, "eur"], ["Gasto comiendo siempre fuera, al año", fuera, "eur"],
+        ["Gasto llevando siempre tupper, al año", tup, "eur"], ["Lo que gastas ahora al mes", act / 12, "eur"],
+        ["Ahorro por cada tupper", pf - pt, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">gasto al año = semanas × (días de tupper × coste del tupper + días fuera × precio de comer fuera)</code>
+<p>Se compara tu situación actual con los dos extremos: comer siempre fuera y llevar siempre tupper. El gasto al mes es el del año dividido entre 12, para que lo compares con tu presupuesto.</p>
+<h2>Ejemplo</h2>
+<p>Si comes en el trabajo 5 días a la semana, llevas tupper 3 días (2,50 €) y los otros 2 comes un menú de 12 €, durante 46 semanas gastas 46 × (7,50 + 24) = <strong>1.449 € al año</strong>. Comiendo siempre fuera serían 2.760 €, así que ya ahorras 1.311 €; con tupper todos los días gastarías 575 €, 874 € menos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada tupper ahorra la diferencia entre el menú y los ingredientes, y se acumula rápido. Para calcular el coste de un tupper, divide lo que gastas en una compra para cocinar varias raciones entre el número de raciones. El tiempo de cocinar también cuenta: cocinar el fin de semana varias raciones de golpe y congelarlas lo reduce mucho.</p>
+""",
+        "faq": [
+            ("¿Cuánto se ahorra llevando tupper?", "Con un menú de 12 € y un tupper de 2,50 €, unos 9,50 € por día: más de 2.000 € al año si lo llevas todos los días."),
+            ("¿Cuánto cuesta hacer un tupper?", "Cocinando en casa, normalmente entre 1,50 y 4 € por ración, según los ingredientes."),
+            ("¿Cuántas semanas se trabaja al año?", "Unas 46, descontando un mes de vacaciones y los festivos; ajusta el número a tu caso."),
+        ],
+        "relacionadas": ["precio-menu-del-dia", "presupuesto-mensual", "coste-por-uso"],
+    },
 ]

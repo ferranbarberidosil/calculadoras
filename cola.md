@@ -27,11 +27,14 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] consumo-manta-electrica-anual — cuánta luz gasta una manta o un calientacamas eléctrico al año (dia-a-dia)
-- [ ] coste-taza-cafe-capsulas — coste por taza del café de cápsulas, de goteo o de cafetera superautomática (dia-a-dia)
 
 ## Hechas
 
+- [x] consumo-manta-electrica-anual — publicada el 2026-12-26
+- [x] coste-taza-cafe-capsulas — publicada el 2026-12-26
+- [x] agua-embotellada-o-grifo — publicada el 2026-12-26
+- [x] pilas-recargables-o-desechables — publicada el 2026-12-26
+- [x] tupper-o-comer-fuera — publicada el 2026-12-26
 - [x] coste-mensual-vivienda-propiedad — publicada el 2026-12-26
 - [x] hipoteca-primera-cuota-intereses — publicada el 2026-12-26
 - [x] prestamo-comision-apertura-financiada — publicada el 2026-12-26
