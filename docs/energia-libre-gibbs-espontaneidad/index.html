@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la energía libre de Gibbs: ΔG, espontaneidad y temperatura de cambio | TodoCalcula</title>
+<meta name="description" content="Calcula la energía libre de Gibbs ΔG = ΔH − TΔS, si la reacción es espontánea, a qué temperatura cambia y la constante de equilibrio K.">
+<link rel="canonical" href="https://todocalcula.es/energia-libre-gibbs-espontaneidad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la energía libre de Gibbs: ΔG, espontaneidad y temperatura de cambio | TodoCalcula">
+<meta property="og:description" content="Calcula la energía libre de Gibbs ΔG = ΔH − TΔS, si la reacción es espontánea, a qué temperatura cambia y la constante de equilibrio K.">
+<meta property="og:url" content="https://todocalcula.es/energia-libre-gibbs-espontaneidad/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la energía libre de Gibbs (ΔG = ΔH − TΔS)", "url": "https://todocalcula.es/energia-libre-gibbs-espontaneidad/", "description": "Calcula la energía libre de Gibbs ΔG = ΔH − TΔS, si la reacción es espontánea, a qué temperatura cambia y la constante de equilibrio K.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Espontánea quiere decir rápida?", "acceptedAnswer": {"@type": "Answer", "text": "No. El diamante se convierte en grafito de forma espontánea, pero tan despacio que no se nota. La velocidad depende de la energía de activación, no de ΔG."}}, {"@type": "Question", "name": "¿Por qué hay que pasar la entropía a kJ?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la entropía se suele dar en J/(mol·K) y la entalpía en kJ/mol. Si no se divide ΔS entre 1.000, el término TΔS sale mil veces más grande."}}, {"@type": "Question", "name": "¿Qué pasa si ΔH y ΔS tienen el mismo signo?", "acceptedAnswer": {"@type": "Answer", "text": "Que la espontaneidad depende de la temperatura. Si los dos son positivos, la reacción es espontánea por encima de T = ΔH ÷ ΔS; si los dos son negativos, por debajo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la energía libre de Gibbs (ΔG = ΔH − TΔS)", "item": "https://todocalcula.es/energia-libre-gibbs-espontaneidad/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la energía libre de Gibbs (ΔG = ΔH − TΔS)</span></nav>
+  <h1>Calculadora de la energía libre de Gibbs (ΔG = ΔH − TΔS)</h1>
+  <p class="intro">Pon la variación de entalpía (ΔH) en kJ/mol, la de entropía (ΔS) en J/(mol·K) y la temperatura. Verás ΔG, si la reacción es espontánea y a partir de qué temperatura deja de serlo o empieza a serlo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="h"><span class="et">Variación de entalpía ΔH</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="h" name="h" value="178"><span>kJ/mol</span></div></label><label class="campo" for="s"><span class="et">Variación de entropía ΔS</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="s" name="s" value="160.6"><span>J/(mol·K)</span></div></label><label class="campo" for="u"><span class="et">Unidad de la temperatura</span><select id="u" name="u"><option value="c" selected>Grados Celsius (°C)</option><option value="k">Kelvin (K)</option></select></label><label class="campo" for="t"><span class="et">Temperatura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="t" name="t" value="25"><span>°C o K</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La energía libre de Gibbs combina la entalpía y la entropía de una reacción para decir si ocurre por sí sola a presión y temperatura constantes:</p>
+<code class="formula">ΔG = ΔH − T · ΔS<br>T en kelvin (K = °C + 273,15); ΔS se pasa de J a kJ dividiendo entre 1.000<br>temperatura de cambio (ΔG = 0): T = ΔH ÷ ΔS<br>constante de equilibrio: K = e^(−ΔG ÷ (R · T)), con R = 8,314 J/(mol·K)</code>
+<p>Con ΔH y ΔS estándar, el resultado es ΔG° y la constante es la de equilibrio estándar. Se supone que ΔH y ΔS casi no cambian con la temperatura, lo que es una buena aproximación en rangos moderados.</p>
+<h2>Ejemplo</h2>
+<p>La descomposición de la caliza (CaCO₃ → CaO + CO₂) tiene ΔH ≈ +178 kJ/mol y ΔS ≈ +160,6 J/(mol·K). A 25 °C (298,15 K), ΔG = 178 − 298,15 × 0,1606 = <strong>+130,1 kJ/mol</strong>: no es espontánea y K sale 1,60 × 10^-23. La temperatura de cambio es 178.000 ÷ 160,6 = <strong>1.108 K</strong>, unos 835 °C, por eso los hornos de cal trabajan por encima de esa temperatura.</p>
+<h2>Cómo interpretarlo</h2>
+<p>ΔG negativo indica que la reacción es espontánea (favorable termodinámicamente), aunque puede ser muy lenta: la termodinámica no dice nada de la velocidad. ΔG positivo indica que la reacción inversa es la espontánea. Cuanto más negativo es ΔG, mayor es K y más desplazado está el equilibrio hacia los productos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Espontánea quiere decir rápida?</summary><p>No. El diamante se convierte en grafito de forma espontánea, pero tan despacio que no se nota. La velocidad depende de la energía de activación, no de ΔG.</p></details><details><summary>¿Por qué hay que pasar la entropía a kJ?</summary><p>Porque la entropía se suele dar en J/(mol·K) y la entalpía en kJ/mol. Si no se divide ΔS entre 1.000, el término TΔS sale mil veces más grande.</p></details><details><summary>¿Qué pasa si ΔH y ΔS tienen el mismo signo?</summary><p>Que la espontaneidad depende de la temperatura. Si los dos son positivos, la reacción es espontánea por encima de T = ΔH ÷ ΔS; si los dos son negativos, por debajo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-hess-entalpia/"><strong>Calculadora de la ley de Hess: entalpía de reacción</strong><span>Calcula la entalpía de una reacción a partir de las entalpías de formación de reactivos y productos (ley de Hess) y si es exotérmica o endotérmica.</span></a><a class="tarjeta" href="../constante-equilibrio-quimico-kc/"><strong>Constante de equilibrio Kc y cociente de reacción Q</strong><span>Calcula la constante de equilibrio Kc de una reacción aA + bB ⇌ cC + dD con las concentraciones, o compara Q con Kc para saber hacia dónde se desplaza.</span></a><a class="tarjeta" href="../ecuacion-nernst-potencial/"><strong>Calculadora de la ecuación de Nernst</strong><span>Calcula con la ecuación de Nernst el potencial de un electrodo o de una pila fuera de las condiciones estándar, según las concentraciones y la temperatura.</span></a><a class="tarjeta" href="../ley-gases-ideales/"><strong>Calculadora de la ley de los gases ideales (PV = nRT)</strong><span>Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "h", "tipo": "numero"}, {"id": "s", "tipo": "numero"}, {"id": "u", "tipo": "opciones"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var H = +v.h, S = +v.s, T = v.u === "c" ? +v.t + 273.15 : +v.t, R = 8.314462618;
+if (!isFinite(H) || !isFinite(S)) return "Pon ΔH y ΔS.";
+if (!(T > 0)) return "La temperatura absoluta tiene que ser mayor que 0 K.";
+var G = H - T * S / 1000;
+var esp = G < 0 ? "Sí, es espontánea a esa temperatura (ΔG < 0)" : G > 0 ? "No es espontánea a esa temperatura (ΔG > 0); la inversa sí lo es" : "Está en equilibrio (ΔG = 0)";
+var tipo;
+if (H < 0 && S > 0) tipo = "Espontánea a cualquier temperatura (ΔH < 0 y ΔS > 0)";
+else if (H > 0 && S < 0) tipo = "No espontánea a ninguna temperatura (ΔH > 0 y ΔS < 0)";
+else if (H < 0 && S < 0) tipo = "Espontánea solo por debajo de la temperatura de cambio";
+else if (H > 0 && S > 0) tipo = "Espontánea solo por encima de la temperatura de cambio";
+else tipo = "Depende solo del término que no es cero";
+var r = [["ΔG", G, "num"], ["¿Es espontánea?", esp, "texto"], ["Comportamiento con la temperatura", tipo, "texto"], ["Término TΔS (kJ/mol)", T * S / 1000, "num"], ["Temperatura usada (K)", T, "num"]];
+if (H !== 0 && S !== 0 && H * S > 0) { var Tc = H * 1000 / S; r.push(["Temperatura de cambio (K)", Tc, "num"], ["Temperatura de cambio (°C)", Tc - 273.15, "num"]); }
+var lnK = -G * 1000 / (R * T);
+var lg = lnK / Math.LN10;
+if (lg > -3 && lg < 6) r.push(["Constante de equilibrio K", Math.exp(lnK), "num"]);
+else { var ex = Math.floor(lg), man = Math.pow(10, lg - ex); if (man >= 9.995) { man = 1; ex++; } r.push(["Constante de equilibrio K", man.toFixed(2).replace(".", ",") + " × 10^" + ex, "texto"]); }
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

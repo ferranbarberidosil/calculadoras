@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del VWAP: precio medio ponderado por volumen de tus operaciones o velas | TodoCalcula</title>
+<meta name="description" content="Calcula el VWAP, el precio medio ponderado por volumen, de una lista de operaciones o velas, y lo compara con el último precio y con la media simple.">
+<link rel="canonical" href="https://todocalcula.es/vwap-precio-medio-ponderado-volumen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del VWAP: precio medio ponderado por volumen de tus operaciones o velas | TodoCalcula">
+<meta property="og:description" content="Calcula el VWAP, el precio medio ponderado por volumen, de una lista de operaciones o velas, y lo compara con el último precio y con la media simple.">
+<meta property="og:url" content="https://todocalcula.es/vwap-precio-medio-ponderado-volumen/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del VWAP (precio medio ponderado por volumen)", "url": "https://todocalcula.es/vwap-precio-medio-ponderado-volumen/", "description": "Calcula el VWAP, el precio medio ponderado por volumen, de una lista de operaciones o velas, y lo compara con el último precio y con la media simple.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre el VWAP y una media móvil?", "acceptedAnswer": {"@type": "Answer", "text": "La media móvil promedia los cierres de varias sesiones sin mirar el volumen. El VWAP pondera cada precio por lo que se negoció en él y suele calcularse dentro de un mismo día."}}, {"@type": "Question", "name": "¿Puedo usarlo para mi precio medio de compra?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pon el precio y el número de acciones de cada compra y el VWAP será tu precio medio, sin contar comisiones."}}, {"@type": "Question", "name": "¿Por qué se usa el precio típico con velas?", "acceptedAnswer": {"@type": "Answer", "text": "Porque una vela no dice a qué precio exacto se hizo cada operación. La media de máximo, mínimo y cierre es la aproximación habitual."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del VWAP (precio medio ponderado por volumen)", "item": "https://todocalcula.es/vwap-precio-medio-ponderado-volumen/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del VWAP (precio medio ponderado por volumen)</span></nav>
+  <h1>Calculadora del VWAP (precio medio ponderado por volumen)</h1>
+  <p class="intro">Pega las operaciones o velas en orden, separadas por punto y coma. En cada una pon el precio y el volumen; si usas velas, puedes poner máximo, mínimo, cierre y volumen.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="t"><span class="et">Qué datos pones</span><select id="t" name="t"><option value="pv" selected>Precio y volumen de cada operación</option><option value="vela">Velas: máximo, mínimo, cierre y volumen</option></select></label><label class="campo" for="ops" data-segun="{&quot;t&quot;: {&quot;vela&quot;: &quot;Velas: máximo mínimo cierre volumen; …&quot;}}"><span class="et">Operaciones: precio volumen; …</span><input type="text" autocomplete="off" id="ops" name="ops" value="25.10 1200; 25.25 800; 25.18 1500; 25.40 600; 25.32 2000; 25.50 900" placeholder="Por ejemplo: 25.10 1200; 25.25 800; 25.18 1500"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El VWAP es el precio medio al que se ha negociado un valor, dando más peso a los precios en los que se movió más volumen:</p>
+<code class="formula">VWAP = Σ (precio × volumen) ÷ Σ volumen<br>con velas: precio típico = (máximo + mínimo + cierre) ÷ 3</code>
+<p>Normalmente se calcula desde la apertura de la sesión y se reinicia cada día.</p>
+<h2>Ejemplo</h2>
+<p>Con las 6 operaciones del ejemplo se negocian 7.000 acciones por un importe de 176.920 €. El VWAP es 176.920 ÷ 7.000 = <strong>25,27</strong>. La media simple de los seis precios es 25,29, algo más alta porque mucho volumen se negoció en los precios más bajos. El último precio, 25,50, queda un 0,89 % por encima del VWAP.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el precio está por encima del VWAP, quien compró durante el día va de media en ganancias, y muchos lo leen como fuerza compradora. Los gestores lo usan para medir si han comprado o vendido bien: comprar por debajo del VWAP es comprar mejor que la media del mercado. También sirve para calcular el precio medio de tus propias compras en varias órdenes. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre el VWAP y una media móvil?</summary><p>La media móvil promedia los cierres de varias sesiones sin mirar el volumen. El VWAP pondera cada precio por lo que se negoció en él y suele calcularse dentro de un mismo día.</p></details><details><summary>¿Puedo usarlo para mi precio medio de compra?</summary><p>Sí. Pon el precio y el número de acciones de cada compra y el VWAP será tu precio medio, sin contar comisiones.</p></details><details><summary>¿Por qué se usa el precio típico con velas?</summary><p>Porque una vela no dice a qué precio exacto se hizo cada operación. La media de máximo, mínimo y cierre es la aproximación habitual.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../media-movil-exponencial-ema-trading/"><strong>Calculadora de la media móvil exponencial (EMA)</strong><span>Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.</span></a><a class="tarjeta" href="../coste-spread-compraventa/"><strong>Calculadora del coste del spread</strong><span>Calcula el spread entre el precio de compra y el de venta, cuánto te cuesta en cada operación y al año, y cuánto tiene que subir el precio para no perder.</span></a><a class="tarjeta" href="../media-movil/"><strong>Calculadora de media móvil</strong><span>Calcula la media móvil simple, ponderada o exponencial de una serie de datos con el periodo que elijas. Pega los valores y listo.</span></a><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "t", "tipo": "opciones"}, {"id": "ops", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ops || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var vela = v.t === "vela", nn = vela ? 4 : 2, pv = 0, vol = 0, sp = 0, i, ult = 0;
+if (!filas.length) return "Escribe al menos una operación.";
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== nn || t.some(function (x) { return !isFinite(x); })) return "La fila " + (i + 1) + " tiene que tener " + nn + " números: " + (vela ? "máximo, mínimo, cierre y volumen." : "precio y volumen.");
+  if (t[nn - 1] < 0) return "El volumen de la fila " + (i + 1) + " no puede ser negativo.";
+  if (vela && t[1] > t[0]) return "En la fila " + (i + 1) + " el mínimo es mayor que el máximo.";
+  var p = vela ? (t[0] + t[1] + t[2]) / 3 : t[0];
+  pv += p * t[nn - 1]; vol += t[nn - 1]; sp += p; ult = vela ? t[2] : t[0];
+}
+if (!(vol > 0)) return "El volumen total tiene que ser mayor que 0.";
+var w = pv / vol;
+return [["VWAP", w, "num"], ["Volumen total", vol, "num"], ["Importe total negociado", pv, "num"], ["Precio medio simple (sin ponderar)", sp / filas.length, "num"],
+  ["Último precio", ult, "num"], ["Último precio respecto al VWAP", (ult - w) / w * 100, "pct"],
+  ["Lectura", ult > w ? "El precio está por encima del VWAP" : ult < w ? "El precio está por debajo del VWAP" : "El precio coincide con el VWAP", "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

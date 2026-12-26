@@ -336,3 +336,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Ciencia y Conversores: ecuación de Nernst, constante de equilibrio Kc y cociente Q, normalidad de una disolución, micras a mils y pies por minuto a metros por segundo) | 1656 |
 | 2026-12-26 | 5 (publicadas directamente, Día a día, Tecnología y Jardín: coste de la calefacción con aerotermia, coste anual de una web, producción de pimientos, producción de calabacín y lechugas por metro cuadrado; añadidas 15 ideas nuevas a cola.md) | 1661 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 15 ideas nuevas a cola.md) | 1661 |
+| 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión y Ciencia: MACD, media móvil exponencial EMA, oscilador estocástico, VWAP y energía libre de Gibbs) | 1666 |

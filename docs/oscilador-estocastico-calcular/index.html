@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del oscilador estocástico: %K y %D a partir de máximos, mínimos y cierres | TodoCalcula</title>
+<meta name="description" content="Calcula el oscilador estocástico %K y su media %D a partir de los máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.">
+<link rel="canonical" href="https://todocalcula.es/oscilador-estocastico-calcular/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del oscilador estocástico: %K y %D a partir de máximos, mínimos y cierres | TodoCalcula">
+<meta property="og:description" content="Calcula el oscilador estocástico %K y su media %D a partir de los máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.">
+<meta property="og:url" content="https://todocalcula.es/oscilador-estocastico-calcular/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del oscilador estocástico (%K y %D)", "url": "https://todocalcula.es/oscilador-estocastico-calcular/", "description": "Calcula el oscilador estocástico %K y su media %D a partir de los máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre el estocástico rápido y el lento?", "acceptedAnswer": {"@type": "Answer", "text": "El rápido usa el %K tal cual y es muy nervioso. El lento suaviza el %K con una media de 3 sesiones, lo que reduce las señales falsas. Es el que muestran por defecto muchas plataformas (14, 3, 3)."}}, {"@type": "Question", "name": "¿Es lo mismo que el RSI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Los dos oscilan entre 0 y 100, pero el RSI compara subidas y bajadas de los cierres y el estocástico mira dónde está el cierre dentro del rango de máximos y mínimos."}}, {"@type": "Question", "name": "¿Por qué hacen falta máximos y mínimos?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el rango de cada sesión forma parte de la fórmula. Si solo tienes cierres, puedes poner el cierre como máximo y mínimo, pero el resultado será menos fiable."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del oscilador estocástico (%K y %D)", "item": "https://todocalcula.es/oscilador-estocastico-calcular/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del oscilador estocástico (%K y %D)</span></nav>
+  <h1>Calculadora del oscilador estocástico (%K y %D)</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo cierre; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="52 50 51; 53 50.5 52.5; 54 52 53; 53.5 51.5 52; 53 51 52.5; 54.5 52 54; 55 53 54.5; 56 54 55.5; 55.5 53.5 54; 55 53 54.5; 56.5 54 56; 57 55 56.5; 57.5 55.5 57; 58 56 57.5; 58.5 56.5 58; 58 56 56.5; 57 55 55.5; 56 54.5 55; 56.5 54.5 56" placeholder="Por ejemplo: 52 50 51; 53 50.5 52.5; 54 52 53"></label><label class="campo" for="n"><span class="et">Periodo de %K</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="14"><span>sesiones</span></div></label><label class="campo" for="m"><span class="et">Periodo de %D</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="m" name="m" value="3"><span>sesiones</span></div></label><label class="campo" for="t"><span class="et">Tipo</span><select id="t" name="t"><option value="rapido" selected>Rápido (%K sin suavizar)</option><option value="lento">Lento (%K suavizado con %D)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El oscilador estocástico, popularizado por George Lane, mide dónde está el cierre dentro del rango de máximos y mínimos de las últimas n sesiones:</p>
+<code class="formula">%K = (cierre − mínimo de n sesiones) ÷ (máximo de n sesiones − mínimo de n sesiones) × 100<br>%D = media simple de los m últimos %K<br>estocástico lento: el %K se suaviza primero con una media de m sesiones y %D es la media de ese %K suavizado</code>
+<h2>Ejemplo</h2>
+<p>Con las 19 sesiones del ejemplo, en la última el máximo de las 14 últimas sesiones es 58,5 y el mínimo, 52. El cierre de 56 da %K = (56 − 52) ÷ (58,5 − 52) × 100 = <strong>61,5</strong>. Los tres últimos %K son 60, 53,3 y 61,5, y su media es %D = <strong>58,3</strong>. Como %K acaba de pasar por encima de %D en zona neutral, el precio recupera algo de impulso.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por encima de 80 se suele hablar de sobrecompra y por debajo de 20, de sobreventa. El cruce de %K por encima de %D se lee como señal de compra, sobre todo si ocurre en sobreventa, y el cruce hacia abajo en sobrecompra, como señal de venta. En tendencias fuertes el estocástico puede pasar mucho tiempo en los extremos sin que el precio se dé la vuelta. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre el estocástico rápido y el lento?</summary><p>El rápido usa el %K tal cual y es muy nervioso. El lento suaviza el %K con una media de 3 sesiones, lo que reduce las señales falsas. Es el que muestran por defecto muchas plataformas (14, 3, 3).</p></details><details><summary>¿Es lo mismo que el RSI?</summary><p>No. Los dos oscilan entre 0 y 100, pero el RSI compara subidas y bajadas de los cierres y el estocástico mira dónde está el cierre dentro del rango de máximos y mínimos.</p></details><details><summary>¿Por qué hacen falta máximos y mínimos?</summary><p>Porque el rango de cada sesión forma parte de la fórmula. Si solo tienes cierres, puedes poner el cierre como máximo y mínimo, pero el resultado será menos fiable.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../atr-volatilidad-stop-loss/"><strong>Calculadora del ATR y del stop loss por volatilidad</strong><span>Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.</span></a><a class="tarjeta" href="../bandas-bollinger-calcular/"><strong>Calculadora de bandas de Bollinger</strong><span>Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "n", "tipo": "numero"}, {"id": "m", "tipo": "numero"}, {"id": "t", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i, j;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n), m = Math.round(+v.m), lento = v.t === "lento";
+if (!(n >= 1 && m >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+var hace = n + (lento ? 2 * m - 1 : m - 1);
+if (S.length < hace) return "Hacen falta al menos " + hace + " sesiones; has puesto " + S.length + ".";
+var K = [];
+for (i = n - 1; i < S.length; i++) {
+  var hh = -Infinity, ll = Infinity;
+  for (j = i - n + 1; j <= i; j++) { if (S[j][0] > hh) hh = S[j][0]; if (S[j][1] < ll) ll = S[j][1]; }
+  K.push(hh > ll ? (S[i][2] - ll) / (hh - ll) * 100 : 50);
+}
+function media(a, p) { var r = []; for (var x = p - 1; x < a.length; x++) { var s = 0; for (var y = x - p + 1; y <= x; y++) s += a[y]; r.push(s / p); } return r; }
+var k = lento ? media(K, m) : K, d = media(k, m), kh = k[k.length - 1], dh = d[d.length - 1];
+var z = kh >= 80 ? "Sobrecompra (80 o más)" : kh <= 20 ? "Sobreventa (20 o menos)" : "Zona neutral (entre 20 y 80)";
+var r = [["%K", kh, "num"], ["%D", dh, "num"], ["Zona", z, "texto"]];
+if (d.length >= 2) {
+  var k0 = k[k.length - 2], d0 = d[d.length - 2];
+  r.push(["Cruce", k0 <= d0 && kh > dh ? "%K acaba de cruzar %D hacia arriba" : k0 >= d0 && kh < dh ? "%K acaba de cruzar %D hacia abajo" : kh > dh ? "%K sigue por encima de %D" : "%K sigue por debajo de %D", "texto"]);
+}
+r.push(["%K sin suavizar de la última sesión", K[K.length - 1], "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

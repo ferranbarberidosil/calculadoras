@@ -6481,4 +6481,55 @@ return [["Normalidad", neq / L, "num"], ["Molaridad", mol / L, "num"], ["Equival
         ],
         "relacionadas": ["molaridad-disolucion", "titulacion-acido-base", "masa-molar", "molalidad-fraccion-molar"],
     },
+    {
+        "slug": "energia-libre-gibbs-espontaneidad",
+        "titulo": "Calculadora de la energía libre de Gibbs (ΔG = ΔH − TΔS)",
+        "titulo_seo": "Calculadora de la energía libre de Gibbs: ΔG, espontaneidad y temperatura de cambio",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la energía libre de Gibbs ΔG = ΔH − TΔS, si la reacción es espontánea, a qué temperatura cambia y la constante de equilibrio K.",
+        "palabras": ["energia libre de gibbs", "delta g", "dg = dh - tds", "espontaneidad reaccion", "calcular gibbs", "temperatura espontanea", "gibbs constante de equilibrio", "entalpia entropia"],
+        "intro": "Pon la variación de entalpía (ΔH) en kJ/mol, la de entropía (ΔS) en J/(mol·K) y la temperatura. Verás ΔG, si la reacción es espontánea y a partir de qué temperatura deja de serlo o empieza a serlo.",
+        "campos": [
+            {"id": "h", "etiqueta": "Variación de entalpía ΔH", "valor": 178, "paso": "any", "unidad": "kJ/mol"},
+            {"id": "s", "etiqueta": "Variación de entropía ΔS", "valor": 160.6, "paso": "any", "unidad": "J/(mol·K)"},
+            {"id": "u", "etiqueta": "Unidad de la temperatura", "tipo": "opciones", "valor": "c", "opciones": [("c", "Grados Celsius (°C)"), ("k", "Kelvin (K)")]},
+            {"id": "t", "etiqueta": "Temperatura", "valor": 25, "paso": "any", "unidad": "°C o K"},
+        ],
+        "calculo": r"""
+var H = +v.h, S = +v.s, T = v.u === "c" ? +v.t + 273.15 : +v.t, R = 8.314462618;
+if (!isFinite(H) || !isFinite(S)) return "Pon ΔH y ΔS.";
+if (!(T > 0)) return "La temperatura absoluta tiene que ser mayor que 0 K.";
+var G = H - T * S / 1000;
+var esp = G < 0 ? "Sí, es espontánea a esa temperatura (ΔG < 0)" : G > 0 ? "No es espontánea a esa temperatura (ΔG > 0); la inversa sí lo es" : "Está en equilibrio (ΔG = 0)";
+var tipo;
+if (H < 0 && S > 0) tipo = "Espontánea a cualquier temperatura (ΔH < 0 y ΔS > 0)";
+else if (H > 0 && S < 0) tipo = "No espontánea a ninguna temperatura (ΔH > 0 y ΔS < 0)";
+else if (H < 0 && S < 0) tipo = "Espontánea solo por debajo de la temperatura de cambio";
+else if (H > 0 && S > 0) tipo = "Espontánea solo por encima de la temperatura de cambio";
+else tipo = "Depende solo del término que no es cero";
+var r = [["ΔG", G, "num"], ["¿Es espontánea?", esp, "texto"], ["Comportamiento con la temperatura", tipo, "texto"], ["Término TΔS (kJ/mol)", T * S / 1000, "num"], ["Temperatura usada (K)", T, "num"]];
+if (H !== 0 && S !== 0 && H * S > 0) { var Tc = H * 1000 / S; r.push(["Temperatura de cambio (K)", Tc, "num"], ["Temperatura de cambio (°C)", Tc - 273.15, "num"]); }
+var lnK = -G * 1000 / (R * T);
+var lg = lnK / Math.LN10;
+if (lg > -3 && lg < 6) r.push(["Constante de equilibrio K", Math.exp(lnK), "num"]);
+else { var ex = Math.floor(lg), man = Math.pow(10, lg - ex); if (man >= 9.995) { man = 1; ex++; } r.push(["Constante de equilibrio K", man.toFixed(2).replace(".", ",") + " × 10^" + ex, "texto"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La energía libre de Gibbs combina la entalpía y la entropía de una reacción para decir si ocurre por sí sola a presión y temperatura constantes:</p>
+<code class="formula">ΔG = ΔH − T · ΔS<br>T en kelvin (K = °C + 273,15); ΔS se pasa de J a kJ dividiendo entre 1.000<br>temperatura de cambio (ΔG = 0): T = ΔH ÷ ΔS<br>constante de equilibrio: K = e^(−ΔG ÷ (R · T)), con R = 8,314 J/(mol·K)</code>
+<p>Con ΔH y ΔS estándar, el resultado es ΔG° y la constante es la de equilibrio estándar. Se supone que ΔH y ΔS casi no cambian con la temperatura, lo que es una buena aproximación en rangos moderados.</p>
+<h2>Ejemplo</h2>
+<p>La descomposición de la caliza (CaCO₃ → CaO + CO₂) tiene ΔH ≈ +178 kJ/mol y ΔS ≈ +160,6 J/(mol·K). A 25 °C (298,15 K), ΔG = 178 − 298,15 × 0,1606 = <strong>+130,1 kJ/mol</strong>: no es espontánea y K sale 1,60 × 10^-23. La temperatura de cambio es 178.000 ÷ 160,6 = <strong>1.108 K</strong>, unos 835 °C, por eso los hornos de cal trabajan por encima de esa temperatura.</p>
+<h2>Cómo interpretarlo</h2>
+<p>ΔG negativo indica que la reacción es espontánea (favorable termodinámicamente), aunque puede ser muy lenta: la termodinámica no dice nada de la velocidad. ΔG positivo indica que la reacción inversa es la espontánea. Cuanto más negativo es ΔG, mayor es K y más desplazado está el equilibrio hacia los productos.</p>
+""",
+        "faq": [
+            ("¿Espontánea quiere decir rápida?", "No. El diamante se convierte en grafito de forma espontánea, pero tan despacio que no se nota. La velocidad depende de la energía de activación, no de ΔG."),
+            ("¿Por qué hay que pasar la entropía a kJ?", "Porque la entropía se suele dar en J/(mol·K) y la entalpía en kJ/mol. Si no se divide ΔS entre 1.000, el término TΔS sale mil veces más grande."),
+            ("¿Qué pasa si ΔH y ΔS tienen el mismo signo?", "Que la espontaneidad depende de la temperatura. Si los dos son positivos, la reacción es espontánea por encima de T = ΔH ÷ ΔS; si los dos son negativos, por debajo."),
+        ],
+        "relacionadas": ["ley-de-hess-entalpia", "constante-equilibrio-quimico-kc", "ecuacion-nernst-potencial", "ley-gases-ideales"],
+    },
 ]

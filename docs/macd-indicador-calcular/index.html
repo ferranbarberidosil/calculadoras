@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del MACD: línea MACD, línea de señal e histograma a partir de los cierres | TodoCalcula</title>
+<meta name="description" content="Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.">
+<link rel="canonical" href="https://todocalcula.es/macd-indicador-calcular/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del MACD: línea MACD, línea de señal e histograma a partir de los cierres | TodoCalcula">
+<meta property="og:description" content="Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.">
+<meta property="og:url" content="https://todocalcula.es/macd-indicador-calcular/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del MACD (12, 26, 9)", "url": "https://todocalcula.es/macd-indicador-calcular/", "description": "Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significan los números 12, 26 y 9?", "acceptedAnswer": {"@type": "Answer", "text": "Son los periodos de las tres medias: la exponencial rápida de 12 sesiones, la lenta de 26 y la de 9 sesiones que se aplica al propio MACD para hacer la línea de señal."}}, {"@type": "Question", "name": "¿Por qué no me sale igual que en mi plataforma?", "acceptedAnswer": {"@type": "Answer", "text": "Las medias exponenciales dependen de todo el histórico. Si tu plataforma usa cientos de sesiones y tú pones 40, habrá pequeñas diferencias que se reducen al poner más cierres."}}, {"@type": "Question", "name": "¿Sirve con velas semanales u horarias?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pon los cierres del marco temporal que uses: el cálculo es el mismo y las señales se refieren a ese marco."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del MACD (12, 26, 9)", "item": "https://todocalcula.es/macd-indicador-calcular/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del MACD (12, 26, 9)</span></nav>
+  <h1>Calculadora del MACD (12, 26, 9)</h1>
+  <p class="intro">Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con los periodos clásicos (12, 26 y 9) hacen falta al menos 34 cierres.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Precios de cierre (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="100.4 101.1 102.2 103.6 105.1 106.6 108 109.2 110.1 110.6 110.7 110.4 109.8 109 108.2 107.4 106.8 106.5 106.5 106.9 107.7 108.8 110.2 111.7 113.2 114.6 115.8 116.6 117.1 117.2 116.9 116.3 115.5 114.7 113.9 113.3 113 113.1 113.6 114.5" placeholder="Por ejemplo: 100.4 101.1 102.2 103.6 ..."></label><label class="campo" for="f"><span class="et">Periodo de la media rápida</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="f" name="f" value="12"><span>sesiones</span></div></label><label class="campo" for="l"><span class="et">Periodo de la media lenta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="2" id="l" name="l" value="26"><span>sesiones</span></div></label><label class="campo" for="s"><span class="et">Periodo de la línea de señal</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="s" name="s" value="9"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El MACD (Moving Average Convergence Divergence), creado por Gerald Appel, compara dos medias móviles exponenciales del precio:</p>
+<code class="formula">línea MACD = EMA de 12 sesiones − EMA de 26 sesiones<br>línea de señal = EMA de 9 sesiones de la línea MACD<br>histograma = línea MACD − línea de señal<br>EMA de hoy = cierre × k + EMA de ayer × (1 − k), con k = 2 ÷ (n + 1)</code>
+<p>Cada media exponencial arranca con la media simple de sus n primeros datos. Por eso las plataformas pueden dar valores algo distintos si usan un histórico más largo: cuantos más cierres pongas, más se parecerá el resultado.</p>
+<h2>Ejemplo</h2>
+<p>Con los 40 cierres del ejemplo, la EMA de 12 sesiones queda en 113,94 y la de 26 en 112,40, así que la línea MACD sale <strong>1,54</strong>. La señal es <strong>2,07</strong> y el histograma, <strong>−0,53</strong>. El MACD sigue por encima de cero, pero por debajo de su señal: el impulso alcista se ha frenado. Como el histograma de la sesión anterior era −0,60, la caída pierde fuerza.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un cruce del MACD por encima de la señal se lee como impulso alcista y por debajo, como impulso bajista. Que el MACD esté por encima de cero indica que la tendencia de corto plazo va por encima de la de medio plazo. El histograma muestra si ese impulso crece o se agota. Es un indicador que va con retraso y da muchas señales falsas en mercados laterales; úsalo junto a otros. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significan los números 12, 26 y 9?</summary><p>Son los periodos de las tres medias: la exponencial rápida de 12 sesiones, la lenta de 26 y la de 9 sesiones que se aplica al propio MACD para hacer la línea de señal.</p></details><details><summary>¿Por qué no me sale igual que en mi plataforma?</summary><p>Las medias exponenciales dependen de todo el histórico. Si tu plataforma usa cientos de sesiones y tú pones 40, habrá pequeñas diferencias que se reducen al poner más cierres.</p></details><details><summary>¿Sirve con velas semanales u horarias?</summary><p>Sí. Pon los cierres del marco temporal que uses: el cálculo es el mismo y las señales se refieren a ese marco.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../media-movil-exponencial-ema-trading/"><strong>Calculadora de la media móvil exponencial (EMA)</strong><span>Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.</span></a><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../bandas-bollinger-calcular/"><strong>Calculadora de bandas de Bollinger</strong><span>Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.</span></a><a class="tarjeta" href="../media-movil/"><strong>Calculadora de media móvil</strong><span>Calcula la media móvil simple, ponderada o exponencial de una serie de datos con el periodo que elijas. Pega los valores y listo.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "f", "tipo": "numero"}, {"id": "l", "tipo": "numero"}, {"id": "s", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+var f = Math.round(+v.f), l = Math.round(+v.l), s = Math.round(+v.s);
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+if (!(f >= 1 && l >= 2 && s >= 1)) return "Los periodos tienen que ser números enteros positivos.";
+if (f >= l) return "La media rápida tiene que tener un periodo menor que la lenta.";
+if (xs.length < l + s) return "Hacen falta al menos " + (l + s) + " cierres para ver la señal de hoy y la de ayer; has puesto " + xs.length + ".";
+function ema(a, n) { var r = [], k = 2 / (n + 1), m = 0, i; for (i = 0; i < a.length; i++) { if (i < n - 1) { r.push(null); m += a[i]; } else if (i === n - 1) { m = (m + a[i]) / n; r.push(m); } else { m = a[i] * k + m * (1 - k); r.push(m); } } return r; }
+var ef = ema(xs, f), el = ema(xs, l), md = [], i;
+for (i = l - 1; i < xs.length; i++) md.push(ef[i] - el[i]);
+var sg = ema(md, s), u = md.length - 1;
+var mac = md[u], sen = sg[u], his = mac - sen, mac0 = md[u - 1], sen0 = sg[u - 1], his0 = mac0 - sen0;
+var z;
+if (his0 <= 0 && his > 0) z = "Cruce alcista: el MACD acaba de cruzar por encima de la señal";
+else if (his0 >= 0 && his < 0) z = "Cruce bajista: el MACD acaba de cruzar por debajo de la señal";
+else if (his > 0) z = his > his0 ? "MACD por encima de la señal, con fuerza creciente" : "MACD por encima de la señal, perdiendo fuerza";
+else z = his < his0 ? "MACD por debajo de la señal, con fuerza bajista creciente" : "MACD por debajo de la señal, perdiendo fuerza bajista";
+return [["Línea MACD", mac, "num"], ["Línea de señal", sen, "num"], ["Histograma", his, "num"], ["Situación", z, "texto"],
+  ["MACD por encima o debajo de cero", mac >= 0 ? "Por encima de cero: la media rápida va por encima de la lenta" : "Por debajo de cero: la media rápida va por debajo de la lenta", "texto"],
+  ["Histograma de la sesión anterior", his0, "num"], ["Media exponencial rápida", ef[xs.length - 1], "num"], ["Media exponencial lenta", el[xs.length - 1], "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -6988,4 +6988,217 @@ return [["Spread", s, "num"], ["Spread sobre el precio medio", s / mid * 100, "p
         ],
         "relacionadas": ["coste-broker-anual", "cambio-divisa-comision", "ganancia-criptomonedas"],
     },
+    {
+        "slug": "macd-indicador-calcular",
+        "titulo": "Calculadora del MACD (12, 26, 9)",
+        "titulo_seo": "Calculadora del MACD: línea MACD, línea de señal e histograma a partir de los cierres",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.",
+        "palabras": ["macd", "calcular macd", "macd 12 26 9", "indicador macd", "linea de señal macd", "histograma macd", "cruce macd", "macd formula"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con los periodos clásicos (12, 26 y 9) hacen falta al menos 34 cierres.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "100.4 101.1 102.2 103.6 105.1 106.6 108 109.2 110.1 110.6 110.7 110.4 109.8 109 108.2 107.4 106.8 106.5 106.5 106.9 107.7 108.8 110.2 111.7 113.2 114.6 115.8 116.6 117.1 117.2 116.9 116.3 115.5 114.7 113.9 113.3 113 113.1 113.6 114.5", "ejemplo": "Por ejemplo: 100.4 101.1 102.2 103.6 ..."},
+            {"id": "f", "etiqueta": "Periodo de la media rápida", "valor": 12, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "l", "etiqueta": "Periodo de la media lenta", "valor": 26, "unidad": "sesiones", "min": 2, "paso": 1},
+            {"id": "s", "etiqueta": "Periodo de la línea de señal", "valor": 9, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+var f = Math.round(+v.f), l = Math.round(+v.l), s = Math.round(+v.s);
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+if (!(f >= 1 && l >= 2 && s >= 1)) return "Los periodos tienen que ser números enteros positivos.";
+if (f >= l) return "La media rápida tiene que tener un periodo menor que la lenta.";
+if (xs.length < l + s) return "Hacen falta al menos " + (l + s) + " cierres para ver la señal de hoy y la de ayer; has puesto " + xs.length + ".";
+function ema(a, n) { var r = [], k = 2 / (n + 1), m = 0, i; for (i = 0; i < a.length; i++) { if (i < n - 1) { r.push(null); m += a[i]; } else if (i === n - 1) { m = (m + a[i]) / n; r.push(m); } else { m = a[i] * k + m * (1 - k); r.push(m); } } return r; }
+var ef = ema(xs, f), el = ema(xs, l), md = [], i;
+for (i = l - 1; i < xs.length; i++) md.push(ef[i] - el[i]);
+var sg = ema(md, s), u = md.length - 1;
+var mac = md[u], sen = sg[u], his = mac - sen, mac0 = md[u - 1], sen0 = sg[u - 1], his0 = mac0 - sen0;
+var z;
+if (his0 <= 0 && his > 0) z = "Cruce alcista: el MACD acaba de cruzar por encima de la señal";
+else if (his0 >= 0 && his < 0) z = "Cruce bajista: el MACD acaba de cruzar por debajo de la señal";
+else if (his > 0) z = his > his0 ? "MACD por encima de la señal, con fuerza creciente" : "MACD por encima de la señal, perdiendo fuerza";
+else z = his < his0 ? "MACD por debajo de la señal, con fuerza bajista creciente" : "MACD por debajo de la señal, perdiendo fuerza bajista";
+return [["Línea MACD", mac, "num"], ["Línea de señal", sen, "num"], ["Histograma", his, "num"], ["Situación", z, "texto"],
+  ["MACD por encima o debajo de cero", mac >= 0 ? "Por encima de cero: la media rápida va por encima de la lenta" : "Por debajo de cero: la media rápida va por debajo de la lenta", "texto"],
+  ["Histograma de la sesión anterior", his0, "num"], ["Media exponencial rápida", ef[xs.length - 1], "num"], ["Media exponencial lenta", el[xs.length - 1], "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El MACD (Moving Average Convergence Divergence), creado por Gerald Appel, compara dos medias móviles exponenciales del precio:</p>
+<code class="formula">línea MACD = EMA de 12 sesiones − EMA de 26 sesiones<br>línea de señal = EMA de 9 sesiones de la línea MACD<br>histograma = línea MACD − línea de señal<br>EMA de hoy = cierre × k + EMA de ayer × (1 − k), con k = 2 ÷ (n + 1)</code>
+<p>Cada media exponencial arranca con la media simple de sus n primeros datos. Por eso las plataformas pueden dar valores algo distintos si usan un histórico más largo: cuantos más cierres pongas, más se parecerá el resultado.</p>
+<h2>Ejemplo</h2>
+<p>Con los 40 cierres del ejemplo, la EMA de 12 sesiones queda en 113,94 y la de 26 en 112,40, así que la línea MACD sale <strong>1,54</strong>. La señal es <strong>2,07</strong> y el histograma, <strong>−0,53</strong>. El MACD sigue por encima de cero, pero por debajo de su señal: el impulso alcista se ha frenado. Como el histograma de la sesión anterior era −0,60, la caída pierde fuerza.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un cruce del MACD por encima de la señal se lee como impulso alcista y por debajo, como impulso bajista. Que el MACD esté por encima de cero indica que la tendencia de corto plazo va por encima de la de medio plazo. El histograma muestra si ese impulso crece o se agota. Es un indicador que va con retraso y da muchas señales falsas en mercados laterales; úsalo junto a otros. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué significan los números 12, 26 y 9?", "Son los periodos de las tres medias: la exponencial rápida de 12 sesiones, la lenta de 26 y la de 9 sesiones que se aplica al propio MACD para hacer la línea de señal."),
+            ("¿Por qué no me sale igual que en mi plataforma?", "Las medias exponenciales dependen de todo el histórico. Si tu plataforma usa cientos de sesiones y tú pones 40, habrá pequeñas diferencias que se reducen al poner más cierres."),
+            ("¿Sirve con velas semanales u horarias?", "Sí. Pon los cierres del marco temporal que uses: el cálculo es el mismo y las señales se refieren a ese marco."),
+        ],
+        "relacionadas": ["media-movil-exponencial-ema-trading", "rsi-indice-fuerza-relativa", "bandas-bollinger-calcular", "media-movil"],
+    },
+    {
+        "slug": "media-movil-exponencial-ema-trading",
+        "titulo": "Calculadora de la media móvil exponencial (EMA)",
+        "titulo_seo": "Calculadora de la media móvil exponencial (EMA) y cruce con la media simple",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.",
+        "palabras": ["media movil exponencial", "ema", "calcular ema", "ema trading", "media exponencial formula", "ema 20", "cruce ema sma", "exponential moving average"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente y elige el periodo. Verás la EMA de hoy y de ayer, la media simple del mismo periodo y si hay un cruce.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "20.1 20.4 20.2 20.8 21.1 21 21.5 21.9 21.6 22 22.4 22.1 21.8 21.5 21.9 22.3 22.8 23.1 22.9 23.4", "ejemplo": "Por ejemplo: 20.1 20.4 20.2 20.8 ..."},
+            {"id": "n", "etiqueta": "Periodo de la media", "valor": 10, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+var n = Math.round(+v.n);
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (xs.length < n + 1) return "Hacen falta al menos " + (n + 1) + " cierres; has puesto " + xs.length + ".";
+var k = 2 / (n + 1), e = 0, i, E = [];
+for (i = 0; i < n; i++) e += xs[i];
+e /= n; E[n - 1] = e;
+for (i = n; i < xs.length; i++) { e = xs[i] * k + e * (1 - k); E[i] = e; }
+function sma(j) { var m = 0; for (var t = j - n + 1; t <= j; t++) m += xs[t]; return m / n; }
+var u = xs.length - 1, c = xs[u], s1 = sma(u), s0 = sma(u - 1), e1 = E[u], e0 = E[u - 1], c0 = xs[u - 1];
+var cr;
+if (e0 <= s0 && e1 > s1) cr = "Cruce alcista: la EMA acaba de pasar por encima de la media simple";
+else if (e0 >= s0 && e1 < s1) cr = "Cruce bajista: la EMA acaba de pasar por debajo de la media simple";
+else cr = e1 > s1 ? "La EMA sigue por encima de la media simple (sin cruce hoy)" : "La EMA sigue por debajo de la media simple (sin cruce hoy)";
+var cp;
+if (c0 <= e0 && c > e1) cp = "El precio acaba de cruzar la EMA hacia arriba";
+else if (c0 >= e0 && c < e1) cp = "El precio acaba de cruzar la EMA hacia abajo";
+else cp = c > e1 ? "El precio está por encima de la EMA" : "El precio está por debajo de la EMA";
+return [["Media móvil exponencial (EMA) de hoy", e1, "num"], ["EMA de la sesión anterior", e0, "num"], ["Media móvil simple (SMA) de hoy", s1, "num"],
+  ["EMA frente a la media simple", cr, "texto"], ["Precio frente a la EMA", cp, "texto"], ["Distancia del último cierre a la EMA", (c - e1) / e1 * 100, "pct"],
+  ["Factor de suavizado k", k, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La media móvil exponencial da más peso a los precios recientes que la media simple, así que reacciona antes a los cambios:</p>
+<code class="formula">k = 2 ÷ (n + 1)<br>EMA inicial = media simple de los n primeros cierres<br>EMA de hoy = cierre de hoy × k + EMA de ayer × (1 − k)<br>media simple (SMA) = suma de los n últimos cierres ÷ n</code>
+<h2>Ejemplo</h2>
+<p>Con los 20 cierres del ejemplo y periodo 10, k = 2 ÷ 11 = 0,18. La EMA de hoy sale <strong>22,47</strong> (23,4 × 0,18 + 22,27 × 0,82) y la media simple de las 10 últimas sesiones, <strong>22,42</strong>. Ayer la EMA iba por debajo de la media simple y hoy por encima: hay un cruce alcista. El último cierre, 23,4, está un 4,1 % por encima de la EMA.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el precio está por encima de su EMA y la EMA sube, la tendencia de ese plazo es alcista. Como la EMA se mueve antes que la media simple, que la EMA cruce por encima de la SMA suele indicar que los precios recientes empujan hacia arriba. Las EMA de 9, 20, 50 y 200 sesiones son las más usadas. Con pocos datos el resultado depende mucho del arranque: pon bastantes más cierres que el periodo. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre la EMA y la media simple?", "La media simple da el mismo peso a todos los días del periodo; la exponencial pesa más los últimos y sigue arrastrando un poco de todos los anteriores. Por eso la EMA reacciona antes."),
+            ("¿Cuántos cierres tengo que poner?", "Como mínimo uno más que el periodo, pero para que coincida con las plataformas de gráficos conviene poner tres o cuatro veces el periodo."),
+            ("¿Qué EMA se usa más?", "Para corto plazo, la de 9 o 20 sesiones; para medio plazo, la de 50; y para la tendencia de fondo, la de 200."),
+        ],
+        "relacionadas": ["media-movil", "macd-indicador-calcular", "bandas-bollinger-calcular", "rsi-indice-fuerza-relativa"],
+    },
+    {
+        "slug": "oscilador-estocastico-calcular",
+        "titulo": "Calculadora del oscilador estocástico (%K y %D)",
+        "titulo_seo": "Calculadora del oscilador estocástico: %K y %D a partir de máximos, mínimos y cierres",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el oscilador estocástico %K y su media %D a partir de los máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.",
+        "palabras": ["oscilador estocastico", "estocastico", "calcular estocastico", "%k %d", "stochastic oscillator", "estocastico 14 3", "estocastico lento", "sobrecompra sobreventa"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "52 50 51; 53 50.5 52.5; 54 52 53; 53.5 51.5 52; 53 51 52.5; 54.5 52 54; 55 53 54.5; 56 54 55.5; 55.5 53.5 54; 55 53 54.5; 56.5 54 56; 57 55 56.5; 57.5 55.5 57; 58 56 57.5; 58.5 56.5 58; 58 56 56.5; 57 55 55.5; 56 54.5 55; 56.5 54.5 56", "ejemplo": "Por ejemplo: 52 50 51; 53 50.5 52.5; 54 52 53"},
+            {"id": "n", "etiqueta": "Periodo de %K", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "m", "etiqueta": "Periodo de %D", "valor": 3, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "t", "etiqueta": "Tipo", "tipo": "opciones", "valor": "rapido", "opciones": [("rapido", "Rápido (%K sin suavizar)"), ("lento", "Lento (%K suavizado con %D)")]},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i, j;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n), m = Math.round(+v.m), lento = v.t === "lento";
+if (!(n >= 1 && m >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+var hace = n + (lento ? 2 * m - 1 : m - 1);
+if (S.length < hace) return "Hacen falta al menos " + hace + " sesiones; has puesto " + S.length + ".";
+var K = [];
+for (i = n - 1; i < S.length; i++) {
+  var hh = -Infinity, ll = Infinity;
+  for (j = i - n + 1; j <= i; j++) { if (S[j][0] > hh) hh = S[j][0]; if (S[j][1] < ll) ll = S[j][1]; }
+  K.push(hh > ll ? (S[i][2] - ll) / (hh - ll) * 100 : 50);
+}
+function media(a, p) { var r = []; for (var x = p - 1; x < a.length; x++) { var s = 0; for (var y = x - p + 1; y <= x; y++) s += a[y]; r.push(s / p); } return r; }
+var k = lento ? media(K, m) : K, d = media(k, m), kh = k[k.length - 1], dh = d[d.length - 1];
+var z = kh >= 80 ? "Sobrecompra (80 o más)" : kh <= 20 ? "Sobreventa (20 o menos)" : "Zona neutral (entre 20 y 80)";
+var r = [["%K", kh, "num"], ["%D", dh, "num"], ["Zona", z, "texto"]];
+if (d.length >= 2) {
+  var k0 = k[k.length - 2], d0 = d[d.length - 2];
+  r.push(["Cruce", k0 <= d0 && kh > dh ? "%K acaba de cruzar %D hacia arriba" : k0 >= d0 && kh < dh ? "%K acaba de cruzar %D hacia abajo" : kh > dh ? "%K sigue por encima de %D" : "%K sigue por debajo de %D", "texto"]);
+}
+r.push(["%K sin suavizar de la última sesión", K[K.length - 1], "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El oscilador estocástico, popularizado por George Lane, mide dónde está el cierre dentro del rango de máximos y mínimos de las últimas n sesiones:</p>
+<code class="formula">%K = (cierre − mínimo de n sesiones) ÷ (máximo de n sesiones − mínimo de n sesiones) × 100<br>%D = media simple de los m últimos %K<br>estocástico lento: el %K se suaviza primero con una media de m sesiones y %D es la media de ese %K suavizado</code>
+<h2>Ejemplo</h2>
+<p>Con las 19 sesiones del ejemplo, en la última el máximo de las 14 últimas sesiones es 58,5 y el mínimo, 52. El cierre de 56 da %K = (56 − 52) ÷ (58,5 − 52) × 100 = <strong>61,5</strong>. Los tres últimos %K son 60, 53,3 y 61,5, y su media es %D = <strong>58,3</strong>. Como %K acaba de pasar por encima de %D en zona neutral, el precio recupera algo de impulso.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por encima de 80 se suele hablar de sobrecompra y por debajo de 20, de sobreventa. El cruce de %K por encima de %D se lee como señal de compra, sobre todo si ocurre en sobreventa, y el cruce hacia abajo en sobrecompra, como señal de venta. En tendencias fuertes el estocástico puede pasar mucho tiempo en los extremos sin que el precio se dé la vuelta. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre el estocástico rápido y el lento?", "El rápido usa el %K tal cual y es muy nervioso. El lento suaviza el %K con una media de 3 sesiones, lo que reduce las señales falsas. Es el que muestran por defecto muchas plataformas (14, 3, 3)."),
+            ("¿Es lo mismo que el RSI?", "No. Los dos oscilan entre 0 y 100, pero el RSI compara subidas y bajadas de los cierres y el estocástico mira dónde está el cierre dentro del rango de máximos y mínimos."),
+            ("¿Por qué hacen falta máximos y mínimos?", "Porque el rango de cada sesión forma parte de la fórmula. Si solo tienes cierres, puedes poner el cierre como máximo y mínimo, pero el resultado será menos fiable."),
+        ],
+        "relacionadas": ["rsi-indice-fuerza-relativa", "macd-indicador-calcular", "atr-volatilidad-stop-loss", "bandas-bollinger-calcular"],
+    },
+    {
+        "slug": "vwap-precio-medio-ponderado-volumen",
+        "titulo": "Calculadora del VWAP (precio medio ponderado por volumen)",
+        "titulo_seo": "Calculadora del VWAP: precio medio ponderado por volumen de tus operaciones o velas",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el VWAP, el precio medio ponderado por volumen, de una lista de operaciones o velas, y lo compara con el último precio y con la media simple.",
+        "palabras": ["vwap", "calcular vwap", "precio medio ponderado por volumen", "volume weighted average price", "vwap formula", "vwap trading", "precio medio ponderado acciones"],
+        "intro": "Pega las operaciones o velas en orden, separadas por punto y coma. En cada una pon el precio y el volumen; si usas velas, puedes poner máximo, mínimo, cierre y volumen.",
+        "campos": [
+            {"id": "t", "etiqueta": "Qué datos pones", "tipo": "opciones", "valor": "pv", "opciones": [("pv", "Precio y volumen de cada operación"), ("vela", "Velas: máximo, mínimo, cierre y volumen")]},
+            {"id": "ops", "etiqueta": "Operaciones: precio volumen; …", "tipo": "texto", "valor": "25.10 1200; 25.25 800; 25.18 1500; 25.40 600; 25.32 2000; 25.50 900",
+             "ejemplo": "Por ejemplo: 25.10 1200; 25.25 800; 25.18 1500",
+             "segun": {"t": {"vela": "Velas: máximo mínimo cierre volumen; …"}}},
+        ],
+        "calculo": r"""
+var filas = String(v.ops || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var vela = v.t === "vela", nn = vela ? 4 : 2, pv = 0, vol = 0, sp = 0, i, ult = 0;
+if (!filas.length) return "Escribe al menos una operación.";
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== nn || t.some(function (x) { return !isFinite(x); })) return "La fila " + (i + 1) + " tiene que tener " + nn + " números: " + (vela ? "máximo, mínimo, cierre y volumen." : "precio y volumen.");
+  if (t[nn - 1] < 0) return "El volumen de la fila " + (i + 1) + " no puede ser negativo.";
+  if (vela && t[1] > t[0]) return "En la fila " + (i + 1) + " el mínimo es mayor que el máximo.";
+  var p = vela ? (t[0] + t[1] + t[2]) / 3 : t[0];
+  pv += p * t[nn - 1]; vol += t[nn - 1]; sp += p; ult = vela ? t[2] : t[0];
+}
+if (!(vol > 0)) return "El volumen total tiene que ser mayor que 0.";
+var w = pv / vol;
+return [["VWAP", w, "num"], ["Volumen total", vol, "num"], ["Importe total negociado", pv, "num"], ["Precio medio simple (sin ponderar)", sp / filas.length, "num"],
+  ["Último precio", ult, "num"], ["Último precio respecto al VWAP", (ult - w) / w * 100, "pct"],
+  ["Lectura", ult > w ? "El precio está por encima del VWAP" : ult < w ? "El precio está por debajo del VWAP" : "El precio coincide con el VWAP", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El VWAP es el precio medio al que se ha negociado un valor, dando más peso a los precios en los que se movió más volumen:</p>
+<code class="formula">VWAP = Σ (precio × volumen) ÷ Σ volumen<br>con velas: precio típico = (máximo + mínimo + cierre) ÷ 3</code>
+<p>Normalmente se calcula desde la apertura de la sesión y se reinicia cada día.</p>
+<h2>Ejemplo</h2>
+<p>Con las 6 operaciones del ejemplo se negocian 7.000 acciones por un importe de 176.920 €. El VWAP es 176.920 ÷ 7.000 = <strong>25,27</strong>. La media simple de los seis precios es 25,29, algo más alta porque mucho volumen se negoció en los precios más bajos. El último precio, 25,50, queda un 0,89 % por encima del VWAP.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el precio está por encima del VWAP, quien compró durante el día va de media en ganancias, y muchos lo leen como fuerza compradora. Los gestores lo usan para medir si han comprado o vendido bien: comprar por debajo del VWAP es comprar mejor que la media del mercado. También sirve para calcular el precio medio de tus propias compras en varias órdenes. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre el VWAP y una media móvil?", "La media móvil promedia los cierres de varias sesiones sin mirar el volumen. El VWAP pondera cada precio por lo que se negoció en él y suele calcularse dentro de un mismo día."),
+            ("¿Puedo usarlo para mi precio medio de compra?", "Sí. Pon el precio y el número de acciones de cada compra y el VWAP será tu precio medio, sin contar comisiones."),
+            ("¿Por qué se usa el precio típico con velas?", "Porque una vela no dice a qué precio exacto se hizo cada operación. La media de máximo, mínimo y cierre es la aproximación habitual."),
+        ],
+        "relacionadas": ["media-movil-exponencial-ema-trading", "coste-spread-compraventa", "media-movil", "macd-indicador-calcular"],
+    },
 ]

@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] macd-indicador-calcular — MACD (12, 26, 9) a partir de una lista de cierres: línea MACD, señal e histograma (ahorro-e-inversion)
-- [ ] oscilador-estocastico-calcular — oscilador estocástico %K y %D a partir de máximos, mínimos y cierres (ahorro-e-inversion)
-- [ ] media-movil-exponencial-ema-trading — media móvil exponencial (EMA) de una lista de cierres y cruce con la media simple (ahorro-e-inversion)
-- [ ] vwap-precio-medio-ponderado-volumen — VWAP: precio medio ponderado por volumen de una lista de operaciones (ahorro-e-inversion)
-- [ ] energia-libre-gibbs-espontaneidad — energía libre de Gibbs ΔG = ΔH − TΔS y a qué temperatura una reacción pasa a ser espontánea (ciencia)
 - [ ] vida-media-reaccion-primer-orden — cinética de primer orden: concentración que queda, constante k y vida media (ciencia)
 - [ ] ley-arrhenius-energia-activacion — ecuación de Arrhenius: energía de activación o constante de velocidad a otra temperatura (ciencia)
 - [ ] angstrom-a-nanometros — angstroms a nanómetros, micras y metros, y al revés (conversores)
@@ -45,6 +40,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] macd-indicador-calcular — publicada el 2026-12-26
+- [x] media-movil-exponencial-ema-trading — publicada el 2026-12-26
+- [x] oscilador-estocastico-calcular — publicada el 2026-12-26
+- [x] vwap-precio-medio-ponderado-volumen — publicada el 2026-12-26
+- [x] energia-libre-gibbs-espontaneidad — publicada el 2026-12-26
 - [x] coste-calefaccion-aerotermia — publicada el 2026-12-26
 - [x] coste-web-anual-dominio-hosting — publicada el 2026-12-26
 - [x] produccion-pimiento-kilos — publicada el 2026-12-26

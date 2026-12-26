@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la media móvil exponencial (EMA) y cruce con la media simple | TodoCalcula</title>
+<meta name="description" content="Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.">
+<link rel="canonical" href="https://todocalcula.es/media-movil-exponencial-ema-trading/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la media móvil exponencial (EMA) y cruce con la media simple | TodoCalcula">
+<meta property="og:description" content="Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.">
+<meta property="og:url" content="https://todocalcula.es/media-movil-exponencial-ema-trading/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la media móvil exponencial (EMA)", "url": "https://todocalcula.es/media-movil-exponencial-ema-trading/", "description": "Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre la EMA y la media simple?", "acceptedAnswer": {"@type": "Answer", "text": "La media simple da el mismo peso a todos los días del periodo; la exponencial pesa más los últimos y sigue arrastrando un poco de todos los anteriores. Por eso la EMA reacciona antes."}}, {"@type": "Question", "name": "¿Cuántos cierres tengo que poner?", "acceptedAnswer": {"@type": "Answer", "text": "Como mínimo uno más que el periodo, pero para que coincida con las plataformas de gráficos conviene poner tres o cuatro veces el periodo."}}, {"@type": "Question", "name": "¿Qué EMA se usa más?", "acceptedAnswer": {"@type": "Answer", "text": "Para corto plazo, la de 9 o 20 sesiones; para medio plazo, la de 50; y para la tendencia de fondo, la de 200."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la media móvil exponencial (EMA)", "item": "https://todocalcula.es/media-movil-exponencial-ema-trading/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de la media móvil exponencial (EMA)</span></nav>
+  <h1>Calculadora de la media móvil exponencial (EMA)</h1>
+  <p class="intro">Pega los precios de cierre del más antiguo al más reciente y elige el periodo. Verás la EMA de hoy y de ayer, la media simple del mismo periodo y si hay un cruce.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Precios de cierre (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="20.1 20.4 20.2 20.8 21.1 21 21.5 21.9 21.6 22 22.4 22.1 21.8 21.5 21.9 22.3 22.8 23.1 22.9 23.4" placeholder="Por ejemplo: 20.1 20.4 20.2 20.8 ..."></label><label class="campo" for="n"><span class="et">Periodo de la media</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="10"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La media móvil exponencial da más peso a los precios recientes que la media simple, así que reacciona antes a los cambios:</p>
+<code class="formula">k = 2 ÷ (n + 1)<br>EMA inicial = media simple de los n primeros cierres<br>EMA de hoy = cierre de hoy × k + EMA de ayer × (1 − k)<br>media simple (SMA) = suma de los n últimos cierres ÷ n</code>
+<h2>Ejemplo</h2>
+<p>Con los 20 cierres del ejemplo y periodo 10, k = 2 ÷ 11 = 0,18. La EMA de hoy sale <strong>22,47</strong> (23,4 × 0,18 + 22,27 × 0,82) y la media simple de las 10 últimas sesiones, <strong>22,42</strong>. Ayer la EMA iba por debajo de la media simple y hoy por encima: hay un cruce alcista. El último cierre, 23,4, está un 4,1 % por encima de la EMA.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el precio está por encima de su EMA y la EMA sube, la tendencia de ese plazo es alcista. Como la EMA se mueve antes que la media simple, que la EMA cruce por encima de la SMA suele indicar que los precios recientes empujan hacia arriba. Las EMA de 9, 20, 50 y 200 sesiones son las más usadas. Con pocos datos el resultado depende mucho del arranque: pon bastantes más cierres que el periodo. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre la EMA y la media simple?</summary><p>La media simple da el mismo peso a todos los días del periodo; la exponencial pesa más los últimos y sigue arrastrando un poco de todos los anteriores. Por eso la EMA reacciona antes.</p></details><details><summary>¿Cuántos cierres tengo que poner?</summary><p>Como mínimo uno más que el periodo, pero para que coincida con las plataformas de gráficos conviene poner tres o cuatro veces el periodo.</p></details><details><summary>¿Qué EMA se usa más?</summary><p>Para corto plazo, la de 9 o 20 sesiones; para medio plazo, la de 50; y para la tendencia de fondo, la de 200.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../media-movil/"><strong>Calculadora de media móvil</strong><span>Calcula la media móvil simple, ponderada o exponencial de una serie de datos con el periodo que elijas. Pega los valores y listo.</span></a><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../bandas-bollinger-calcular/"><strong>Calculadora de bandas de Bollinger</strong><span>Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.</span></a><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+var n = Math.round(+v.n);
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (xs.length < n + 1) return "Hacen falta al menos " + (n + 1) + " cierres; has puesto " + xs.length + ".";
+var k = 2 / (n + 1), e = 0, i, E = [];
+for (i = 0; i < n; i++) e += xs[i];
+e /= n; E[n - 1] = e;
+for (i = n; i < xs.length; i++) { e = xs[i] * k + e * (1 - k); E[i] = e; }
+function sma(j) { var m = 0; for (var t = j - n + 1; t <= j; t++) m += xs[t]; return m / n; }
+var u = xs.length - 1, c = xs[u], s1 = sma(u), s0 = sma(u - 1), e1 = E[u], e0 = E[u - 1], c0 = xs[u - 1];
+var cr;
+if (e0 <= s0 && e1 > s1) cr = "Cruce alcista: la EMA acaba de pasar por encima de la media simple";
+else if (e0 >= s0 && e1 < s1) cr = "Cruce bajista: la EMA acaba de pasar por debajo de la media simple";
+else cr = e1 > s1 ? "La EMA sigue por encima de la media simple (sin cruce hoy)" : "La EMA sigue por debajo de la media simple (sin cruce hoy)";
+var cp;
+if (c0 <= e0 && c > e1) cp = "El precio acaba de cruzar la EMA hacia arriba";
+else if (c0 >= e0 && c < e1) cp = "El precio acaba de cruzar la EMA hacia abajo";
+else cp = c > e1 ? "El precio está por encima de la EMA" : "El precio está por debajo de la EMA";
+return [["Media móvil exponencial (EMA) de hoy", e1, "num"], ["EMA de la sesión anterior", e0, "num"], ["Media móvil simple (SMA) de hoy", s1, "num"],
+  ["EMA frente a la media simple", cr, "texto"], ["Precio frente a la EMA", cp, "texto"], ["Distancia del último cierre a la EMA", (c - e1) / e1 * 100, "pct"],
+  ["Factor de suavizado k", k, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
