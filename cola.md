@@ -27,20 +27,24 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] tin-implicito-prestamo — qué TIN te cobran de verdad si sabes el capital, la cuota y los meses (prestamos-e-hipotecas)
-- [ ] prestamo-cuota-trimestral-mensual — pagar el préstamo cada mes, trimestre o semestre: diferencia de intereses (prestamos-e-hipotecas)
-- [ ] hipoteca-capital-pendiente-fecha — capital que queda por pagar de la hipoteca hoy según la fecha de firma (prestamos-e-hipotecas)
-- [ ] coste-mensual-vivienda-propiedad — cuánto cuesta al mes tener la casa en propiedad: cuota, IBI, comunidad, seguros y mantenimiento (prestamos-e-hipotecas)
-- [ ] coste-estufa-electrica-hora — cuánto cuesta tener encendida una estufa o un radiador eléctrico según la potencia y las horas (dia-a-dia)
-- [ ] coste-vitroceramica-uso — cuánto cuesta cocinar con vitrocerámica según los fuegos, la potencia y los minutos (dia-a-dia)
 - [ ] consumo-manta-electrica-anual — cuánta luz gasta una manta o un calientacamas eléctrico al año (dia-a-dia)
 - [ ] coste-taza-cafe-capsulas — coste por taza del café de cápsulas, de goteo o de cafetera superautomática (dia-a-dia)
-- [ ] consumo-toallero-electrico-anual — cuánta luz gasta un toallero o radiador eléctrico de baño al año (dia-a-dia)
-- [ ] consumo-tablet-ebook-anual — cuánta luz gasta cargar una tablet o un lector de libros electrónicos al año (tecnologia-e-informatica)
-- [ ] tamano-impresion-foto-megapixeles — a qué tamaño puedes imprimir una foto según los megapíxeles y los ppp (tecnologia-e-informatica)
 
 ## Hechas
 
+- [x] coste-mensual-vivienda-propiedad — publicada el 2026-12-26
+- [x] hipoteca-primera-cuota-intereses — publicada el 2026-12-26
+- [x] prestamo-comision-apertura-financiada — publicada el 2026-12-26
+- [x] ahorrar-o-pedir-prestamo — publicada el 2026-12-26
+- [x] hipoteca-mitad-capital-pagado — publicada el 2026-12-26
+- [x] tin-implicito-prestamo — descartada (repetida: ya existe interes-prestamo-segun-cuota)
+- [x] prestamo-cuota-trimestral-mensual — descartada (repetida: ya existe hipoteca-cuota-anual-semestral)
+- [x] hipoteca-capital-pendiente-fecha — descartada (repetida: ya existe cuanto-me-queda-de-hipoteca)
+- [x] coste-estufa-electrica-hora — descartada (repetida: ya existe consumo-calefactor-electrico-anual)
+- [x] coste-vitroceramica-uso — descartada (repetida: ya existe coste-cocinar-induccion-gas)
+- [x] consumo-toallero-electrico-anual — descartada (repetida: ya existe consumo-calefactor-electrico-anual)
+- [x] consumo-tablet-ebook-anual — descartada (repetida: ya existe coste-carga-dispositivos-anual)
+- [x] tamano-impresion-foto-megapixeles — descartada (repetida: ya existe tamano-impresion-pixeles)
 - [x] tarifa-dj-eventos — publicada el 2026-12-26
 - [x] tarifa-tatuador — publicada el 2026-12-26
 - [x] tarifa-maquillaje-novia — publicada el 2026-12-26

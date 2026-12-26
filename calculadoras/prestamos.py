@@ -6367,4 +6367,249 @@ return res;
         ],
         "relacionadas": ["novacion-hipoteca-ahorro", "euribor-revision-hipoteca", "cambiar-hipoteca-de-banco", "hipoteca-bonificada-compensa"],
     },
+    {
+        "slug": "coste-mensual-vivienda-propiedad",
+        "titulo": "Cuánto cuesta al mes tener una casa en propiedad",
+        "titulo_seo": "Coste mensual de tener la casa en propiedad: hipoteca, IBI, comunidad, seguros y mantenimiento",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Suma la cuota de la hipoteca, el IBI, la comunidad, los seguros y el mantenimiento para saber cuánto te cuesta de verdad al mes tu vivienda en propiedad.",
+        "palabras": ["cuanto cuesta tener una casa en propiedad", "gastos fijos vivienda propiedad", "gastos de tener un piso al mes", "coste real vivienda hipoteca ibi comunidad", "gastos de mantenimiento de una casa", "cuanto cuesta mantener un piso"],
+        "intro": "La cuota de la hipoteca no es lo único que pagas por tu casa. Pon tus recibos y verás el coste real al mes y al año. Si ya no tienes hipoteca, deja la cuota en 0.",
+        "campos": [
+            {"id": "cuota", "etiqueta": "Cuota mensual de la hipoteca", "valor": 700, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "ibi", "etiqueta": "IBI (recibo anual)", "valor": 400, "paso": "any", "min": 0, "unidad": "€/año"},
+            {"id": "com", "etiqueta": "Cuota de la comunidad de vecinos", "valor": 60, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "sh", "etiqueta": "Seguro de hogar", "valor": 250, "paso": "any", "min": 0, "unidad": "€/año"},
+            {"id": "sv", "etiqueta": "Seguro de vida vinculado a la hipoteca", "valor": 200, "paso": "any", "min": 0, "unidad": "€/año"},
+            {"id": "tasas", "etiqueta": "Tasa de basuras y otros recibos municipales", "valor": 80, "paso": "any", "min": 0, "unidad": "€/año"},
+            {"id": "valor", "etiqueta": "Valor aproximado de la vivienda", "valor": 200000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mant", "etiqueta": "Reserva para mantenimiento y reparaciones", "valor": 1, "paso": "any", "min": 0, "unidad": "% del valor al año",
+             "ayuda": "Una referencia habitual es apartar entre el 0,5 % y el 1 % del valor de la casa al año para averías, pintura y reformas pequeñas. En casas antiguas o unifamiliares, más."},
+        ],
+        "calculo": r"""
+var c = +v.cuota, ibi = +v.ibi, com = +v.com, sh = +v.sh, sv = +v.sv, ta = +v.tasas, val = +v.valor, m = +v.mant;
+if (!(c >= 0 && ibi >= 0 && com >= 0 && sh >= 0 && sv >= 0 && ta >= 0 && val >= 0 && m >= 0)) return "Ningún importe puede ser negativo.";
+var mantA = val * m / 100;
+var otrosA = ibi + com * 12 + sh + sv + ta + mantA;
+var totalA = c * 12 + otrosA;
+if (!(totalA > 0)) return "Pon al menos un gasto.";
+return [["Coste real al mes", totalA / 12, "eur"], ["Coste al año", totalA, "eur"],
+        ["Gastos aparte de la hipoteca, al mes", otrosA / 12, "eur"],
+        ["Reserva de mantenimiento al mes", mantA / 12, "eur"],
+        ["Parte del coste que es la cuota de la hipoteca", c * 12 / totalA * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se pasan todos los gastos a euros al año, se suman y se dividen entre 12:</p>
+<code class="formula">coste al año = cuota × 12 + IBI + comunidad × 12 + seguros + tasas + valor × % de mantenimiento<br>coste al mes = coste al año ÷ 12</code>
+<p>El mantenimiento no es un recibo, sino una reserva: lo que conviene apartar cada mes para cuando se rompa la caldera, haya que pintar o la comunidad apruebe una derrama.</p>
+<h2>Ejemplo</h2>
+<p>Con una cuota de 700 €, IBI de 400 €, comunidad de 60 € al mes, seguros de 250 € y 200 €, 80 € de tasas y una reserva del 1 % sobre 200.000 €: 8.400 + 400 + 720 + 250 + 200 + 80 + 2.000 = 12.050 € al año, <strong>unos 1.004 € al mes</strong>. Es decir, unos 304 € al mes además de la hipoteca.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Este es el número que tienes que comparar con un alquiler, no la cuota sola. Recuerda que una parte de la cuota es capital que amortizas, es decir, ahorro que se queda en la casa, mientras que los intereses, los impuestos, los seguros y el mantenimiento son gasto. Los suministros (luz, agua, gas, internet) no están incluidos porque los pagas igual seas propietario o inquilino.</p>
+""",
+        "faq": [
+            ("¿Qué gastos tiene una casa en propiedad además de la hipoteca?", "El IBI, la comunidad de vecinos, el seguro de hogar, el seguro de vida si va con la hipoteca, la tasa de basuras y el mantenimiento y las reparaciones."),
+            ("¿Cuánto hay que apartar para mantenimiento de una vivienda?", "Una referencia habitual es entre el 0,5 % y el 1 % del valor de la casa al año, algo más en casas antiguas o unifamiliares."),
+            ("¿Sale más barato tener casa que alquilar?", "Depende: compara el coste real de esta calculadora, sin contar el capital que amortizas, con el alquiler de una vivienda parecida."),
+        ],
+        "relacionadas": ["cuota-real-hipoteca-con-seguros", "alquilar-o-comprar", "hipoteca-o-alquiler-cuota", "ratio-endeudamiento"],
+    },
+    {
+        "slug": "hipoteca-primera-cuota-intereses",
+        "titulo": "Primera cuota de la hipoteca: cuánto pagarás según el día de la firma",
+        "titulo_seo": "Primera cuota de la hipoteca: intereses de los días entre la firma y el primer pago",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto será la primera cuota de tu hipoteca o préstamo según los días que pasan entre la firma y el primer pago, y cuánto cambia frente a una cuota normal.",
+        "palabras": ["primera cuota hipoteca", "primera cuota hipoteca mas alta", "intereses primer mes hipoteca", "periodo irregular primera cuota", "dias entre firma y primera cuota", "por que la primera cuota es mas cara"],
+        "intro": "La primera cuota casi nunca es igual que las demás: paga los intereses de los días reales que pasan desde la firma. Pon las fechas de tu escritura o de la FEIN.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Importe de la hipoteca o del préstamo", "valor": 150000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Tipo de interés anual (TIN)", "valor": 3, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 25, "paso": 1, "min": 1, "unidad": "años"},
+            {"id": "firma", "etiqueta": "Fecha de la firma", "tipo": "fecha", "valor": "2026-01-15"},
+            {"id": "pago", "etiqueta": "Fecha de la primera cuota", "tipo": "fecha", "valor": "2026-03-01"},
+            {"id": "base", "etiqueta": "Base de cálculo de los intereses", "tipo": "opciones", "valor": "360",
+             "opciones": [("360", "Año de 360 días (la más habitual)"), ("365", "Año de 365 días")],
+             "ayuda": "La base la indica tu escritura o la FEIN. Con base 360, el banco cobra un poco más de intereses por cada día."},
+        ],
+        "calculo": r"""
+function d(s) { var p = String(s).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+var C = +v.cap, t = +v.tin / 100, n = Math.round(+v.anios * 12), B = +v.base || 360;
+if (!(C > 0)) return "Pon el importe de la hipoteca.";
+if (!(t >= 0)) return "El interés no puede ser negativo.";
+if (!(n >= 1)) return "Pon el plazo en años.";
+var a = d(v.firma), b = d(v.pago);
+if (!isFinite(a) || !isFinite(b)) return "Pon las dos fechas.";
+var dias = Math.round((b - a) / 86400000);
+if (dias <= 0) return "La primera cuota tiene que ser posterior a la firma.";
+if (dias > 200) return "Entre la firma y la primera cuota hay más de 200 días: revisa las fechas.";
+var i = t / 12;
+var cuota = i === 0 ? C / n : C * i / (1 - Math.pow(1 + i, -n));
+var capital = cuota - C * i;
+var intP = C * t * dias / B;
+var primera = capital + intP;
+return [["Primera cuota estimada", primera, "eur"], ["Cuota normal del resto de meses", cuota, "eur"],
+        ["Diferencia con una cuota normal", primera - cuota, "eur"], ["Días del primer periodo", dias, "int"],
+        ["Intereses del primer periodo", intP, "eur"], ["Capital que amortizas en la primera cuota", capital, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con el sistema francés, cada cuota normal paga los intereses de un mes y una parte de capital. En la primera, el banco cobra los intereses de los días que han pasado de verdad desde la firma:</p>
+<code class="formula">intereses del primer periodo = importe × TIN × días ÷ base (360 o 365)<br>primera cuota ≈ capital de una cuota normal + intereses del primer periodo</code>
+<p>Es la forma más habitual de ajustar este «periodo irregular», pero cada banco lo puede hacer a su manera (algunos cobran los días sueltos aparte, al firmar o en el primer recibo). Tu FEIN y tu escritura dicen cómo lo hace el tuyo.</p>
+<h2>Ejemplo</h2>
+<p>Una hipoteca de 150.000 € al 3 % a 25 años tiene una cuota normal de 711,32 €, de la que 375 € son intereses y 336,32 € capital. Si se firma el 15 de enero y la primera cuota es el 1 de marzo, pasan 45 días: 150.000 × 0,03 × 45 ÷ 360 = 562,50 € de intereses. La primera cuota será de unos <strong>898,82 €</strong>, 187,50 € más que las demás.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si firmas justo después del día de pago, el primer periodo es casi de dos meses y la primera cuota sale bastante más alta; si firmas pocos días antes, puede ser más baja que una normal. No pagas más en total: solo pagas los intereses de los días que has tenido el dinero.</p>
+""",
+        "faq": [
+            ("¿Por qué la primera cuota de la hipoteca es más alta?", "Porque paga los intereses de todos los días desde la firma hasta el primer recibo, que suelen ser más de un mes."),
+            ("¿Puede la primera cuota ser más baja?", "Sí, si entre la firma y el primer pago pasan menos de 30 días."),
+            ("¿Qué es la base 360?", "Una forma de calcular los intereses diarios dividiendo el interés anual entre 360 días en vez de 365, lo que da algo más de intereses por día. Lo indica tu escritura."),
+        ],
+        "relacionadas": ["hipoteca", "intereses-prestamo-por-dias", "cuadro-amortizacion-prestamo", "gastos-constitucion-hipoteca"],
+    },
+    {
+        "slug": "prestamo-comision-apertura-financiada",
+        "titulo": "¿Pagar la comisión de apertura aparte o financiarla en el préstamo?",
+        "titulo_seo": "Comisión de apertura financiada o pagada aparte: cuánto te cuesta de más",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara la cuota y el coste total de un préstamo pagando la comisión de apertura al contado o sumándola al capital, y cuántos intereses pagas por financiarla.",
+        "palabras": ["comision de apertura financiada", "financiar comision de apertura", "comision de apertura incluida en el prestamo", "cuanto cuesta la comision de apertura", "comision apertura prestamo personal"],
+        "intro": "Muchos bancos te dejan sumar la comisión de apertura al préstamo en vez de pagarla al firmar. Pon el dinero que necesitas y verás cuánto cuesta esa comodidad.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Dinero que necesitas", "valor": 10000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "com", "etiqueta": "Comisión de apertura", "valor": 2, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "tin", "etiqueta": "Tipo de interés anual (TIN)", "valor": 7, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "meses", "etiqueta": "Plazo", "valor": 60, "paso": 1, "min": 1, "unidad": "meses"},
+        ],
+        "calculo": r"""
+var N = +v.imp, c = +v.com / 100, i = +v.tin / 1200, n = Math.round(+v.meses);
+if (!(N > 0)) return "Pon el dinero que necesitas.";
+if (!(c >= 0 && c < 0.5)) return "La comisión tiene que estar entre 0 y 50 %.";
+if (!(i >= 0)) return "El interés no puede ser negativo.";
+if (!(n >= 1)) return "Pon el plazo en meses.";
+function cuota(P) { return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var comE = N * c;
+var qa = cuota(N), qf = cuota(N + comE);
+var ta = comE + qa * n, tf = qf * n;
+return [["Cuota pagando la comisión aparte", qa, "eur"], ["Cuota financiando la comisión", qf, "eur"],
+        ["Comisión de apertura", comE, "eur"], ["Total que pagas con la comisión aparte", ta, "eur"],
+        ["Total que pagas financiándola", tf, "eur"], ["Intereses de más por financiarla", tf - ta, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Si pagas la comisión al firmar, el préstamo es solo por lo que necesitas. Si la financias, el banco la suma al capital y pagas intereses también sobre ella durante todo el plazo. Las dos cuotas se calculan con el sistema francés:</p>
+<code class="formula">comisión = importe × % de comisión<br>cuota = capital × i ÷ (1 − (1 + i)<sup>−n</sup>), con i = TIN ÷ 12<br>capital financiado = importe + comisión</code>
+<h2>Ejemplo</h2>
+<p>Necesitas 10.000 € a 60 meses al 7 % con una comisión del 2 % (200 €). Pagándola aparte, la cuota es de 198,01 € y pagas en total 12.080,72 €. Financiándola, pides 10.200 € y la cuota sube a 201,97 €: en total 12.118,33 €, es decir, <strong>unos 37,60 € más</strong> de intereses por no pagar los 200 € al principio.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Financiar la comisión casi nunca sale caro en euros, pero sí la encarece: es como pedir un pequeño préstamo al mismo interés. Si tienes el dinero, pagarla aparte es lo más barato. Lo que importa de verdad es comparar ofertas por la TAE, que ya incluye la comisión, y negociar que no la cobren.</p>
+""",
+        "faq": [
+            ("¿Qué es la comisión de apertura?", "Lo que cobra el banco por dar el préstamo, normalmente un porcentaje del importe que se paga al firmar."),
+            ("¿Es mejor financiar la comisión de apertura?", "Sale algo más cara, porque pagas intereses sobre ella todo el plazo. Si tienes el dinero, pagarla aparte es más barato."),
+            ("¿La comisión de apertura está en la TAE?", "Sí. La TAE la incluye, por eso un préstamo con comisión tiene una TAE más alta que su TIN."),
+        ],
+        "relacionadas": ["tae-prestamo-comisiones", "prestamo-personal", "comparar-prestamos", "coste-efectivo-prestamo-tir"],
+    },
+    {
+        "slug": "ahorrar-o-pedir-prestamo",
+        "titulo": "¿Ahorrar antes de comprar o pedir un préstamo ya?",
+        "titulo_seo": "Ahorrar o pedir un préstamo: cuánto tardas y cuánto te cuesta tenerlo ya",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara cuántos meses tardas en ahorrar para una compra frente a pedir un préstamo y devolverlo con la misma cantidad al mes, y lo que pagas en intereses.",
+        "palabras": ["ahorrar o pedir prestamo", "comprar a plazos o ahorrar", "esperar y ahorrar o financiar", "cuanto cuesta tenerlo ya", "pedir prestamo o ahorrar para un coche", "financiar o ahorrar"],
+        "intro": "Pon el precio de lo que quieres comprar y cuánto puedes apartar al mes. Verás cuánto tardas ahorrando y cuánto tardas, y pagas, si lo compras hoy con un préstamo y le dedicas lo mismo cada mes.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de lo que quieres comprar", "valor": 6000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "s", "etiqueta": "Dinero que puedes dedicar al mes", "valor": 300, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "r", "etiqueta": "Rentabilidad de tus ahorros (cuenta o depósito)", "valor": 2, "paso": "any", "min": 0, "unidad": "% al año"},
+            {"id": "tin", "etiqueta": "Tipo de interés del préstamo (TIN)", "valor": 8, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var P = +v.precio, S = +v.s, ra = +v.r / 1200, i = +v.tin / 1200;
+if (!(P > 0)) return "Pon el precio de la compra.";
+if (!(S > 0)) return "Pon cuánto puedes dedicar al mes.";
+if (!(ra >= 0 && i >= 0)) return "Los intereses no pueden ser negativos.";
+if (P * i >= S) return "Con esa cantidad al mes no llegas ni a pagar los intereses del préstamo: tendrías que dedicar más de " + (P * i).toFixed(2).replace(".", ",") + " € al mes.";
+var a = 0, ma = 0, intA = 0;
+while (a < P - 1e-9 && ma < 1200) { var g = a * ra; intA += g; a += g + S; ma++; }
+var b = P, mb = 0, intB = 0;
+while (b > 1e-9 && mb < 1200) { var q = b * i; intB += q; b = b + q - S; mb++; }
+return [["Meses ahorrando hasta poder comprarlo", ma, "meses"], ["Meses pagando el préstamo", mb, "meses"],
+        ["Intereses que pagas con el préstamo", intB, "eur"], ["Intereses que ganas ahorrando", intA, "eur"],
+        ["Diferencia de dinero entre las dos opciones", intB + intA, "eur"],
+        ["Meses de más pagando por tenerlo ya", mb - ma, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se simulan las dos opciones mes a mes con la misma cantidad mensual:</p>
+<ul>
+<li><strong>Ahorrar:</strong> cada mes sumas la aportación y los intereses de lo ahorrado (rentabilidad ÷ 12) hasta llegar al precio.</li>
+<li><strong>Préstamo:</strong> compras hoy y cada mes pagas la misma cantidad, que primero cubre los intereses (TIN ÷ 12) y el resto baja la deuda. La última cuota es más pequeña.</li>
+</ul>
+<p>La diferencia de dinero es lo que pagas en intereses más lo que dejas de ganar con tus ahorros.</p>
+<h2>Ejemplo</h2>
+<p>Algo de 6.000 €, apartando 300 € al mes: ahorrando al 2 % tardas 20 meses. Con un préstamo al 8 %, lo tienes hoy y lo pagas en 22 meses (la última cuota, de unos 160 €), con <strong>unos 460 € de intereses</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El préstamo te da la cosa antes, a cambio de intereses. Si lo que compras te ahorra dinero (un coche para ir a trabajar, una caldera que gasta menos), puede compensar. Si es un capricho, esperar casi siempre sale mejor. Ten en cuenta además que los precios pueden subir mientras ahorras, y que con el ahorro guardas un colchón si te surge un imprevisto.</p>
+""",
+        "faq": [
+            ("¿Es mejor ahorrar o pedir un préstamo?", "En dinero, ahorrar casi siempre es más barato. El préstamo solo compensa si necesitas la cosa ya o si te ahorra más de lo que pagas en intereses."),
+            ("¿Por qué tardo más pagando el préstamo que ahorrando?", "Porque parte de cada pago se va en intereses, mientras que ahorrando son tus ahorros los que ganan intereses."),
+            ("¿Y si el precio sube mientras ahorro?", "Entonces la ventaja de ahorrar es menor. Puedes volver a calcularlo con el precio que esperas pagar al final."),
+        ],
+        "relacionadas": ["financiar-compra-a-plazos", "financiar-coche-o-pagar-al-contado", "prestamo-personal", "plazo-prestamo-segun-cuota"],
+    },
+    {
+        "slug": "hipoteca-mitad-capital-pagado",
+        "titulo": "¿Cuándo habré pagado la mitad de mi hipoteca?",
+        "titulo_seo": "Cuándo llegas a la mitad de la hipoteca y desde qué cuota pagas más capital que intereses",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula en qué cuota habrás devuelto la mitad del capital de tu hipoteca y desde cuándo pagas más capital que intereses en cada cuota.",
+        "palabras": ["cuando pago la mitad de la hipoteca", "mitad de la hipoteca", "cuando se paga mas capital que intereses", "hipoteca sistema frances intereses al principio", "en que año he pagado la mitad de la hipoteca"],
+        "intro": "Con el sistema francés, al principio pagas sobre todo intereses, así que la mitad del capital llega bastante después de la mitad del plazo. Pon los datos de tu hipoteca.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Importe de la hipoteca", "valor": 150000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Tipo de interés anual (TIN)", "valor": 3, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 25, "paso": 1, "min": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var C = +v.cap, i = +v.tin / 1200, n = Math.round(+v.anios * 12);
+if (!(C > 0)) return "Pon el importe de la hipoteca.";
+if (!(i >= 0)) return "El interés no puede ser negativo.";
+if (!(n >= 1)) return "Pon el plazo en años.";
+var q = i === 0 ? C / n : C * i / (1 - Math.pow(1 + i, -n));
+var b = C, k = 0, kMitad = 0, kCap = 0, intMitad = 0, intT = 0;
+while (k < n) {
+  k++; var it = b * i, am = q - it;
+  if (!kCap && am >= it) kCap = k;
+  intT += it; b -= am;
+  if (!kMitad && b <= C / 2 + 1e-6) { kMitad = k; intMitad = intT; }
+}
+function ym(m) { var a = Math.floor(m / 12), r = m % 12; return a + (a === 1 ? " año" : " años") + (r ? " y " + r + (r === 1 ? " mes" : " meses") : ""); }
+return [["Cuota en la que llegas a la mitad del capital", kMitad, "int"], ["Tiempo hasta la mitad", ym(kMitad), "texto"],
+        ["Parte del plazo que ha pasado", kMitad / n * 100, "pct"], ["Intereses pagados hasta entonces", intMitad, "eur"],
+        ["Desde qué cuota pagas más capital que intereses", kCap, "int"], ["Cuota mensual", q, "eur"],
+        ["Intereses totales de la hipoteca", intT, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se recorre el cuadro de amortización cuota a cuota. En cada una, los intereses son el capital pendiente por el TIN mensual y el resto de la cuota baja la deuda:</p>
+<code class="formula">intereses = capital pendiente × TIN ÷ 12<br>capital amortizado = cuota − intereses</code>
+<p>Se busca la primera cuota en la que el capital pendiente baja de la mitad del préstamo y la primera en la que la parte de capital es mayor que la de intereses.</p>
+<h2>Ejemplo</h2>
+<p>En una hipoteca de 150.000 € al 3 % a 25 años (cuota de 711,32 €), la mitad del capital se alcanza en la <strong>cuota 178, a los 14 años y 10 meses</strong>: el 59 % del plazo. Desde la cuota 24 ya pagas más capital que intereses.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más alto es el interés y más largo el plazo, más tarde llegas a la mitad. Por eso las amortizaciones anticipadas ahorran más en los primeros años: el capital que devuelves pronto deja de generar intereses durante mucho tiempo. En una hipoteca variable el resultado cambia en cada revisión.</p>
+""",
+        "faq": [
+            ("¿Por qué al principio de la hipoteca pago casi todo intereses?", "Porque los intereses se calculan sobre lo que debes, que al principio es casi todo el préstamo. La cuota es fija, así que queda poco para capital."),
+            ("¿A mitad del plazo he pagado la mitad de la hipoteca?", "No. Con el sistema francés, a mitad del plazo debes todavía más de la mitad del capital."),
+            ("¿Cuándo conviene amortizar anticipadamente?", "Cuanto antes, más intereses ahorras, porque el capital devuelto deja de generar intereses el resto del plazo."),
+        ],
+        "relacionadas": ["cuanto-me-queda-de-hipoteca", "cuadro-amortizacion-prestamo", "amortizacion-anticipada", "intereses-hipoteca-por-anio"],
+    },
 ]
