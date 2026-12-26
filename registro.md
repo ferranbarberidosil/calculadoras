@@ -315,3 +315,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Cocina: carquiñoles, filloas gallegas, leche frita, alfajores de maicena y panellets de piñones) | 1576 |
 | 2026-12-26 | 5 (publicadas directamente, Cocina: mona de Pascua, coca de Sant Joan, pan de maíz o broa, sobaos pasiegos y bizcochos de soletilla) | 1581 |
 | 2026-12-26 | 5 (publicadas directamente, Trabajo y sueldo y Cocina: precio de un logotipo, reportaje de boda, ganancias de un profesor de yoga o pilates, planchado de ropa y casadielles asturianas; descartada 1 idea repetida y añadidas 15 ideas nuevas a cola.md) | 1586 |
+| 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; descartada 1 idea repetida y añadidas 15 ideas nuevas a cola.md) | 1586 |
