@@ -6324,4 +6324,161 @@ return [["Temperatura de ebullición en la olla (°C)", t, "num"], ["Sin olla a 
         ],
         "relacionadas": ["temperatura-ebullicion-agua-altitud", "presion-vapor-agua-temperatura", "presion-atmosferica-altitud", "olla-express-tiempos"],
     },
+    {
+        "slug": "ecuacion-nernst-potencial",
+        "titulo": "Calculadora de la ecuación de Nernst",
+        "titulo_seo": "Calculadora de la ecuación de Nernst: potencial de un electrodo o de una pila según las concentraciones",
+        "categoria": "ciencia",
+        "descripcion": "Calcula con la ecuación de Nernst el potencial de un electrodo o de una pila fuera de las condiciones estándar, según las concentraciones y la temperatura.",
+        "palabras": ["ecuacion de nernst", "calculadora nernst", "potencial de electrodo", "potencial de una pila", "fem pila concentraciones", "nernst 0.0592", "electroquimica potencial"],
+        "intro": "Elige si calculas un electrodo (semirreacción de reducción) o una pila completa. Pon el potencial estándar, los electrones que se intercambian y las concentraciones (en mol/L) o el cociente de reacción.",
+        "campos": [
+            {"id": "m", "etiqueta": "Qué calculas", "tipo": "opciones", "valor": "elec", "opciones": [("elec", "Un electrodo (semirreacción de reducción)"), ("pila", "Una pila completa")]},
+            {"id": "e0", "etiqueta": "Potencial estándar de reducción E°", "valor": 0.34, "unidad": "V", "paso": "any",
+             "segun": {"m": {"pila": "Potencial estándar de la pila E°"}}},
+            {"id": "n", "etiqueta": "Electrones intercambiados (n)", "valor": 2, "min": 1, "paso": 1},
+            {"id": "ox", "etiqueta": "Concentración de la forma oxidada (por ejemplo Cu²⁺)", "valor": 0.01, "unidad": "mol/L", "paso": "any", "min": 0,
+             "segun": {"m": {"pila": "Cociente de reacción Q (productos ÷ reactivos)"}}},
+            {"id": "red", "etiqueta": "Concentración de la forma reducida (1 si es un metal o un sólido)", "valor": 1, "unidad": "mol/L", "paso": "any", "min": 0,
+             "segun": {"m": {"pila": None}}},
+            {"id": "t", "etiqueta": "Temperatura", "valor": 25, "unidad": "°C", "paso": "any"},
+        ],
+        "calculo": r"""
+var R = 8.314462618, F = 96485.33212, T = +v.t + 273.15, n = Math.round(+v.n), e0 = +v.e0;
+if (!(T > 0)) return "La temperatura tiene que estar por encima del cero absoluto.";
+if (!(n >= 1)) return "Pon cuántos electrones se intercambian.";
+if (!isFinite(e0)) return "Pon el potencial estándar.";
+var f = R * T / (n * F), E, r;
+if (v.m === "pila") {
+  var q = +v.ox;
+  if (!(q > 0)) return "El cociente de reacción tiene que ser mayor que 0.";
+  E = e0 - f * Math.log(q);
+  var dg = -n * F * E / 1000;
+  r = [["Potencial de la pila E", E, "num"], ["¿Es espontánea?", E > 0 ? "Sí: la pila da corriente (E > 0)" : E < 0 ? "No: funciona al revés (E < 0)" : "Está en equilibrio (E = 0)", "texto"],
+    ["Energía libre ΔG = −nFE (kJ/mol)", dg, "num"], ["Constante de equilibrio K", Math.exp(e0 / f).toExponential(3).replace(".", ",").replace("e+", " × 10^").replace("e-", " × 10^-"), "texto"]];
+} else {
+  var ox = +v.ox, red = +v.red;
+  if (!(ox > 0 && red > 0)) return "Las concentraciones tienen que ser mayores que 0.";
+  E = e0 + f * Math.log(ox / red);
+  r = [["Potencial del electrodo E", E, "num"], ["Diferencia con el potencial estándar", E - e0, "num"]];
+}
+r.push(["Factor RT/nF (V)", f, "num"], ["Pendiente por década, 2,303·RT/nF (V)", f * Math.LN10, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los potenciales de las tablas son estándar: concentraciones de 1 mol/L, gases a 1 bar y 25 °C. La ecuación de Nernst corrige el potencial cuando las concentraciones son otras:</p>
+<code class="formula">electrodo: E = E° + (RT ÷ nF) · ln([oxidada] ÷ [reducida])<br>pila: E = E° − (RT ÷ nF) · ln Q<br>a 25 °C: RT ÷ F = 0,025693 V, y 2,303 RT ÷ F = 0,05916 V<br>ΔG = −n·F·E · K = e^(nFE° ÷ RT)</code>
+<p>R = 8,314 J/(mol·K), F = 96.485 C/mol y T es la temperatura en kelvin. Los sólidos y los metales puros cuentan como concentración 1.</p>
+<h2>Ejemplo</h2>
+<p>Un electrodo de cobre (Cu²⁺ + 2e⁻ → Cu, E° = 0,34 V) en una disolución 0,01 M de Cu²⁺ a 25 °C: E = 0,34 + 0,012847 × ln 0,01 = 0,34 − 0,0592 = <strong>0,281 V</strong>. En una pila Daniell (E° = 1,10 V) con Q = [Zn²⁺] ÷ [Cu²⁺] = 10, el potencial baja a 1,10 − 0,0296 = <strong>1,070 V</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada vez que el cociente se multiplica por 10, el potencial cambia 0,0592 ÷ n voltios a 25 °C. Si E de la pila es positivo, la reacción ocurre sola tal como está escrita; cuando la pila se agota, Q llega a K y E baja a cero. Con disoluciones muy concentradas, la ecuación con concentraciones es solo aproximada, porque lo correcto sería usar actividades.</p>
+""",
+        "faq": [
+            ("¿Qué es el cociente de reacción Q?", "El producto de las concentraciones de los productos dividido entre el de los reactivos, cada una elevada a su coeficiente. En la pila Daniell, Q = [Zn²⁺] ÷ [Cu²⁺]."),
+            ("¿Por qué se usa 0,0592?", "Es 2,303 × RT ÷ F a 25 °C. Sirve para escribir la ecuación con logaritmos decimales: E = E° − (0,0592 ÷ n) · log Q."),
+            ("¿Cómo sé cuántos electrones hay?", "Mira la semirreacción ajustada: en Cu²⁺ + 2e⁻ → Cu son 2. En una pila, n es el número de electrones de la reacción global ajustada."),
+        ],
+        "relacionadas": ["electrolisis-faraday", "ph-concentracion", "molaridad-disolucion", "constante-equilibrio-quimico-kc"],
+    },
+    {
+        "slug": "constante-equilibrio-quimico-kc",
+        "titulo": "Constante de equilibrio Kc y cociente de reacción Q",
+        "titulo_seo": "Calculadora de la constante de equilibrio Kc y del cociente Q: hacia dónde se desplaza la reacción",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la constante de equilibrio Kc de una reacción aA + bB ⇌ cC + dD con las concentraciones, o compara Q con Kc para saber hacia dónde se desplaza.",
+        "palabras": ["constante de equilibrio", "calcular kc", "cociente de reaccion q", "kc quimica", "equilibrio quimico calculadora", "hacia donde se desplaza el equilibrio", "q vs k"],
+        "intro": "Escribe la reacción como aA + bB ⇌ cC + dD con sus coeficientes. Si una sustancia no está, pon 0 en su coeficiente. Los sólidos y líquidos puros no cuentan: ponles coeficiente 0.",
+        "campos": [
+            {"id": "m", "etiqueta": "Qué quieres saber", "tipo": "opciones", "valor": "kc", "opciones": [("kc", "Kc a partir de las concentraciones en el equilibrio"), ("q", "Hacia dónde se desplaza: Q frente a Kc")]},
+            {"id": "a", "etiqueta": "Coeficiente del reactivo A (a)", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "ca", "etiqueta": "Concentración de A", "valor": 0.5, "unidad": "mol/L", "min": 0, "paso": "any"},
+            {"id": "b", "etiqueta": "Coeficiente del reactivo B (b)", "valor": 3, "min": 0, "paso": "any"},
+            {"id": "cb", "etiqueta": "Concentración de B", "valor": 1.5, "unidad": "mol/L", "min": 0, "paso": "any"},
+            {"id": "c", "etiqueta": "Coeficiente del producto C (c)", "valor": 2, "min": 0, "paso": "any"},
+            {"id": "cc", "etiqueta": "Concentración de C", "valor": 0.2, "unidad": "mol/L", "min": 0, "paso": "any"},
+            {"id": "d", "etiqueta": "Coeficiente del producto D (d)", "valor": 0, "min": 0, "paso": "any"},
+            {"id": "cd", "etiqueta": "Concentración de D", "valor": 1, "unidad": "mol/L", "min": 0, "paso": "any"},
+            {"id": "k", "etiqueta": "Kc conocida de la reacción", "valor": 0.05, "min": 0, "paso": "any",
+             "segun": {"m": {"kc": None}}},
+        ],
+        "calculo": r"""
+var sp = [[+v.a, +v.ca, "A"], [+v.b, +v.cb, "B"], [+v.c, +v.cc, "C"], [+v.d, +v.cd, "D"]], num = 1, den = 1, i;
+for (i = 0; i < 4; i++) {
+  if (!(sp[i][0] >= 0)) return "Los coeficientes no pueden ser negativos.";
+  if (sp[i][0] > 0 && !(sp[i][1] > 0)) return "La concentración de " + sp[i][2] + " tiene que ser mayor que 0 (o pon su coeficiente a 0).";
+}
+if (!(sp[0][0] + sp[1][0] > 0 && sp[2][0] + sp[3][0] > 0)) return "Hace falta al menos un reactivo y un producto con coeficiente mayor que 0.";
+for (i = 0; i < 2; i++) if (sp[i][0] > 0) den *= Math.pow(sp[i][1], sp[i][0]);
+for (i = 2; i < 4; i++) if (sp[i][0] > 0) num *= Math.pow(sp[i][1], sp[i][0]);
+var q = num / den, dn = sp[2][0] + sp[3][0] - sp[0][0] - sp[1][0];
+var f = function (x) { return (x >= 1e6 || x < 1e-3) ? x.toExponential(3).replace(".", ",").replace("e+", " × 10^").replace("e-", " × 10^-") : x.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); };
+if (v.m === "kc") {
+  return [["Kc", f(q), "texto"], ["Producto de los productos", f(num), "texto"], ["Producto de los reactivos", f(den), "texto"],
+    ["Hacia dónde está el equilibrio", q > 1000 ? "Muy desplazado hacia los productos" : q < 0.001 ? "Muy desplazado hacia los reactivos" : q >= 1 ? "Favorece algo más a los productos" : "Favorece algo más a los reactivos", "texto"],
+    ["Cambio de moles de gas Δn (si todos son gases)", dn, "num"]];
+}
+var k = +v.k;
+if (!(k > 0)) return "Pon la Kc de la reacción.";
+var rel = Math.abs(q - k) / k < 1e-9 ? "Q = Kc: ya está en equilibrio" : q < k ? "Q < Kc: avanza hacia la derecha (se forman más productos)" : "Q > Kc: avanza hacia la izquierda (se forman más reactivos)";
+return [["Cociente de reacción Q", f(q), "texto"], ["Kc", f(k), "texto"], ["Hacia dónde se desplaza", rel, "texto"], ["Q ÷ Kc", q / k, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para una reacción reversible aA + bB ⇌ cC + dD, la ley de acción de masas dice que en el equilibrio se cumple:</p>
+<code class="formula">Kc = [C]^c · [D]^d ÷ ([A]^a · [B]^b)<br>Q se calcula igual, pero con las concentraciones de ese momento<br>Q &lt; Kc → avanza hacia los productos · Q &gt; Kc → avanza hacia los reactivos</code>
+<p>Las concentraciones van en mol/L. Los sólidos y los líquidos puros (como el agua cuando es el disolvente) no aparecen en la expresión.</p>
+<h2>Ejemplo</h2>
+<p>En la síntesis del amoniaco, N₂ + 3H₂ ⇌ 2NH₃, con [N₂] = 0,5, [H₂] = 1,5 y [NH₃] = 0,2 mol/L en el equilibrio: Kc = 0,2² ÷ (0,5 × 1,5³) = 0,04 ÷ 1,6875 = <strong>0,0237</strong>. Si la Kc a esa temperatura fuera 0,05, esas mismas concentraciones darían Q = 0,0237 &lt; Kc: la reacción seguiría formando amoniaco.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una Kc muy grande indica que en el equilibrio casi todo son productos; una muy pequeña, que casi no reaccionan. Kc solo cambia con la temperatura: si añades reactivo o quitas producto, cambia Q y el sistema se mueve hasta volver a Q = Kc (principio de Le Châtelier). Si todas las sustancias son gases, Kp = Kc·(RT)^Δn.</p>
+""",
+        "faq": [
+            ("¿Kc tiene unidades?", "Formalmente es adimensional, porque se usan concentraciones divididas entre la de referencia (1 mol/L). Algunos libros le ponen unidades de (mol/L)^Δn."),
+            ("¿Qué pasa si una sustancia es sólida?", "No entra en Kc ni en Q. En esta calculadora, pon su coeficiente a 0."),
+            ("¿La Kc depende de cómo escriba la reacción?", "Sí. Si inviertes la reacción, la nueva Kc es 1 ÷ Kc; si multiplicas los coeficientes por 2, la Kc se eleva al cuadrado."),
+        ],
+        "relacionadas": ["ecuacion-nernst-potencial", "rendimiento-reaccion-quimica", "molaridad-disolucion"],
+    },
+    {
+        "slug": "normalidad-disolucion-equivalentes",
+        "titulo": "Calculadora de la normalidad de una disolución",
+        "titulo_seo": "Calculadora de normalidad (N): equivalentes, peso equivalente y molaridad de una disolución",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la normalidad de una disolución a partir de la masa de soluto, la masa molar, los equivalentes por mol y el volumen. Da también la molaridad.",
+        "palabras": ["normalidad", "calcular normalidad", "normalidad quimica", "peso equivalente", "equivalentes gramo", "normalidad y molaridad", "disolucion 1n"],
+        "intro": "Pon la masa de soluto, su masa molar, cuántos equivalentes tiene cada mol (H⁺ que cede un ácido, OH⁻ de una base, carga de los iones de una sal o electrones en una redox) y el volumen final de la disolución.",
+        "campos": [
+            {"id": "g", "etiqueta": "Masa de soluto", "valor": 4.9, "unidad": "g", "min": 0, "paso": "any"},
+            {"id": "mm", "etiqueta": "Masa molar del soluto", "valor": 98.08, "unidad": "g/mol", "min": 0, "paso": "any"},
+            {"id": "eq", "etiqueta": "Equivalentes por mol", "valor": 2, "min": 0, "paso": "any"},
+            {"id": "vol", "etiqueta": "Volumen de la disolución", "valor": 500, "unidad": "mL", "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var g = +v.g, mm = +v.mm, eq = +v.eq, L = +v.vol / 1000;
+if (!(g > 0)) return "Pon la masa de soluto.";
+if (!(mm > 0)) return "Pon la masa molar.";
+if (!(eq > 0)) return "Pon los equivalentes por mol (por ejemplo, 2 para el H₂SO₄).";
+if (!(L > 0)) return "Pon el volumen de la disolución.";
+var mol = g / mm, pe = mm / eq, neq = g / pe;
+return [["Normalidad", neq / L, "num"], ["Molaridad", mol / L, "num"], ["Equivalentes de soluto", neq, "num"],
+  ["Peso equivalente (g/eq)", pe, "num"], ["Moles de soluto", mol, "num"], ["Gramos por litro", g / L, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La normalidad cuenta los equivalentes de soluto por litro de disolución. Un equivalente es la cantidad que cede o acepta un mol de H⁺, de OH⁻, de carga o de electrones, según la reacción:</p>
+<code class="formula">peso equivalente = masa molar ÷ equivalentes por mol<br>equivalentes = masa ÷ peso equivalente<br>N = equivalentes ÷ litros de disolución = M × equivalentes por mol</code>
+<h2>Ejemplo</h2>
+<p>Disuelves 4,9 g de ácido sulfúrico (H₂SO₄, 98,08 g/mol, cede 2 H⁺) hasta 500 mL. Son 0,04996 mol, así que la molaridad es 0,0999 M. El peso equivalente es 49,04 g/eq, hay 0,0999 equivalentes y la normalidad sale <strong>0,1998 N</strong>, el doble que la molaridad.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La normalidad se usa sobre todo en valoraciones, porque en el punto de equivalencia se cumple N₁·V₁ = N₂·V₂ sin preocuparse de los coeficientes. El inconveniente es que depende de la reacción: el permanganato potásico, por ejemplo, tiene 5 equivalentes por mol en medio ácido y 3 en medio neutro. Por eso la IUPAC recomienda usar la molaridad e indicar la reacción.</p>
+""",
+        "faq": [
+            ("¿Cuántos equivalentes tiene cada sustancia?", "En ácidos, los H⁺ que pueden ceder (HCl 1, H₂SO₄ 2, H₃PO₄ hasta 3); en bases, los OH⁻ (NaOH 1, Ca(OH)₂ 2); en sales, la carga total de un tipo de ion (Na₂SO₄, 2); en redox, los electrones que gana o pierde cada mol."),
+            ("¿Qué diferencia hay entre normalidad y molaridad?", "La molaridad cuenta moles por litro y la normalidad, equivalentes por litro. Para el HCl o el NaOH coinciden; para el H₂SO₄, la normalidad es el doble."),
+            ("¿El volumen es el del agua que añado?", "No: es el volumen final de la disolución, con el soluto ya disuelto. Se enrasa en un matraz aforado."),
+        ],
+        "relacionadas": ["molaridad-disolucion", "titulacion-acido-base", "masa-molar", "molalidad-fraccion-molar"],
+    },
 ]

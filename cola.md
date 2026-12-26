@@ -27,19 +27,19 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] ecuacion-nernst-potencial — potencial de un electrodo o una pila con la ecuación de Nernst según las concentraciones (ciencia)
-- [ ] constante-equilibrio-quimico-kc — constante de equilibrio Kc y hacia dónde se desplaza una reacción (cociente Q) (ciencia)
-- [ ] normalidad-disolucion-equivalentes — normalidad de una disolución a partir de la masa, los equivalentes y el volumen (ciencia)
-- [ ] micras-a-mils-grosor — micras a milésimas de pulgada (mils) para el grosor de plásticos, láminas y pintura (conversores)
 - [ ] coste-calefaccion-aerotermia — coste anual de calentar la casa con aerotermia según el SCOP y el precio de la luz (dia-a-dia)
 - [ ] coste-web-anual-dominio-hosting — coste al año de tener una web: dominio, hosting, plantilla y mantenimiento (tecnologia-e-informatica)
 - [ ] produccion-pimiento-kilos — kilos de pimientos que da una planta y un huerto según el tipo (jardin-y-campo)
 - [ ] produccion-calabacin-kilos — kilos de calabacines por planta y cuántas plantas poner para una familia (jardin-y-campo)
 - [ ] lechugas-por-metro-cuadrado — cuántas lechugas caben por metro cuadrado y cada cuánto sembrar para tener todo el año (jardin-y-campo)
-- [ ] pies-por-minuto-a-metros-por-segundo — velocidad en pies por minuto (ascensores, ventiladores, mecanizado) a metros por segundo y al revés (conversores)
 
 ## Hechas
 
+- [x] ecuacion-nernst-potencial — publicada el 2026-12-26
+- [x] constante-equilibrio-quimico-kc — publicada el 2026-12-26
+- [x] normalidad-disolucion-equivalentes — publicada el 2026-12-26
+- [x] micras-a-mils-grosor — publicada el 2026-12-26
+- [x] pies-por-minuto-a-metros-por-segundo — publicada el 2026-12-26
 - [x] bandas-bollinger-calcular — publicada el 2026-12-26
 - [x] rsi-indice-fuerza-relativa — publicada el 2026-12-26
 - [x] atr-volatilidad-stop-loss — publicada el 2026-12-26

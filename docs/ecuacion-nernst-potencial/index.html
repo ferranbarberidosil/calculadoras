@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la ecuación de Nernst: potencial de un electrodo o de una pila según las concentraciones | TodoCalcula</title>
+<meta name="description" content="Calcula con la ecuación de Nernst el potencial de un electrodo o de una pila fuera de las condiciones estándar, según las concentraciones y la temperatura.">
+<link rel="canonical" href="https://todocalcula.es/ecuacion-nernst-potencial/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la ecuación de Nernst: potencial de un electrodo o de una pila según las concentraciones | TodoCalcula">
+<meta property="og:description" content="Calcula con la ecuación de Nernst el potencial de un electrodo o de una pila fuera de las condiciones estándar, según las concentraciones y la temperatura.">
+<meta property="og:url" content="https://todocalcula.es/ecuacion-nernst-potencial/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ecuación de Nernst", "url": "https://todocalcula.es/ecuacion-nernst-potencial/", "description": "Calcula con la ecuación de Nernst el potencial de un electrodo o de una pila fuera de las condiciones estándar, según las concentraciones y la temperatura.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el cociente de reacción Q?", "acceptedAnswer": {"@type": "Answer", "text": "El producto de las concentraciones de los productos dividido entre el de los reactivos, cada una elevada a su coeficiente. En la pila Daniell, Q = [Zn²⁺] ÷ [Cu²⁺]."}}, {"@type": "Question", "name": "¿Por qué se usa 0,0592?", "acceptedAnswer": {"@type": "Answer", "text": "Es 2,303 × RT ÷ F a 25 °C. Sirve para escribir la ecuación con logaritmos decimales: E = E° − (0,0592 ÷ n) · log Q."}}, {"@type": "Question", "name": "¿Cómo sé cuántos electrones hay?", "acceptedAnswer": {"@type": "Answer", "text": "Mira la semirreacción ajustada: en Cu²⁺ + 2e⁻ → Cu son 2. En una pila, n es el número de electrones de la reacción global ajustada."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ecuación de Nernst", "item": "https://todocalcula.es/ecuacion-nernst-potencial/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ecuación de Nernst</span></nav>
+  <h1>Calculadora de la ecuación de Nernst</h1>
+  <p class="intro">Elige si calculas un electrodo (semirreacción de reducción) o una pila completa. Pon el potencial estándar, los electrones que se intercambian y las concentraciones (en mol/L) o el cociente de reacción.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m"><span class="et">Qué calculas</span><select id="m" name="m"><option value="elec" selected>Un electrodo (semirreacción de reducción)</option><option value="pila">Una pila completa</option></select></label><label class="campo" for="e0" data-segun="{&quot;m&quot;: {&quot;pila&quot;: &quot;Potencial estándar de la pila E°&quot;}}"><span class="et">Potencial estándar de reducción E°</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="e0" name="e0" value="0.34"><span>V</span></div></label><label class="campo" for="n"><span class="et">Electrones intercambiados (n)</span><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="2"></label><label class="campo" for="ox" data-segun="{&quot;m&quot;: {&quot;pila&quot;: &quot;Cociente de reacción Q (productos ÷ reactivos)&quot;}}"><span class="et">Concentración de la forma oxidada (por ejemplo Cu²⁺)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ox" name="ox" value="0.01"><span>mol/L</span></div></label><label class="campo" for="red" data-segun="{&quot;m&quot;: {&quot;pila&quot;: null}}"><span class="et">Concentración de la forma reducida (1 si es un metal o un sólido)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="red" name="red" value="1"><span>mol/L</span></div></label><label class="campo" for="t"><span class="et">Temperatura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="t" name="t" value="25"><span>°C</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Los potenciales de las tablas son estándar: concentraciones de 1 mol/L, gases a 1 bar y 25 °C. La ecuación de Nernst corrige el potencial cuando las concentraciones son otras:</p>
+<code class="formula">electrodo: E = E° + (RT ÷ nF) · ln([oxidada] ÷ [reducida])<br>pila: E = E° − (RT ÷ nF) · ln Q<br>a 25 °C: RT ÷ F = 0,025693 V, y 2,303 RT ÷ F = 0,05916 V<br>ΔG = −n·F·E · K = e^(nFE° ÷ RT)</code>
+<p>R = 8,314 J/(mol·K), F = 96.485 C/mol y T es la temperatura en kelvin. Los sólidos y los metales puros cuentan como concentración 1.</p>
+<h2>Ejemplo</h2>
+<p>Un electrodo de cobre (Cu²⁺ + 2e⁻ → Cu, E° = 0,34 V) en una disolución 0,01 M de Cu²⁺ a 25 °C: E = 0,34 + 0,012847 × ln 0,01 = 0,34 − 0,0592 = <strong>0,281 V</strong>. En una pila Daniell (E° = 1,10 V) con Q = [Zn²⁺] ÷ [Cu²⁺] = 10, el potencial baja a 1,10 − 0,0296 = <strong>1,070 V</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada vez que el cociente se multiplica por 10, el potencial cambia 0,0592 ÷ n voltios a 25 °C. Si E de la pila es positivo, la reacción ocurre sola tal como está escrita; cuando la pila se agota, Q llega a K y E baja a cero. Con disoluciones muy concentradas, la ecuación con concentraciones es solo aproximada, porque lo correcto sería usar actividades.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el cociente de reacción Q?</summary><p>El producto de las concentraciones de los productos dividido entre el de los reactivos, cada una elevada a su coeficiente. En la pila Daniell, Q = [Zn²⁺] ÷ [Cu²⁺].</p></details><details><summary>¿Por qué se usa 0,0592?</summary><p>Es 2,303 × RT ÷ F a 25 °C. Sirve para escribir la ecuación con logaritmos decimales: E = E° − (0,0592 ÷ n) · log Q.</p></details><details><summary>¿Cómo sé cuántos electrones hay?</summary><p>Mira la semirreacción ajustada: en Cu²⁺ + 2e⁻ → Cu son 2. En una pila, n es el número de electrones de la reacción global ajustada.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../electrolisis-faraday/"><strong>Calculadora de electrólisis: leyes de Faraday</strong><span>Calcula la masa de metal depositada en una electrólisis o un baño galvánico según la corriente y el tiempo (leyes de Faraday), y el espesor de la capa.</span></a><a class="tarjeta" href="../ph-concentracion/"><strong>Calculadora de pH, pOH y concentración de iones</strong><span>Calcula el pH, el pOH y las concentraciones de H⁺ (H₃O⁺) y OH⁻ a partir de cualquiera de ellos, a 25 °C, y si la disolución es ácida o básica.</span></a><a class="tarjeta" href="../molaridad-disolucion/"><strong>Calculadora de molaridad de una disolución</strong><span>Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.</span></a><a class="tarjeta" href="../constante-equilibrio-quimico-kc/"><strong>Constante de equilibrio Kc y cociente de reacción Q</strong><span>Calcula la constante de equilibrio Kc de una reacción aA + bB ⇌ cC + dD con las concentraciones, o compara Q con Kc para saber hacia dónde se desplaza.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m", "tipo": "opciones"}, {"id": "e0", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "ox", "tipo": "numero"}, {"id": "red", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var R = 8.314462618, F = 96485.33212, T = +v.t + 273.15, n = Math.round(+v.n), e0 = +v.e0;
+if (!(T > 0)) return "La temperatura tiene que estar por encima del cero absoluto.";
+if (!(n >= 1)) return "Pon cuántos electrones se intercambian.";
+if (!isFinite(e0)) return "Pon el potencial estándar.";
+var f = R * T / (n * F), E, r;
+if (v.m === "pila") {
+  var q = +v.ox;
+  if (!(q > 0)) return "El cociente de reacción tiene que ser mayor que 0.";
+  E = e0 - f * Math.log(q);
+  var dg = -n * F * E / 1000;
+  r = [["Potencial de la pila E", E, "num"], ["¿Es espontánea?", E > 0 ? "Sí: la pila da corriente (E > 0)" : E < 0 ? "No: funciona al revés (E < 0)" : "Está en equilibrio (E = 0)", "texto"],
+    ["Energía libre ΔG = −nFE (kJ/mol)", dg, "num"], ["Constante de equilibrio K", Math.exp(e0 / f).toExponential(3).replace(".", ",").replace("e+", " × 10^").replace("e-", " × 10^-"), "texto"]];
+} else {
+  var ox = +v.ox, red = +v.red;
+  if (!(ox > 0 && red > 0)) return "Las concentraciones tienen que ser mayores que 0.";
+  E = e0 + f * Math.log(ox / red);
+  r = [["Potencial del electrodo E", E, "num"], ["Diferencia con el potencial estándar", E - e0, "num"]];
+}
+r.push(["Factor RT/nF (V)", f, "num"], ["Pendiente por década, 2,303·RT/nF (V)", f * Math.LN10, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

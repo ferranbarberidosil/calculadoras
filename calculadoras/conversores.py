@@ -5881,4 +5881,74 @@ return r;
         ],
         "relacionadas": ["mmhg-a-kpa", "pascales-atmosferas", "bar-psi", "presion-atmosferica-altitud"],
     },
+    {
+        "slug": "micras-a-mils-grosor",
+        "titulo": "Micras a mils (milésimas de pulgada)",
+        "titulo_seo": "Convertir micras a mils y mils a micras: grosor de plásticos, láminas y pintura",
+        "categoria": "conversores",
+        "descripcion": "Pasa micras (µm) a mils o milésimas de pulgada y al revés, con milímetros y galgas de plástico, para el grosor de bolsas, láminas, film y pintura.",
+        "palabras": ["micras a mils", "mils a micras", "mil a micras", "milesimas de pulgada a micras", "grosor bolsa micras", "galgas plastico micras", "espesor pintura mils", "um a mil"],
+        "intro": "Pon el grosor y elige en qué unidad está. Verás el equivalente en micras, mils, milímetros, pulgadas y galgas de plástico.",
+        "campos": [
+            {"id": "x", "etiqueta": "Grosor", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad del grosor", "tipo": "opciones", "valor": "um", "opciones": [("um", "Micras (µm)"), ("mil", "Mils (milésimas de pulgada)"), ("mm", "Milímetros"), ("ga", "Galgas de plástico (gauge, EE. UU.)")]},
+        ],
+        "calculo": r"""
+var x = +v.x;
+if (!(x > 0)) return "Pon un grosor mayor que 0.";
+var um = v.u === "um" ? x : v.u === "mil" ? x * 25.4 : v.u === "mm" ? x * 1000 : x * 0.254;
+return [["Micras (µm)", um, "num"], ["Mils (milésimas de pulgada)", um / 25.4, "num"], ["Milímetros", um / 1000, "num"],
+  ["Pulgadas", um / 25400, "num"], ["Galgas de plástico (EE. UU.)", um / 0.254, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un mil es una milésima de pulgada (en inglés también se llama <em>thou</em>). Como la pulgada mide exactamente 25,4 mm, la conversión es exacta:</p>
+<code class="formula">1 mil = 0,001 pulgadas = 25,4 µm<br>mils = micras ÷ 25,4 · micras = mils × 25,4<br>1 galga de plástico (EE. UU.) = 0,01 mil = 0,254 µm → 100 galgas = 1 mil</code>
+<h2>Ejemplo</h2>
+<p>Una lámina de 100 micras tiene <strong>3,94 mils</strong>, es decir, 0,1 mm o 394 galgas americanas. Al revés, un recubrimiento de pintura de 2 mils son 50,8 micras.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En España y Europa los plásticos, el film y las bolsas se venden por micras y la pintura se mide en micras de película seca. En EE. UU. y en muchas fichas técnicas aparecen en mils, y para el film de embalaje, en galgas. Ojo: en España "galga" a veces se usa con otro sentido, y el mil no tiene nada que ver con el milímetro.</p>
+""",
+        "faq": [
+            ("¿Un mil es un milímetro?", "No. Un mil es una milésima de pulgada, 0,0254 mm. Un milímetro son 39,37 mils."),
+            ("¿Cuántas micras tiene una galga de plástico?", "En la escala americana, una galga son 0,254 micras: un film de 80 galgas tiene unas 20 micras."),
+            ("¿Cuántos mils tiene un plástico de 200 micras?", "200 ÷ 25,4 = 7,87 mils."),
+        ],
+        "relacionadas": ["pulgadas-a-milimetros", "galgas-chapa-a-milimetros", "cm-pulgadas"],
+    },
+    {
+        "slug": "pies-por-minuto-a-metros-por-segundo",
+        "titulo": "Pies por minuto a metros por segundo",
+        "titulo_seo": "Convertir pies por minuto (ft/min, FPM) a metros por segundo, m/min y km/h",
+        "categoria": "conversores",
+        "descripcion": "Pasa pies por minuto (ft/min o FPM) a metros por segundo, metros por minuto y km/h, y al revés. Para ascensores, aire en conductos, cintas y mecanizado.",
+        "palabras": ["pies por minuto a metros por segundo", "fpm a m/s", "ft/min a m/s", "pies por minuto", "m/s a fpm", "velocidad del aire fpm", "pies por minuto a metros por minuto", "sfm a m/min"],
+        "intro": "Pon la velocidad y elige en qué unidad está. Verás el equivalente en pies por minuto, metros por segundo, metros por minuto y kilómetros por hora.",
+        "campos": [
+            {"id": "x", "etiqueta": "Velocidad", "valor": 200, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad de la velocidad", "tipo": "opciones", "valor": "fpm", "opciones": [("fpm", "Pies por minuto (ft/min, FPM)"), ("ms", "Metros por segundo (m/s)"), ("mmin", "Metros por minuto (m/min)"), ("kmh", "Kilómetros por hora (km/h)")]},
+        ],
+        "calculo": r"""
+var x = +v.x;
+if (!(x >= 0)) return "Pon una velocidad positiva.";
+var ms = v.u === "fpm" ? x * 0.3048 / 60 : v.u === "ms" ? x : v.u === "mmin" ? x / 60 : x / 3.6;
+return [["Pies por minuto (ft/min)", ms * 60 / 0.3048, "num"], ["Metros por segundo (m/s)", ms, "num"], ["Metros por minuto (m/min)", ms * 60, "num"],
+  ["Kilómetros por hora (km/h)", ms * 3.6, "num"], ["Pies por segundo (ft/s)", ms / 0.3048, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un pie mide exactamente 0,3048 metros, así que basta con pasar pies a metros y minutos a segundos:</p>
+<code class="formula">1 ft/min = 0,3048 m ÷ 60 s = 0,00508 m/s<br>m/s = ft/min × 0,00508 · ft/min = m/s × 196,85<br>m/min = ft/min × 0,3048 · km/h = m/s × 3,6</code>
+<h2>Ejemplo</h2>
+<p>Un ascensor que sube a 200 pies por minuto va a <strong>1,016 m/s</strong>, es decir, 60,96 m/min o 3,66 km/h. Al revés, un aire a 2,5 m/s en un conducto son 492 ft/min.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los pies por minuto aparecen en fichas técnicas de EE. UU.: velocidad de ascensores y escaleras mecánicas, velocidad del aire en conductos y campanas extractoras (FPM), cintas transportadoras y velocidad de corte en mecanizado (SFM, pies de superficie por minuto). En Europa se usan m/s para el aire y los ascensores y m/min para el corte.</p>
+""",
+        "faq": [
+            ("¿Qué significa FPM?", "Feet per minute, pies por minuto. Es la unidad típica de la velocidad del aire en climatización en EE. UU."),
+            ("¿Cuántos m/s son 100 pies por minuto?", "100 × 0,00508 = 0,508 m/s."),
+            ("¿Y los SFM del mecanizado?", "Surface feet per minute: también son pies por minuto, medidos en la superficie de la pieza o de la herramienta. 1 SFM = 0,3048 m/min."),
+        ],
+        "relacionadas": ["metros-por-segundo-a-km-h", "metros-pies", "velocidad-corte-rpm"],
+    },
 ]

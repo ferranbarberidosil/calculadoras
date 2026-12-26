@@ -333,3 +333,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Tecnología y Ahorro e inversión: cambiar la batería o comprar un móvil nuevo, lúmenes de un proyector según la sala, puntos pivote, retrocesos de Fibonacci y CAPE de Shiller; añadidas 15 ideas nuevas a cola.md) | 1646 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 15 ideas nuevas a cola.md) | 1646 |
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión: bandas de Bollinger, RSI, ATR y stop loss por volatilidad, trailing stop y coste del spread) | 1651 |
+| 2026-12-26 | 5 (publicadas directamente, Ciencia y Conversores: ecuación de Nernst, constante de equilibrio Kc y cociente Q, normalidad de una disolución, micras a mils y pies por minuto a metros por segundo) | 1656 |
