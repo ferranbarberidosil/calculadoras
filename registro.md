@@ -343,3 +343,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión y Conversores: OBV, CCI, ADX con +DI y −DI, Ichimoku y parsecs a años luz; descartada precio-por-terabyte-almacenamiento por duplicada de coste-por-tb-disco) | 1681 |
 | 2026-12-26 | 5 (publicadas directamente, Ciencia y Jardín: ecuación de Clausius-Clapeyron, ley de Raoult, producción de berenjena, de cebolla por metro cuadrado y de sandía y melón) | 1686 |
 | 2026-12-26 | 5 (publicadas directamente, Día a día y Deporte: consumo de la tostadora o la sandwichera, del robot de cocina, de la campana extractora y del microondas, y tiempo de un duatlón; añadidas 15 ideas nuevas a cola.md) | 1691 |
+| 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; descartada 1 idea duplicada y añadidas 15 ideas nuevas a cola.md) | 1691 |
