@@ -6749,4 +6749,200 @@ return r;
         ],
         "relacionadas": ["masa-rosquillas-fritas", "masa-bunuelos-cantidades", "masa-tortas-de-aceite", "cantidad-torrijas-personas"],
     },
+    {
+        "slug": "masa-carquinyolis",
+        "titulo": "Calculadora de carquiñoles caseros con almendra",
+        "titulo_seo": "Ingredientes para carquiñoles (carquinyolis) caseros según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el azúcar, los huevos, la almendra y la levadura química para hacer carquiñoles o carquinyolis caseros según las unidades.",
+        "palabras": ["carquiñoles receta", "carquinyolis receta", "carquiñoles caseros", "carquiñoles de almendra", "carquinyolis cantidades", "como hacer carquiñoles"],
+        "intro": "Pon cuántos carquiñoles quieres. Son las galletas secas y crujientes de almendra entera de Cataluña, Aragón y Valencia, que se hornean dos veces: primero en barra y luego en rodajas. Cada carquiñol lleva unos 15 g de masa.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de carquiñoles", "valor": 40, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos carquiñoles quieres.";
+var M = n * 15, H = M / 2.236;
+return [["Harina de trigo (g)", H, "int"], ["Azúcar (g)", H * 0.5, "int"], ["Huevos para la masa (unidades)", H * 0.3 / 50, "num"],
+        ["Almendra cruda entera con piel (g)", H * 0.4, "int"], ["Levadura química (g)", H * 0.032, "num"], ["Sal (g)", H * 0.004, "num"],
+        ["Huevos para pintar (unidades)", Math.max(1, Math.round(n / 50)), "int"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada carquiñol lleva unos 15 g de masa. La receta va en porcentaje sobre la harina: por cada 100 g de harina, <strong>50 g de azúcar, 30 g de huevo y 40 g de almendra entera</strong>, con 3,2 g de levadura química y una pizca de sal. Es la proporción de la receta clásica de 500 g de harina, 250 g de azúcar, 3 huevos, 200 g de almendra y un sobre de levadura. Un huevo pesa unos 50 g sin cáscara.</p>
+<code class="formula">masa = carquiñoles × 15 g<br>harina = masa ÷ 2,236<br>cada ingrediente = harina × su porcentaje</code>
+<h2>Ejemplo</h2>
+<p>Para 40 carquiñoles hacen falta 600 g de masa: <strong>268 g de harina, 134 g de azúcar, 1,6 huevos y 107 g de almendra</strong>, con 8,6 g de levadura química. Aparte, un huevo batido para pintar las barras.</p>
+<h2>Consejos</h2>
+<p>Mezcla la harina con la levadura, el azúcar, la sal y ralladura de limón, añade los huevos batidos y, al final, las almendras enteras. Forma barras de unos 4 cm de ancho y 2 de alto, píntalas con huevo y hornéalas a 180 °C unos 20 minutos. Sácalas, córtalas en rodajas de 1 cm en caliente con un cuchillo de sierra y vuelve a hornearlas unos 10 minutos, hasta que estén secas y doradas.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre carquiñoles y cantuccini?", "Son casi iguales: galletas de almendra horneadas dos veces. Los cantuccini italianos suelen llevar algo de mantequilla o anís; los carquiñoles clásicos solo harina, azúcar, huevo y almendra."),
+            ("¿Por qué los carquiñoles se cortan en caliente?", "Porque al enfriarse la barra se endurece y se rompe al cortarla. Recién salida del horno se corta limpia."),
+            ("¿Cuánto duran los carquiñoles?", "Al estar muy secos, guardados en una lata o un tarro hermético aguantan semanas crujientes."),
+        ],
+        "relacionadas": ["galletas-caseras-cantidades", "masa-tortas-de-aceite", "polvorones-mantecados-cantidades", "mazapan-casero-cantidades"],
+    },
+    {
+        "slug": "masa-filloas",
+        "titulo": "Calculadora de masa de filloas gallegas según las personas",
+        "titulo_seo": "Ingredientes para filloas gallegas según las personas: harina, huevos y leche",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, los huevos, la leche o el caldo y el azúcar para hacer filloas gallegas según las personas y las filloas que come cada una.",
+        "palabras": ["filloas receta", "masa de filloas", "filloas gallegas cantidades", "filloas de leche", "filloas de caldo", "como hacer filloas"],
+        "intro": "Pon cuántas personas sois, cuántas filloas come cada una y con qué líquido las haces. Las filloas son las tortitas finas de Galicia, parecidas a las crepes, típicas del Entroido. Cada filloa de una sartén de 20-22 cm lleva unos 50 g de masa.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "f", "etiqueta": "Filloas por persona", "valor": 4, "paso": 1, "min": 1},
+            {"id": "liq", "etiqueta": "Líquido de la masa", "tipo": "opciones", "valor": "leche",
+             "opciones": [("leche", "Leche"), ("mitad", "Mitad leche y mitad agua"), ("caldo", "Caldo de cocido (filloas de caldo)")]},
+            {"id": "tipo", "etiqueta": "Cómo las vas a comer", "tipo": "opciones", "valor": "dulce",
+             "opciones": [("dulce", "Dulces, con azúcar o miel"), ("salada", "Saladas o rellenas")]},
+        ],
+        "calculo": r"""
+var p = Math.round(v.p), f = Math.round(v.f);
+if (!(p >= 1 && f >= 1)) return "Pon las personas y las filloas por persona.";
+var n = p * f, L = n * 25;
+var r = [["Filloas", n, "int"], ["Harina de trigo (g)", n * 12.5, "int"], ["Huevos (unidades)", n * 0.2, "num"]];
+if (v.liq === "caldo") r.push(["Caldo de cocido desgrasado (ml)", L, "int"]);
+else if (v.liq === "mitad") { r.push(["Leche (ml)", L / 2, "int"]); r.push(["Agua (ml)", L / 2, "int"]); }
+else r.push(["Leche (ml)", L, "int"]);
+r.push(["Sal (g)", n * 0.1, "num"]);
+if (v.tipo === "dulce") r.push(["Azúcar para la masa (g)", n * 2.5, "int"]);
+r.push(["Unto o mantequilla para la sartén (g)", n, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta clásica de 250 g de harina, 4 huevos y medio litro de leche da unas 20 filloas en una sartén de 20-22 cm. Por cada filloa salen <strong>12,5 g de harina, 0,2 huevos y 25 ml de líquido</strong>, con una pizca de sal. Para las dulces se añaden unos 2,5 g de azúcar por filloa, y para engrasar la sartén, alrededor de 1 g de unto o mantequilla por filloa.</p>
+<code class="formula">filloas = personas × filloas por persona<br>harina = filloas × 12,5 g<br>líquido = filloas × 25 ml</code>
+<h2>Ejemplo</h2>
+<p>Para 4 personas a 4 filloas cada una salen 16 filloas: <strong>200 g de harina, 3,2 huevos y 400 ml de leche</strong>, con 1,6 g de sal y 40 g de azúcar si son dulces. Para la sartén, unos 16 g de unto o mantequilla.</p>
+<h2>Consejos</h2>
+<p>Bate los huevos con la leche y la sal, añade la harina poco a poco hasta que no queden grumos y deja reposar la masa al menos media hora en la nevera: tiene que quedar muy líquida, como una nata ligera. Engrasa la sartén bien caliente con un trozo de unto o tocino pinchado en un tenedor, echa un cucharón pequeño, gira la sartén para que cubra todo el fondo y dale la vuelta cuando se despegue sola por los bordes. Las de caldo se hacen igual, con el caldo del cocido ya frío y sin grasa.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre filloas y crepes?", "Son muy parecidas. Las filloas suelen ser más finas, se hacen con unto o tocino en lugar de mantequilla y pueden llevar caldo de cocido o agua en lugar de leche."),
+            ("¿Por qué se rompen mis filloas?", "Suele ser porque la sartén no está bastante caliente o engrasada, o porque la masa no ha reposado. También ayuda no darles la vuelta hasta que se despeguen solas."),
+            ("¿Con qué se comen las filloas?", "Las dulces, con azúcar, miel o crema pastelera; las de caldo o saladas, solas o rellenas de marisco, verduras o carne."),
+        ],
+        "relacionadas": ["masa-crepes-cantidades", "masa-tortitas-pancakes", "cantidad-torrijas-personas", "masa-bunuelos-cantidades"],
+    },
+    {
+        "slug": "leche-frita-cantidades",
+        "titulo": "Calculadora de leche frita según las raciones",
+        "titulo_seo": "Ingredientes para leche frita casera según las raciones y el tamaño del molde",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la leche, la maicena, el azúcar, las yemas y el rebozado para hacer leche frita casera según las raciones, con el tamaño de la fuente.",
+        "palabras": ["leche frita receta", "leche frita cantidades", "leche frita casera", "leche frita con maicena", "leche frita para 6", "como hacer leche frita"],
+        "intro": "Pon cuántas raciones quieres. La leche frita es el postre de crema espesa de leche, cortada en cuadrados, rebozada, frita y pasada por azúcar y canela. Cada ración son 3 o 4 cuadrados.",
+        "campos": [
+            {"id": "r", "etiqueta": "Raciones", "valor": 6, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var r = Math.round(v.r);
+if (!(r >= 1)) return "Pon cuántas raciones quieres.";
+var area = r * 400 / 6;
+return [["Leche entera (ml)", r * 1000 / 6, "int"], ["Maicena (g)", r * 100 / 6, "int"], ["Azúcar para la crema (g)", r * 25, "int"],
+        ["Yemas de huevo (unidades)", r * 4 / 6, "num"], ["Mantequilla (g)", r * 5, "int"],
+        ["Harina para rebozar (g)", r * 15, "int"], ["Huevos para rebozar (unidades)", r / 3, "num"],
+        ["Azúcar para el rebozado final (g)", r * 10, "int"], ["Canela molida (g)", r * 0.5, "num"],
+        ["Fuente cuadrada de lado (cm)", Math.sqrt(area), "num"], ["Superficie de la fuente (cm²)", area, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de la receta clásica para 6 raciones: <strong>1 litro de leche, 100 g de maicena, 150 g de azúcar, 4 yemas y 30 g de mantequilla</strong>, con piel de limón y una rama de canela para infusionar. Para rebozar, 90 g de harina y 2 huevos, y para terminar, 60 g de azúcar con 3 g de canela. Todo se multiplica por las raciones que quieres.</p>
+<p>La fuente se calcula para que la crema quede de 2,5 a 3 cm de grosor: unos 67 cm² por ración. Para 6 raciones, una fuente de 20 × 20 cm.</p>
+<code class="formula">cada ingrediente = cantidad para 6 × raciones ÷ 6<br>superficie de la fuente = raciones × 67 cm²</code>
+<h2>Ejemplo</h2>
+<p>Para 6 raciones: <strong>1.000 ml de leche, 100 g de maicena, 150 g de azúcar, 4 yemas y 30 g de mantequilla</strong>. Para rebozar, 90 g de harina y 2 huevos; para terminar, 60 g de azúcar y 3 g de canela. La crema cabe en una fuente de 20 × 20 cm.</p>
+<h2>Consejos</h2>
+<p>Infusiona la leche con la piel de limón y la canela. Disuelve la maicena en un vaso de leche fría con las yemas y el azúcar, y añádelo a la leche caliente sin dejar de remover hasta que espese mucho, unos 8-10 minutos a fuego medio. Viértela en la fuente untada de mantequilla, tapa con film a piel y deja enfriar al menos 4 horas en la nevera. Corta cuadrados, pásalos por harina y huevo, fríelos en aceite bien caliente y rebózalos en azúcar con canela.</p>
+""",
+        "faq": [
+            ("¿Por qué se me deshace la leche frita al freírla?", "Casi siempre porque la crema no estaba bastante espesa o fría. Tiene que cocer hasta que se despegue de las paredes del cazo y enfriarse varias horas, mejor de un día para otro."),
+            ("¿Se puede hacer leche frita con harina en vez de maicena?", "Sí, muchas recetas mezclan harina y maicena. Con solo harina queda algo más pastosa y necesita cocer un poco más para que no sepa a crudo."),
+            ("¿Se puede hacer leche frita sin freír?", "Puedes dorarla en la freidora de aire o al horno después de rebozarla con pan rallado, pero la textura crujiente de la fritura no es la misma."),
+        ],
+        "relacionadas": ["cantidad-crema-catalana-natillas", "cantidad-torrijas-personas", "flan-casero-cantidades", "cantidad-arroz-con-leche"],
+    },
+    {
+        "slug": "masa-alfajores",
+        "titulo": "Calculadora de alfajores de maicena caseros",
+        "titulo_seo": "Ingredientes para alfajores de maicena con dulce de leche según cuántos quieres",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la maicena, la harina, la mantequilla, el azúcar, las yemas, el dulce de leche y el coco para hacer alfajores de maicena según las unidades.",
+        "palabras": ["alfajores de maicena receta", "alfajores caseros", "alfajores de maicena cantidades", "receta alfajores argentinos", "alfajores con dulce de leche", "como hacer alfajores de maicena"],
+        "intro": "Pon cuántos alfajores quieres y de qué tamaño. Son los alfajores de maicena de Argentina, Uruguay y Chile: dos tapitas que se deshacen en la boca, unidas con dulce de leche y con el borde pasado por coco rallado.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de alfajores", "valor": 30, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tamaño", "tipo": "opciones", "valor": "m",
+             "opciones": [("p", "Pequeños (tapitas de 4 cm)"), ("m", "Medianos (tapitas de 5-6 cm)"), ("g", "Grandes (tapitas de 7-8 cm)")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos alfajores quieres.";
+var tapa = {p: 8, m: 12, g: 18}[v.t] || 12, dl = {p: 10, m: 15, g: 22}[v.t] || 15;
+var M = n * 2 * tapa, k = M / 943;
+return [["Maicena (g)", 300 * k, "int"], ["Harina de trigo (g)", 200 * k, "int"], ["Mantequilla blanda (g)", 200 * k, "int"],
+        ["Azúcar glas (g)", 150 * k, "int"], ["Yemas de huevo (unidades)", 3 * k, "num"], ["Coñac o licor (ml)", 15 * k, "num"],
+        ["Esencia de vainilla (ml)", 5 * k, "num"], ["Bicarbonato (g)", 5 * k, "num"], ["Levadura química (g)", 8 * k, "num"],
+        ["Dulce de leche repostero (g)", n * dl, "int"], ["Coco rallado para el borde (g)", n * (tapa / 6), "int"],
+        ["Tapitas", n * 2, "int"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de una receta clásica que da unos 943 g de masa: <strong>300 g de maicena, 200 g de harina, 200 g de mantequilla, 150 g de azúcar glas y 3 yemas</strong>, con 15 ml de coñac, 5 ml de vainilla, 5 g de bicarbonato y 8 g de levadura química. Cada alfajor lleva dos tapitas de 8, 12 o 18 g de masa según el tamaño, y entre 10 y 22 g de dulce de leche.</p>
+<code class="formula">masa = alfajores × 2 × peso de la tapita<br>cada ingrediente = cantidad de la receta × masa ÷ 943</code>
+<h2>Ejemplo</h2>
+<p>Para 30 alfajores medianos hacen falta 60 tapitas de 12 g, 720 g de masa: <strong>229 g de maicena, 153 g de harina, 153 g de mantequilla, 115 g de azúcar glas y 2,3 yemas</strong>, con 3,8 g de bicarbonato y 6,1 g de levadura química. Para rellenar, 450 g de dulce de leche, y 60 g de coco para el borde.</p>
+<h2>Consejos</h2>
+<p>Bate la mantequilla con el azúcar glas, añade las yemas, el coñac, la vainilla y ralladura de limón, y después la maicena tamizada con la harina, el bicarbonato y la levadura. Junta la masa sin amasar, envuélvela en film y déjala media hora en la nevera. Estírala a 5 mm, corta las tapitas y hornéalas a 170 °C unos 10 minutos: tienen que quedar blancas por arriba, apenas doradas por debajo. Rellénalas ya frías y pasa el borde por coco rallado.</p>
+""",
+        "faq": [
+            ("¿Por qué mis alfajores de maicena se rompen?", "Es normal que sean frágiles: la maicena los hace muy tiernos. Déjalos enfriar del todo en la bandeja antes de moverlos y no los hornees de más."),
+            ("¿Qué dulce de leche se usa para los alfajores?", "El repostero, que es más espeso y no se escurre. El dulce de leche normal se sale por los lados."),
+            ("¿Cuánto duran los alfajores caseros?", "En un recipiente cerrado, unos 5 a 7 días. De un día para otro quedan incluso mejor, porque la tapita se humedece un poco con el dulce de leche."),
+        ],
+        "relacionadas": ["galletas-caseras-cantidades", "polvorones-mantecados-cantidades", "masa-carquinyolis", "magdalenas-caseras-cantidades"],
+    },
+    {
+        "slug": "masa-panellets",
+        "titulo": "Calculadora de panellets de piñones caseros",
+        "titulo_seo": "Ingredientes para panellets de piñones caseros: almendra, azúcar, patata y piñones",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la almendra molida, el azúcar, la patata o el boniato, los piñones y el huevo para hacer panellets de piñones caseros según las unidades.",
+        "palabras": ["panellets receta", "panellets de piñones", "panellets caseros cantidades", "panellets con patata", "panellets con boniato", "como hacer panellets"],
+        "intro": "Pon cuántos panellets quieres y con qué haces la base. Los panellets son los dulces de mazapán de Cataluña para la Castanyera y Todos los Santos. Cada panellet lleva unos 22 g de mazapán, más los piñones de fuera.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de panellets", "valor": 30, "paso": 1, "min": 1},
+            {"id": "base", "etiqueta": "Base del mazapán", "tipo": "opciones", "valor": "patata",
+             "opciones": [("patata", "Patata cocida"), ("boniato", "Boniato asado")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos panellets quieres.";
+var M = n * 22, A = M / 2.56;
+return [["Almendra cruda molida (g)", A, "int"], ["Azúcar (g)", A, "int"],
+        [v.base === "boniato" ? "Boniato asado y pelado (g)" : "Patata cocida y pelada (g)", A * 0.5, "int"],
+        ["Claras de huevo para el mazapán (unidades)", A * 0.06 / 30, "num"], ["Piñones crudos para cubrir (g)", n * 4.5, "int"],
+        ["Huevos para pintar (unidades)", Math.max(1, Math.round(n / 30)), "int"], ["Mazapán total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada panellet lleva unos 22 g de mazapán. El mazapán va en partes iguales de <strong>almendra molida y azúcar</strong>, con la mitad de ese peso de patata cocida (o boniato) y un poco de clara para ligar: unos 6 g por cada 100 g de almendra, que es una clara por cada medio kilo. Cada panellet se cubre con unos 4,5 g de piñones.</p>
+<code class="formula">mazapán = panellets × 22 g<br>almendra = azúcar = mazapán ÷ 2,56<br>patata = almendra × 0,5</code>
+<h2>Ejemplo</h2>
+<p>Para 30 panellets hacen falta 660 g de mazapán: <strong>258 g de almendra molida, 258 g de azúcar y 129 g de patata cocida</strong>, con media clara. Para cubrirlos, 135 g de piñones y un huevo batido para pintar.</p>
+<h2>Consejos</h2>
+<p>Cuece la patata con piel, pélala y cháfala bien en caliente. Ya fría, mézclala con el azúcar, la almendra, la clara y ralladura de limón hasta tener una masa que no se pegue, y déjala reposar en la nevera unas horas o toda la noche. Haz bolitas de 22 g, mójalas en clara, rebózalas en piñones apretando con las manos y píntalas con yema batida. Hornéalas a 200 °C unos 10 minutos, solo hasta que los piñones se doren.</p>
+""",
+        "faq": [
+            ("¿Por qué se le pone patata al panellet?", "La patata o el boniato hacen el mazapán más tierno y jugoso, y abaratan la receta. Los panellets de pastelería fina se hacen a veces solo con almendra, azúcar y clara."),
+            ("¿Por qué se me caen los piñones de los panellets?", "Porque la bolita estaba seca. Pásala por clara antes de rebozarla y aprieta los piñones con la palma para que se claven en el mazapán."),
+            ("¿Se pueden hacer panellets de otros sabores?", "Sí, con la misma base: de coco, de almendra picada, de café, de chocolate o de membrillo, cambiando el rebozado o añadiendo el sabor al mazapán."),
+        ],
+        "relacionadas": ["mazapan-casero-cantidades", "turron-casero-proporciones", "polvorones-mantecados-cantidades", "masa-carquinyolis"],
+    },
 ]
