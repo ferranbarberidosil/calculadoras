@@ -27,16 +27,16 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] precio-carta-vino-restaurante — precio de un vino en la carta del restaurante según lo que cuesta la botella y el margen (compras-y-negocio)
-- [ ] coworking-o-alquilar-oficina — coworking o alquilar una oficina: coste por puesto al mes según el equipo (compras-y-negocio)
-- [ ] coste-buzoneo-folletos-por-cliente — coste por cliente captado con un buzoneo de folletos según la respuesta (compras-y-negocio)
-- [ ] coste-stand-feria-por-contacto — coste por contacto y por venta de ir a una feria con un stand (compras-y-negocio)
-- [ ] pulgadas-mercurio-a-hectopascales — presión en pulgadas de mercurio (inHg) a hectopascales y milibares (conversores)
 - [ ] cambiar-bateria-o-movil-nuevo — compensa cambiar la batería del móvil o comprar uno nuevo, por coste y años de uso (tecnologia-e-informatica)
 - [ ] lumenes-proyector-segun-sala — lúmenes que necesita un proyector según el tamaño de la imagen y la luz de la sala (tecnologia-e-informatica)
 
 ## Hechas
 
+- [x] pulgadas-mercurio-a-hectopascales — publicada el 2026-12-26
+- [x] precio-carta-vino-restaurante — publicada el 2026-12-26
+- [x] coworking-o-alquilar-oficina — publicada el 2026-12-26
+- [x] coste-buzoneo-folletos-por-cliente — publicada el 2026-12-26
+- [x] coste-stand-feria-por-contacto — publicada el 2026-12-26
 - [x] ph-disolucion-tampon-henderson — publicada el 2026-12-26
 - [x] concentracion-co2-habitacion-ventilacion — publicada el 2026-12-26
 - [x] temperatura-equilibrio-planeta-albedo — publicada el 2026-12-26

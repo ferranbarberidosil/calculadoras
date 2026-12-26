@@ -5841,4 +5841,185 @@ return r;
         ],
         "relacionadas": ["descuento-por-volumen", "coste-total-compra-proveedor", "ahorro-negociacion-compras", "descuento-pronto-pago"],
     },
+{
+        "slug": "precio-carta-vino-restaurante",
+        "titulo": "Precio de un vino en la carta del restaurante",
+        "titulo_seo": "Calculadora del precio de un vino en carta: multiplicador, margen y precio por copa",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula a qué precio poner un vino en la carta según lo que te cuesta la botella, el multiplicador o el margen que quieres y el IVA. También por copa.",
+        "palabras": ["precio vino carta restaurante", "cuanto cobrar una botella de vino", "multiplicador vino restaurante", "margen vino hosteleria", "precio copa de vino bar", "escandallo vino"],
+        "intro": "Pon lo que te cuesta la botella al proveedor (sin IVA) y elige si quieres multiplicarlo o fijar un margen sobre el precio de venta. Te da el precio en carta con IVA y el de la copa.",
+        "campos": [
+            {"id": "c", "etiqueta": "Coste de la botella (sin IVA)", "valor": 8, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "met", "etiqueta": "Cómo fijas el precio", "tipo": "opciones", "valor": "mult", "opciones": [("mult", "Multiplicando el coste"), ("margen", "Con un margen sobre el precio de venta")]},
+            {"id": "k", "etiqueta": "Multiplicador", "valor": 3, "paso": "any", "min": 1, "ayuda": "Lo habitual va de ×2 en vinos caros a ×3 o ×4 en vinos baratos.",
+             "segun": {"met": {"margen": None}}},
+            {"id": "m", "etiqueta": "Margen sobre el precio sin IVA", "valor": 65, "paso": "any", "min": 0, "max": 99, "unidad": "%",
+             "segun": {"met": {"mult": None}}},
+            {"id": "iva", "etiqueta": "IVA", "valor": 10, "paso": "any", "min": 0, "unidad": "%", "ayuda": "En España, la hostelería aplica el 10 %."},
+            {"id": "copa", "etiqueta": "Tamaño de la copa", "valor": 150, "paso": "any", "min": 1, "unidad": "ml"},
+            {"id": "rc", "etiqueta": "Recargo por servir por copas", "valor": 20, "paso": "any", "min": 0, "unidad": "%", "ayuda": "Cubre el vino que se pierde en botellas abiertas que no se acaban."},
+        ],
+        "calculo": r"""
+var c = +v.c, iva = +v.iva / 100, sin;
+if (!(c > 0)) return "Pon lo que te cuesta la botella.";
+if (v.met === "mult") { if (!(+v.k >= 1)) return "El multiplicador tiene que ser 1 o más."; sin = c * v.k; }
+else { var m = +v.m / 100; if (!(m >= 0 && m < 1)) return "El margen va de 0 a 99 %."; sin = c / (1 - m); }
+var pvp = sin * (1 + iva), copas = 750 / v.copa, pc = pvp / copas * (1 + v.rc / 100);
+return [["Precio en carta con IVA", pvp, "eur"], ["Precio sin IVA", sin, "eur"], ["Margen bruto por botella", sin - c, "eur"],
+        ["Margen sobre el precio sin IVA", 100 * (sin - c) / sin, "pct"], ["Coste sobre el precio (coste de bebida)", 100 * c / sin, "pct"],
+        ["Copas por botella de 75 cl", copas, "num"], ["Precio por copa con IVA", pc, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Hay dos formas habituales de poner precio a un vino. Multiplicando su coste, o fijando qué parte del precio de venta (sin IVA) quieres que sea margen:</p>
+<code class="formula">precio sin IVA = coste × multiplicador · o · precio sin IVA = coste ÷ (1 − margen)<br>precio en carta = precio sin IVA × (1 + IVA)<br>precio por copa = precio en carta ÷ copas por botella × (1 + recargo)</code>
+<p>El IVA de los servicios de hostelería y restauración en España es el tipo reducido del 10 % (Agencia Tributaria, tipos impositivos del IVA 2026; artículo 91 de la Ley 37/1992).</p>
+<h2>Ejemplo</h2>
+<p>Una botella que cuesta 8 € con un multiplicador de ×3 se vende a 24 € sin IVA, <strong>26,40 €</strong> en carta. El margen bruto es de 16 € por botella (un 66,7 %), y el vino supone el 33,3 % del precio. Con copas de 150 ml salen 5 copas; con un 20 % de recargo, la copa va a 26,40 ÷ 5 × 1,2 = 6,34 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Muchos restaurantes usan multiplicadores más altos en los vinos baratos y más bajos en los caros: así el margen en euros de una botella cara sigue siendo grande sin que el precio asuste. Un coste de bebida del 25 al 40 % es lo habitual en hostelería. Redondea el resultado a un precio de carta cómodo.</p>
+""",
+        "faq": [
+            ("¿Cuánto se suele multiplicar el precio del vino en un restaurante?", "Entre 2 y 4 veces el coste, según el tipo de local y el precio del vino. Los vinos más baratos suelen llevar el multiplicador más alto."),
+            ("¿Cuántas copas salen de una botella?", "Una botella de 75 cl da 5 copas de 150 ml o 6 de 125 ml."),
+            ("¿Qué IVA lleva el vino en un restaurante?", "En España, el 10 %, porque se factura como un servicio de hostelería. Si vendes la botella para llevar, como en una tienda, lleva el 21 %."),
+        ],
+        "relacionadas": ["escandallo-coste-plato", "margen-vs-markup", "precio-menu-del-dia", "cantidad-vino-por-persona"],
+    },
+    {
+        "slug": "coworking-o-alquilar-oficina",
+        "titulo": "¿Coworking o alquilar una oficina?",
+        "titulo_seo": "Coworking o alquilar oficina: comparador de coste por puesto al mes",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Compara el coste de un coworking con el de alquilar una oficina propia según las personas del equipo: coste por puesto y a partir de cuántas compensa.",
+        "palabras": ["coworking o oficina", "coste puesto coworking", "alquilar oficina coste mensual", "compensa coworking", "coste por puesto de trabajo", "oficina propia o coworking"],
+        "intro": "Pon cuántas personas sois y el precio por puesto del coworking. Para la oficina, el alquiler, los gastos de cada mes y lo que tendrías que invertir al empezar (muebles, reforma), repartido en los meses que pienses quedarte.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas del equipo", "valor": 5, "paso": 1, "min": 1},
+            {"id": "pc", "etiqueta": "Precio del coworking por puesto al mes", "valor": 200, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "alq", "etiqueta": "Alquiler de la oficina al mes", "valor": 900, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "gm", "etiqueta": "Gastos de la oficina al mes", "valor": 250, "paso": "any", "min": 0, "unidad": "€", "ayuda": "Luz, internet, limpieza, comunidad, seguro, café…"},
+            {"id": "inv", "etiqueta": "Inversión inicial en la oficina", "valor": 6000, "paso": "any", "min": 0, "unidad": "€", "ayuda": "Muebles, reforma, equipos y alta de suministros. La fianza no cuenta: se devuelve."},
+            {"id": "mes", "etiqueta": "Meses que pensáis quedaros", "valor": 36, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(+v.n), pc = +v.pc, mes = +v.mes;
+if (!(n >= 1)) return "Pon cuántas personas sois.";
+if (!(mes >= 1)) return "Pon cuántos meses pensáis quedaros.";
+var cw = n * pc, of = +v.alq + +v.gm + +v.inv / mes, dif = of - cw;
+var res = [["Coworking al mes", cw, "eur"], ["Oficina propia al mes", of, "eur"], ["Coworking por puesto", pc, "eur"], ["Oficina por puesto", of / n, "eur"],
+           [dif > 0 ? "El coworking os ahorra al año" : "La oficina os ahorra al año", Math.abs(dif) * 12, "eur"]];
+res.push(["La oficina compensa a partir de", pc > 0 ? Math.floor(of / pc) + 1 + " personas" : "Nunca: el coworking es gratis", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coworking es un coste por persona; la oficina, un coste casi fijo que se reparte entre el equipo:</p>
+<code class="formula">coworking = personas × precio por puesto<br>oficina = alquiler + gastos al mes + inversión inicial ÷ meses<br>compensa la oficina cuando personas × precio por puesto &gt; coste de la oficina</code>
+<h2>Ejemplo</h2>
+<p>Para 5 personas a 200 € el puesto, el coworking cuesta 1.000 € al mes. La oficina, 900 + 250 + 6.000 ÷ 36 = <strong>1.316,67 €</strong> al mes, 263,33 € por puesto: el coworking os ahorra 3.800 € al año. Con 1.316,67 ÷ 200 = 6,6, la oficina empieza a salir mejor con 7 personas, si caben.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Además del dinero, cuenta la flexibilidad: el coworking se deja con un mes de aviso, mientras que un alquiler de oficina suele atar uno o varios años, con fianza y a veces avales. Mira también si el precio del coworking incluye salas de reuniones, domiciliación fiscal, taquillas o impresión, y si el de la oficina tiene sitio para crecer.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta un puesto de coworking?", "Depende mucho de la ciudad y del tipo de puesto: un puesto flexible suele costar bastante menos que uno fijo o que un despacho privado dentro del coworking."),
+            ("¿Qué gastos tiene una oficina además del alquiler?", "Suministros, internet, limpieza, seguro, comunidad, mantenimiento y, al empezar, muebles, reforma y la fianza."),
+            ("¿Cuántos metros hacen falta por persona?", "Para trabajar con comodidad se suele contar con unos 6 a 10 m² por persona, incluidas las zonas comunes."),
+        ],
+        "relacionadas": ["alquiler-local-sobre-ventas", "coste-total-propiedad", "punto-equilibrio", "precio-servicio-coste-hora"],
+    },
+    {
+        "slug": "coste-buzoneo-folletos-por-cliente",
+        "titulo": "Coste por cliente de un buzoneo de folletos",
+        "titulo_seo": "Calculadora de buzoneo: coste por respuesta, por cliente y rentabilidad",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto te cuesta cada cliente captado con un buzoneo de folletos según la impresión, el reparto y la respuesta, y si sale rentable.",
+        "palabras": ["coste buzoneo", "rentabilidad buzoneo", "tasa respuesta buzoneo", "coste por cliente folletos", "buzoneo merece la pena", "roi buzoneo", "precio buzoneo por mil"],
+        "intro": "Pon cuántos folletos repartes, lo que cuesta imprimirlos y repartirlos por cada mil, la respuesta que esperas y lo que te deja cada cliente nuevo.",
+        "campos": [
+            {"id": "f", "etiqueta": "Folletos repartidos", "valor": 10000, "paso": 1, "min": 1},
+            {"id": "imp", "etiqueta": "Impresión por cada 1.000 folletos", "valor": 40, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "rep", "etiqueta": "Reparto por cada 1.000 folletos", "valor": 50, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "dis", "etiqueta": "Diseño y otros costes fijos", "valor": 150, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tr", "etiqueta": "Tasa de respuesta (llaman, escriben o vienen)", "valor": 0.5, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "tc", "etiqueta": "De los que responden, se hacen clientes", "valor": 40, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "tk", "etiqueta": "Gasto medio por compra", "valor": 60, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mg", "etiqueta": "Margen sobre la venta", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "nc", "etiqueta": "Compras que hará cada cliente nuevo", "valor": 2, "paso": "any", "min": 1, "ayuda": "Pon 1 si solo cuentas la primera compra."},
+        ],
+        "calculo": r"""
+var f = +v.f, coste = f / 1000 * (+v.imp + +v.rep) + +v.dis, tr = v.tr / 100, tc = v.tc / 100;
+if (!(f > 0)) return "Pon cuántos folletos repartes.";
+var resp = f * tr, cli = resp * tc, bc = v.tk * v.mg / 100 * v.nc, ben = cli * bc - coste;
+var r = [["Coste total del buzoneo", coste, "eur"], ["Coste por folleto", coste / f, "eur"], ["Respuestas esperadas", resp, "num"], ["Clientes nuevos", cli, "num"]];
+if (resp > 0) r.push(["Coste por respuesta", coste / resp, "eur"]);
+if (cli > 0) r.push(["Coste por cliente captado", coste / cli, "eur"]);
+r.push(["Beneficio (margen menos coste)", ben, "eur"], ["Rentabilidad (ROI)", coste > 0 ? 100 * ben / coste : 0, "pct"]);
+if (bc > 0) { var cn = coste / bc; r.push(["Clientes necesarios para cubrir el coste", Math.ceil(cn), "int"]);
+  if (tc > 0) r.push(["Tasa de respuesta necesaria", 100 * cn / tc / f, "pct"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">coste = folletos ÷ 1.000 × (impresión + reparto) + costes fijos<br>clientes = folletos × tasa de respuesta × conversión<br>coste por cliente = coste ÷ clientes<br>beneficio = clientes × gasto medio × margen × compras − coste</code>
+<h2>Ejemplo</h2>
+<p>10.000 folletos a 40 € de impresión y 50 € de reparto por mil, más 150 € de diseño, cuestan 1.050 €. Con un 0,5 % de respuesta salen 50 contactos, y si el 40 % compra, 20 clientes: <strong>52,50 € por cliente</strong>. Cada uno deja 60 × 50 % × 2 compras = 60 €, así que el beneficio es 20 × 60 − 1.050 = 150 € (un 14,3 %). Para cubrir el coste hacen falta 18 clientes, una respuesta del 0,44 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La respuesta de un buzoneo suele ser baja, a menudo por debajo del 1 %, y depende mucho de la oferta, de la zona y de si el negocio está cerca. Lo importante es medirla: pon un código o una oferta exclusiva en el folleto para saber cuántos clientes llegan por él. Si los clientes repiten, el buzoneo puede salir rentable aunque la primera compra no lo cubra.</p>
+""",
+        "faq": [
+            ("¿Qué tasa de respuesta tiene un buzoneo?", "Suele ser baja, muchas veces menos del 1 %. Una buena oferta, una zona bien elegida y repetir el buzoneo varias veces la mejoran."),
+            ("¿Cómo sé cuántos clientes vienen por el folleto?", "Con un código de descuento, un cupón para recortar o un teléfono o una página exclusivos del folleto."),
+            ("¿Cuenta solo la primera compra?", "Para ser prudente, sí. Pero si el cliente repite, lo que vale de verdad es todo lo que compra mientras sigue contigo."),
+        ],
+        "relacionadas": ["coste-adquisicion-cliente-cac", "roi-marketing", "valor-vida-cliente-ltv", "coste-por-lead-cpl"],
+    },
+    {
+        "slug": "coste-stand-feria-por-contacto",
+        "titulo": "Coste por contacto de un stand en una feria",
+        "titulo_seo": "¿Compensa ir a una feria? Calculadora de coste por contacto y por venta de un stand",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto te cuesta cada contacto y cada venta que consigues con un stand en una feria, y cuántos contactos necesitas para que compense.",
+        "palabras": ["coste stand feria", "compensa ir a una feria", "roi feria comercial", "coste por contacto feria", "presupuesto stand feria", "rentabilidad feria"],
+        "intro": "Suma todo lo que cuesta ir a la feria: el espacio, el montaje, el viaje, el personal y el material. Luego pon los contactos que esperas, cuántos acabarán comprando y lo que deja cada venta.",
+        "campos": [
+            {"id": "esp", "etiqueta": "Espacio del stand (alquiler a la feria)", "valor": 2500, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mon", "etiqueta": "Diseño, montaje y transporte del stand", "valor": 3000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "via", "etiqueta": "Viaje, alojamiento y dietas", "valor": 1500, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "per", "etiqueta": "Personal (horas dedicadas, azafatas)", "valor": 1200, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mat", "etiqueta": "Material promocional y otros", "valor": 800, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ct", "etiqueta": "Contactos útiles que esperas", "valor": 300, "paso": 1, "min": 0},
+            {"id": "cv", "etiqueta": "Contactos que acaban comprando", "valor": 5, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "tk", "etiqueta": "Venta media por cliente", "valor": 2000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mg", "etiqueta": "Margen sobre la venta", "valor": 40, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var coste = +v.esp + +v.mon + +v.via + +v.per + +v.mat, ct = +v.ct, cv = v.cv / 100, bv = v.tk * v.mg / 100;
+if (!(coste > 0)) return "Pon lo que cuesta ir a la feria.";
+var ventas = ct * cv, ben = ventas * bv - coste;
+var r = [["Coste total de la feria", coste, "eur"]];
+if (ct > 0) r.push(["Coste por contacto", coste / ct, "eur"]);
+r.push(["Ventas esperadas", ventas, "num"]);
+if (ventas > 0) r.push(["Coste por venta", coste / ventas, "eur"]);
+r.push(["Facturación esperada", ventas * v.tk, "eur"], ["Beneficio (margen menos coste)", ben, "eur"], ["Rentabilidad (ROI)", 100 * ben / coste, "pct"]);
+if (bv > 0) { r.push(["Ventas necesarias para cubrir el coste", Math.ceil(coste / bv), "int"]);
+  if (cv > 0) r.push(["Contactos necesarios para cubrir el coste", Math.ceil(coste / bv / cv), "int"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">coste = espacio + montaje + viaje + personal + material<br>coste por contacto = coste ÷ contactos<br>ventas = contactos × conversión<br>beneficio = ventas × venta media × margen − coste</code>
+<h2>Ejemplo</h2>
+<p>Una feria que cuesta 2.500 + 3.000 + 1.500 + 1.200 + 800 = 9.000 € y da 300 contactos sale a <strong>30 € por contacto</strong>. Si compra el 5 %, son 15 ventas, a 600 € cada una. Con ventas de 2.000 € y un 40 % de margen, cada venta deja 800 €: 15 × 800 − 9.000 = 3.000 € de beneficio, un 33,3 %. Para cubrir el coste hacen falta 12 ventas, es decir, 225 contactos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las ventas de una feria suelen llegar semanas o meses después, así que apunta los contactos y haz el seguimiento para saber la conversión real. Cuenta solo los contactos útiles (posibles clientes con interés), no todas las tarjetas recogidas. Una feria también da visibilidad, proveedores y contactos con la prensa, que no salen en este cálculo.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta un stand en una feria?", "Depende de la feria, de los metros y del tipo de stand. Además del espacio, el diseño y el montaje suelen costar tanto o más que el alquiler del suelo."),
+            ("¿Cómo saco más contactos en una feria?", "Avisando antes a tus clientes y posibles clientes, pidiendo cita, y con un stand claro que diga qué ofreces en pocas palabras."),
+            ("¿Qué gastos se olvidan al hacer el presupuesto?", "Las horas del personal que no está en la oficina, la luz, el wifi y la limpieza del stand, que muchas ferias cobran aparte, y el transporte del material."),
+        ],
+        "relacionadas": ["roi-marketing", "coste-por-lead-cpl", "coste-adquisicion-cliente-cac", "entradas-equilibrio-evento"],
+    },
 ]

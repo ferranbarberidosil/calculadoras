@@ -5845,4 +5845,40 @@ return r;
         ],
         "relacionadas": ["litros-galones", "onzas-gramos", "mililitros-a-cucharadas", "pintas-a-litros"],
     },
+{
+        "slug": "pulgadas-mercurio-a-hectopascales",
+        "titulo": "Conversor de pulgadas de mercurio a hectopascales",
+        "titulo_seo": "Pulgadas de mercurio (inHg) a hectopascales y milibares",
+        "categoria": "conversores",
+        "descripcion": "Convierte la presión en pulgadas de mercurio (inHg), la de los barómetros y la aviación de EE. UU., a hectopascales o milibares y al revés.",
+        "palabras": ["inhg a hpa", "pulgadas de mercurio a milibares", "inhg a mbar", "29.92 inhg hpa", "altimetro inhg hpa", "presion barometrica pulgadas", "hpa a inhg"],
+        "intro": "Escribe la presión y elige en qué unidad está. Un hectopascal es lo mismo que un milibar.",
+        "campos": [
+            {"id": "x", "etiqueta": "Presión", "valor": 29.92, "paso": "any", "min": 0},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "inhg", "opciones": [("inhg", "Pulgadas de mercurio (inHg)"), ("hpa", "Hectopascales o milibares (hPa, mbar)")]},
+        ],
+        "calculo": r"""
+var K = 33.86388640341, x = +v.x;
+if (!(x >= 0)) return "Escribe una presión.";
+var hpa = v.de === "inhg" ? x * K : x;
+var r = v.de === "inhg" ? [["En hectopascales o milibares", hpa, "num"]] : [["En pulgadas de mercurio", hpa / K, "num"]];
+r.push(["En milímetros de mercurio (mmHg)", hpa / K * 25.4, "num"], ["En kilopascales", hpa / 10, "num"], ["En atmósferas", hpa / 1013.25, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Equivalencia</h2>
+<code class="formula">1 inHg = 33,8639 hPa · 1 hPa = 0,02953 inHg</code>
+<p>La pulgada de mercurio es la presión de una columna de mercurio de una pulgada (25,4 mm) de alto a 0 °C. Por eso 1 inHg son exactamente 25,4 mmHg.</p>
+<h2>Ejemplo</h2>
+<p>La presión estándar al nivel del mar que se ajusta en los altímetros de EE. UU. es 29,92 inHg: 29,92 × 33,8639 = <strong>1.013,2 hPa</strong>, la misma que los 1.013 hPa que se usan en Europa.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En los partes meteorológicos, por debajo de unos 1.000 hPa (29,5 inHg) suele haber borrascas, y por encima de 1.020 hPa (30,1 inHg), anticiclones. En aviación, el ajuste QNH lo dan en hectopascales en Europa y en pulgadas de mercurio en Estados Unidos y Canadá.</p>
+""",
+        "faq": [
+            ("¿Cuántos hPa son 30 inHg?", "Unos 1.015,9 hPa."),
+            ("¿Es lo mismo un hectopascal que un milibar?", "Sí: 1 hPa = 1 mbar = 100 pascales."),
+            ("¿Por qué mi barómetro marca en pulgadas?", "Porque muchas estaciones meteorológicas y barómetros se fabrican para el mercado de EE. UU., donde la presión se da en pulgadas de mercurio."),
+        ],
+        "relacionadas": ["mmhg-a-kpa", "pascales-atmosferas", "bar-psi", "presion-atmosferica-altitud"],
+    },
 ]
