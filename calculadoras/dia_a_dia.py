@@ -6594,4 +6594,158 @@ return [["Presupuesto total", total, "eur"],
         ],
         "relacionadas": ["cantidad-comida-fiesta", "raciones-tarta", "dias-hasta-cumpleanos", "presupuesto-comunion"],
     },
+    {
+        "slug": "coste-gafas-lentillas-al-ano",
+        "titulo": "Calculadora: gafas, lentillas diarias o mensuales, ¿qué sale más barato?",
+        "titulo_seo": "Gafas o lentillas: coste al año de las gafas, las lentillas diarias y las mensuales",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara lo que cuestan al año las gafas graduadas, las lentillas diarias y las mensuales con el líquido, según los días que llevas lentillas.",
+        "palabras": ["gafas o lentillas que sale mas barato", "coste lentillas al año", "lentillas diarias o mensuales precio", "cuanto cuestan las lentillas al año", "coste gafas graduadas al año", "lentillas diarias coste anual", "lentillas mensuales liquido coste"],
+        "intro": "Pon lo que te cuestan las gafas y cada cuántos años las cambias, el precio de las cajas de lentillas y del líquido, y cuántos días a la semana llevas lentillas. Las cajas se cuentan para los dos ojos.",
+        "campos": [
+            {"id": "gafas", "etiqueta": "Precio de las gafas graduadas", "valor": 200, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ga", "etiqueta": "Cada cuántos años cambias de gafas", "valor": 2, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "cd", "etiqueta": "Precio de una caja de 30 lentillas diarias", "valor": 25, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "cm", "etiqueta": "Precio de una caja de 6 lentillas mensuales", "valor": 30, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "liq", "etiqueta": "Líquido para las mensuales", "valor": 8, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "dias", "etiqueta": "Días a la semana que llevas lentillas", "valor": 7, "paso": "any", "min": 0, "max": 7, "unidad": "días"},
+            {"id": "tb", "etiqueta": "¿Tienes también gafas si usas lentillas?", "tipo": "opciones", "valor": "si", "opciones": [("si", "Sí, sumo las gafas a las lentillas"), ("no", "No, solo lentillas")]},
+        ],
+        "calculo": r"""
+var gafas = +v.gafas || 0, ga = +v.ga, cd = +v.cd || 0, cm = +v.cm || 0, liq = +v.liq || 0, dias = +v.dias;
+if (!(ga > 0)) return "Pon cada cuántos años cambias de gafas.";
+if (!(dias > 0) || dias > 7) return "Pon cuántos días a la semana llevas lentillas, de 1 a 7.";
+var g = gafas / ga, extra = v.tb === "no" ? 0 : g;
+var usos = dias / 7 * 365;
+var diarias = usos * 2 * cd / 30 + extra;
+var mensuales = 24 / 6 * cm + liq * 12 + extra;
+var op = [["solo gafas", g], ["lentillas diarias", diarias], ["lentillas mensuales", mensuales]];
+op.sort(function (a, b) { return a[1] - b[1]; });
+return [["Solo gafas, al año", g, "eur"],
+        ["Lentillas diarias, al año", diarias, "eur"],
+        ["Lentillas mensuales, al año", mensuales, "eur"],
+        ["Lo más barato", op[0][0].charAt(0).toUpperCase() + op[0][0].slice(1), "texto"],
+        ["Coste de cada día con lentillas diarias", 2 * cd / 30, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las gafas se reparten entre los años que las usas. Las lentillas diarias se tiran cada día que las llevas, una por ojo, así que su coste depende de los días de uso. Las mensuales se cambian cada mes desde que abres el envase aunque no las lleves todos los días, y necesitan líquido:</p>
+<code class="formula">gafas al año = precio ÷ años<br>diarias al año = días de uso × 2 × precio de la caja ÷ 30 (+ gafas)<br>mensuales al año = 24 lentillas ÷ 6 × precio de la caja + líquido × 12 (+ gafas)</code>
+<h2>Ejemplo</h2>
+<p>Unas gafas de 200 € que cambias cada 2 años cuestan <strong>100 € al año</strong>. Llevando lentillas todos los días, las diarias a 25 € la caja de 30 cuestan 608,33 € al año, y las mensuales a 30 € la caja de 6 con 8 € de líquido al mes, 216 €. Sumando las gafas que tienes igualmente, quedan en 708,33 € y 316 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si llevas lentillas todos los días, las mensuales salen bastante más baratas que las diarias. Si solo las llevas algunos días (para hacer deporte o salir), las diarias pueden compensar, porque solo gastas las que usas. Las diarias son más cómodas e higiénicas y no necesitan líquido. La revisión de la vista y la adaptación de lentillas pueden tener un coste aparte. Sigue siempre las indicaciones de tu óptico sobre el tipo de lentilla y el tiempo de uso.</p>
+""",
+        "faq": [
+            ("¿Cuántas lentillas trae una caja?", "Las diarias suelen venir en cajas de 30 o 90 lentillas, y las mensuales, en cajas de 3 o 6. Las cajas son de un solo ojo: si tienes la misma graduación en los dos, una caja de 30 diarias te dura 15 días."),
+            ("¿Puedo usar una lentilla mensual más de un mes?", "No es recomendable: se cambian a los 30 días desde que se abren, aunque no se hayan usado todos los días, para evitar infecciones y molestias."),
+            ("¿Qué pongo si tengo una graduación distinta en cada ojo?", "El cálculo vale igual si las dos cajas cuestan lo mismo. Si no, pon el precio medio de las dos cajas."),
+        ],
+        "relacionadas": ["coste-por-uso", "garantia-producto", "lista-compra-semanal", "presupuesto-regalos-navidad"],
+    },
+    {
+        "slug": "gimnasio-o-entrenar-en-casa",
+        "titulo": "Calculadora: ¿gimnasio o entrenar en casa?",
+        "titulo_seo": "¿Compensa pagar el gimnasio o comprar material para entrenar en casa?",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara lo que cuesta el gimnasio con comprar material para entrenar en casa a varios años, en cuántos meses se amortiza el material y el coste por sesión.",
+        "palabras": ["gimnasio o entrenar en casa", "compensa comprar material gimnasio en casa", "coste gimnasio al año", "gimnasio en casa amortizar", "cuanto cuesta el gimnasio al año", "coste por sesion gimnasio", "gimnasio casero o cuota"],
+        "intro": "Pon la cuota y la matrícula del gimnasio, lo que te cuesta ir cada vez y cuántos días vas. Para entrenar en casa, pon lo que cuesta el material y la aplicación si pagas una. Verás cuánto pagas con cada opción en los años que elijas.",
+        "campos": [
+            {"id": "cuota", "etiqueta": "Cuota del gimnasio", "valor": 40, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "mat", "etiqueta": "Matrícula del gimnasio", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "viaje", "etiqueta": "Coste de ir cada vez (transporte, aparcamiento)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ses", "etiqueta": "Sesiones a la semana", "valor": 3, "paso": "any", "min": 0, "unidad": "sesiones"},
+            {"id": "equipo", "etiqueta": "Material para casa", "valor": 300, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "app", "etiqueta": "Aplicación o clases en línea", "valor": 0, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "venta", "etiqueta": "Por cuánto venderías el material al final (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "anios", "etiqueta": "Años que comparas", "valor": 3, "paso": "any", "min": 0, "unidad": "años"},
+        ],
+        "calculo": r"""
+var cuota = +v.cuota || 0, mat = +v.mat || 0, viaje = +v.viaje || 0, ses = +v.ses || 0, eq = +v.equipo || 0, app = +v.app || 0, venta = +v.venta || 0, anios = +v.anios;
+if (!(anios > 0)) return "Pon cuántos años quieres comparar.";
+var gymMes = cuota + viaje * ses * 52 / 12;
+var gym = mat + gymMes * 12 * anios;
+var casa = eq - venta + app * 12 * anios;
+var sesiones = ses * 52 * anios;
+var r = [["Gimnasio en esos años", gym, "eur"],
+         ["Entrenar en casa en esos años", casa, "eur"],
+         [gym >= casa ? "Ahorro entrenando en casa" : "Ahorro yendo al gimnasio", Math.abs(gym - casa), "eur"]];
+if (gymMes > app) r.push(["Meses para amortizar el material", Math.max(0, (eq - mat) / (gymMes - app)), "meses"]);
+else r.push(["Meses para amortizar el material", "Nunca: el gimnasio te cuesta menos al mes que entrenar en casa", "texto"]);
+if (sesiones > 0) {
+  r.push(["Coste por sesión en el gimnasio", gym / sesiones, "eur"]);
+  r.push(["Coste por sesión en casa", casa / sesiones, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En el gimnasio pagas la matrícula y cada mes la cuota y lo que te cuesta ir. En casa pagas el material una vez (menos lo que recuperes al venderlo) y, si la usas, una aplicación cada mes:</p>
+<code class="formula">gimnasio = matrícula + (cuota + coste por visita × sesiones a la semana × 52 ÷ 12) × 12 × años<br>casa = material − venta + aplicación × 12 × años<br>meses para amortizar = (material − matrícula) ÷ (coste mensual del gimnasio − aplicación)</code>
+<h2>Ejemplo</h2>
+<p>Con una cuota de 40 € al mes, en 3 años el gimnasio cuesta 1.440 €. Un material de 300 € para entrenar en casa sin aplicación cuesta 300 €: ahorras <strong>1.140 €</strong>, y el material se amortiza en 7,5 meses. Yendo 3 veces por semana, cada sesión del gimnasio sale a 3,08 € y la de casa a 0,64 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Entrenar en casa sale más barato a largo plazo si de verdad usas el material; el coste por sesión te ayuda a verlo. El gimnasio tiene máquinas, pesos y clases que en casa no tendrías, y para mucha gente ir a un sitio ayuda a ser constante. Si dudas, compra primero un material básico (mancuernas ajustables, bandas, esterilla) y comprueba durante unos meses si entrenas con él.</p>
+""",
+        "faq": [
+            ("¿Qué material necesito para entrenar en casa?", "Para empezar basta con una esterilla, unas bandas elásticas y unas mancuernas ajustables. Una barra de dominadas o un banco amplían mucho los ejercicios posibles."),
+            ("¿Cuánto cuesta el gimnasio al año?", "Depende de la cuota: a 30 € al mes son 360 € al año y a 50 €, 600 €, más la matrícula y lo que te cueste ir."),
+            ("¿Y si pago el gimnasio y no voy?", "Entonces cada sesión te sale muy cara. Pon las sesiones que haces de verdad para ver el coste real por sesión."),
+        ],
+        "relacionadas": ["coste-por-uso", "calorias-quemadas", "pasos-a-calorias", "zonas-frecuencia-cardiaca"],
+    },
+    {
+        "slug": "presupuesto-cena-nochevieja",
+        "titulo": "Calculadora del presupuesto de la cena de Nochevieja",
+        "titulo_seo": "¿Cuánto cuesta la cena de Nochevieja en casa o en un restaurante?",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto cuesta la cena de Nochevieja en casa por persona (entrantes, plato, postre, bebida, uvas y cotillón) y compáralo con un restaurante.",
+        "palabras": ["presupuesto cena nochevieja", "cuanto cuesta la cena de nochevieja", "cena nochevieja por persona", "cena nochevieja en casa o restaurante", "gastos fin de año", "precio menu nochevieja", "cena fin de año presupuesto"],
+        "intro": "Pon cuántos cenáis, lo que gastas por persona en cada parte del menú y las botellas de vino y cava. Si dudas entre cenar en casa o en un restaurante, pon el precio de su menú para compararlo.",
+        "campos": [
+            {"id": "n", "etiqueta": "Comensales", "valor": 8, "paso": 1, "min": 1, "unidad": "personas"},
+            {"id": "ent", "etiqueta": "Entrantes y marisco por persona", "valor": 12, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pri", "etiqueta": "Plato principal por persona", "valor": 10, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pos", "etiqueta": "Postre y turrones por persona", "valor": 3, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "uvas", "etiqueta": "Uvas y cotillón por persona", "valor": 2.5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "bv", "etiqueta": "Botellas de vino", "valor": 4, "paso": 1, "min": 0, "unidad": "botellas"},
+            {"id": "pv", "etiqueta": "Precio de la botella de vino", "valor": 8, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "bc", "etiqueta": "Botellas de cava", "valor": 3, "paso": 1, "min": 0, "unidad": "botellas"},
+            {"id": "pc", "etiqueta": "Precio de la botella de cava", "valor": 7, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "otras", "etiqueta": "Refrescos, agua y otras bebidas", "valor": 15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "rest", "etiqueta": "Menú de Nochevieja en restaurante por persona (opcional)", "valor": 90, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var n = Math.round(+v.n);
+if (!(n > 0)) return "Pon cuántas personas cenáis.";
+var comida = n * ((+v.ent || 0) + (+v.pri || 0) + (+v.pos || 0) + (+v.uvas || 0));
+var bebida = (+v.bv || 0) * (+v.pv || 0) + (+v.bc || 0) * (+v.pc || 0) + (+v.otras || 0);
+var casa = comida + bebida, rest = +v.rest || 0;
+var r = [["Cena en casa, total", casa, "eur"],
+         ["Por persona en casa", casa / n, "eur"],
+         ["Comida", comida, "eur"],
+         ["Bebida", bebida, "eur"]];
+if (rest > 0) {
+  r.push(["En el restaurante, total", rest * n, "eur"]);
+  r.push([rest * n >= casa ? "Ahorro cenando en casa" : "Ahorro en el restaurante", Math.abs(rest * n - casa), "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica lo que gastas por persona en comida por los comensales y se suma la bebida, que se compra por botellas:</p>
+<code class="formula">comida = comensales × (entrantes + principal + postre + uvas y cotillón)<br>bebida = botellas de vino × precio + botellas de cava × precio + otras bebidas<br>por persona = (comida + bebida) ÷ comensales</code>
+<h2>Ejemplo</h2>
+<p>Para 8 personas, con 12 € de entrantes, 10 € de plato principal, 3 € de postre y 2,50 € de uvas y cotillón por persona, la comida cuesta 220 €. Con 4 botellas de vino a 8 €, 3 de cava a 7 € y 15 € de otras bebidas, la bebida suma 68 €. La cena en casa cuesta <strong>288 €</strong>, 36 € por persona. En un restaurante con menú de 90 € pagaríais 720 €: 432 € más.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El marisco y el cordero o el cochinillo son lo que más sube de precio en las semanas antes de Nochevieja: comprarlo antes y congelarlo abarata mucho la cena. Una botella de vino de 75 cl da unas 5 o 6 copas y una de cava, unas 6 copas de brindis. Si cenáis varias familias, podéis repartir el total entre los adultos que pagan.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta un menú de Nochevieja en un restaurante?", "Suele ser bastante más caro que un menú normal, porque incluye cotillón, uvas y a veces barra libre. Mira qué incluye antes de comparar."),
+            ("¿Cuántas uvas necesito para Nochevieja?", "Doce por persona, más algunas de reserva. Un kilo de uvas suele dar para unas cuatro o cinco personas, según el tamaño."),
+            ("¿Cuántas botellas de cava hacen falta?", "Para el brindis, una botella de 75 cl da para unas 6 copas. Si vais a seguir bebiendo después, calcula media botella por persona."),
+        ],
+        "relacionadas": ["cantidad-cava-uvas-nochevieja", "cantidad-comida-fiesta", "dividir-cuenta", "presupuesto-regalos-navidad"],
+    },
 ]

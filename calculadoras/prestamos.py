@@ -6706,4 +6706,97 @@ return [["Cuota mensual", q, "eur"], ["Precio del piso", P, "eur0"], ["Importe d
         ],
         "relacionadas": ["hipoteca", "precio-por-metro-cuadrado", "ahorro-entrada-piso", "hipoteca-o-alquiler-cuota"],
     },
+    {
+        "slug": "precio-maximo-coche-segun-sueldo",
+        "titulo": "Calculadora de qué coche me puedo permitir según mi sueldo",
+        "titulo_seo": "¿Qué coche me puedo permitir según mi sueldo? Precio máximo con entrada y cuota",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el precio máximo del coche que te puedes permitir según tu sueldo neto, la parte que quieres dedicar a la cuota, la entrada, el interés y el plazo.",
+        "palabras": ["que coche me puedo permitir", "precio maximo coche segun sueldo", "cuanto coche puedo pagar", "cuota coche segun sueldo", "cuanto gastar en un coche", "coche segun ingresos", "financiar coche cuanto me puedo permitir"],
+        "intro": "Pon tu sueldo neto al mes, qué parte quieres dedicar como mucho a la cuota del coche, lo que tienes ahorrado para la entrada y las condiciones del préstamo. Si ya pagas otros préstamos, ponlos para que se descuenten.",
+        "campos": [
+            {"id": "neto", "etiqueta": "Sueldo neto mensual (del hogar)", "valor": 1800, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "pct", "etiqueta": "Parte máxima del sueldo para la cuota del coche", "valor": 15, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "otros", "etiqueta": "Otras cuotas de préstamos de coche que ya pagas", "valor": 0, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "entrada", "etiqueta": "Entrada que puedes pagar", "valor": 3000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Tipo de interés (TIN)", "valor": 8, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "plazo", "etiqueta": "Plazo del préstamo", "valor": 60, "paso": 1, "min": 1, "unidad": "meses"},
+        ],
+        "calculo": r"""
+var neto = +v.neto, pct = +v.pct, otros = +v.otros || 0, entrada = +v.entrada || 0, tin = +v.tin || 0, n = Math.round(+v.plazo);
+if (!(neto > 0)) return "Pon tu sueldo neto mensual.";
+if (!(pct > 0) || pct > 100) return "Pon qué parte del sueldo quieres dedicar a la cuota, entre 1 y 100 %.";
+if (!(n > 0)) return "Pon el plazo del préstamo en meses.";
+var cuota = neto * pct / 100 - otros;
+if (!(cuota > 0)) return "Con las cuotas que ya pagas no te queda margen para otra: solo podrías pagar el coche con tus ahorros (" + entrada.toLocaleString("es-ES", { style: "currency", currency: "EUR" }) + ").";
+var i = tin / 100 / 12;
+var prestamo = i > 0 ? cuota * (1 - Math.pow(1 + i, -n)) / i : cuota * n;
+return [["Precio máximo del coche", prestamo + entrada, "eur0"],
+        ["Cuota máxima al mes", cuota, "eur"],
+        ["Préstamo máximo", prestamo, "eur0"],
+        ["Intereses que pagarías", cuota * n - prestamo, "eur"],
+        ["Total pagado por el coche", cuota * n + entrada, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula la cuota máxima: la parte del sueldo que quieres dedicar al coche, menos lo que ya pagas por otros préstamos de coche. Después se calcula qué préstamo puedes pagar con esa cuota (sistema francés, cuota fija) y se suma la entrada:</p>
+<code class="formula">cuota máxima = sueldo neto × % − otras cuotas<br>préstamo = cuota × (1 − (1 + i)<sup>−n</sup>) ÷ i, con i = TIN ÷ 12 y n = meses<br>precio máximo = préstamo + entrada</code>
+<h2>Ejemplo</h2>
+<p>Con un sueldo neto de 1.800 € y un 15 % para la cuota, puedes pagar 270 € al mes. A 60 meses con un TIN del 8 % eso da un préstamo de unos 13.316 €. Con 3.000 € de entrada, el precio máximo del coche es de unos <strong>16.316 €</strong>, y pagarías unos 2.884 € de intereses.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El porcentaje del sueldo es una regla orientativa, no un límite oficial: muchas guías de finanzas personales recomiendan no dedicar más del 10 al 15 % del sueldo neto a la cuota del coche, porque además hay que pagar el seguro, el combustible, el mantenimiento, la ITV y el impuesto de circulación. El banco o la financiera puede aprobarte más o menos según su análisis de solvencia. Si tus ingresos son variables o ya tienes una hipoteca alta, elige un porcentaje más bajo.</p>
+""",
+        "faq": [
+            ("¿Qué parte del sueldo debería gastar en el coche?", "Como orientación, la cuota no debería pasar del 10 al 15 % del sueldo neto, y el total del coche (cuota, seguro, combustible y mantenimiento) no debería pasar de un 20 % aproximadamente. Son reglas generales: depende de tus otros gastos."),
+            ("¿Es mejor dar más entrada o pedir un plazo más largo?", "Una entrada mayor reduce el préstamo y los intereses. Un plazo más largo baja la cuota pero encarece el total. Prueba distintas combinaciones para verlo."),
+            ("¿Qué interés pongo?", "El TIN que te ofrezcan el banco o el concesionario. Compara también la TAE, que incluye las comisiones y permite comparar ofertas."),
+        ],
+        "relacionadas": ["cuota-prestamo-coche", "financiar-coche-o-pagar-al-contado", "cuanto-me-prestan-segun-cuota", "financiacion-cuota-final-coche"],
+    },
+    {
+        "slug": "coste-sacar-efectivo-tarjeta-credito",
+        "titulo": "Calculadora del coste de sacar dinero con la tarjeta de crédito",
+        "titulo_seo": "¿Cuánto cuesta sacar dinero del cajero con la tarjeta de crédito? Comisión e intereses",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula lo que pagas al sacar efectivo del cajero con la tarjeta de crédito: comisión, intereses desde el primer día y el coste anual equivalente.",
+        "palabras": ["sacar dinero tarjeta de credito comision", "coste disposicion efectivo tarjeta credito", "cuanto cuesta sacar dinero con tarjeta de credito", "comision cajero tarjeta credito", "intereses sacar efectivo tarjeta", "adelanto efectivo tarjeta coste", "sacar dinero a credito cajero"],
+        "intro": "Pon cuánto vas a sacar y las condiciones de tu tarjeta para la disposición de efectivo: la comisión, la comisión mínima y el tipo de interés. Indica también los días hasta que lo devuelvas y si el cajero cobra algo aparte.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Dinero que sacas", "valor": 300, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "com", "etiqueta": "Comisión por disposición de efectivo", "valor": 4, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "min", "etiqueta": "Comisión mínima", "valor": 3, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "cajero", "etiqueta": "Comisión del cajero (si es de otra entidad)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Tipo de interés de la tarjeta (TIN anual)", "valor": 20, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "dias", "etiqueta": "Días hasta que lo devuelves", "valor": 30, "paso": 1, "min": 1, "unidad": "días"},
+        ],
+        "calculo": r"""
+var imp = +v.imp, com = +v.com || 0, min = +v.min || 0, caj = +v.cajero || 0, tin = +v.tin || 0, dias = Math.round(+v.dias);
+if (!(imp > 0)) return "Pon cuánto dinero vas a sacar.";
+if (!(dias > 0)) return "Pon cuántos días tardas en devolverlo.";
+var c = Math.max(imp * com / 100, min);
+var interes = imp * tin / 100 * dias / 365;
+var total = c + caj + interes;
+return [["Coste total", total, "eur"],
+        ["Comisión de la tarjeta", c, "eur"],
+        ["Intereses", interes, "eur"],
+        ["Comisión del cajero", caj, "eur"],
+        ["Coste por cada 100 € que sacas", total / imp * 100, "eur"],
+        ["Coste anual equivalente (aproximado)", total / imp * 365 / dias * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Sacar efectivo con una tarjeta de crédito es una disposición a crédito. Casi todas las entidades cobran una comisión (un porcentaje con un mínimo) y, además, intereses desde el día en que sacas el dinero, aunque pagues la tarjeta a fin de mes. Las condiciones de cada tarjeta están en su contrato y en la información precontractual que te tiene que dar la entidad.</p>
+<code class="formula">comisión = máximo entre importe × % y la comisión mínima<br>intereses = importe × TIN × días ÷ 365<br>coste anual equivalente ≈ coste total ÷ importe × 365 ÷ días</code>
+<h2>Ejemplo</h2>
+<p>Al sacar 300 € con una comisión del 4 % (mínimo 3 €) pagas 12 € de comisión. Si lo devuelves a los 30 días con un TIN del 20 %, se suman 4,93 € de intereses: en total <strong>16,93 €</strong>, 5,64 € por cada 100 €. Sacar dinero así durante un mes equivale a un coste anual de un 68,7 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La comisión pesa mucho cuando lo devuelves pronto: por eso el coste anual equivalente sale tan alto en plazos cortos. Es una forma muy cara de conseguir dinero, solo para urgencias. Pagar directamente con la tarjeta en la tienda no suele tener comisión, y una tarjeta de débito saca el dinero de tu cuenta sin coste en los cajeros de tu entidad. El coste anual equivalente es una aproximación sencilla para comparar, no la TAE oficial de tu contrato.</p>
+""",
+        "faq": [
+            ("¿Por qué cobra intereses aunque pague la tarjeta a fin de mes?", "Porque en muchas tarjetas las compras tienen un periodo sin intereses hasta la fecha de cargo, pero la disposición de efectivo no: genera intereses desde el mismo día. Mira el contrato de tu tarjeta."),
+            ("¿Dónde veo la comisión de mi tarjeta?", "En el contrato, en la información precontractual o en el folleto de tarifas de tu entidad, en el apartado de disposición de efectivo a crédito."),
+            ("¿Es igual sacar dinero con tarjeta de débito?", "No. Con la de débito sacas tu propio dinero y no pagas intereses; como mucho, una comisión si usas un cajero de otra entidad."),
+        ],
+        "relacionadas": ["deuda-tarjeta", "tarjeta-revolving-coste", "tarjeta-credito-pago-aplazado", "coste-descubierto-cuenta"],
+    },
 ]

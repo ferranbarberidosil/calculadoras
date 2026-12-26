@@ -27,13 +27,26 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] coste-gafas-lentillas-al-ano — gafas, lentillas diarias o mensuales: coste al año de cada opción (dia-a-dia)
-- [ ] precio-maximo-coche-segun-sueldo — qué precio de coche te puedes permitir según tu sueldo, la entrada y la cuota máxima (prestamos-e-hipotecas)
-- [ ] coste-sacar-efectivo-tarjeta-credito — comisión e intereses de sacar dinero del cajero con la tarjeta de crédito (prestamos-e-hipotecas)
-- [ ] gimnasio-o-entrenar-en-casa — pagar el gimnasio o comprar material para entrenar en casa: coste a varios años (dia-a-dia)
+- [ ] ph-disolucion-tampon-henderson — pH de una disolución tampón con la ecuación de Henderson-Hasselbalch (ciencia)
+- [ ] concentracion-co2-habitacion-ventilacion — cómo sube el CO2 en una habitación según las personas, el volumen y la ventilación (ciencia)
+- [ ] temperatura-equilibrio-planeta-albedo — temperatura de equilibrio de un planeta según su distancia a la estrella y su albedo (ciencia)
+- [ ] temperatura-ebullicion-olla-presion — a qué temperatura hierve el agua en una olla a presión según la presión de trabajo (ciencia)
+- [ ] precio-carta-vino-restaurante — precio de un vino en la carta del restaurante según lo que cuesta la botella y el margen (compras-y-negocio)
+- [ ] coworking-o-alquilar-oficina — coworking o alquilar una oficina: coste por puesto al mes según el equipo (compras-y-negocio)
+- [ ] coste-buzoneo-folletos-por-cliente — coste por cliente captado con un buzoneo de folletos según la respuesta (compras-y-negocio)
+- [ ] coste-stand-feria-por-contacto — coste por contacto y por venta de ir a una feria con un stand (compras-y-negocio)
+- [ ] onzas-liquidas-a-mililitros — onzas líquidas de EE. UU. y del Reino Unido a mililitros y al revés (conversores)
+- [ ] pulgadas-mercurio-a-hectopascales — presión en pulgadas de mercurio (inHg) a hectopascales y milibares (conversores)
+- [ ] cambiar-bateria-o-movil-nuevo — compensa cambiar la batería del móvil o comprar uno nuevo, por coste y años de uso (tecnologia-e-informatica)
+- [ ] lumenes-proyector-segun-sala — lúmenes que necesita un proyector según el tamaño de la imagen y la luz de la sala (tecnologia-e-informatica)
 
 ## Hechas
 
+- [x] coste-gafas-lentillas-al-ano — publicada el 2026-12-26
+- [x] gimnasio-o-entrenar-en-casa — publicada el 2026-12-26
+- [x] presupuesto-cena-nochevieja — publicada el 2026-12-26
+- [x] precio-maximo-coche-segun-sueldo — publicada el 2026-12-26
+- [x] coste-sacar-efectivo-tarjeta-credito — publicada el 2026-12-26
 - [x] duracion-pilas-raton-teclado — publicada el 2026-12-26
 - [x] coste-anual-colegio-hijo — publicada el 2026-12-26
 - [x] lavanderia-autoservicio-o-casa — publicada el 2026-12-26
