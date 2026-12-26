@@ -7923,4 +7923,90 @@ return r;
         ],
         "relacionadas": ["helado-casero-mezcla", "coste-luz-yogurtera-yogur", "coste-luz-deshidratador-fruta", "coste-receta-racion"],
     },
+    {
+        "slug": "coste-luz-plancha-grill-electrica",
+        "titulo": "Cuánto cuesta en luz cocinar en la plancha o el grill eléctrico",
+        "titulo_seo": "Plancha o grill eléctrico de mesa: cuánto gasta en luz cada uso y al mes",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta luz gasta la plancha o el grill eléctrico de mesa al precalentar y al cocinar, el coste de cada uso y lo que supone al mes.",
+        "palabras": ["cuanto gasta una plancha electrica", "plancha de cocina consumo luz", "grill electrico consumo", "coste luz plancha asar", "plancha electrica kwh", "barbacoa electrica consumo", "gasto plancha de mesa"],
+        "intro": "Pon la potencia de la plancha, los minutos de precalentado y de cocinado y cuántas veces la usas al mes.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de la plancha o el grill", "valor": 2000, "paso": "any", "min": 0, "unidad": "W", "ayuda": "La pone la etiqueta: las planchas de mesa suelen tener de 1.500 a 2.500 W."},
+            {"id": "pre", "etiqueta": "Minutos de precalentado", "valor": 8, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "mm", "etiqueta": "Minutos cocinando", "valor": 20, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "uso", "etiqueta": "Parte del tiempo que calienta mientras cocinas", "valor": 60, "paso": "any", "min": 0, "max": 100, "unidad": "%", "ayuda": "El termostato apaga y enciende la resistencia. Si no lo sabes, deja 60 %; pon 100 % para el caso más caro."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "s", "etiqueta": "Usos al mes", "valor": 8, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var w = +v.w, pre = +v.pre, mm = +v.mm, uso = +v.uso, p = +v.p, s = +v.s || 0;
+if (!(w >= 0) || !(pre >= 0) || !(mm >= 0) || !(p >= 0)) return "La potencia, los minutos y el precio de la luz no pueden ser negativos.";
+if (!(uso >= 0 && uso <= 100)) return "La parte del tiempo que calienta tiene que estar entre 0 y 100 %.";
+var k1 = w / 1000 * pre / 60, k2 = w / 1000 * mm / 60 * uso / 100, kt = k1 + k2, c = kt * p;
+var r = [["Coste de cada uso", c, "eur"], ["Consumo de cada uso (kWh)", kt, "num"], ["De ello, precalentando (kWh)", k1, "num"], ["De ello, cocinando (kWh)", k2, "num"]];
+if (s > 0) r.push(["Coste al mes", c * s, "eur"], ["Coste al año", c * s * 12, "eur"], ["Consumo al año (kWh)", kt * s * 12, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">precalentado (kWh) = potencia ÷ 1.000 × minutos ÷ 60<br>cocinando (kWh) = potencia ÷ 1.000 × minutos ÷ 60 × parte del tiempo que calienta<br>coste = (precalentado + cocinando) × precio de la luz</code>
+<p>Mientras precalienta, la resistencia funciona todo el tiempo. Después, el termostato la enciende y la apaga para mantener la temperatura, y calienta más tiempo cuanto más comida fría echas.</p>
+<h2>Ejemplo</h2>
+<p>Una plancha de 2.000 W que precalienta 8 minutos gasta 2 × 8 ÷ 60 = 0,27 kWh. Cocinando 20 minutos con la resistencia encendida el 60 % del tiempo gasta 2 × 20 ÷ 60 × 0,6 = 0,40 kWh. En total, 0,67 kWh: <strong>10 céntimos</strong> por uso con la luz a 0,15 €/kWh, unos 9,60 € al año usándola ocho veces al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una plancha de mesa gasta poco por uso porque se usa poco rato, aunque tenga mucha potencia. El precalentado pesa bastante: tener la comida preparada antes de encenderla y no dejarla encendida en vacío es lo que más ahorra. Si quieres el dato exacto, enchúfala a un medidor de consumo durante una comida.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta una plancha eléctrica?", "Una de 2.000 W que precalienta 8 minutos y cocina 20 minutos calentando el 60 % del tiempo gasta unos 0,67 kWh: unos 10 céntimos con la luz a 0,15 €/kWh."),
+            ("¿Gasta más la plancha eléctrica o la vitrocerámica?", "Para la misma comida suelen gastar algo parecido. La plancha calienta una superficie mayor, pero se usa menos rato que un fuego con una sartén grande."),
+            ("¿Cómo gasto menos con la plancha eléctrica?", "No la precalientes más de lo necesario, ten todo preparado antes de encenderla, cocina varias cosas a la vez y apágala unos minutos antes de terminar: el calor que le queda basta para acabar."),
+        ],
+        "relacionadas": ["coste-luz-por-receta-horno", "consumo-vitroceramica-anual", "coste-luz-olla-lenta-receta", "coste-luz-maquina-helados"],
+    },
+    {
+        "slug": "coste-luz-maquina-cafe-espresso",
+        "titulo": "Cuánto cuesta cada café de la cafetera espresso o de cápsulas",
+        "titulo_seo": "Cafetera espresso o de cápsulas: cuánto gasta en luz cada café y lo que cuesta al año",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta luz gasta cada café en la cafetera espresso o de cápsulas, con el calentamiento y la espera, y el coste del café al año.",
+        "palabras": ["cuanto gasta una cafetera de capsulas", "cafetera espresso consumo luz", "coste de un cafe en casa", "cafetera nespresso consumo", "cuanto cuesta un cafe de capsula", "cafetera consumo kwh por cafe", "gasto cafetera al año"],
+        "intro": "Pon la potencia de la cafetera, cuánto tarda en calentar, cuánto tiempo se queda encendida esperando y lo que te cuesta la cápsula o el café de cada taza.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de la cafetera", "valor": 1300, "paso": "any", "min": 0, "unidad": "W", "ayuda": "La pone la etiqueta: suelen tener de 1.000 a 1.500 W."},
+            {"id": "sc", "etiqueta": "Segundos que tarda en calentar al encenderla", "valor": 30, "paso": "any", "min": 0, "unidad": "s", "ayuda": "Las de cápsulas, unos 20-40 s. Las de caldera pueden tardar de 5 a 15 minutos (300-900 s)."},
+            {"id": "se", "etiqueta": "Segundos que tarda en hacer cada café", "valor": 30, "paso": "any", "min": 0, "unidad": "s"},
+            {"id": "cs", "etiqueta": "Cafés seguidos cada vez que la enciendes", "valor": 1, "paso": "any", "min": 1},
+            {"id": "me", "etiqueta": "Minutos que se queda encendida esperando", "valor": 9, "paso": "any", "min": 0, "unidad": "min", "ayuda": "Hasta que se apaga sola o la apagas tú."},
+            {"id": "we", "etiqueta": "Consumo medio mientras espera", "valor": 20, "paso": "any", "min": 0, "unidad": "W", "ayuda": "Las de cápsulas con termobloque gastan poco esperando (unos 1-30 W); las de caldera la mantienen caliente y gastan más (unos 50-100 W de media)."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "pc", "etiqueta": "Precio del café de cada taza (cápsula o café molido)", "valor": 0.35, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "cd", "etiqueta": "Cafés al día", "valor": 2, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var w = +v.w, sc = +v.sc, se = +v.se, cs = +v.cs, me = +v.me, we = +v.we, p = +v.p, pc = +v.pc, cd = +v.cd || 0;
+if (!(w >= 0) || !(sc >= 0) || !(se >= 0) || !(me >= 0) || !(we >= 0) || !(p >= 0)) return "Las potencias, los tiempos y el precio de la luz no pueden ser negativos.";
+if (!(cs >= 1)) return "Pon cuántos cafés haces cada vez que la enciendes.";
+if (!(pc >= 0)) return "El precio del café no puede ser negativo.";
+var kv = (w * sc + w * se * cs) / 3600000 + we * me / 60000, kc = kv / cs, lc = kc * p, tc = lc + pc;
+var r = [["Coste de cada café (luz y café)", tc, "eur"], ["Luz de cada café", lc, "eur"], ["Consumo por café (kWh)", kc, "num"], ["Consumo cada vez que la enciendes (kWh)", kv, "num"]];
+if (cd > 0) r.push(["Luz al año", lc * cd * 365, "eur"], ["Café al año", pc * cd * 365, "eur"], ["Total al año", tc * cd * 365, "eur"], ["Consumo al año (kWh)", kc * cd * 365, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh cada vez = potencia × (segundos calentando + segundos por café × cafés) ÷ 3.600.000 + consumo en espera × minutos ÷ 60.000<br>kWh por café = kWh cada vez ÷ cafés seguidos<br>coste por café = kWh por café × precio de la luz + precio del café</code>
+<p>Mientras calienta y mientras sale el café, la cafetera funciona a toda su potencia. Después se queda encendida un rato; las de cápsulas apenas gastan en ese tiempo, pero las de caldera recalientan el agua cada poco.</p>
+<h2>Ejemplo</h2>
+<p>Una cafetera de cápsulas de 1.300 W que tarda 30 segundos en calentar y 30 en hacer el café gasta 1.300 × 60 ÷ 3.600.000 = 0,022 kWh, y en 9 minutos de espera a 20 W otros 0,003 kWh. Son 0,025 kWh, <strong>0,4 céntimos</strong> de luz por café con la luz a 0,15 €/kWh. Con una cápsula de 0,35 €, cada café cuesta 0,354 € y dos cafés al día suman unos 258 € al año, de los que solo 2,70 € son de luz.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En una cafetera de cápsulas la luz es una parte pequeña del coste de cada café: manda el precio de la cápsula. En las de caldera, dejarlas encendidas toda la mañana puede gastar más que todos los cafés juntos, así que conviene usar el apagado automático o el modo de ahorro. Hacer los cafés seguidos reparte el calentamiento entre varias tazas.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta una cafetera de cápsulas?", "Muy poca por café: con 1.300 W, 30 segundos para calentar, 30 para el café y 9 minutos en espera a 20 W, unos 0,025 kWh, menos de medio céntimo con la luz a 0,15 €/kWh."),
+            ("¿Gasta mucho dejar la cafetera encendida?", "Las de cápsulas con termobloque, poco. Las de caldera mantienen el agua caliente y pueden gastar de 50 a 100 W de media: una mañana entera encendida son 0,2 a 0,4 kWh."),
+            ("¿Cuánto cuesta un café de cápsula en casa?", "Casi lo que cuesta la cápsula, de 0,25 a 0,50 € según la marca. La luz añade menos de un céntimo."),
+        ],
+        "relacionadas": ["consumo-cafetera-anual", "cafetera-italiana-cafe-agua", "coste-luz-maquina-helados", "consumo-hervidor-agua-anual"],
+    },
 ]

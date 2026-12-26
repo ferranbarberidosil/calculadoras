@@ -9066,4 +9066,204 @@ return r;
         ],
         "relacionadas": ["atr-volatilidad-stop-loss", "mass-index-dorsey", "bandas-bollinger-calcular", "canales-keltner-calcular"],
     },
+    {
+        "slug": "klinger-volume-oscillator",
+        "titulo": "Calculadora del oscilador de volumen de Klinger (KVO)",
+        "titulo_seo": "Calculadora del oscilador de Klinger (KVO): fuerza de volumen con EMA de 34 y 55 y su señal de 13",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el oscilador de volumen de Klinger con máximos, mínimos, cierres y volumen: la EMA de 34 menos la de 55 de la fuerza de volumen y su señal.",
+        "palabras": ["oscilador de klinger", "klinger volume oscillator", "kvo", "calcular klinger", "klinger 34 55 13", "fuerza de volumen", "indicador klinger"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo, el cierre y el volumen separados por espacios, y separa las sesiones con punto y coma. Con 34 y 55 sesiones hacen falta al menos 56, y 68 para la señal.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre volumen; …", "tipo": "texto", "valor": "30.76 30.02 30.2 22000; 30.69 29.78 30.4 24000; 30.87 30.1 30.63 22000; 31.0 30.55 30.68 30000; 31.4 30.64 31.06 22000; 31.69 30.92 31.46 8000; 32.14 31.7 32.04 15000; 32.73 31.86 32.39 26000; 33.4 32.69 32.98 23000; 33.0 32.55 32.73 21000; 34.18 33.18 33.48 30000; 33.92 33.07 33.48 8000; 33.68 32.82 33.3 17000; 34.13 33.16 33.44 8000; 33.62 32.66 33.4 20000; 34.29 33.65 34.13 28000; 34.4 33.6 34.08 17000; 34.8 33.82 34.16 11000; 34.21 33.39 34.04 22000; 34.86 34.35 34.59 22000; 35.5 34.51 34.85 21000; 35.46 34.99 35.24 14000; 35.71 34.79 34.99 26000; 35.35 34.42 35.04 20000; 36.2 35.44 35.79 9000; 36.72 36.19 36.53 27000; 36.75 36.17 36.61 10000; 36.73 35.95 36.57 19000; 37.21 36.54 36.69 23000; 37.48 37.0 37.27 28000; 37.83 36.88 37.17 15000; 37.93 37.43 37.65 25000; 38.3 37.33 37.6 27000; 37.54 37.11 37.43 24000; 38.48 37.94 38.14 16000; 38.78 37.84 38.31 24000; 38.44 37.61 38.24 15000; 38.92 38.13 38.47 10000; 38.81 37.86 38.5 8000; 38.55 37.9 38.32 9000; 38.58 37.96 38.25 12000; 38.32 37.84 38.09 18000; 38.95 38.14 38.5 12000; 39.3 38.35 38.84 19000; 39.5 38.52 39.29 28000; 38.59 38.15 38.41 12000; 38.69 38.24 38.46 9000; 38.93 38.09 38.41 18000; 38.41 37.6 37.81 21000; 38.01 37.59 37.8 8000; 37.82 37.19 37.47 27000; 36.71 36.26 36.59 16000; 36.88 36.04 36.52 30000; 36.62 35.96 36.15 10000; 35.99 35.28 35.72 10000; 35.58 35.04 35.25 23000; 35.47 34.67 35.08 8000; 34.77 34.28 34.5 24000; 34.28 33.34 33.72 22000; 33.51 32.97 33.27 16000; 32.97 32.31 32.52 14000; 32.8 32.17 32.45 18000; 31.91 31.43 31.71 9000; 31.83 30.86 31.47 13000; 31.15 30.47 30.63 21000; 30.49 29.78 30.06 30000; 30.42 29.43 29.95 10000; 30.15 29.58 29.83 29000; 29.87 29.13 29.59 26000; 28.89 28.41 28.66 8000", "ejemplo": "Por ejemplo: 30.76 30.02 30.2 22000; 30.69 29.78 30.4 24000"},
+            {"id": "a", "etiqueta": "EMA rápida", "valor": 34, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "b", "etiqueta": "EMA lenta", "valor": 55, "unidad": "sesiones", "min": 2, "paso": 1},
+            {"id": "c", "etiqueta": "Línea de señal", "valor": 13, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], V = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 4 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo, el cierre y el volumen.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (t[2] > t[0] || t[2] < t[1]) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  if (t[3] < 0) return "En la sesión " + (i + 1) + " el volumen es negativo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]); V.push(t[3]);
+}
+var N = H.length, a = Math.round(+v.a), b = Math.round(+v.b), c = Math.round(+v.c);
+if (!(a >= 1 && c >= 1 && b > a)) return "La EMA rápida tiene que tener menos sesiones que la lenta.";
+if (N < b + 1) return "Con la EMA lenta de " + b + " sesiones hacen falta al menos " + (b + 1) + " sesiones; has puesto " + N + ".";
+var F = [], tr = [], dm = [], cm = [];
+for (i = 0; i < N; i++) dm[i] = H[i] - L[i];
+for (i = 1; i < N; i++) {
+  tr[i] = H[i] + L[i] + C[i] > H[i - 1] + L[i - 1] + C[i - 1] ? 1 : -1;
+  cm[i] = i === 1 ? dm[i] : (tr[i] === tr[i - 1] ? cm[i - 1] + dm[i] : dm[i - 1] + dm[i]);
+  F[i] = cm[i] > 0 ? V[i] * Math.abs(2 * (dm[i] / cm[i] - 1)) * tr[i] * 100 : 0;
+}
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], s = 0, j;
+  for (j = ini; j < ini + n; j++) s += xs[j];
+  out[ini + n - 1] = s / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+var Ea = emaSerie(F, a, 1), Eb = emaSerie(F, b, 1), K = [];
+for (i = b; i < N; i++) K[i] = Ea[i] - Eb[i];
+var u = N - 1, x = K[u];
+var r = [["Oscilador de Klinger (KVO)", x, "num"]];
+if (N >= b + c) { var S = emaSerie(K, c, b), d = x - S[u];
+  r.push(["Línea de señal (EMA de " + c + ")", S[u], "num"]);
+  if (N >= b + c + 1) { var d0 = K[u - 1] - S[u - 1];
+    if (d0 <= 0 && d > 0) r.push(["Cruce", "Cruce alcista: el KVO pasa por encima de la señal", "texto"]);
+    else if (d0 >= 0 && d < 0) r.push(["Cruce", "Cruce bajista: el KVO pasa por debajo de la señal", "texto"]); }
+  r.push(["KVO frente a la señal", d > 0 ? "Por encima" : d < 0 ? "Por debajo" : "Igual", "texto"]); }
+if (N >= b + 2) r.push(["KVO de la sesión anterior", K[u - 1], "num"]);
+r.push(["Lectura", x > 0 ? "El volumen acompaña a las subidas: acumulación" : x < 0 ? "El volumen acompaña a las bajadas: distribución" : "Neutro", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Stephen Klinger diseñó este oscilador para medir el flujo de dinero a largo plazo sin perder sensibilidad a corto. Cada sesión recibe una «fuerza de volumen» según la tendencia y el rango:</p>
+<code class="formula">tendencia = +1 si (máximo + mínimo + cierre) sube respecto a ayer; −1 si no<br>dm = máximo − mínimo<br>cm = cm de ayer + dm si la tendencia no cambia; dm de ayer + dm si cambia<br>fuerza de volumen = volumen × |2 × (dm ÷ cm − 1)| × tendencia × 100<br>KVO = EMA de 34 − EMA de 55 de la fuerza de volumen<br>señal = EMA de 13 del KVO</code>
+<p>Cada media exponencial arranca con la media simple de sus primeros valores.</p>
+<h2>Ejemplo</h2>
+<p>Con las 70 sesiones del ejemplo, el precio sube durante unas 45 sesiones y luego cae con fuerza. El KVO sale <strong>−1.095.889</strong>, por debajo de su señal (−1.086.386): el volumen se concentra en las sesiones bajistas, aunque el KVO ha dejado de caer respecto a la sesión anterior (−1.149.499).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un KVO positivo indica que el volumen se concentra en las sesiones alcistas y uno negativo, en las bajistas. Klinger usaba sobre todo el cruce con la línea de señal a favor de la tendencia principal y las divergencias con el precio. El valor depende del volumen de cada activo, así que no se compara entre activos distintos. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodos usa el oscilador de Klinger?", "Los originales son 34 y 55 sesiones para el oscilador y 13 para la línea de señal."),
+            ("¿Por qué hacen falta tantas sesiones?", "Porque la media lenta es de 55 sesiones y la señal se calcula después sobre el oscilador: con los valores de Klinger hacen falta 68 sesiones para ver la señal."),
+            ("¿Qué diferencia hay entre el Klinger y el OBV?", "El OBV suma o resta todo el volumen según el cierre. El Klinger pondera el volumen según el rango de la sesión y compara dos medias exponenciales, así que oscila alrededor de cero."),
+        ],
+        "relacionadas": ["obv-on-balance-volume", "chaikin-money-flow-cmf", "force-index-elder", "macd-indicador-calcular"],
+    },
+    {
+        "slug": "schaff-trend-cycle-stc",
+        "titulo": "Calculadora del Schaff Trend Cycle (STC)",
+        "titulo_seo": "Calculadora del Schaff Trend Cycle (STC): MACD de 23 y 50 pasado por un estocástico doble",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Schaff Trend Cycle (STC) con los cierres: MACD de 23 y 50 sesiones pasado dos veces por un estocástico de 10, de 0 a 100.",
+        "palabras": ["schaff trend cycle", "stc", "indicador stc", "calcular schaff", "stc doug schaff", "stc 23 50 10", "ciclo de tendencia schaff"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con 23, 50 y 10 sesiones hacen falta al menos 68 cierres.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "49.95 50.53 51.04 51.36 51.37 52.07 52.79 53.16 53.51 53.55 53.3 53.5 53.95 53.78 54.48 54.51 54.54 54.34 55.29 55.93 56.73 57.22 57.01 57.15 57.5 57.39 58.28 58.47 58.41 59.14 59.04 59.9 60.2 60.61 60.77 61.1 61.08 60.87 61.66 61.69 62.38 62.38 63.29 64.11 64.77 65.43 65.88 66.51 66.4 66.72 66.72 65.96 66.07 66.13 65.62 65.06 64.6 64.07 64.26 63.72 62.76 61.87 61.73 61.92 61.52 61.11 60.77 60.66 59.93 59.66 59.33 59.08 58.29 57.5 56.91 57.03 56.44 56.16 55.53 54.65 53.73 53.71 53.64 53.09 52.91 53.57 54.5 55.5", "ejemplo": "Por ejemplo: 49.95 50.53 51.04 ..."},
+            {"id": "a", "etiqueta": "EMA rápida del MACD", "valor": 23, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "b", "etiqueta": "EMA lenta del MACD", "valor": 50, "unidad": "sesiones", "min": 2, "paso": 1},
+            {"id": "k", "etiqueta": "Periodo del estocástico", "valor": 10, "unidad": "sesiones", "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+var a = Math.round(+v.a), b = Math.round(+v.b), k = Math.round(+v.k), N = xs.length, i, j;
+if (!(a >= 1 && b > a)) return "La EMA rápida tiene que tener menos sesiones que la lenta.";
+if (!(k >= 2)) return "El periodo del estocástico tiene que ser de al menos 2 sesiones.";
+var need = b + 2 * (k - 1);
+if (N < need) return "Con estos periodos hacen falta al menos " + need + " cierres; has puesto " + N + ".";
+
+function emaSerie(xs, n, ini) { var kk = 2 / (n + 1), out = [], s = 0, q;
+  for (q = ini; q < ini + n; q++) s += xs[q];
+  out[ini + n - 1] = s / n;
+  for (q = ini + n; q < xs.length; q++) out[q] = xs[q] * kk + out[q - 1] * (1 - kk);
+  return out; }
+
+var Ea = emaSerie(xs, a, 0), Eb = emaSerie(xs, b, 0), M = [], i0 = b - 1;
+for (i = i0; i < N; i++) M[i] = Ea[i] - Eb[i];
+function esto(X, ini, prevF) { var out = [], pf = [], f = 0;
+  for (var t = ini + k - 1; t < N; t++) { var lo = Infinity, hi = -Infinity;
+    for (j = t - k + 1; j <= t; j++) { lo = Math.min(lo, X[j]); hi = Math.max(hi, X[j]); }
+    if (hi > lo) f = (X[t] - lo) / (hi - lo) * 100; else if (t > ini + k - 1) f = out[t - 1];
+    out[t] = f; pf[t] = t === ini + k - 1 ? f : pf[t - 1] + 0.5 * (f - pf[t - 1]); }
+  return pf; }
+var P1 = esto(M, i0), P2 = esto(P1, i0 + k - 1);
+var u = N - 1, x = P2[u];
+var r = [["Schaff Trend Cycle (STC)", x, "num"], ["MACD (EMA " + a + " − EMA " + b + ")", M[u], "num"]];
+if (N >= need + 1) { var x0 = P2[u - 1]; r.push(["STC de la sesión anterior", x0, "num"]);
+  if (x0 <= 25 && x > 25) r.push(["Señal", "Sube por encima de 25: posible compra", "texto"]);
+  else if (x0 >= 75 && x < 75) r.push(["Señal", "Baja por debajo de 75: posible venta", "texto"]); }
+r.push(["Lectura", x >= 75 ? "Zona alta: tendencia alcista madura" : x <= 25 ? "Zona baja: tendencia bajista madura" : "Zona intermedia", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Doug Schaff creó el STC a finales de los años noventa para que el MACD girase antes. Pasa el MACD dos veces por un estocástico y suaviza cada paso a la mitad:</p>
+<code class="formula">MACD = EMA de 23 − EMA de 50 de los cierres<br>%K1 = (MACD − mínimo del MACD en 10) ÷ (máximo − mínimo) × 100<br>PF1 = PF1 de ayer + 0,5 × (%K1 − PF1 de ayer)<br>%K2 = el mismo estocástico de 10 aplicado a PF1<br>STC = STC de ayer + 0,5 × (%K2 − STC de ayer)</code>
+<p>Si en un tramo el valor no cambia (máximo igual al mínimo), se mantiene el estocástico anterior. El resultado va de 0 a 100.</p>
+<h2>Ejemplo</h2>
+<p>Con los 88 cierres del ejemplo, el precio sube, cae durante unas 35 sesiones y empieza a recuperarse en las últimas. El MACD todavía es negativo (−1,38), pero acaba de girarse al alza: el STC pasa de <strong>0 a 50</strong> en la última sesión y cruza por encima de 25, una posible señal de compra que el MACD todavía no da.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El STC pasa casi todo el tiempo cerca de los extremos. Las señales habituales son que suba por encima de 25 (posible compra) o que baje por debajo de 75 (posible venta). Gira antes que el MACD, pero por eso también da señales falsas cuando no hay tendencia clara. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué parámetros usa el STC?", "Los originales son un MACD con medias de 23 y 50 sesiones y un estocástico de 10 sesiones con un factor de suavizado de 0,5."),
+            ("¿Qué diferencia hay entre el STC y el MACD?", "El STC parte del MACD, pero lo convierte en un oscilador de 0 a 100 con dos estocásticos. Así gira antes en los cambios de tendencia."),
+            ("¿Por qué el STC se queda plano en 0 o en 100?", "Porque, en una tendencia fuerte, el MACD marca un máximo (o un mínimo) tras otro y el estocástico se queda en el extremo."),
+        ],
+        "relacionadas": ["macd-indicador-calcular", "oscilador-estocastico-calcular", "ppo-oscilador-porcentual-precios", "trix-indicador-triple-ema"],
+    },
+    {
+        "slug": "supertrend-indicador",
+        "titulo": "Calculadora del indicador Supertrend",
+        "titulo_seo": "Calculadora del Supertrend: línea de stop con el ATR de 10 y multiplicador 3 y la tendencia",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Supertrend con máximos, mínimos y cierres: el ATR, las bandas, la línea de stop actual y si la tendencia es alcista o bajista.",
+        "palabras": ["supertrend", "indicador supertrend", "calcular supertrend", "supertrend 10 3", "supertrend atr", "stop supertrend", "super trend"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo y el cierre separados por espacios, y separa las sesiones con punto y coma. Con ATR de 10 hacen falta al menos 12 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "30.76 30.02 30.2; 30.69 29.78 30.4; 30.87 30.1 30.63; 31.0 30.55 30.68; 31.4 30.64 31.06; 31.69 30.92 31.46; 32.14 31.7 32.04; 32.73 31.86 32.39; 33.4 32.69 32.98; 33.0 32.55 32.73; 34.18 33.18 33.48; 33.92 33.07 33.48; 33.68 32.82 33.3; 34.13 33.16 33.44; 33.62 32.66 33.4; 34.29 33.65 34.13; 34.4 33.6 34.08; 34.8 33.82 34.16; 34.21 33.39 34.04; 34.86 34.35 34.59; 35.5 34.51 34.85; 35.46 34.99 35.24; 35.71 34.79 34.99; 35.35 34.42 35.04; 36.2 35.44 35.79; 36.72 36.19 36.53; 36.75 36.17 36.61; 36.73 35.95 36.57; 37.21 36.54 36.69; 37.48 37.0 37.27; 37.83 36.88 37.17; 37.93 37.43 37.65; 38.3 37.33 37.6; 37.54 37.11 37.43; 38.48 37.94 38.14; 38.78 37.84 38.31; 38.44 37.61 38.24; 38.92 38.13 38.47; 38.81 37.86 38.5; 38.55 37.9 38.32; 38.58 37.96 38.25; 38.32 37.84 38.09; 38.95 38.14 38.5; 39.3 38.35 38.84; 39.5 38.52 39.29; 38.59 38.15 38.41; 38.69 38.24 38.46; 38.93 38.09 38.41; 38.41 37.6 37.81; 38.01 37.59 37.8; 37.82 37.19 37.47; 36.71 36.26 36.59; 36.88 36.04 36.52; 36.62 35.96 36.15; 35.99 35.28 35.72; 35.58 35.04 35.25; 35.47 34.67 35.08; 34.77 34.28 34.5; 34.28 33.34 33.72; 33.51 32.97 33.27; 32.97 32.31 32.52; 32.8 32.17 32.45; 31.91 31.43 31.71; 31.83 30.86 31.47; 31.15 30.47 30.63; 30.49 29.78 30.06; 30.42 29.43 29.95; 30.15 29.58 29.83; 29.87 29.13 29.59; 28.89 28.41 28.66", "ejemplo": "Por ejemplo: 30.76 30.02 30.2; 30.69 29.78 30.4"},
+            {"id": "n", "etiqueta": "Periodo del ATR", "valor": 10, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "m", "etiqueta": "Multiplicador del ATR", "valor": 3, "min": 0.1, "paso": "any"},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length < 3 || t.length > 4 || t.slice(0, 3).some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo y el cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (t[2] > t[0] || t[2] < t[1]) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]);
+}
+var N = H.length, n = Math.round(+v.n), m = +v.m;
+if (!(n >= 1)) return "El periodo del ATR tiene que ser de al menos 1 sesión.";
+if (!(m > 0)) return "El multiplicador tiene que ser mayor que cero.";
+if (N < n + 2) return "Con ATR de " + n + " hacen falta al menos " + (n + 2) + " sesiones; has puesto " + N + ".";
+var TR = [], A = [];
+for (i = 1; i < N; i++) TR[i] = Math.max(H[i] - L[i], Math.abs(H[i] - C[i - 1]), Math.abs(L[i] - C[i - 1]));
+var s = 0; for (i = 1; i <= n; i++) s += TR[i]; A[n] = s / n;
+for (i = n + 1; i < N; i++) A[i] = (A[i - 1] * (n - 1) + TR[i]) / n;
+var FU = [], FL = [], up = [], cambio = -1;
+for (i = n; i < N; i++) {
+  var mid = (H[i] + L[i]) / 2, bu = mid + m * A[i], bl = mid - m * A[i];
+  if (i === n) { FU[i] = bu; FL[i] = bl; up[i] = C[i] >= mid; continue; }
+  FU[i] = (bu < FU[i - 1] || C[i - 1] > FU[i - 1]) ? bu : FU[i - 1];
+  FL[i] = (bl > FL[i - 1] || C[i - 1] < FL[i - 1]) ? bl : FL[i - 1];
+  up[i] = up[i - 1] ? !(C[i] < FL[i]) : C[i] > FU[i];
+  if (up[i] !== up[i - 1]) cambio = i;
+}
+var u = N - 1, st = up[u] ? FL[u] : FU[u];
+var r = [["Supertrend (línea de stop)", st, "num"], ["Tendencia", up[u] ? "Alcista: el stop va por debajo del precio" : "Bajista: el stop va por encima del precio", "texto"],
+  ["Último cierre", C[u], "num"], ["Distancia del cierre al stop", Math.abs(C[u] - st) / C[u] * 100, "pct"], ["ATR de " + n + " sesiones", A[u], "num"]];
+if (cambio === u) r.push(["Señal", up[u] ? "Cambio a tendencia alcista en esta sesión" : "Cambio a tendencia bajista en esta sesión", "texto"]);
+else if (cambio > 0) r.push(["Último cambio de tendencia", "Hace " + (u - cambio) + " sesiones", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Supertrend, popularizado por Olivier Seban, es una línea de stop que sigue al precio a una distancia de varios ATR y cambia de lado cuando el cierre la cruza:</p>
+<code class="formula">ATR = media de Wilder de 10 sesiones del rango verdadero<br>banda superior = (máximo + mínimo) ÷ 2 + 3 × ATR<br>banda inferior = (máximo + mínimo) ÷ 2 − 3 × ATR</code>
+<p>La banda inferior solo puede subir y la superior solo puede bajar, salvo que el cierre anterior las haya cruzado. Con tendencia alcista, el Supertrend es la banda inferior; si un cierre queda por debajo, la tendencia pasa a bajista y el Supertrend pasa a ser la banda superior, y al revés.</p>
+<h2>Ejemplo</h2>
+<p>Con las 70 sesiones del ejemplo, el ATR de 10 sesiones es 0,87. La tendencia pasó a bajista hace 17 sesiones, cuando el precio cerró por debajo de la banda inferior. Ahora la línea de stop está en <strong>31,26</strong>, un 9,1 % por encima del último cierre (28,66): mientras el precio no cierre por encima, la tendencia sigue siendo bajista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Mientras el precio esté por encima de la línea, la tendencia es alcista y la línea sirve como stop dinámico; cuando el precio cierra por debajo, la tendencia cambia. Un multiplicador más alto deja el stop más lejos y da menos señales; uno más bajo lo acerca y da más. Funciona bien con tendencias claras y mal en mercados laterales, donde cambia de lado a menudo. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué parámetros usa el Supertrend?", "Los más habituales son un ATR de 10 sesiones y un multiplicador de 3. Para operar a corto plazo hay quien usa 7 y 3 o 10 y 2."),
+            ("¿Para qué sirve el Supertrend?", "Para seguir la tendencia y colocar un stop que se mueve solo a favor: sube con el precio en las subidas y no baja hasta que la tendencia cambia."),
+            ("¿Qué diferencia hay con el Parabolic SAR?", "Los dos son stops que cambian de lado. El SAR se acelera con el tiempo; el Supertrend mantiene una distancia basada en la volatilidad (el ATR)."),
+        ],
+        "relacionadas": ["atr-volatilidad-stop-loss", "parabolic-sar-indicador", "trailing-stop-dinamico", "canales-keltner-calcular"],
+    },
 ]

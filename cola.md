@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] klinger-volume-oscillator — oscilador de volumen de Klinger con su señal (ahorro-e-inversion)
-- [ ] schaff-trend-cycle-stc — Schaff Trend Cycle (STC): MACD pasado por un estocástico doble (ahorro-e-inversion)
-- [ ] supertrend-indicador — Supertrend con el ATR y el multiplicador: línea de stop y tendencia (ahorro-e-inversion)
-- [ ] coste-luz-plancha-grill-electrica — cuánto cuesta en luz cocinar en la plancha o el grill eléctrico de mesa (cocina-y-recetas)
-- [ ] coste-luz-maquina-cafe-espresso — cuánto cuesta en luz cada café de la cafetera espresso o de cápsulas, con el calentamiento (cocina-y-recetas)
 - [ ] coste-luz-envasadora-vacio — cuánto cuesta envasar al vacío por bolsa, con la luz y el rollo (cocina-y-recetas)
 - [ ] produccion-boniato-kilos — kilos de boniato por planta y por metro cuadrado y cuántos esquejes poner (jardin-y-campo)
 - [ ] produccion-hinojo-kilos — kilos de hinojo por metro cuadrado y cuántas plantas poner (jardin-y-campo)
@@ -40,6 +35,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] coste-luz-maquina-cafe-espresso — publicada el 2026-12-26
+- [x] coste-luz-plancha-grill-electrica — publicada el 2026-12-26
+- [x] supertrend-indicador — publicada el 2026-12-26
+- [x] schaff-trend-cycle-stc — publicada el 2026-12-26
+- [x] klinger-volume-oscillator — publicada el 2026-12-26
 - [x] volatilidad-chaikin — publicada el 2026-12-26
 - [x] relative-vigor-index-rvi — publicada el 2026-12-26
 - [x] ease-of-movement-emv — publicada el 2026-12-26

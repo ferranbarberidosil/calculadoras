@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del Supertrend: línea de stop con el ATR de 10 y multiplicador 3 y la tendencia | TodoCalcula</title>
+<meta name="description" content="Calcula el Supertrend con máximos, mínimos y cierres: el ATR, las bandas, la línea de stop actual y si la tendencia es alcista o bajista.">
+<link rel="canonical" href="https://todocalcula.es/supertrend-indicador/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del Supertrend: línea de stop con el ATR de 10 y multiplicador 3 y la tendencia | TodoCalcula">
+<meta property="og:description" content="Calcula el Supertrend con máximos, mínimos y cierres: el ATR, las bandas, la línea de stop actual y si la tendencia es alcista o bajista.">
+<meta property="og:url" content="https://todocalcula.es/supertrend-indicador/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del indicador Supertrend", "url": "https://todocalcula.es/supertrend-indicador/", "description": "Calcula el Supertrend con máximos, mínimos y cierres: el ATR, las bandas, la línea de stop actual y si la tendencia es alcista o bajista.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué parámetros usa el Supertrend?", "acceptedAnswer": {"@type": "Answer", "text": "Los más habituales son un ATR de 10 sesiones y un multiplicador de 3. Para operar a corto plazo hay quien usa 7 y 3 o 10 y 2."}}, {"@type": "Question", "name": "¿Para qué sirve el Supertrend?", "acceptedAnswer": {"@type": "Answer", "text": "Para seguir la tendencia y colocar un stop que se mueve solo a favor: sube con el precio en las subidas y no baja hasta que la tendencia cambia."}}, {"@type": "Question", "name": "¿Qué diferencia hay con el Parabolic SAR?", "acceptedAnswer": {"@type": "Answer", "text": "Los dos son stops que cambian de lado. El SAR se acelera con el tiempo; el Supertrend mantiene una distancia basada en la volatilidad (el ATR)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del indicador Supertrend", "item": "https://todocalcula.es/supertrend-indicador/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del indicador Supertrend</span></nav>
+  <h1>Calculadora del indicador Supertrend</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo y el cierre separados por espacios, y separa las sesiones con punto y coma. Con ATR de 10 hacen falta al menos 12 sesiones.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo cierre; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="30.76 30.02 30.2; 30.69 29.78 30.4; 30.87 30.1 30.63; 31.0 30.55 30.68; 31.4 30.64 31.06; 31.69 30.92 31.46; 32.14 31.7 32.04; 32.73 31.86 32.39; 33.4 32.69 32.98; 33.0 32.55 32.73; 34.18 33.18 33.48; 33.92 33.07 33.48; 33.68 32.82 33.3; 34.13 33.16 33.44; 33.62 32.66 33.4; 34.29 33.65 34.13; 34.4 33.6 34.08; 34.8 33.82 34.16; 34.21 33.39 34.04; 34.86 34.35 34.59; 35.5 34.51 34.85; 35.46 34.99 35.24; 35.71 34.79 34.99; 35.35 34.42 35.04; 36.2 35.44 35.79; 36.72 36.19 36.53; 36.75 36.17 36.61; 36.73 35.95 36.57; 37.21 36.54 36.69; 37.48 37.0 37.27; 37.83 36.88 37.17; 37.93 37.43 37.65; 38.3 37.33 37.6; 37.54 37.11 37.43; 38.48 37.94 38.14; 38.78 37.84 38.31; 38.44 37.61 38.24; 38.92 38.13 38.47; 38.81 37.86 38.5; 38.55 37.9 38.32; 38.58 37.96 38.25; 38.32 37.84 38.09; 38.95 38.14 38.5; 39.3 38.35 38.84; 39.5 38.52 39.29; 38.59 38.15 38.41; 38.69 38.24 38.46; 38.93 38.09 38.41; 38.41 37.6 37.81; 38.01 37.59 37.8; 37.82 37.19 37.47; 36.71 36.26 36.59; 36.88 36.04 36.52; 36.62 35.96 36.15; 35.99 35.28 35.72; 35.58 35.04 35.25; 35.47 34.67 35.08; 34.77 34.28 34.5; 34.28 33.34 33.72; 33.51 32.97 33.27; 32.97 32.31 32.52; 32.8 32.17 32.45; 31.91 31.43 31.71; 31.83 30.86 31.47; 31.15 30.47 30.63; 30.49 29.78 30.06; 30.42 29.43 29.95; 30.15 29.58 29.83; 29.87 29.13 29.59; 28.89 28.41 28.66" placeholder="Por ejemplo: 30.76 30.02 30.2; 30.69 29.78 30.4"></label><label class="campo" for="n"><span class="et">Periodo del ATR</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="10"><span>sesiones</span></div></label><label class="campo" for="m"><span class="et">Multiplicador del ATR</span><input type="number" inputmode="decimal" step="any" min="0.1" id="m" name="m" value="3"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El Supertrend, popularizado por Olivier Seban, es una línea de stop que sigue al precio a una distancia de varios ATR y cambia de lado cuando el cierre la cruza:</p>
+<code class="formula">ATR = media de Wilder de 10 sesiones del rango verdadero<br>banda superior = (máximo + mínimo) ÷ 2 + 3 × ATR<br>banda inferior = (máximo + mínimo) ÷ 2 − 3 × ATR</code>
+<p>La banda inferior solo puede subir y la superior solo puede bajar, salvo que el cierre anterior las haya cruzado. Con tendencia alcista, el Supertrend es la banda inferior; si un cierre queda por debajo, la tendencia pasa a bajista y el Supertrend pasa a ser la banda superior, y al revés.</p>
+<h2>Ejemplo</h2>
+<p>Con las 70 sesiones del ejemplo, el ATR de 10 sesiones es 0,87. La tendencia pasó a bajista hace 17 sesiones, cuando el precio cerró por debajo de la banda inferior. Ahora la línea de stop está en <strong>31,26</strong>, un 9,1 % por encima del último cierre (28,66): mientras el precio no cierre por encima, la tendencia sigue siendo bajista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Mientras el precio esté por encima de la línea, la tendencia es alcista y la línea sirve como stop dinámico; cuando el precio cierra por debajo, la tendencia cambia. Un multiplicador más alto deja el stop más lejos y da menos señales; uno más bajo lo acerca y da más. Funciona bien con tendencias claras y mal en mercados laterales, donde cambia de lado a menudo. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué parámetros usa el Supertrend?</summary><p>Los más habituales son un ATR de 10 sesiones y un multiplicador de 3. Para operar a corto plazo hay quien usa 7 y 3 o 10 y 2.</p></details><details><summary>¿Para qué sirve el Supertrend?</summary><p>Para seguir la tendencia y colocar un stop que se mueve solo a favor: sube con el precio en las subidas y no baja hasta que la tendencia cambia.</p></details><details><summary>¿Qué diferencia hay con el Parabolic SAR?</summary><p>Los dos son stops que cambian de lado. El SAR se acelera con el tiempo; el Supertrend mantiene una distancia basada en la volatilidad (el ATR).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../atr-volatilidad-stop-loss/"><strong>Calculadora del ATR y del stop loss por volatilidad</strong><span>Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.</span></a><a class="tarjeta" href="../parabolic-sar-indicador/"><strong>Calculadora del Parabolic SAR</strong><span>Calcula el Parabolic SAR de Wilder a partir de máximos y mínimos, con el factor de aceleración, la tendencia y el SAR para la próxima sesión.</span></a><a class="tarjeta" href="../trailing-stop-dinamico/"><strong>Calculadora de trailing stop (stop dinámico)</strong><span>Calcula dónde queda un trailing stop según el máximo (o el mínimo) alcanzado y la distancia, y cuánto beneficio o pérdida asegura si salta.</span></a><a class="tarjeta" href="../canales-keltner-calcular/"><strong>Calculadora de los canales de Keltner</strong><span>Calcula los canales de Keltner (media exponencial y bandas a k veces el ATR) a partir de máximos, mínimos y cierres, y dónde está el último cierre.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "n", "tipo": "numero"}, {"id": "m", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length < 3 || t.length > 4 || t.slice(0, 3).some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo y el cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (t[2] > t[0] || t[2] < t[1]) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]);
+}
+var N = H.length, n = Math.round(+v.n), m = +v.m;
+if (!(n >= 1)) return "El periodo del ATR tiene que ser de al menos 1 sesión.";
+if (!(m > 0)) return "El multiplicador tiene que ser mayor que cero.";
+if (N < n + 2) return "Con ATR de " + n + " hacen falta al menos " + (n + 2) + " sesiones; has puesto " + N + ".";
+var TR = [], A = [];
+for (i = 1; i < N; i++) TR[i] = Math.max(H[i] - L[i], Math.abs(H[i] - C[i - 1]), Math.abs(L[i] - C[i - 1]));
+var s = 0; for (i = 1; i <= n; i++) s += TR[i]; A[n] = s / n;
+for (i = n + 1; i < N; i++) A[i] = (A[i - 1] * (n - 1) + TR[i]) / n;
+var FU = [], FL = [], up = [], cambio = -1;
+for (i = n; i < N; i++) {
+  var mid = (H[i] + L[i]) / 2, bu = mid + m * A[i], bl = mid - m * A[i];
+  if (i === n) { FU[i] = bu; FL[i] = bl; up[i] = C[i] >= mid; continue; }
+  FU[i] = (bu < FU[i - 1] || C[i - 1] > FU[i - 1]) ? bu : FU[i - 1];
+  FL[i] = (bl > FL[i - 1] || C[i - 1] < FL[i - 1]) ? bl : FL[i - 1];
+  up[i] = up[i - 1] ? !(C[i] < FL[i]) : C[i] > FU[i];
+  if (up[i] !== up[i - 1]) cambio = i;
+}
+var u = N - 1, st = up[u] ? FL[u] : FU[u];
+var r = [["Supertrend (línea de stop)", st, "num"], ["Tendencia", up[u] ? "Alcista: el stop va por debajo del precio" : "Bajista: el stop va por encima del precio", "texto"],
+  ["Último cierre", C[u], "num"], ["Distancia del cierre al stop", Math.abs(C[u] - st) / C[u] * 100, "pct"], ["ATR de " + n + " sesiones", A[u], "num"]];
+if (cambio === u) r.push(["Señal", up[u] ? "Cambio a tendencia alcista en esta sesión" : "Cambio a tendencia bajista en esta sesión", "texto"]);
+else if (cambio > 0) r.push(["Último cambio de tendencia", "Hace " + (u - cambio) + " sesiones", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

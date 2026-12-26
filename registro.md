@@ -361,3 +361,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Cocina, Jardín y Deporte: coste de la máquina de helados, producción de calabaza, mazorcas de maíz dulce, producción de alcachofa y tiempo de triatlón cros; añadidas 15 ideas nuevas a cola.md) | 1751 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 15 ideas nuevas a cola.md) | 1751 |
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión: QStick de Chande, Balance of Power, Ease of Movement, Relative Vigor Index y volatilidad de Chaikin) | 1756 |
+| 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión y Cocina: oscilador de Klinger, Schaff Trend Cycle, Supertrend, coste de luz de la plancha eléctrica y de cada café de la cafetera espresso o de cápsulas) | 1761 |
