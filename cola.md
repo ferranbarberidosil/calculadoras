@@ -27,14 +27,25 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] tarifa-dj-eventos — cuánto cobrar como DJ en bodas y fiestas según las horas, el equipo y el desplazamiento (trabajo-y-sueldo)
-- [ ] tarifa-tatuador — precio de un tatuaje según las horas, el material y el diseño (trabajo-y-sueldo)
-- [ ] tarifa-maquillaje-novia — cuánto cobrar por maquillar a una novia y a sus invitadas, con prueba y desplazamiento (trabajo-y-sueldo)
-- [ ] ganancias-peluqueria-domicilio — cuánto gana una peluquera a domicilio según los servicios, los precios y los desplazamientos (trabajo-y-sueldo)
-- [ ] tarifa-mudanza-furgoneta — cuánto cobrar por una pequeña mudanza con furgoneta según las horas, los ayudantes y los kilómetros (trabajo-y-sueldo)
+- [ ] tin-implicito-prestamo — qué TIN te cobran de verdad si sabes el capital, la cuota y los meses (prestamos-e-hipotecas)
+- [ ] prestamo-cuota-trimestral-mensual — pagar el préstamo cada mes, trimestre o semestre: diferencia de intereses (prestamos-e-hipotecas)
+- [ ] hipoteca-capital-pendiente-fecha — capital que queda por pagar de la hipoteca hoy según la fecha de firma (prestamos-e-hipotecas)
+- [ ] coste-mensual-vivienda-propiedad — cuánto cuesta al mes tener la casa en propiedad: cuota, IBI, comunidad, seguros y mantenimiento (prestamos-e-hipotecas)
+- [ ] coste-estufa-electrica-hora — cuánto cuesta tener encendida una estufa o un radiador eléctrico según la potencia y las horas (dia-a-dia)
+- [ ] coste-vitroceramica-uso — cuánto cuesta cocinar con vitrocerámica según los fuegos, la potencia y los minutos (dia-a-dia)
+- [ ] consumo-manta-electrica-anual — cuánta luz gasta una manta o un calientacamas eléctrico al año (dia-a-dia)
+- [ ] coste-taza-cafe-capsulas — coste por taza del café de cápsulas, de goteo o de cafetera superautomática (dia-a-dia)
+- [ ] consumo-toallero-electrico-anual — cuánta luz gasta un toallero o radiador eléctrico de baño al año (dia-a-dia)
+- [ ] consumo-tablet-ebook-anual — cuánta luz gasta cargar una tablet o un lector de libros electrónicos al año (tecnologia-e-informatica)
+- [ ] tamano-impresion-foto-megapixeles — a qué tamaño puedes imprimir una foto según los megapíxeles y los ppp (tecnologia-e-informatica)
 
 ## Hechas
 
+- [x] tarifa-dj-eventos — publicada el 2026-12-26
+- [x] tarifa-tatuador — publicada el 2026-12-26
+- [x] tarifa-maquillaje-novia — publicada el 2026-12-26
+- [x] ganancias-peluqueria-domicilio — publicada el 2026-12-26
+- [x] tarifa-mudanza-furgoneta — publicada el 2026-12-26
 - [x] masa-roscos-de-vino — publicada el 2026-12-26
 - [x] masa-perrunillas — publicada el 2026-12-26
 - [x] masa-tejas-almendra — publicada el 2026-12-26

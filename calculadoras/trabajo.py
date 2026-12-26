@@ -6211,4 +6211,231 @@ return [["Precio del servicio", total, "eur"], ["Precio por prenda", total / n, 
         ],
         "relacionadas": ["ganancias-limpieza-domicilio", "consumo-plancha-ropa-anual", "sueldo-por-hora", "tarifa-freelance"],
     },
+    {
+        "slug": "tarifa-dj-eventos",
+        "titulo": "Cuánto cobrar como DJ en bodas y fiestas",
+        "titulo_seo": "Calculadora de tarifa de DJ para bodas, fiestas y eventos según las horas y el equipo",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar como DJ en una boda o una fiesta según las horas de sesión, el montaje, el desplazamiento, el equipo y los gastos del año.",
+        "palabras": ["cuanto cobra un dj", "precio dj boda", "tarifa dj eventos", "cuanto cobrar como dj", "presupuesto dj fiesta", "precio dj por hora"],
+        "intro": "Pon las horas de sesión, el tiempo de montaje y de viaje, los kilómetros y lo que quieres ganar por hora. Se reparte entre los eventos del año lo que cuesta el equipo y los gastos fijos, como el seguro o las suscripciones de música.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas de sesión", "valor": 5, "paso": "any", "min": 0.5, "unidad": "horas"},
+            {"id": "mon", "etiqueta": "Horas de montaje y desmontaje", "valor": 2, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "via", "etiqueta": "Horas de viaje (ida y vuelta)", "valor": 1, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "t", "etiqueta": "Lo que quieres ganar por hora", "valor": 30, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "km", "etiqueta": "Kilómetros (ida y vuelta)", "valor": 60, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "ck", "etiqueta": "Coste del coche por kilómetro", "valor": 0.3, "paso": "any", "min": 0, "unidad": "€/km"},
+            {"id": "eq", "etiqueta": "Valor del equipo (sonido, luces, controladora)", "valor": 6000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vida", "etiqueta": "Años que te dura el equipo", "valor": 5, "paso": "any", "min": 1, "unidad": "años"},
+            {"id": "g", "etiqueta": "Otros gastos al año (seguro, música, web)", "valor": 900, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ev", "etiqueta": "Eventos al año", "valor": 40, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var h = +v.h, mon = +v.mon, via = +v.via, t = +v.t, km = +v.km, ck = +v.ck, eq = +v.eq, vida = +v.vida, g = +v.g, ev = Math.round(v.ev);
+if (!(h > 0 && vida > 0 && ev >= 1)) return "Pon las horas de sesión, los años del equipo y los eventos al año.";
+if (!(mon >= 0 && via >= 0 && t >= 0 && km >= 0 && ck >= 0 && eq >= 0 && g >= 0)) return "Las horas, los kilómetros y los gastos no pueden ser negativos.";
+var ht = h + mon + via, trabajo = ht * t, coche = km * ck, equipo = eq / (vida * ev), fijos = g / ev;
+var total = trabajo + coche + equipo + fijos;
+return [["Precio del evento", total, "eur"], ["Tu tiempo (" + ht.toLocaleString("es-ES") + " horas)", trabajo, "eur"],
+        ["Desplazamiento en coche", coche, "eur"], ["Desgaste del equipo por evento", equipo, "eur"], ["Gastos fijos por evento", fijos, "eur"],
+        ["Precio por hora de sesión", total / h, "eur"], ["Ingresos al año con este precio", total * ev, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El precio suma cuatro partes. Tu tiempo: no solo las horas que pinchas, también el montaje, el desmontaje y el viaje, multiplicadas por lo que quieres ganar por hora. El desplazamiento: los kilómetros por lo que te cuesta el coche por kilómetro (combustible, seguro, mantenimiento). El desgaste del equipo: lo que vale, repartido entre los años que te dura y los eventos que haces al año. Y los gastos fijos del año, repartidos entre los eventos.</p>
+<code class="formula">precio = (sesión + montaje + viaje) × tarifa + km × coste por km + equipo ÷ (años × eventos) + gastos del año ÷ eventos</code>
+<h2>Ejemplo</h2>
+<p>Una boda de 5 horas con 2 horas de montaje y 1 de viaje son 8 horas: a 30 € la hora, 240 €. Los 60 km a 0,30 € suman 18 €, el equipo de 6.000 € en 5 años y 40 eventos, 30 €, y los 900 € de gastos del año, 22,50 €. El evento sale a <strong>310,50 €</strong>, unos <strong>62,10 € por hora de sesión</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es el precio mínimo para cubrir tus costes y cobrar la tarifa que quieres, antes de impuestos. Las bodas suelen cobrarse más que una fiesta privada porque llevan reuniones previas, listas de canciones, ceremonia y cóctel: suma esas horas a las de montaje. Si cobras por tu cuenta de forma habitual, tienes que darte de alta como autónomo, y la música que pinchas en público necesita que el local o el organizador tenga las licencias de derechos de autor.</p>
+""",
+        "faq": [
+            ("¿Cuánto cobra un DJ por una boda?", "Depende mucho de la zona, la experiencia y lo que incluye (ceremonia, cóctel, luces, pista iluminada). Calcula tu mínimo con esta herramienta y compáralo con lo que cobran otros DJ de tu zona."),
+            ("¿Hay que cobrar el montaje?", "Sí. Montar y desmontar el equipo y probar el sonido es tiempo de trabajo, aunque no pinches. Si no lo incluyes, tu tarifa real por hora baja mucho."),
+            ("¿Cómo cobrar las horas extra?", "Lo habitual es fijar un precio por hora extra de sesión, ya que el montaje y el viaje ya están pagados. Puedes partir de tu tarifa por hora y sumar el desgaste del equipo."),
+        ],
+        "relacionadas": ["tarifa-freelance", "sueldo-por-hora", "precio-hora-maquina", "tarifa-fotografo-boda"],
+    },
+    {
+        "slug": "tarifa-tatuador",
+        "titulo": "Precio de un tatuaje según las horas y el material",
+        "titulo_seo": "Calculadora de precio de un tatuaje: horas, diseño, material y comisión del estudio",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por un tatuaje según las horas de tatuaje y de diseño, el material de cada sesión, el mínimo del estudio y la comisión que se queda.",
+        "palabras": ["precio tatuaje", "cuanto cobrar por un tatuaje", "precio tatuaje por hora", "tarifa tatuador", "cuanto cuesta un tatuaje", "presupuesto tatuaje"],
+        "intro": "Pon cuántas horas tardarás en tatuar, cuántas en preparar el diseño, cuántas sesiones hacen falta y lo que gastas de material en cada una. Si trabajas en un estudio que se queda un porcentaje, pon cuánto para ver lo que te llevas tú.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas de tatuaje", "valor": 3, "paso": "any", "min": 0.25, "unidad": "horas"},
+            {"id": "t", "etiqueta": "Tarifa por hora de tatuaje", "valor": 80, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "hd", "etiqueta": "Horas de diseño", "valor": 1, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "td", "etiqueta": "Tarifa por hora de diseño", "valor": 30, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "s", "etiqueta": "Sesiones", "valor": 1, "paso": 1, "min": 1},
+            {"id": "mat", "etiqueta": "Material por sesión (agujas, tinta, film, guantes)", "valor": 20, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "min", "etiqueta": "Precio mínimo del estudio", "valor": 60, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "com", "etiqueta": "Porcentaje que se queda el estudio", "valor": 0, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var h = +v.h, t = +v.t, hd = +v.hd, td = +v.td, s = Math.round(v.s), mat = +v.mat, mn = +v.min, com = +v.com;
+if (!(h > 0 && s >= 1)) return "Pon las horas de tatuaje y las sesiones.";
+if (!(t >= 0 && hd >= 0 && td >= 0 && mat >= 0 && mn >= 0)) return "Las horas, las tarifas y el material no pueden ser negativos.";
+if (!(com >= 0 && com < 100)) return "El porcentaje del estudio tiene que estar entre 0 y 99.";
+var tat = h * t, dis = hd * td, mt = s * mat, calc = tat + dis + mt, precio = Math.max(calc, mn);
+var estudio = precio * com / 100, tuyo = precio - estudio - mt;
+return [["Precio del tatuaje", precio, "eur"], ["Horas de tatuaje", tat, "eur"], ["Diseño", dis, "eur"], ["Material", mt, "eur"],
+        ["Se aplica el mínimo del estudio", calc < mn ? "Sí" : "No", "texto"], ["Para el estudio", estudio, "eur"],
+        ["Te quedas tú (sin el material)", tuyo, "eur"], ["Te quedas por hora trabajada", tuyo / (h + hd), "eur"], ["Precio por sesión", precio / s, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El precio suma las horas de tatuaje por tu tarifa, las horas de diseño por la tarifa de diseño (que suele ser más baja) y el material de cada sesión: agujas y cartuchos, tintas, film, guantes, papel de transferencia y protector. Si la suma no llega al mínimo del estudio, se cobra el mínimo, que cubre la preparación de la camilla y la esterilización aunque el tatuaje sea pequeño. Si trabajas en un estudio a comisión, se resta su parte para ver lo que te queda a ti.</p>
+<code class="formula">precio = máx(horas × tarifa + diseño × tarifa de diseño + sesiones × material ; mínimo)<br>te quedas = precio − precio × % del estudio − material</code>
+<h2>Ejemplo</h2>
+<p>Un tatuaje de 3 horas a 80 € con 1 hora de diseño a 30 € y 20 € de material en una sesión sale a 240 + 30 + 20 = <strong>290 €</strong>. Trabajando por tu cuenta, sin comisión, te quedan 270 € después del material, <strong>67,50 € por hora trabajada</strong>. Si el estudio se quedara el 40 %, te quedarían 154 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Muchos tatuadores cobran por pieza y no por hora, pero calcular las horas te ayuda a dar presupuestos que no te hagan perder dinero. Es un resultado antes de impuestos. La comisión del estudio suele cubrir el local, la luz, la recepción y la publicidad: si trabajas solo, esos gastos los pagas tú y tienes que sumarlos a tu tarifa.</p>
+""",
+        "faq": [
+            ("¿Cuánto cobra un tatuador por hora?", "Varía mucho según la ciudad, el estilo y la fama del artista. Lo importante es que tu tarifa cubra tu tiempo, los gastos del estudio y el material, y eso es lo que calcula esta herramienta."),
+            ("¿Por qué hay un precio mínimo?", "Porque cada sesión necesita preparar el puesto, abrir material de un solo uso y limpiar, aunque el tatuaje dure 15 minutos. El mínimo cubre ese coste fijo."),
+            ("¿Se cobra el diseño aparte?", "Depende del estudio. Muchos piden una señal al reservar que se descuenta del precio final, y así cubren el tiempo de diseño si el cliente no se presenta."),
+        ],
+        "relacionadas": ["tarifa-freelance", "tarifa-efectiva-proyecto", "sueldo-por-hora", "tarifa-diseno-logo"],
+    },
+    {
+        "slug": "tarifa-maquillaje-novia",
+        "titulo": "Cuánto cobrar por maquillar a una novia",
+        "titulo_seo": "Calculadora de precio de maquillaje de novia e invitadas, con prueba y desplazamiento",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por maquillar a una novia y a sus invitadas según los minutos, la prueba previa, el material y el desplazamiento.",
+        "palabras": ["precio maquillaje novia", "cuanto cobrar por maquillar a una novia", "tarifa maquilladora boda", "precio maquillaje invitada boda", "presupuesto maquillaje novia", "maquilladora a domicilio precio"],
+        "intro": "Pon cuánto tardas con la novia y con cada invitada, si haces una prueba antes, lo que quieres ganar por hora, el material y el desplazamiento. Se calcula el precio de la novia, el de cada invitada y el total del servicio.",
+        "campos": [
+            {"id": "t", "etiqueta": "Lo que quieres ganar por hora", "valor": 35, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mn", "etiqueta": "Minutos con la novia el día de la boda", "valor": 90, "paso": "any", "min": 1, "unidad": "minutos"},
+            {"id": "pr", "etiqueta": "Minutos de la prueba previa (0 si no hay)", "valor": 90, "paso": "any", "min": 0, "unidad": "minutos"},
+            {"id": "matn", "etiqueta": "Material para la novia (prueba incluida)", "valor": 20, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "n", "etiqueta": "Invitadas a maquillar", "valor": 3, "paso": 1, "min": 0},
+            {"id": "mi", "etiqueta": "Minutos por invitada", "valor": 40, "paso": "any", "min": 1, "unidad": "minutos"},
+            {"id": "mati", "etiqueta": "Material por invitada", "valor": 6, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "via", "etiqueta": "Horas de viaje (ida y vuelta)", "valor": 1, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "km", "etiqueta": "Kilómetros (ida y vuelta)", "valor": 40, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "ck", "etiqueta": "Coste del coche por kilómetro", "valor": 0.3, "paso": "any", "min": 0, "unidad": "€/km"},
+        ],
+        "calculo": r"""
+var t = +v.t, mn = +v.mn, pr = +v.pr, matn = +v.matn, n = Math.round(v.n), mi = +v.mi, mati = +v.mati, via = +v.via, km = +v.km, ck = +v.ck;
+if (!(mn > 0 && mi > 0 && n >= 0)) return "Pon los minutos con la novia y con cada invitada.";
+if (!(t >= 0 && pr >= 0 && matn >= 0 && mati >= 0 && via >= 0 && km >= 0 && ck >= 0)) return "Las tarifas, los minutos y los gastos no pueden ser negativos.";
+var novia = (mn + pr) / 60 * t + matn, inv = mi / 60 * t + mati, desp = via * t + km * ck;
+var total = novia + n * inv + desp, horas = (mn + pr + n * mi) / 60 + via;
+return [["Precio total del servicio", total, "eur"], ["Maquillaje de la novia (con la prueba)", novia, "eur"], ["Precio por invitada", inv, "eur"],
+        ["Invitadas en total", n * inv, "eur"], ["Desplazamiento", desp, "eur"], ["Horas de trabajo con el viaje", horas, "num"],
+        ["Ganas por hora (sin material ni coche)", (total - matn - n * mati - km * ck) / horas, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El maquillaje de la novia suma los minutos del día de la boda y los de la prueba previa, a tu tarifa por hora, más el material: base y productos de larga duración, pestañas postizas, fijador y esponjas de un solo uso. Cada invitada se calcula igual con sus minutos y su material. El desplazamiento suma el tiempo de viaje a tu tarifa y los kilómetros a lo que te cuesta el coche.</p>
+<code class="formula">novia = (minutos + minutos de prueba) ÷ 60 × tarifa + material<br>invitada = minutos ÷ 60 × tarifa + material<br>total = novia + invitadas × precio por invitada + viaje × tarifa + km × coste por km</code>
+<h2>Ejemplo</h2>
+<p>A 35 € la hora, la novia con 90 minutos el día de la boda y otros 90 de prueba son 3 horas: 105 € más 20 € de material, <strong>125 €</strong>. Cada invitada de 40 minutos sale a 23,33 € más 6 € de material, <strong>29,33 €</strong>. Con 3 invitadas y el desplazamiento (35 € de viaje y 12 € de coche) el servicio completo sale a <strong>260 €</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la prueba se hace otro día en casa de la novia, suma también ese viaje. Muchas maquilladoras piden una señal al reservar la fecha, porque en temporada de bodas un sábado ocupado no se puede vender a otra novia. El resultado es antes de impuestos: si trabajas por tu cuenta de forma habitual, tienes que darte de alta como autónoma.</p>
+""",
+        "faq": [
+            ("¿Hay que cobrar la prueba de maquillaje aparte?", "Puedes incluirla en el precio de la novia, como hace esta calculadora, o cobrarla aparte y descontarla si te contrata. Lo importante es que el tiempo de la prueba esté pagado."),
+            ("¿Cuánto se tarda en maquillar a una novia?", "Entre una hora y una hora y media, según el maquillaje y si lleva pestañas postizas. Una invitada suele llevar de 30 a 45 minutos."),
+            ("¿Conviene cobrar más por madrugar?", "Muchas profesionales añaden un suplemento si tienen que empezar antes de las 8 de la mañana o si hay mucho tiempo de espera entre la novia y las invitadas."),
+        ],
+        "relacionadas": ["tarifa-fotografo-boda", "tarifa-freelance", "sueldo-por-hora", "tarifa-dj-eventos"],
+    },
+    {
+        "slug": "ganancias-peluqueria-domicilio",
+        "titulo": "Cuánto gana una peluquera a domicilio",
+        "titulo_seo": "Calculadora de ganancias de peluquería a domicilio según los servicios, los precios y los desplazamientos",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto gana al mes una peluquera a domicilio según los servicios al día, el precio medio, el material, los kilómetros y los gastos fijos.",
+        "palabras": ["cuanto gana una peluquera a domicilio", "peluqueria a domicilio rentable", "ganancias peluquera autonoma", "precio peluquera a domicilio", "peluqueria a domicilio ingresos", "cuanto cobrar peluqueria a domicilio"],
+        "intro": "Pon cuántos servicios haces al día, el precio medio que cobras, los días que trabajas al mes y lo que gastas en material, coche y gastos fijos (cuota de autónomo, seguro, móvil). Se calcula lo que te queda al mes y por hora real, contando el tiempo de conducir.",
+        "campos": [
+            {"id": "s", "etiqueta": "Servicios al día", "valor": 6, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio medio por servicio", "valor": 25, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "m", "etiqueta": "Minutos de media por servicio", "valor": 45, "paso": "any", "min": 1, "unidad": "minutos"},
+            {"id": "d", "etiqueta": "Días de trabajo al mes", "valor": 20, "paso": "any", "min": 1, "max": 31},
+            {"id": "mat", "etiqueta": "Material por servicio (tintes, champú, toallas)", "valor": 3, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "km", "etiqueta": "Kilómetros al día", "valor": 50, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "ck", "etiqueta": "Coste del coche por kilómetro", "valor": 0.25, "paso": "any", "min": 0, "unidad": "€/km"},
+            {"id": "con", "etiqueta": "Horas conduciendo al día", "valor": 1.5, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "g", "etiqueta": "Gastos fijos al mes (cuota, seguro, móvil)", "valor": 400, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var s = +v.s, p = +v.p, m = +v.m, d = +v.d, mat = +v.mat, km = +v.km, ck = +v.ck, con = +v.con, g = +v.g;
+if (!(s > 0 && m > 0 && d > 0 && d <= 31)) return "Pon los servicios al día, los minutos por servicio y los días al mes (hasta 31).";
+if (!(p >= 0 && mat >= 0 && km >= 0 && ck >= 0 && con >= 0 && g >= 0)) return "Los precios y los gastos no pueden ser negativos.";
+var ing = s * p * d, mt = s * mat * d, coche = km * ck * d, neto = ing - mt - coche - g, hdia = s * m / 60 + con, horas = hdia * d;
+return [["Te queda al mes", neto, "eur"], ["Ingresos al mes", ing, "eur"], ["Material al mes", mt, "eur"], ["Coche al mes", coche, "eur"],
+        ["Gastos fijos al mes", g, "eur"], ["Te queda por servicio", neto / (s * d), "eur"], ["Horas de trabajo al día", hdia, "num"],
+        ["Ganancia por hora real", neto / horas, "eur"], ["Te queda al año (11 meses)", neto * 11, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los ingresos del mes son los servicios al día por el precio medio y por los días que trabajas. Se restan el material de cada servicio, el coche (los kilómetros por lo que te cuesta cada kilómetro, con combustible, seguro y mantenimiento) y los gastos fijos del mes. La ganancia por hora real reparte lo que te queda entre las horas con clientas y las horas conduciendo, que también son trabajo.</p>
+<code class="formula">ingresos = servicios × precio × días<br>te queda = ingresos − servicios × material × días − km × coste por km × días − gastos fijos<br>por hora real = te queda ÷ ((servicios × minutos ÷ 60 + horas conduciendo) × días)</code>
+<h2>Ejemplo</h2>
+<p>Con 6 servicios al día a 25 € durante 20 días ingresas 3.000 € al mes. El material suma 360 €, el coche (50 km a 0,25 €) 250 € y los gastos fijos 400 €: <strong>te quedan 1.990 € al mes</strong>. Con 45 minutos por servicio y hora y media conduciendo trabajas 6 horas al día, así que ganas unos <strong>16,58 € por hora real</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo que más mejora el resultado es agrupar las clientas por zonas para conducir menos y subir el precio medio con servicios de más valor, como color o mechas. El resultado es antes del IRPF. El año se calcula con 11 meses para dejar uno de vacaciones. Pon en los gastos fijos tu cuota de autónomo real, que depende de tus ingresos.</p>
+""",
+        "faq": [
+            ("¿Es rentable la peluquería a domicilio?", "Puede serlo porque no pagas local, pero el tiempo de conducir y el coche se comen parte de la ganancia. Haz la cuenta con tus datos reales y compara la ganancia por hora con lo que cobrarías en un salón."),
+            ("¿Cuánto cobrar más a domicilio que en el salón?", "Lo habitual es cobrar algo más, o un suplemento por desplazamiento, para cubrir el coche y el tiempo de viaje. Esta calculadora te dice cuánto te cuesta cada servicio con esos gastos incluidos."),
+            ("¿Qué material necesito?", "Tijeras, peines, secador, plancha, capas, toallas, un pulverizador y, si haces color, tintes, oxidantes y cuencos. Muchas peluqueras llevan también un lavacabezas portátil."),
+        ],
+        "relacionadas": ["ganancias-limpieza-domicilio", "cuota-autonomo", "sueldo-por-hora", "consumo-combustible"],
+    },
+    {
+        "slug": "tarifa-mudanza-furgoneta",
+        "titulo": "Cuánto cobrar por una mudanza con furgoneta",
+        "titulo_seo": "Calculadora de precio de una pequeña mudanza con furgoneta según las horas, los ayudantes y los kilómetros",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por una pequeña mudanza o un porte con furgoneta según las horas, los ayudantes, los kilómetros, el combustible y el margen.",
+        "palabras": ["cuanto cobrar por una mudanza", "precio mudanza furgoneta", "precio porte furgoneta", "tarifa mudanza pequeña", "presupuesto mudanza con furgoneta", "cuanto cobrar por un porte"],
+        "intro": "Pon las horas que durará la mudanza, cuántos ayudantes llevas y lo que cobra cada uno, los kilómetros y los gastos de la furgoneta. Se suma un margen para imprevistos y para que el negocio gane algo más que las horas.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas de la mudanza (carga, viaje y descarga)", "valor": 4, "paso": "any", "min": 0.5, "unidad": "horas"},
+            {"id": "t", "etiqueta": "Lo que quieres ganar por hora", "valor": 25, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "a", "etiqueta": "Ayudantes", "valor": 1, "paso": 1, "min": 0},
+            {"id": "ta", "etiqueta": "Lo que pagas a cada ayudante por hora", "valor": 15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "km", "etiqueta": "Kilómetros en total", "valor": 40, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "cons", "etiqueta": "Consumo de la furgoneta", "valor": 10, "paso": "any", "min": 0, "unidad": "l/100 km"},
+            {"id": "pc", "etiqueta": "Precio del combustible", "valor": 1.5, "paso": "any", "min": 0, "unidad": "€/l"},
+            {"id": "dk", "etiqueta": "Desgaste de la furgoneta por kilómetro (neumáticos, mantenimiento)", "valor": 0.1, "paso": "any", "min": 0, "unidad": "€/km"},
+            {"id": "alq", "etiqueta": "Alquiler de la furgoneta (0 si es tuya)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "otros", "etiqueta": "Peajes, aparcamiento y material (mantas, cinta)", "valor": 10, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mg", "etiqueta": "Margen para imprevistos y beneficio", "valor": 15, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var h = +v.h, t = +v.t, a = Math.round(v.a), ta = +v.ta, km = +v.km, cons = +v.cons, pc = +v.pc, dk = +v.dk, alq = +v.alq, otros = +v.otros, mg = +v.mg;
+if (!(h > 0 && a >= 0)) return "Pon las horas de la mudanza y los ayudantes.";
+if (!(t >= 0 && ta >= 0 && km >= 0 && cons >= 0 && pc >= 0 && dk >= 0 && alq >= 0 && otros >= 0 && mg >= 0)) return "Las horas, los precios y los gastos no pueden ser negativos.";
+var tuyo = h * t, ayud = a * h * ta, comb = km * cons / 100 * pc, desg = km * dk, coste = tuyo + ayud + comb + desg + alq + otros, precio = coste * (1 + mg / 100);
+return [["Precio de la mudanza", precio, "eur"], ["Tu tiempo", tuyo, "eur"], ["Ayudantes", ayud, "eur"], ["Combustible", comb, "eur"],
+        ["Desgaste de la furgoneta", desg, "eur"], ["Alquiler, peajes y material", alq + otros, "eur"], ["Coste antes del margen", coste, "eur"],
+        ["Margen", precio - coste, "eur"], ["Precio por hora de mudanza", precio / h, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman tus horas a la tarifa que quieres ganar, las horas de cada ayudante a lo que le pagas, el combustible (kilómetros por el consumo y por el precio del litro), el desgaste de la furgoneta por kilómetro, el alquiler si no es tuya y los gastos sueltos como peajes, aparcamiento, mantas o cinta. Sobre ese coste se aplica un margen para cubrir imprevistos, como un ascensor estropeado o un mueble que hay que desmontar.</p>
+<code class="formula">coste = horas × tarifa + ayudantes × horas × pago por hora + km × consumo ÷ 100 × precio del litro + km × desgaste + alquiler + otros<br>precio = coste × (1 + margen ÷ 100)</code>
+<h2>Ejemplo</h2>
+<p>Una mudanza de 4 horas a 25 € la hora (100 €) con un ayudante a 15 € (60 €) y 40 km con una furgoneta que gasta 10 l a 1,50 € (6 €), con 4 € de desgaste y 10 € de peajes y material, cuesta 180 €. Con un 15 % de margen, el precio es <strong>207 €</strong>, unos <strong>51,75 € por hora</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pregunta siempre si hay ascensor, en qué piso es y si hay que desmontar muebles: es lo que más alarga una mudanza. Muchos transportistas cobran un mínimo de horas o un suplemento por pisos sin ascensor. El resultado es antes de impuestos. Para transportar mercancías de otros a cambio de dinero de forma habitual hay que estar dado de alta como autónomo o empresa, y según el peso de la furgoneta puede hacer falta una autorización de transporte: consúltalo en tu comunidad antes de empezar.</p>
+""",
+        "faq": [
+            ("¿Cuánto se tarda en hacer una mudanza pequeña?", "Un estudio o un piso pequeño con pocas cajas se suele mover en 3 a 5 horas con una furgoneta y dos personas, si hay ascensor y la distancia es corta."),
+            ("¿Cuántos metros cúbicos caben en una furgoneta?", "Una furgoneta mediana tiene unos 8 a 12 m³ de carga, suficiente para un estudio o un piso de una habitación. Puedes calcular el volumen de tus muebles con la calculadora de metros cúbicos de mudanza."),
+            ("¿Conviene cobrar por horas o un precio cerrado?", "Por horas no pierdes si la mudanza se complica. Un precio cerrado es más fácil de vender, pero haz bien la estimación y añade margen para imprevistos."),
+        ],
+        "relacionadas": ["metros-cubicos-mudanza", "consumo-combustible", "tarifa-freelance", "sueldo-por-hora"],
+    },
 ]
