@@ -5806,4 +5806,43 @@ return [["Litros", l, "num"], ["Kilos aproximados de grano", l * dens, "num"], [
         ],
         "relacionadas": ["fanegas-a-hectareas", "bushels-a-kilos", "arrobas-a-kilos", "azumbres-cantaras-a-litros"],
     },
+{
+        "slug": "onzas-liquidas-a-mililitros",
+        "titulo": "Conversor de onzas líquidas a mililitros",
+        "titulo_seo": "Onzas líquidas (fl oz) a mililitros: EE. UU. y Reino Unido",
+        "categoria": "conversores",
+        "descripcion": "Convierte onzas líquidas de EE. UU. o del Reino Unido (fl oz) a mililitros y al revés. 1 fl oz de EE. UU. son 29,57 ml.",
+        "palabras": ["onzas liquidas a ml", "fl oz a ml", "cuantos ml es una onza", "onza liquida mililitros", "oz a ml", "ml a onzas", "fl oz uk"],
+        "intro": "Escribe la cantidad y elige en qué unidad está. La onza líquida de Estados Unidos y la del Reino Unido no son iguales: si no sabes cuál es, en etiquetas de EE. UU. y recetas americanas es la primera.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 12, "paso": "any", "min": 0},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "us", "opciones": [("us", "Onzas líquidas de EE. UU. (US fl oz)"), ("uk", "Onzas líquidas del Reino Unido (UK fl oz)"), ("ml", "Mililitros (ml)")]},
+        ],
+        "calculo": r"""
+var US = 29.5735295625, UK = 28.4130625, x = +v.x;
+if (!(x >= 0)) return "Escribe una cantidad.";
+var ml = v.de === "us" ? x * US : v.de === "uk" ? x * UK : x;
+var r = [];
+if (v.de !== "ml") r.push(["En mililitros", ml, "num"], ["En litros", ml / 1000, "num"]);
+if (v.de !== "us") r.push(["En onzas líquidas de EE. UU.", ml / US, "num"]);
+if (v.de !== "uk") r.push(["En onzas líquidas del Reino Unido", ml / UK, "num"]);
+if (v.de === "ml") r.push(["En tazas de EE. UU. (240 ml)", ml / 240, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<code class="formula">1 fl oz de EE. UU. = 29,5735 ml · 1 fl oz del Reino Unido = 28,4131 ml</code>
+<p>La onza líquida de Estados Unidos es 1/128 de su galón (3,785 litros) y la del Reino Unido, 1/160 del galón imperial (4,546 litros). Por eso la británica es un 4 % más pequeña.</p>
+<h2>Ejemplo</h2>
+<p>Una lata americana de 12 fl oz tiene 12 × 29,5735 = <strong>354,9 ml</strong> (en Europa se venden de 330 o 355 ml). Un vaso de 8 fl oz son 236,6 ml, y 100 ml son 3,38 onzas de EE. UU. o 3,52 del Reino Unido.</p>
+<h2>Cómo interpretarlo</h2>
+<p>No confundas la onza líquida (volumen) con la onza de peso (28,35 gramos). En agua coinciden más o menos, pero en el aceite, la miel o la harina no. En las etiquetas nutricionales de EE. UU. se redondea a 30 ml por onza.</p>
+""",
+        "faq": [
+            ("¿Cuántos ml es una onza?", "Una onza líquida de EE. UU. son 29,57 ml (casi 30) y una del Reino Unido, 28,41 ml."),
+            ("¿Cuántas onzas tiene un biberón de 250 ml?", "Unas 8,5 onzas líquidas de EE. UU. Los biberones suelen marcar 8 oz, que son unos 237 ml."),
+            ("¿Las 3,4 oz del equipaje de mano cuántos ml son?", "Unos 100 ml: es el límite de los líquidos en el equipaje de mano, que en EE. UU. se expresa como 3,4 onzas."),
+        ],
+        "relacionadas": ["litros-galones", "onzas-gramos", "mililitros-a-cucharadas", "pintas-a-litros"],
+    },
 ]

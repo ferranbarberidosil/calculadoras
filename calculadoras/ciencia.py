@@ -6132,4 +6132,196 @@ return [["Fuerza en la manivela (kg)", F, "num"], ["Fuerza en la manivela (newto
         ],
         "relacionadas": ["ley-de-la-palanca", "poleas-polipasto-fuerza", "momento-de-fuerza", "ventaja-mecanica-tornillo-cuna"],
     },
+{
+        "slug": "ph-disolucion-tampon-henderson",
+        "titulo": "pH de una disolución tampón (Henderson-Hasselbalch)",
+        "titulo_seo": "Calculadora de pH de un tampón con la ecuación de Henderson-Hasselbalch",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el pH de una disolución tampón a partir del pKa y de las concentraciones del ácido y de su base conjugada. Acético, fosfato, amonio y más.",
+        "palabras": ["henderson hasselbalch", "ph tampon", "disolucion reguladora ph", "buffer ph calculadora", "tampon acetico ph", "tampon fosfato ph", "pka ph"],
+        "intro": "Elige el par ácido-base (o escribe tu pKa) y pon la concentración del ácido y la de su base conjugada (la sal). Si mezclas volúmenes distintos, pon los moles de cada uno: el cociente es el mismo.",
+        "campos": [
+            {"id": "par", "etiqueta": "Par ácido-base", "tipo": "opciones", "valor": "acetico", "opciones": [
+                ("acetico", "Ácido acético / acetato (pKa 4,76)"),
+                ("carbonico", "Ácido carbónico / bicarbonato (pKa 6,35)"),
+                ("fosfato", "Dihidrogenofosfato / hidrogenofosfato (pKa 7,21)"),
+                ("tris", "Tris (pKa 8,07)"),
+                ("amonio", "Amonio / amoníaco (pKa 9,25)"),
+                ("otro", "Otro (escribo el pKa)")]},
+            {"id": "pka", "etiqueta": "pKa del ácido", "valor": 4.76, "paso": "any",
+             "segun": {"par": {"acetico": None, "carbonico": None, "fosfato": None, "tris": None, "amonio": None}}},
+            {"id": "ha", "etiqueta": "Concentración del ácido (HA)", "valor": 0.1, "paso": "any", "min": 0, "unidad": "mol/L"},
+            {"id": "a", "etiqueta": "Concentración de la base conjugada (A⁻, la sal)", "valor": 0.2, "paso": "any", "min": 0, "unidad": "mol/L"},
+        ],
+        "calculo": r"""
+var tabla = {acetico: 4.76, carbonico: 6.35, fosfato: 7.21, tris: 8.07, amonio: 9.25};
+var pka = v.par === "otro" ? +v.pka : tabla[v.par];
+var ha = +v.ha, a = +v.a;
+if (!isFinite(pka)) return "Escribe el pKa del ácido.";
+if (!(ha > 0 && a > 0)) return "Las dos concentraciones tienen que ser mayores que cero.";
+var r = a / ha, ph = pka + Math.log10(r);
+var aviso = (r > 10 || r < 0.1) ? "Fuera del rango útil (la proporción pasa de 10 a 1): el tampón amortigua poco" : "Dentro del rango útil del tampón (pKa ± 1)";
+return [["pH del tampón", ph, "num"], ["Proporción base / ácido", r, "num"], ["% de la forma básica", 100 * a / (a + ha), "pct"],
+        ["Rango útil del tampón", (pka - 1).toLocaleString("es-ES", {maximumFractionDigits: 2}) + " a " + (pka + 1).toLocaleString("es-ES", {maximumFractionDigits: 2}), "texto"],
+        ["Valoración", aviso, "texto"]];
+""",
+        "explicacion": """
+<h2>La ecuación de Henderson-Hasselbalch</h2>
+<p>Un tampón (o disolución reguladora) es una mezcla de un ácido débil y su base conjugada que resiste los cambios de pH al añadir un poco de ácido o de base. Su pH se calcula con:</p>
+<code class="formula">pH = pKa + log₁₀ ([A⁻] ÷ [HA])</code>
+<p>[A⁻] es la concentración de la base conjugada (por ejemplo, el acetato de sodio) y [HA] la del ácido (el ácido acético). Los pKa de la lista son los valores habituales a 25 °C.</p>
+<h2>Ejemplo</h2>
+<p>Un tampón de ácido acético 0,1 M y acetato de sodio 0,2 M: pH = 4,76 + log₁₀ (0,2 ÷ 0,1) = 4,76 + 0,301 = <strong>5,06</strong>. Con las dos concentraciones iguales, el pH es exactamente el pKa: 4,76.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un tampón funciona bien cuando la proporción entre base y ácido está entre 1:10 y 10:1, es decir, a un pH entre pKa − 1 y pKa + 1. Cuanto más concentrado, más ácido o base puede absorber sin cambiar de pH (más capacidad). La ecuación es una aproximación: falla con disoluciones muy diluidas (menos de unos 0,001 M) o con ácidos no tan débiles, y el pKa cambia algo con la temperatura y la fuerza iónica.</p>
+""",
+        "faq": [
+            ("¿Qué pasa si las concentraciones de ácido y base son iguales?", "El logaritmo de 1 es cero, así que el pH es igual al pKa. Es el punto en el que el tampón tiene más capacidad para amortiguar en las dos direcciones."),
+            ("¿Puedo poner moles en lugar de concentraciones?", "Sí. Como el ácido y la base están en el mismo volumen final, el cociente de concentraciones es el mismo que el de moles."),
+            ("¿Qué tampón elijo para un pH concreto?", "Uno con el pKa lo más cerca posible de ese pH. Para pH 7,4, por ejemplo, va bien el fosfato (pKa 7,21); para pH 5, el acetato."),
+            ("¿Cómo funciona el tampón de la sangre?", "Con el par ácido carbónico y bicarbonato (pKa 6,1 en las condiciones del plasma). La proporción de unos 20 a 1 entre bicarbonato y ácido carbónico mantiene el pH en torno a 7,4."),
+        ],
+        "relacionadas": ["ph-concentracion", "molaridad-disolucion", "dilucion-concentracion"],
+    },
+    {
+        "slug": "concentracion-co2-habitacion-ventilacion",
+        "titulo": "CO2 en una habitación según las personas y la ventilación",
+        "titulo_seo": "Calculadora de CO2 en una habitación: cómo sube según personas y ventilación",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto sube el CO2 en una habitación, un aula o una oficina según las personas, el volumen y las renovaciones de aire, y cuánta ventilación hace falta.",
+        "palabras": ["co2 habitacion", "ppm co2 dormitorio", "ventilacion co2 aula", "renovaciones de aire co2", "calidad del aire co2", "cuanto co2 respiramos", "co2 1000 ppm"],
+        "intro": "Pon el volumen de la habitación (largo × ancho × alto), cuántas personas hay, qué hacen y cuántas veces por hora se renueva el aire. Te dice el CO2 al cabo del tiempo y la ventilación necesaria para no pasar del límite que elijas.",
+        "campos": [
+            {"id": "vol", "etiqueta": "Volumen de la habitación", "valor": 50, "paso": "any", "min": 0, "unidad": "m³", "ayuda": "Una habitación de 4 × 5 m con 2,5 m de alto tiene 50 m³."},
+            {"id": "n", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 0},
+            {"id": "act", "etiqueta": "Qué hacen", "tipo": "opciones", "valor": "19", "opciones": [("13", "Dormir (unos 13 L de CO2 por hora)"), ("19", "Estar sentados: oficina, clase (unos 19 L/h)"), ("30", "De pie o actividad ligera (unos 30 L/h)"), ("60", "Ejercicio moderado (unos 60 L/h)")]},
+            {"id": "ach", "etiqueta": "Renovaciones de aire por hora", "valor": 1, "paso": "any", "min": 0, "ayuda": "Ventanas cerradas: 0,2-0,5. Una ventana algo abierta: 1-3. Ventilación mecánica de oficina: 2-6."},
+            {"id": "t", "etiqueta": "Tiempo", "valor": 120, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "c0", "etiqueta": "CO2 al empezar", "valor": 420, "paso": "any", "min": 0, "unidad": "ppm"},
+            {"id": "ce", "etiqueta": "CO2 del aire de fuera", "valor": 420, "paso": "any", "min": 0, "unidad": "ppm"},
+            {"id": "lim", "etiqueta": "Límite que no quieres pasar", "valor": 1000, "paso": "any", "min": 0, "unidad": "ppm"},
+        ],
+        "calculo": r"""
+var V = +v.vol, n = +v.n, g = n * (+v.act) / 1000, ach = +v.ach, t = (+v.t) / 60, c0 = +v.c0, ce = +v.ce, lim = +v.lim;
+if (!(V > 0)) return "Pon el volumen de la habitación.";
+if (ach < 0 || t < 0) return "Las renovaciones y el tiempo no pueden ser negativos.";
+var Q = ach * V, c, css, tlim;
+if (Q > 0) {
+  css = ce + g / Q * 1e6;
+  c = css + (c0 - css) * Math.exp(-ach * t);
+  tlim = (css > lim && c0 < lim) ? -Math.log((lim - css) / (c0 - css)) / ach : null;
+} else {
+  css = null;
+  c = c0 + g * t / V * 1e6;
+  tlim = (g > 0 && c0 < lim) ? (lim - c0) * V / (g * 1e6) : null;
+}
+var res = [["CO2 al cabo del tiempo (ppm)", c, "int"]];
+res.push(["CO2 al que tiende si sigue igual (ppm)", css === null ? "Sigue subiendo sin parar: no entra aire" : Math.round(css).toLocaleString("es-ES") + " ppm", "texto"]);
+res.push(["Tiempo hasta llegar al límite", tlim === null ? (c0 >= lim ? "Ya empieza por encima del límite" : "No llega al límite") : Math.round(tlim * 60).toLocaleString("es-ES") + " min", "texto"]);
+if (lim > ce && g > 0) {
+  var qn = g * 1e6 / (lim - ce);
+  res.push(["Ventilación para no pasar del límite (m³/h)", qn, "int"]);
+  res.push(["Equivale a renovaciones por hora", qn / V, "num"]);
+  res.push(["Por persona (litros por segundo)", n > 0 ? qn / n / 3.6 : 0, "num"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada persona exhala CO2 a un ritmo que depende de su actividad, y el aire que entra de fuera (con unos 420 ppm) lo va diluyendo. Con el aire bien mezclado, el balance da:</p>
+<code class="formula">C equilibrio = C exterior + G ÷ Q × 10⁶<br>C(t) = C equilibrio + (C inicial − C equilibrio) × e<sup>−n·t</sup></code>
+<p>G es el CO2 que se genera (m³/h), Q el caudal de aire que entra (m³/h, igual a las renovaciones por hora por el volumen) y n las renovaciones por hora. Los ritmos de CO2 por persona son valores aproximados para un adulto, a partir de los datos de Persily y de Jonge (2017).</p>
+<h2>Ejemplo</h2>
+<p>En una sala de 50 m³ con 4 personas sentadas (4 × 19 = 76 L/h = 0,076 m³/h) y 1 renovación por hora, el equilibrio está en 420 + 0,076 ÷ 50 × 10⁶ = 1.940 ppm. Al cabo de 2 horas, empezando en 420 ppm: 1.940 + (420 − 1.940) × e⁻² = <strong>1.734 ppm</strong>. Para no pasar de 1.000 ppm harían falta 0,076 × 10⁶ ÷ 580 = 131 m³/h, unas 2,6 renovaciones por hora.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El CO2 de una habitación se usa como indicador de si el aire se renueva lo suficiente. Una referencia muy usada es mantenerse por debajo de 800 a 1.000 ppm; por encima de 1.500 a 2.000 ppm el aire está claramente cargado y es más fácil notar sueño o dolor de cabeza. El cálculo supone que el aire está bien mezclado: cerca de las personas el CO2 puede ser algo más alto. Las renovaciones reales de una habitación son difíciles de saber; un medidor de CO2 te ayuda a estimarlas.</p>
+""",
+        "faq": [
+            ("¿Cuánto CO2 exhala una persona?", "Un adulto sentado, unos 18 o 20 litros por hora. Durmiendo, algo menos, y haciendo ejercicio, varias veces más."),
+            ("¿Por qué sube tanto el CO2 en un dormitorio por la noche?", "Porque es una habitación pequeña, con la puerta y la ventana cerradas y apenas 0,2 a 0,5 renovaciones por hora. Dos personas pueden llevarlo a más de 2.000 ppm al final de la noche."),
+            ("¿Cuánto hay que abrir la ventana?", "Depende del viento y de la diferencia de temperatura. Lo más práctico es usar un medidor de CO2 y abrir hasta que se mantenga por debajo del límite que quieras."),
+        ],
+        "relacionadas": ["ppm-a-mg-l", "ley-gases-ideales", "invernadero-ventilacion-renovaciones"],
+    },
+    {
+        "slug": "temperatura-equilibrio-planeta-albedo",
+        "titulo": "Temperatura de equilibrio de un planeta",
+        "titulo_seo": "Calculadora de temperatura de equilibrio de un planeta según la distancia y el albedo",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la temperatura de equilibrio de un planeta o un exoplaneta según la luminosidad de su estrella, la distancia y el albedo. La Tierra da unos −18 °C.",
+        "palabras": ["temperatura de equilibrio planeta", "albedo temperatura", "temperatura exoplaneta", "temperatura efectiva planeta", "efecto invernadero tierra -18", "zona habitable temperatura"],
+        "intro": "Pon la luminosidad de la estrella (el Sol vale 1), la distancia del planeta en unidades astronómicas y su albedo (la fracción de luz que refleja). Es la temperatura que tendría sin efecto invernadero.",
+        "campos": [
+            {"id": "l", "etiqueta": "Luminosidad de la estrella", "valor": 1, "paso": "any", "min": 0, "unidad": "veces la del Sol"},
+            {"id": "d", "etiqueta": "Distancia a la estrella", "valor": 1, "paso": "any", "min": 0, "unidad": "UA", "ayuda": "1 UA es la distancia de la Tierra al Sol (149,6 millones de km). Marte está a 1,52 UA."},
+            {"id": "a", "etiqueta": "Albedo", "valor": 0.3, "paso": "any", "min": 0, "max": 1, "ayuda": "Tierra 0,30; Luna 0,11; Marte 0,25; Venus 0,76."},
+            {"id": "rep", "etiqueta": "Reparto del calor", "tipo": "opciones", "valor": "4", "opciones": [("4", "El planeta gira y reparte el calor (caso habitual)"), ("2", "Cara diurna de un planeta con rotación sincrónica")]},
+        ],
+        "calculo": r"""
+var L = +v.l, d = +v.d, A = +v.a, f = +v.rep, sigma = 5.670374419e-8, S0 = 1361;
+if (!(L > 0 && d > 0)) return "Pon la luminosidad de la estrella y la distancia.";
+if (!(A >= 0 && A < 1)) return "El albedo va de 0 a 1 (sin llegar a 1).";
+var S = S0 * L / (d * d), T = Math.pow(S * (1 - A) / (f * sigma), 0.25);
+return [["Temperatura de equilibrio (K)", T, "num"], ["En grados Celsius", T - 273.15, "num"],
+        ["Luz que recibe (W/m²)", S, "num"], ["Veces la que recibe la Tierra", S / S0, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un planeta en equilibrio emite como cuerpo negro tanta energía como absorbe de su estrella. La luz que le llega por metro cuadrado baja con el cuadrado de la distancia, y el albedo es la parte que refleja sin absorber:</p>
+<code class="formula">S = 1.361 W/m² × L ÷ d²<br>T = [S × (1 − A) ÷ (4 σ)]<sup>1/4</sup></code>
+<p>L es la luminosidad en veces la del Sol, d la distancia en UA y σ = 5,67 × 10⁻⁸ W/(m²·K⁴) la constante de Stefan-Boltzmann. El 4 aparece porque el planeta recibe la luz en un disco y la emite por toda su esfera; si solo cuenta la cara iluminada de un planeta que siempre da la misma cara a su estrella, se usa un 2.</p>
+<h2>Ejemplo: la Tierra</h2>
+<p>Con L = 1, d = 1 UA y albedo 0,30: T = [1.361 × 0,70 ÷ (4 × 5,67 × 10⁻⁸)]<sup>1/4</sup> = <strong>254,6 K</strong>, unos −18,6 °C. La temperatura media real es de unos 15 °C: los 33 grados de diferencia son el efecto invernadero de la atmósfera.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una temperatura teórica: no incluye la atmósfera ni el calor interno. En Venus da unos −42 °C, pero su superficie está a unos 460 °C por su enorme efecto invernadero. Para un exoplaneta es una buena primera estimación de si podría tener agua líquida.</p>
+""",
+        "faq": [
+            ("¿Por qué la Tierra da −18 °C?", "Porque es la temperatura que tendría sin atmósfera que retenga el calor. El efecto invernadero natural la sube a unos 15 °C de media."),
+            ("¿Qué es el albedo?", "La fracción de la luz que un cuerpo refleja. La nieve fresca refleja casi el 90 %, el océano menos del 10 % y la Tierra en conjunto un 30 %."),
+            ("¿Cómo sé la luminosidad de otra estrella?", "En los catálogos de exoplanetas suele venir en luminosidades solares. Una enana roja típica tiene entre 0,001 y 0,05 veces la luminosidad del Sol."),
+        ],
+        "relacionadas": ["radiacion-stefan-boltzmann", "ley-de-wien-temperatura", "tercera-ley-kepler", "tiempo-luz-llegar-planetas"],
+    },
+    {
+        "slug": "temperatura-ebullicion-olla-presion",
+        "titulo": "Temperatura de ebullición en una olla a presión",
+        "titulo_seo": "¿A qué temperatura hierve el agua en una olla a presión? Calculadora",
+        "categoria": "ciencia",
+        "descripcion": "Calcula a qué temperatura hierve el agua dentro de una olla a presión según la presión de trabajo y la altitud. Con 1 bar, unos 120 °C.",
+        "palabras": ["temperatura olla a presion", "a que temperatura hierve el agua en olla express", "olla presion 1 bar temperatura", "olla express grados", "punto ebullicion presion", "olla a presion 15 psi"],
+        "intro": "Pon la presión de trabajo de la olla (la que indica el fabricante, por encima de la atmosférica) y la altitud a la que cocinas.",
+        "campos": [
+            {"id": "p", "etiqueta": "Presión de trabajo de la olla", "valor": 1, "paso": "any", "min": 0, "ayuda": "Las ollas rápidas suelen trabajar a 0,5-0,6 bar (posición baja) y 0,9-1 bar (posición alta)."},
+            {"id": "u", "etiqueta": "Unidad de la presión", "tipo": "opciones", "valor": "bar", "opciones": [("bar", "bar"), ("kpa", "kPa"), ("psi", "psi")]},
+            {"id": "h", "etiqueta": "Altitud", "valor": 0, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var f = {bar: 100000, kpa: 1000, psi: 6894.757}[v.u], pm = +v.p * f, h = +v.h;
+if (!(pm >= 0)) return "Pon la presión de trabajo de la olla.";
+if (h < 0 || h > 8000) return "Pon una altitud entre 0 y 8.000 m.";
+var patm = 101325 * Math.pow(1 - 2.25577e-5 * h, 5.25588);
+function teb(pa) { var mm = pa / 133.322, l = Math.log10(mm);
+  return mm > 761 ? 1810.94 / (8.14019 - l) - 244.485 : 1730.63 / (8.07131 - l) - 233.426; }
+var pabs = patm + pm, t = teb(pabs), t0 = teb(patm);
+if (t > 200) return "Esa presión es demasiado alta para una olla de cocina.";
+return [["Temperatura de ebullición en la olla (°C)", t, "num"], ["Sin olla a presión, a esa altitud (°C)", t0, "num"],
+        ["Diferencia (°C)", t - t0, "num"], ["Presión absoluta dentro (bar)", pabs / 1e5, "num"], ["Presión atmosférica (bar)", patm / 1e5, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El agua hierve cuando su presión de vapor iguala a la presión que tiene encima. La olla cerrada suma su presión de trabajo a la atmosférica, y el agua tiene que calentarse más para hervir. La temperatura sale de la ecuación de Antoine para el agua (presión en mmHg):</p>
+<code class="formula">presión absoluta = presión atmosférica + presión de la olla<br>T = B ÷ (A − log₁₀ P) − C</code>
+<p>Por encima de 100 °C se usan los coeficientes A = 8,14019, B = 1.810,94 y C = 244,485; por debajo, A = 8,07131, B = 1.730,63 y C = 233,426. La presión atmosférica según la altitud es la de la atmósfera estándar.</p>
+<h2>Ejemplo</h2>
+<p>A nivel del mar con la olla a 1 bar, dentro hay 1,013 + 1 = 2,013 bar (1.510 mmHg). log₁₀ 1.510 = 3,179, así que T = 1.810,94 ÷ (8,14019 − 3,179) − 244,485 = <strong>120,5 °C</strong>. A 0,5 bar sale unos 111,6 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con 20 grados más, los alimentos se cuecen mucho antes: legumbres y carnes duras pueden tardar un tercio o menos que en una olla normal. En la montaña la olla a presión es aún más útil, porque fuera de ella el agua hierve por debajo de 100 °C. El resultado es teórico: algunas ollas no llegan del todo a la presión nominal y la temperatura real puede ser un par de grados menor.</p>
+""",
+        "faq": [
+            ("¿A qué temperatura llega una olla a presión?", "A unos 110-112 °C en la posición baja (0,5-0,6 bar) y a unos 119-121 °C en la alta (0,9-1 bar), a nivel del mar."),
+            ("¿La presión de la olla es absoluta o relativa?", "Relativa: la que marca el fabricante es la que hay por encima de la atmosférica. Por eso dentro hay unos 2 bar absolutos cuando la olla indica 1 bar."),
+            ("¿Cuánto es 15 psi?", "Unos 1,03 bar, la presión alta habitual de las ollas de Estados Unidos. Da unos 121 °C a nivel del mar, igual que un autoclave de esterilización."),
+        ],
+        "relacionadas": ["temperatura-ebullicion-agua-altitud", "presion-vapor-agua-temperatura", "presion-atmosferica-altitud", "olla-express-tiempos"],
+    },
 ]
