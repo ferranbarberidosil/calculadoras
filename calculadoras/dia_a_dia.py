@@ -6844,4 +6844,53 @@ return r;
         ],
         "relacionadas": ["tiempo-hervir-agua", "consumo-electrodomesticos", "microondas-potencia", "consumo-electrico"],
     },
+    {
+        "slug": "coste-por-kilometro-bicicleta-electrica",
+        "titulo": "Coste por kilómetro de una bicicleta eléctrica",
+        "titulo_seo": "Cuánto cuesta por kilómetro una bicicleta eléctrica: luz, batería, mantenimiento y compra",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto te cuesta cada kilómetro en bici eléctrica sumando la luz, el desgaste de la batería, el mantenimiento y lo que pagaste por la bici.",
+        "palabras": ["coste por km bicicleta electrica", "cuanto cuesta mantener una bici electrica", "bici electrica coste al año", "gasto bicicleta electrica", "cuanto gasta una bici electrica", "desgaste bateria bici electrica"],
+        "intro": "Pon los datos de tu batería, la autonomía real que te da, el precio de la luz, lo que gastas en mantenimiento y los kilómetros que haces al año. El precio de la bici es opcional.",
+        "campos": [
+            {"id": "wh", "etiqueta": "Capacidad de la batería", "valor": 500, "paso": "any", "min": 0, "unidad": "Wh", "ayuda": "Si solo sabes voltios y amperios hora, multiplica: 36 V × 14 Ah = 504 Wh."},
+            {"id": "au", "etiqueta": "Autonomía real con una carga", "valor": 70, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "pl", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "pb", "etiqueta": "Precio de una batería nueva", "valor": 500, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ci", "etiqueta": "Ciclos de carga que dura la batería", "valor": 800, "paso": 1, "min": 1, "unidad": "ciclos", "ayuda": "Las de litio suelen durar entre 500 y 1.000 ciclos completos."},
+            {"id": "mt", "etiqueta": "Mantenimiento al año (cadena, frenos, cubiertas, revisión)", "valor": 120, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "km", "etiqueta": "Kilómetros al año", "valor": 3000, "paso": "any", "min": 1, "unidad": "km"},
+            {"id": "pr", "etiqueta": "Precio de la bici (opcional)", "valor": 1500, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "an", "etiqueta": "Años que piensas usarla", "valor": 8, "paso": "any", "min": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var wh = +v.wh, au = +v.au, pl = +v.pl, pb = +v.pb, ci = +v.ci, mt = +v.mt, km = +v.km, pr = +v.pr, an = +v.an;
+if (!(wh > 0 && au > 0)) return "Pon la capacidad de la batería y la autonomía.";
+if (!(km > 0)) return "Pon los kilómetros que haces al año.";
+if (!(ci >= 1)) return "Pon cuántos ciclos dura la batería.";
+if (!(an >= 1)) return "Pon cuántos años piensas usarla.";
+var luz = wh / au / 0.85 / 1000 * pl, vk = Math.min(ci * au, km * 6), bat = pb / vk, man = mt / km, com = pr / an / km, tot = luz + bat + man + com;
+return [["Coste total por kilómetro", tot, "eur"], ["Coste por cada 100 km", tot * 100, "eur"], ["Coste total al año", tot * km, "eur"],
+  ["Luz por kilómetro (céntimos)", luz * 100, "num"], ["Desgaste de la batería por kilómetro (céntimos)", bat * 100, "num"],
+  ["Mantenimiento por kilómetro (céntimos)", man * 100, "num"], ["Compra de la bici por kilómetro (céntimos)", com * 100, "num"],
+  ["Consumo (Wh por km)", wh / au, "num"], ["Kilómetros que dura la batería", vk, "int"], ["Años que dura la batería a tu ritmo", vk / km, "num"],
+  ["Qué limita la vida de la batería", ci * au <= km * 6 ? "Los ciclos de carga" : "Los años: envejece antes de gastar los ciclos", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La luz es lo que menos pesa en el coste de una bici eléctrica. Lo que más cuenta es el desgaste de la batería, el mantenimiento y, si lo incluyes, lo que pagaste por la bici:</p>
+<code class="formula">luz por km = (Wh de la batería ÷ autonomía) ÷ 0,85 × precio del kWh ÷ 1.000<br>km que dura la batería = el menor de: ciclos × autonomía, o 6 años de km<br>batería por km = precio de la batería ÷ km que dura<br>mantenimiento por km = gasto al año ÷ km al año<br>compra por km = precio de la bici ÷ años ÷ km al año</code>
+<p>El 0,85 tiene en cuenta que el cargador pierde alrededor de un 15 % de la energía en forma de calor. Como las baterías de litio también envejecen con el tiempo aunque se usen poco, la calculadora supone que duran como mucho unos 6 años.</p>
+<h2>Ejemplo</h2>
+<p>Una batería de 500 Wh que da 70 km consume 7,1 Wh por km: con la luz a 0,15 €/kWh, son <strong>0,13 céntimos por km</strong>. La batería, de 500 € y 800 ciclos, daría para 56.000 km, pero a 3.000 km al año envejece antes: en 6 años hace 18.000 km, y su desgaste cuesta 2,78 céntimos por km. Con 120 € de mantenimiento al año son 4 céntimos más, y la bici de 1.500 € en 8 años suma 6,25 céntimos. En total, unos <strong>13 céntimos por km</strong>, unos 395 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Sin contar la compra, una bici eléctrica cuesta unos 7 céntimos por kilómetro, muchas veces menos que un coche. Para que la batería dure más, evita dejarla al 0 % o al 100 % mucho tiempo, guárdala a temperatura moderada y, si no vas a usar la bici en semanas, déjala alrededor del 50-60 %. La autonomía real baja con el frío, las cuestas, el peso y los modos de asistencia altos.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta cargar una bici eléctrica?", "Muy poco: una batería de 500 Wh cuesta unos 9 céntimos de luz con el kWh a 0,15 €. Al año, para 3.000 km, menos de 5 €."),
+            ("¿Cuánto dura la batería de una bici eléctrica?", "Entre 500 y 1.000 ciclos completos, que suelen ser de 3 a 6 años con un uso normal. Después no se muere de golpe: va perdiendo autonomía poco a poco."),
+            ("¿Qué mantenimiento necesita?", "El de una bici normal, pero con más desgaste: cadena y piñones, pastillas de freno y cubiertas se gastan antes por el peso y la potencia. Una revisión al año es recomendable."),
+        ],
+        "relacionadas": ["carga-patinete-bici-electrica", "coste-por-kilometro-coche", "autonomia-patinete-electrico", "consumo-electrico"],
+    },
 ]

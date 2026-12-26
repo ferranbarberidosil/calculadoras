@@ -6504,4 +6504,102 @@ return r;
         ],
         "relacionadas": ["plantas-por-metro-cuadrado", "huerto-metros-familia", "semillas-huerto-sobres", "rotacion-cultivos-huerto"],
     },
+    {
+        "slug": "produccion-pepino-kilos",
+        "titulo": "Cuántos pepinos da una planta y cuántas plantar",
+        "titulo_seo": "Producción de pepino: kilos por planta y cuántas plantas poner para una familia",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de pepinos dan tus plantas y cuántas matas hacen falta para tu familia según lo que coméis cada semana.",
+        "palabras": ["cuantos pepinos da una planta", "produccion pepino por planta", "cuantas plantas de pepino para una familia", "kilos de pepino por mata", "pepino huerto produccion", "cuantos pepinos plantar"],
+        "intro": "Pon cuántas plantas tienes o piensas poner, cómo las cultivas y cuántos pepinos coméis en casa. Verás la cosecha y cuántas plantas os hacen falta.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cómo se cultiva", "tipo": "opciones", "valor": "3",
+             "opciones": [("3", "Huerto al aire libre, entutorado"), ("1.5", "Maceta grande (30 litros o más)"), ("propio", "Mis propios kilos por planta")]},
+            {"id": "kp", "etiqueta": "Kilos por planta", "valor": 3, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"c": {"3": None, "1.5": None}}},
+            {"id": "n", "etiqueta": "Número de plantas", "valor": 4, "paso": 1, "min": 0},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Pepino que come cada persona a la semana", "valor": 0.2, "unidad": "kg", "paso": "any", "min": 0, "ayuda": "Un pepino mediano pesa unos 300 g."},
+            {"id": "s", "etiqueta": "Semanas de cosecha", "valor": 8, "unidad": "semanas", "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var kg = v.c === "propio" ? +v.kp : Number(v.c), n = +v.n, p = +v.p, cs = +v.cs, s = +v.s;
+if (!(kg > 0)) return "Pon los kilos por planta.";
+if (!(s >= 1)) return "Pon las semanas de cosecha.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var nec = p * cs * s, pl = nec > 0 ? Math.ceil(nec / kg) : 0, tot = n * kg;
+var r = [["Plantas que os hacen falta", pl, "int"], ["Pepino que coméis en la temporada (kg)", nec, "num"]];
+if (n > 0) {
+  r.push(["Cosecha con tus plantas (kg)", tot, "num"], ["Pepinos medianos aproximados", tot / 0.3, "int"], ["Kilos a la semana", tot / s, "num"]);
+  r.push([tot >= nec ? "Os sobrarán (kg)" : "Os faltarán (kg)", Math.abs(tot - nec), "num"]);
+}
+r.push(["Superficie para las plantas necesarias (m², a 0,5 m² por planta)", pl * 0.5, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una planta de pepino sana, entutorada al aire libre y con riego regular da como orientación unos 3 kg de pepinos a lo largo del verano (en maceta, alrededor de la mitad; en invernadero profesional, bastante más). La cuenta es:</p>
+<code class="formula">lo que coméis = personas × kg por persona y semana × semanas de cosecha<br>plantas necesarias = lo que coméis ÷ kilos por planta (redondeando hacia arriba)<br>cosecha = plantas × kilos por planta</code>
+<p>Entutorado en vertical, cada planta ocupa alrededor de medio metro cuadrado (filas a 1 m y plantas a 50 cm).</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 200 g de pepino por persona y semana necesita 6,4 kg en 8 semanas de cosecha: con 3 kg por planta, hacen falta <strong>3 plantas</strong>. Con 4 plantas, la cosecha es de unos 12 kg, unos 40 pepinos medianos, y os sobran unos 5,6 kg para encurtidos o gazpacho.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El pepino necesita calor, sol y agua constante: si le falta riego, los frutos amargan y se deforman. Cógelos antes de que amarilleen, porque si dejas que maduren las semillas la planta deja de producir. Las variedades pequeñas para encurtir dan más frutos, pero de menos peso.</p>
+""",
+        "faq": [
+            ("¿Cuántas plantas de pepino pongo para dos personas?", "Con dos plantas suele bastar para tomar pepino fresco todo el verano. Si queréis hacer encurtidos, pon tres o cuatro."),
+            ("¿Cada cuánto se recogen los pepinos?", "En plena temporada, cada dos o tres días. Un pepino que se pasa unos días en la planta engorda, amarillea y frena la producción."),
+            ("¿Hay que entutorar el pepino?", "No es obligatorio, pero entutorado ocupa menos sitio, se airea mejor y los frutos salen más rectos y limpios."),
+        ],
+        "relacionadas": ["produccion-calabacin-kilos", "produccion-tomatera-kilos", "huerto-metros-familia", "produccion-huerto"],
+    },
+    {
+        "slug": "produccion-judias-verdes-kilos",
+        "titulo": "Cuántas judías verdes da un metro de fila",
+        "titulo_seo": "Producción de judías verdes: kilos por metro de fila de mata baja o de enrame",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de judías verdes dan tus filas de mata baja o de enrame y cuántos metros sembrar para tu familia.",
+        "palabras": ["cuantas judias da una planta", "produccion judia verde por metro", "judias de enrame produccion", "judias de mata baja produccion", "cuantas judias sembrar", "kilos de judias verdes huerto"],
+        "intro": "Elige el tipo de judía, pon los metros de fila que tienes o piensas sembrar y cuántas judías coméis en casa. Verás la cosecha y los metros que os hacen falta.",
+        "campos": [
+            {"id": "c", "etiqueta": "Tipo de judía", "tipo": "opciones", "valor": "2",
+             "opciones": [("2", "De enrame (trepadora, con cañas)"), ("0.75", "De mata baja (enana)"), ("propio", "Mis propios kilos por metro")]},
+            {"id": "km", "etiqueta": "Kilos por metro de fila", "valor": 1, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"c": {"2": None, "0.75": None}}},
+            {"id": "m", "etiqueta": "Metros de fila", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Judías que come cada persona a la semana", "valor": 0.25, "unidad": "kg", "paso": "any", "min": 0},
+            {"id": "s", "etiqueta": "Semanas de cosecha", "valor": 8, "unidad": "semanas", "paso": 1, "min": 1, "ayuda": "La mata baja produce unas 3 o 4 semanas; la de enrame, 6 a 10."},
+        ],
+        "calculo": r"""
+var km = v.c === "propio" ? +v.km : Number(v.c), m = +v.m, p = +v.p, cs = +v.cs, s = +v.s;
+if (!(km > 0)) return "Pon los kilos por metro de fila.";
+if (!(s >= 1)) return "Pon las semanas de cosecha.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var nec = p * cs * s, mn = nec / km, tot = m * km;
+var r = [["Metros de fila que os hacen falta", Math.ceil(mn * 2) / 2, "num"], ["Judías que coméis en la temporada (kg)", nec, "num"]];
+if (m > 0) {
+  r.push(["Cosecha con tus filas (kg)", tot, "num"], ["Kilos a la semana", tot / s, "num"], [tot >= nec ? "Os sobrarán (kg)" : "Os faltarán (kg)", Math.abs(tot - nec), "num"]);
+}
+var sep = km >= 1.5 ? 0.15 : 0.08;
+r.push(["Plantas aproximadas para esos metros", Math.ceil(Math.ceil(mn * 2) / 2 / sep), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las judías se siembran en fila, así que es más fácil calcular por metro de fila que por planta. Como orientación para un huerto familiar bien regado:</p>
+<code class="formula">judía de enrame ≈ 2 kg por metro de fila (en 6 a 10 semanas de cosecha)<br>judía de mata baja ≈ 0,75 kg por metro de fila (en 3 o 4 semanas)<br>metros necesarios = personas × kg por persona y semana × semanas ÷ kg por metro</code>
+<p>Con filas de enrame separadas 1 m, salen unos 2 kg/m²; con filas de mata baja a 50 cm, alrededor de 1,5 kg/m².</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 250 g de judías por persona y semana durante 8 semanas necesita 8 kg. Con judía de enrame, a 2 kg por metro, bastan <strong>4 metros de fila</strong>, unas 27 plantas a 15 cm. Con 6 metros, la cosecha es de unos 12 kg y os sobran 4 kg para congelar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La judía de enrame produce más y durante más tiempo, pero necesita cañas o mallas de 2 m. La de mata baja es más rápida y no necesita tutores, pero da casi toda la cosecha en pocas semanas: para tener judías todo el verano, siémbrala de forma escalonada cada tres semanas. Recógelas tiernas, antes de que se marque el grano, y la planta seguirá dando.</p>
+""",
+        "faq": [
+            ("¿Qué produce más, la judía de enrame o la de mata baja?", "La de enrame: por metro de fila suele dar el doble o más, porque crece en altura y produce durante más semanas."),
+            ("¿Cuántas semillas pongo por metro?", "En mata baja, una semilla cada 5-8 cm o golpes de 3-4 semillas cada 30 cm. En enrame, 2-3 semillas al pie de cada caña, con las cañas a unos 30-40 cm."),
+            ("¿Cuánto tardan en dar judías?", "La mata baja empieza a producir a los 50-60 días de la siembra; la de enrame, a los 60-70 días."),
+        ],
+        "relacionadas": ["produccion-huerto", "huerto-metros-familia", "tutores-tomateras-canas", "produccion-pepino-kilos"],
+    },
 ]

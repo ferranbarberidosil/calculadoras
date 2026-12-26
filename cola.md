@@ -27,14 +27,30 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] ancho-banda-pantalla-hdmi — ancho de banda de vídeo según la resolución, los Hz y la profundidad de color, y qué HDMI o DisplayPort hace falta (tecnologia-e-informatica)
-- [ ] produccion-pepino-kilos — kilos de pepinos por planta y cuántas plantas poner para una familia (jardin-y-campo)
-- [ ] produccion-judias-verdes-kilos — kilos de judías verdes de mata baja o de enrame por metro de fila (jardin-y-campo)
-- [ ] monotonia-carga-entrenamiento-foster — monotonía y tensión de la semana de entrenamiento según el método de Foster (deporte-y-entrenamiento)
-- [ ] coste-por-kilometro-bicicleta-electrica — coste por kilómetro de una bicicleta eléctrica con batería, luz y mantenimiento (dia-a-dia)
+- [ ] obv-on-balance-volume — On Balance Volume (OBV) de una lista de cierres y volúmenes, y su tendencia (ahorro-e-inversion)
+- [ ] cci-indice-canal-commodities — CCI (Commodity Channel Index) a partir de máximos, mínimos y cierres (ahorro-e-inversion)
+- [ ] adx-indice-direccional-medio — ADX, +DI y −DI: fuerza de la tendencia a partir de máximos, mínimos y cierres (ahorro-e-inversion)
+- [ ] ichimoku-kinko-hyo-calcular — líneas del Ichimoku: Tenkan, Kijun, Senkou A y B (ahorro-e-inversion)
+- [ ] clausius-clapeyron-presion-vapor — ecuación de Clausius-Clapeyron: presión de vapor a otra temperatura o entalpía de vaporización (ciencia)
+- [ ] ley-raoult-presion-vapor-disolucion — ley de Raoult: presión de vapor de una disolución según la fracción molar (ciencia)
+- [ ] parsecs-a-anos-luz — parsecs a años luz, unidades astronómicas y kilómetros, y al revés (conversores)
+- [ ] produccion-berenjena-kilos — kilos de berenjenas por planta y cuántas plantas poner para una familia (jardin-y-campo)
+- [ ] produccion-cebolla-kilos — kilos de cebollas por metro cuadrado y cuántas plantar para todo el año (jardin-y-campo)
+- [ ] produccion-sandia-melon-kilos — cuántas sandías o melones da una planta y cuántas poner (jardin-y-campo)
+- [ ] consumo-tostadora-anual — cuánto gasta una tostadora o un sándwich al año en luz (dia-a-dia)
+- [ ] consumo-robot-cocina-anual — cuánto gasta al año un robot de cocina tipo Thermomix según las recetas (dia-a-dia)
+- [ ] consumo-campana-extractora-anual — cuánto gasta la campana extractora al año con motor y luz (dia-a-dia)
+- [ ] tiempo-duatlon — tiempo total de un duatlón con las dos carreras, la bici y las transiciones (deporte-y-entrenamiento)
+- [ ] precio-por-terabyte-almacenamiento — precio por TB de discos duros, SSD y nube para comparar (tecnologia-e-informatica)
 
 ## Hechas
 
+- [x] ancho-banda-pantalla-hdmi — publicada el 2026-12-26
+- [x] produccion-pepino-kilos — publicada el 2026-12-26
+- [x] produccion-judias-verdes-kilos — publicada el 2026-12-26
+- [x] coste-por-kilometro-bicicleta-electrica — publicada el 2026-12-26
+- [x] williams-r-indicador — publicada el 2026-12-26
+- [x] monotonia-carga-entrenamiento-foster — descartada (ya la cubre carga-sesion-rpe)
 - [x] vida-media-reaccion-primer-orden — publicada el 2026-12-26
 - [x] ley-arrhenius-energia-activacion — publicada el 2026-12-26
 - [x] angstrom-a-nanometros — publicada el 2026-12-26

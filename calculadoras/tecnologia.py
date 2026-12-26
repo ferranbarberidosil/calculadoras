@@ -6774,4 +6774,52 @@ return [["Coste medio al año", anual, "eur"], ["Coste medio al mes", anual / 12
         ],
         "relacionadas": ["trafico-web-hosting", "tarifa-mantenimiento-web", "peso-imagen-web"],
     },
+    {
+        "slug": "ancho-banda-pantalla-hdmi",
+        "titulo": "Calculadora de ancho de banda de vídeo: ¿qué HDMI o DisplayPort necesito?",
+        "titulo_seo": "Ancho de banda de vídeo según resolución, Hz y bits de color: qué HDMI o DisplayPort hace falta",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula el ancho de banda que necesita una pantalla según la resolución, los hercios y la profundidad de color, y si basta con HDMI 2.0, 2.1 o DisplayPort.",
+        "palabras": ["ancho de banda hdmi", "que hdmi necesito", "hdmi 2.1 o 2.0", "4k 120hz hdmi", "displayport 1.4 ancho de banda", "calculadora ancho de banda video", "4k 144hz que cable", "gbps resolucion hz"],
+        "intro": "Elige la resolución de la pantalla, pon los hercios y elige la profundidad de color y el submuestreo de croma. Verás los Gbps que hacen falta y qué conexiones lo aguantan sin compresión.",
+        "campos": [
+            {"id": "r", "etiqueta": "Resolución", "tipo": "opciones", "valor": "3840x2160",
+             "opciones": [("1920x1080", "1920 × 1080 (Full HD)"), ("2560x1440", "2560 × 1440 (QHD)"), ("3440x1440", "3440 × 1440 (ultrapanorámico)"), ("3840x2160", "3840 × 2160 (4K UHD)"), ("5120x1440", "5120 × 1440 (superpanorámico)"), ("5120x2880", "5120 × 2880 (5K)"), ("7680x4320", "7680 × 4320 (8K)")]},
+            {"id": "hz", "etiqueta": "Frecuencia de refresco", "valor": 120, "paso": "any", "min": 1, "unidad": "Hz"},
+            {"id": "b", "etiqueta": "Profundidad de color", "tipo": "opciones", "valor": "10", "opciones": [("8", "8 bits por canal (SDR)"), ("10", "10 bits por canal (HDR)"), ("12", "12 bits por canal")]},
+            {"id": "c", "etiqueta": "Submuestreo de croma", "tipo": "opciones", "valor": "444", "opciones": [("444", "RGB / 4:4:4 (sin pérdida, para PC)"), ("422", "4:2:2"), ("420", "4:2:0 (habitual en vídeo)")]},
+        ],
+        "calculo": r"""
+var p = String(v.r).split("x"), H = +p[0], V = +p[1], hz = +v.hz, b = +v.b, c = String(v.c);
+if (!(H > 0 && V > 0)) return "Elige una resolución.";
+if (!(hz > 0)) return "Pon la frecuencia de refresco.";
+if (hz * 460e-6 >= 0.9) return "Esa frecuencia es demasiado alta para calcularla con este método.";
+var bpp = b * (c === "444" ? 3 : c === "422" ? 2 : 1.5);
+var Vt = Math.ceil(V / (1 - hz * 460e-6)), Ht = H + 80, clk = Ht * Vt * hz, gbps = clk * bpp / 1e9, bruto = H * V * hz * bpp / 1e9;
+var L = [["HDMI 1.4 (8,16 Gbps útiles)", 8.16], ["HDMI 2.0 (14,4 Gbps útiles)", 14.4], ["HDMI 2.1 FRL de 48 Gbps (42,67 útiles)", 42.67],
+  ["DisplayPort 1.2 HBR2 (17,28 Gbps útiles)", 17.28], ["DisplayPort 1.4 HBR3 (25,92 Gbps útiles)", 25.92], ["DisplayPort 2.1 UHBR10 (38,69 Gbps útiles)", 38.69], ["DisplayPort 2.1 UHBR20 (77,37 Gbps útiles)", 77.37]];
+var r = [["Ancho de banda necesario (Gbps)", gbps, "num"]], min = null;
+L.forEach(function (x) { if (!min && x[0].indexOf("HDMI") === 0 && gbps <= x[1]) min = x[0]; });
+r.push(["HDMI mínimo sin compresión", min ? min.split(" (")[0] : "Ninguno: hace falta DSC o bajar Hz, bits o croma", "texto"]);
+L.forEach(function (x) { r.push([x[0], gbps <= x[1] ? "Sí (usa el " + Math.round(gbps / x[1] * 100) + " %)" : "No sin DSC", "texto"]); });
+r.push(["Reloj de píxel (MHz)", clk / 1e6, "num"], ["Datos de imagen sin márgenes (Gbps)", bruto, "num"], ["Bits por píxel", bpp, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una pantalla recibe cada segundo todos sus píxeles tantas veces como hercios tiene, más unos pequeños márgenes de sincronización (el «blanking»). La calculadora usa los márgenes reducidos del estándar VESA CVT-RB2, que es el que suelen usar los monitores de PC:</p>
+<code class="formula">bits por píxel = bits por canal × 3 (4:4:4), × 2 (4:2:2) o × 1,5 (4:2:0)<br>píxeles por línea = horizontal + 80 · líneas = vertical ÷ (1 − Hz × 460 µs)<br>ancho de banda = píxeles por línea × líneas × Hz × bits por píxel</code>
+<p>Después se compara con la capacidad útil de cada conexión, que es menor que la anunciada por la codificación de la señal: HDMI 1.4 y 2.0 y DisplayPort 1.x pierden un 20 % (8b/10b), HDMI 2.1 un 11 % (16b/18b) y DisplayPort 2.1 un 3 % (128b/132b).</p>
+<h2>Ejemplo</h2>
+<p>Un monitor 4K a 120 Hz con color de 10 bits en RGB necesita unos <strong>32,3 Gbps</strong>. No cabe en HDMI 2.0 (14,4) ni en DisplayPort 1.4 (25,92) sin compresión, pero sí en <strong>HDMI 2.1</strong> (usa el 76 %) y en DisplayPort 2.1. El mismo monitor a 60 Hz y 8 bits necesita unos 12,5 Gbps y le basta HDMI 2.0.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la conexión no llega, la tarjeta gráfica y la pantalla pueden usar DSC (Display Stream Compression), una compresión casi imperceptible que permite, por ejemplo, 4K a 144 Hz por DisplayPort 1.4. También se puede bajar a 4:2:2 o 4:2:0, que en vídeo no se nota pero en PC difumina el texto de color. Los televisores usan márgenes algo mayores (temporización CTA-861), así que necesitan un poco más. El cable también cuenta: para 48 Gbps hace falta un cable HDMI certificado Ultra High Speed.</p>
+""",
+        "faq": [
+            ("¿Qué HDMI necesito para 4K a 120 Hz?", "HDMI 2.1. Con 10 bits en RGB hacen falta unos 32 Gbps, más del doble de lo que da HDMI 2.0. Con HDMI 2.0 solo se llega a 4K 120 Hz con 4:2:0 y 8 bits."),
+            ("¿DisplayPort 1.4 aguanta 4K a 144 Hz?", "Solo con compresión DSC o bajando a 4:2:2 con 8 bits. Sin comprimir, 4K a 144 Hz y 10 bits pide unos 39 Gbps y DisplayPort 1.4 da 25,92."),
+            ("¿El cable importa o solo el puerto?", "Importan los dos. Un puerto HDMI 2.1 con un cable antiguo de alta velocidad se queda en 18 Gbps. Busca cables Ultra High Speed para HDMI 2.1 y cables DP80 para UHBR20."),
+        ],
+        "relacionadas": ["ppi-pantalla", "fps-a-milisegundos", "pulgadas-pantalla", "bitrate-streaming-obs"],
+    },
 ]

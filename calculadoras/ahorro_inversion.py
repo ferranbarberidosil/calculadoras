@@ -7201,4 +7201,52 @@ return [["VWAP", w, "num"], ["Volumen total", vol, "num"], ["Importe total negoc
         ],
         "relacionadas": ["media-movil-exponencial-ema-trading", "coste-spread-compraventa", "media-movil", "macd-indicador-calcular"],
     },
+    {
+        "slug": "williams-r-indicador",
+        "titulo": "Calculadora del Williams %R",
+        "titulo_seo": "Calculadora del Williams %R: sobrecompra y sobreventa a partir de máximos, mínimos y cierres",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el indicador Williams %R de las últimas sesiones a partir de máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.",
+        "palabras": ["williams r", "williams %r", "calcular williams r", "indicador williams", "williams percent range", "williams r 14", "oscilador williams"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "52 50 51; 53 50.5 52.5; 54 52 53; 53.5 51.5 52; 53 51 52.5; 54.5 52 54; 55 53 54.5; 56 54 55.5; 55.5 53.5 54; 55 53 54.5; 56.5 54 56; 57 55 56.5; 57.5 55.5 57; 58 56 57.5; 58.5 56.5 58", "ejemplo": "Por ejemplo: 52 50 51; 53 50.5 52.5; 54 52 53"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i, j;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n);
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (S.length < n) return "Hacen falta al menos " + n + " sesiones; has puesto " + S.length + ".";
+function wr(k) { var hh = -Infinity, ll = Infinity; for (var x = k - n + 1; x <= k; x++) { if (S[x][0] > hh) hh = S[x][0]; if (S[x][1] < ll) ll = S[x][1]; } return [hh > ll ? (hh - S[k][2]) / (hh - ll) * -100 : -50, hh, ll]; }
+var u = S.length - 1, w = wr(u);
+var z = w[0] >= -20 ? "Sobrecompra (entre −20 y 0)" : w[0] <= -80 ? "Sobreventa (entre −80 y −100)" : "Zona neutral (entre −80 y −20)";
+var r = [["Williams %R", w[0], "num"], ["Zona", z, "texto"], ["Máximo del periodo", w[1], "num"], ["Mínimo del periodo", w[2], "num"], ["Último cierre", S[u][2], "num"]];
+if (u >= n) r.push(["Williams %R de la sesión anterior", wr(u - 1)[0], "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Williams %R, de Larry Williams, mide a qué distancia está el cierre del máximo de las últimas n sesiones. Va de 0 a −100:</p>
+<code class="formula">%R = (máximo de n sesiones − cierre) ÷ (máximo de n sesiones − mínimo de n sesiones) × (−100)</code>
+<p>Es el mismo cálculo que el %K del oscilador estocástico, pero medido desde arriba: %R = %K − 100.</p>
+<h2>Ejemplo</h2>
+<p>Con las 15 sesiones del ejemplo y periodo 14, el máximo del periodo es 58,5 y el mínimo, 50,5. El último cierre, 58, da %R = (58,5 − 58) ÷ (58,5 − 50,5) × (−100) = <strong>−6,25</strong>: el precio cierra muy cerca del máximo, en zona de sobrecompra.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Entre 0 y −20 se habla de sobrecompra y entre −80 y −100, de sobreventa. Muchos operadores esperan a que el %R salga de la zona extrema (por ejemplo, que baje de −20 después de estar por encima) antes de considerarlo una señal, porque en una tendencia fuerte puede quedarse mucho tiempo en sobrecompra mientras el precio sigue subiendo. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Por qué el Williams %R es negativo?", "Porque mide la distancia desde el máximo hacia abajo. Un −10 significa que el cierre está al 10 % del rango por debajo del máximo."),
+            ("¿Qué diferencia hay con el estocástico?", "El %R es el %K rápido del estocástico desplazado 100 puntos hacia abajo. El estocástico añade además la línea %D, una media del %K."),
+            ("¿Qué periodo se usa?", "El más habitual es 14 sesiones. Larry Williams también usaba periodos de 10 sesiones o de 20 a 28 para ver ciclos más largos."),
+        ],
+        "relacionadas": ["oscilador-estocastico-calcular", "rsi-indice-fuerza-relativa", "macd-indicador-calcular", "atr-volatilidad-stop-loss"],
+    },
 ]
