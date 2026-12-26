@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de reacciones de primer orden: concentración que queda, constante k y vida media | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto reactivo queda en una reacción de primer orden, la constante de velocidad k y la vida media t½, o k a partir de dos medidas.">
+<link rel="canonical" href="https://todocalcula.es/vida-media-reaccion-primer-orden/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de reacciones de primer orden: concentración que queda, constante k y vida media | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto reactivo queda en una reacción de primer orden, la constante de velocidad k y la vida media t½, o k a partir de dos medidas.">
+<meta property="og:url" content="https://todocalcula.es/vida-media-reaccion-primer-orden/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de cinética de primer orden y vida media", "url": "https://todocalcula.es/vida-media-reaccion-primer-orden/", "description": "Calcula cuánto reactivo queda en una reacción de primer orden, la constante de velocidad k y la vida media t½, o k a partir de dos medidas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué la vida media no depende de la concentración?", "acceptedAnswer": {"@type": "Answer", "text": "Porque en primer orden reacciona siempre la misma fracción por unidad de tiempo. Pasar de 1 a 0,5 cuesta lo mismo que pasar de 0,1 a 0,05."}}, {"@type": "Question", "name": "¿Y si la reacción es de segundo orden?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces la vida media sí depende de la concentración (t½ = 1 ÷ (k · [A]₀)) y esta calculadora no sirve. Comprueba el orden con datos experimentales."}}, {"@type": "Question", "name": "¿Puedo usar masas o porcentajes en lugar de concentraciones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, siempre que la cantidad inicial y la final estén en la misma unidad: la fórmula solo usa su cociente."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de cinética de primer orden y vida media", "item": "https://todocalcula.es/vida-media-reaccion-primer-orden/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de cinética de primer orden y vida media</span></nav>
+  <h1>Calculadora de cinética de primer orden y vida media</h1>
+  <p class="intro">Elige qué sabes: la constante k, la vida media o dos medidas de la concentración. Usa la misma unidad de tiempo en todos los campos (segundos, minutos, horas…); los resultados salen en esa misma unidad.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m"><span class="et">Qué conoces</span><select id="m" name="m"><option value="k" selected>La constante de velocidad k</option><option value="vm">La vida media t½</option><option value="medir">Dos medidas: concentración inicial y la que queda</option></select></label><label class="campo" for="a0"><span class="et">Concentración o cantidad inicial [A]₀</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a0" name="a0" value="0.5"><span>mol/L, g, %…</span></div></label><label class="campo" for="a" data-segun="{&quot;m&quot;: {&quot;k&quot;: null, &quot;vm&quot;: null}}"><span class="et">Concentración o cantidad que queda [A]</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="0.1"><span>misma unidad</span></div></label><label class="campo" for="kv" data-segun="{&quot;m&quot;: {&quot;vm&quot;: &quot;Vida media t½&quot;, &quot;medir&quot;: null}}"><span class="et">Constante de velocidad k</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="kv" name="kv" value="0.0231"><span>1/unidad de tiempo</span></div></label><label class="campo" for="t"><span class="et">Tiempo transcurrido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="t" name="t" value="60"><span>s, min, h…</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>En una reacción de primer orden, la velocidad es proporcional a la concentración del reactivo, así que en cada intervalo de tiempo reacciona siempre la misma fracción:</p>
+<code class="formula">[A] = [A]₀ · e^(−k · t)<br>ln([A]₀ ÷ [A]) = k · t → k = ln([A]₀ ÷ [A]) ÷ t<br>vida media: t½ = ln 2 ÷ k ≈ 0,693 ÷ k</code>
+<p>La vida media no depende de la concentración inicial: cada t½, queda la mitad de lo que había. Es la misma ley que sigue la desintegración radiactiva y la eliminación de muchos fármacos.</p>
+<h2>Ejemplo</h2>
+<p>La descomposición del N₂O₅ a cierta temperatura tiene k = 0,0231 por minuto. Su vida media es 0,693 ÷ 0,0231 = <strong>30 minutos</strong>. Si partes de 0,5 mol/L, tras 60 minutos (dos vidas medias) quedan 0,5 × e^(−0,0231 × 60) = <strong>0,125 mol/L</strong>, un 25 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para saber si una reacción es de primer orden, representa ln[A] frente al tiempo: si sale una recta, lo es, y su pendiente es −k. Con dos medidas puedes estimar k, pero es mejor usar varias. Las unidades de k son la inversa del tiempo (s⁻¹, min⁻¹…), y el tiempo que pongas tiene que ir en esa misma unidad.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué la vida media no depende de la concentración?</summary><p>Porque en primer orden reacciona siempre la misma fracción por unidad de tiempo. Pasar de 1 a 0,5 cuesta lo mismo que pasar de 0,1 a 0,05.</p></details><details><summary>¿Y si la reacción es de segundo orden?</summary><p>Entonces la vida media sí depende de la concentración (t½ = 1 ÷ (k · [A]₀)) y esta calculadora no sirve. Comprueba el orden con datos experimentales.</p></details><details><summary>¿Puedo usar masas o porcentajes en lugar de concentraciones?</summary><p>Sí, siempre que la cantidad inicial y la final estén en la misma unidad: la fórmula solo usa su cociente.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../desintegracion-radiactiva/"><strong>Calculadora de desintegración radiactiva y vida media</strong><span>Calcula cuánto queda de un isótopo radiactivo tras un tiempo según su semivida, o la antigüedad de una muestra (datación por carbono 14).</span></a><a class="tarjeta" href="../ley-arrhenius-energia-activacion/"><strong>Calculadora de la ecuación de Arrhenius</strong><span>Calcula la energía de activación a partir de dos constantes de velocidad, o la constante a otra temperatura con la ecuación de Arrhenius.</span></a><a class="tarjeta" href="../constante-equilibrio-quimico-kc/"><strong>Constante de equilibrio Kc y cociente de reacción Q</strong><span>Calcula la constante de equilibrio Kc de una reacción aA + bB ⇌ cC + dD con las concentraciones, o compara Q con Kc para saber hacia dónde se desplaza.</span></a><a class="tarjeta" href="../molaridad-disolucion/"><strong>Calculadora de molaridad de una disolución</strong><span>Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m", "tipo": "opciones"}, {"id": "a0", "tipo": "numero"}, {"id": "a", "tipo": "numero"}, {"id": "kv", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+function g(x) { if (x === 0) return "0"; var a = Math.abs(x); var s = (a >= 0.001 && a < 1e6) ? String(+x.toPrecision(4)) : x.toExponential(3).replace(/e\+?/, " × 10^"); return s.replace(".", ","); }
+var a0 = +v.a0, t = +v.t, k, a;
+if (!(a0 > 0)) return "Pon la concentración inicial.";
+if (!(t >= 0)) return "Pon el tiempo transcurrido.";
+if (v.m === "medir") {
+  a = +v.a;
+  if (!(a > 0)) return "Pon la concentración que queda.";
+  if (a >= a0) return "La concentración que queda tiene que ser menor que la inicial.";
+  if (!(t > 0)) return "El tiempo tiene que ser mayor que 0.";
+  k = Math.log(a0 / a) / t;
+} else {
+  var x = +v.kv;
+  if (!(x > 0)) return v.m === "k" ? "Pon la constante k." : "Pon la vida media.";
+  k = v.m === "k" ? x : Math.LN2 / x;
+  a = a0 * Math.exp(-k * t);
+}
+var vm = Math.LN2 / k;
+return [["Concentración o cantidad que queda", g(a), "texto"], ["Porcentaje que queda", a / a0 * 100, "pct"], ["Porcentaje que ha reaccionado", (1 - a / a0) * 100, "pct"],
+  ["Constante de velocidad k", g(k), "texto"], ["Vida media t½", g(vm), "texto"], ["Vidas medias transcurridas", t / vm, "num"],
+  ["Tiempo para que quede el 10 %", g(Math.log(10) / k), "texto"], ["Tiempo para que quede el 1 %", g(Math.log(100) / k), "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

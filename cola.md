@@ -27,19 +27,19 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] vida-media-reaccion-primer-orden — cinética de primer orden: concentración que queda, constante k y vida media (ciencia)
-- [ ] ley-arrhenius-energia-activacion — ecuación de Arrhenius: energía de activación o constante de velocidad a otra temperatura (ciencia)
-- [ ] angstrom-a-nanometros — angstroms a nanómetros, micras y metros, y al revés (conversores)
-- [ ] hervidor-o-microondas-calentar-agua — cuánto cuesta calentar agua con hervidor eléctrico, microondas o vitrocerámica (dia-a-dia)
 - [ ] ancho-banda-pantalla-hdmi — ancho de banda de vídeo según la resolución, los Hz y la profundidad de color, y qué HDMI o DisplayPort hace falta (tecnologia-e-informatica)
 - [ ] produccion-pepino-kilos — kilos de pepinos por planta y cuántas plantas poner para una familia (jardin-y-campo)
 - [ ] produccion-judias-verdes-kilos — kilos de judías verdes de mata baja o de enrame por metro de fila (jardin-y-campo)
 - [ ] monotonia-carga-entrenamiento-foster — monotonía y tensión de la semana de entrenamiento según el método de Foster (deporte-y-entrenamiento)
-- [ ] mils-angulares-a-grados — milésimas angulares (mil, mrad) a grados y MOA, y tamaño de un objeto a una distancia (conversores)
 - [ ] coste-por-kilometro-bicicleta-electrica — coste por kilómetro de una bicicleta eléctrica con batería, luz y mantenimiento (dia-a-dia)
 
 ## Hechas
 
+- [x] vida-media-reaccion-primer-orden — publicada el 2026-12-26
+- [x] ley-arrhenius-energia-activacion — publicada el 2026-12-26
+- [x] angstrom-a-nanometros — publicada el 2026-12-26
+- [x] mils-angulares-a-grados — publicada el 2026-12-26
+- [x] hervidor-o-microondas-calentar-agua — publicada el 2026-12-26
 - [x] macd-indicador-calcular — publicada el 2026-12-26
 - [x] media-movil-exponencial-ema-trading — publicada el 2026-12-26
 - [x] oscilador-estocastico-calcular — publicada el 2026-12-26

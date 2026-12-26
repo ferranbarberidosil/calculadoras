@@ -6532,4 +6532,120 @@ return r;
         ],
         "relacionadas": ["ley-de-hess-entalpia", "constante-equilibrio-quimico-kc", "ecuacion-nernst-potencial", "ley-gases-ideales"],
     },
+    {
+        "slug": "vida-media-reaccion-primer-orden",
+        "titulo": "Calculadora de cinética de primer orden y vida media",
+        "titulo_seo": "Calculadora de reacciones de primer orden: concentración que queda, constante k y vida media",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto reactivo queda en una reacción de primer orden, la constante de velocidad k y la vida media t½, o k a partir de dos medidas.",
+        "palabras": ["reaccion de primer orden", "vida media reaccion", "cinetica primer orden", "constante de velocidad", "ln a = ln a0 - kt", "t1/2 = ln2/k", "calcular vida media", "cinetica quimica"],
+        "intro": "Elige qué sabes: la constante k, la vida media o dos medidas de la concentración. Usa la misma unidad de tiempo en todos los campos (segundos, minutos, horas…); los resultados salen en esa misma unidad.",
+        "campos": [
+            {"id": "m", "etiqueta": "Qué conoces", "tipo": "opciones", "valor": "k",
+             "opciones": [("k", "La constante de velocidad k"), ("vm", "La vida media t½"), ("medir", "Dos medidas: concentración inicial y la que queda")]},
+            {"id": "a0", "etiqueta": "Concentración o cantidad inicial [A]₀", "valor": 0.5, "paso": "any", "min": 0, "unidad": "mol/L, g, %…"},
+            {"id": "a", "etiqueta": "Concentración o cantidad que queda [A]", "valor": 0.1, "paso": "any", "min": 0, "unidad": "misma unidad",
+             "segun": {"m": {"k": None, "vm": None}}},
+            {"id": "kv", "etiqueta": "Constante de velocidad k", "valor": 0.0231, "paso": "any", "min": 0, "unidad": "1/unidad de tiempo",
+             "segun": {"m": {"vm": "Vida media t½", "medir": None}}},
+            {"id": "t", "etiqueta": "Tiempo transcurrido", "valor": 60, "paso": "any", "min": 0, "unidad": "s, min, h…"},
+        ],
+        "calculo": r"""
+function g(x) { if (x === 0) return "0"; var a = Math.abs(x); var s = (a >= 0.001 && a < 1e6) ? String(+x.toPrecision(4)) : x.toExponential(3).replace(/e\+?/, " × 10^"); return s.replace(".", ","); }
+var a0 = +v.a0, t = +v.t, k, a;
+if (!(a0 > 0)) return "Pon la concentración inicial.";
+if (!(t >= 0)) return "Pon el tiempo transcurrido.";
+if (v.m === "medir") {
+  a = +v.a;
+  if (!(a > 0)) return "Pon la concentración que queda.";
+  if (a >= a0) return "La concentración que queda tiene que ser menor que la inicial.";
+  if (!(t > 0)) return "El tiempo tiene que ser mayor que 0.";
+  k = Math.log(a0 / a) / t;
+} else {
+  var x = +v.kv;
+  if (!(x > 0)) return v.m === "k" ? "Pon la constante k." : "Pon la vida media.";
+  k = v.m === "k" ? x : Math.LN2 / x;
+  a = a0 * Math.exp(-k * t);
+}
+var vm = Math.LN2 / k;
+return [["Concentración o cantidad que queda", g(a), "texto"], ["Porcentaje que queda", a / a0 * 100, "pct"], ["Porcentaje que ha reaccionado", (1 - a / a0) * 100, "pct"],
+  ["Constante de velocidad k", g(k), "texto"], ["Vida media t½", g(vm), "texto"], ["Vidas medias transcurridas", t / vm, "num"],
+  ["Tiempo para que quede el 10 %", g(Math.log(10) / k), "texto"], ["Tiempo para que quede el 1 %", g(Math.log(100) / k), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una reacción de primer orden, la velocidad es proporcional a la concentración del reactivo, así que en cada intervalo de tiempo reacciona siempre la misma fracción:</p>
+<code class="formula">[A] = [A]₀ · e^(−k · t)<br>ln([A]₀ ÷ [A]) = k · t → k = ln([A]₀ ÷ [A]) ÷ t<br>vida media: t½ = ln 2 ÷ k ≈ 0,693 ÷ k</code>
+<p>La vida media no depende de la concentración inicial: cada t½, queda la mitad de lo que había. Es la misma ley que sigue la desintegración radiactiva y la eliminación de muchos fármacos.</p>
+<h2>Ejemplo</h2>
+<p>La descomposición del N₂O₅ a cierta temperatura tiene k = 0,0231 por minuto. Su vida media es 0,693 ÷ 0,0231 = <strong>30 minutos</strong>. Si partes de 0,5 mol/L, tras 60 minutos (dos vidas medias) quedan 0,5 × e^(−0,0231 × 60) = <strong>0,125 mol/L</strong>, un 25 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para saber si una reacción es de primer orden, representa ln[A] frente al tiempo: si sale una recta, lo es, y su pendiente es −k. Con dos medidas puedes estimar k, pero es mejor usar varias. Las unidades de k son la inversa del tiempo (s⁻¹, min⁻¹…), y el tiempo que pongas tiene que ir en esa misma unidad.</p>
+""",
+        "faq": [
+            ("¿Por qué la vida media no depende de la concentración?", "Porque en primer orden reacciona siempre la misma fracción por unidad de tiempo. Pasar de 1 a 0,5 cuesta lo mismo que pasar de 0,1 a 0,05."),
+            ("¿Y si la reacción es de segundo orden?", "Entonces la vida media sí depende de la concentración (t½ = 1 ÷ (k · [A]₀)) y esta calculadora no sirve. Comprueba el orden con datos experimentales."),
+            ("¿Puedo usar masas o porcentajes en lugar de concentraciones?", "Sí, siempre que la cantidad inicial y la final estén en la misma unidad: la fórmula solo usa su cociente."),
+        ],
+        "relacionadas": ["desintegracion-radiactiva", "ley-arrhenius-energia-activacion", "constante-equilibrio-quimico-kc", "molaridad-disolucion"],
+    },
+    {
+        "slug": "ley-arrhenius-energia-activacion",
+        "titulo": "Calculadora de la ecuación de Arrhenius",
+        "titulo_seo": "Calculadora de la ecuación de Arrhenius: energía de activación y constante de velocidad a otra temperatura",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la energía de activación a partir de dos constantes de velocidad, o la constante a otra temperatura con la ecuación de Arrhenius.",
+        "palabras": ["ecuacion de arrhenius", "energia de activacion", "calcular energia de activacion", "arrhenius dos temperaturas", "constante de velocidad temperatura", "factor preexponencial", "ln k2/k1"],
+        "intro": "Elige qué quieres calcular. Pon las temperaturas en grados Celsius y las constantes de velocidad en la misma unidad. La energía de activación va en kJ/mol.",
+        "campos": [
+            {"id": "m", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "ea",
+             "opciones": [("ea", "La energía de activación (conozco k a dos temperaturas)"), ("k2", "La constante k a otra temperatura (conozco la energía de activación)")]},
+            {"id": "t1", "etiqueta": "Temperatura 1", "valor": 25, "paso": "any", "unidad": "°C"},
+            {"id": "k1", "etiqueta": "Constante de velocidad a la temperatura 1", "valor": 0.0012, "paso": "any", "min": 0},
+            {"id": "t2", "etiqueta": "Temperatura 2", "valor": 45, "paso": "any", "unidad": "°C"},
+            {"id": "k2", "etiqueta": "Constante de velocidad a la temperatura 2", "valor": 0.0048, "paso": "any", "min": 0,
+             "segun": {"m": {"k2": None}}},
+            {"id": "ea", "etiqueta": "Energía de activación", "valor": 50, "paso": "any", "min": 0, "unidad": "kJ/mol",
+             "segun": {"m": {"ea": None}}},
+        ],
+        "calculo": r"""
+function g(x) { if (x === 0) return "0"; var a = Math.abs(x); var s = (a >= 0.001 && a < 1e6) ? String(+x.toPrecision(4)) : x.toExponential(3).replace(/e\+?/, " × 10^"); return s.replace(".", ","); }
+var R = 8.314462618, T1 = +v.t1 + 273.15, T2 = +v.t2 + 273.15, k1 = +v.k1, k2, Ea;
+if (!(T1 > 0 && T2 > 0)) return "Las temperaturas tienen que estar por encima del cero absoluto (−273,15 °C).";
+if (T1 === T2) return "Las dos temperaturas tienen que ser distintas.";
+if (!(k1 > 0)) return "Pon la constante de velocidad a la temperatura 1.";
+if (v.m === "ea") {
+  k2 = +v.k2;
+  if (!(k2 > 0)) return "Pon la constante de velocidad a la temperatura 2.";
+  Ea = R * Math.log(k2 / k1) / (1 / T1 - 1 / T2);
+} else {
+  Ea = +v.ea * 1000;
+  if (!(Ea >= 0)) return "Pon la energía de activación.";
+  k2 = k1 * Math.exp(-Ea / R * (1 / T2 - 1 / T1));
+}
+var A = k1 * Math.exp(Ea / (R * T1)), q = k2 / k1, q10 = Math.pow(q, 10 / (T2 - T1));
+var r = [];
+if (v.m === "ea") r.push(["Energía de activación (kJ/mol)", Ea / 1000, "num"]); else r.push(["Constante de velocidad a la temperatura 2", g(k2), "texto"]);
+r.push(["Cuántas veces cambia la velocidad (k2 ÷ k1)", q, "num"], ["Factor por cada 10 °C (Q10)", q10, "num"], ["Factor preexponencial A", g(A), "texto"]);
+if (v.m === "ea") r.push(["Constante de velocidad a la temperatura 2", g(k2), "texto"]); else r.push(["Energía de activación (kJ/mol)", Ea / 1000, "num"]);
+if (Ea < 0) r.push(["Aviso", "La energía de activación sale negativa: la velocidad baja al subir la temperatura, algo poco habitual", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La ecuación de Arrhenius relaciona la constante de velocidad de una reacción con la temperatura:</p>
+<code class="formula">k = A · e^(−Ea ÷ (R · T))<br>con dos temperaturas: ln(k2 ÷ k1) = (Ea ÷ R) · (1 ÷ T1 − 1 ÷ T2)<br>Ea = R · ln(k2 ÷ k1) ÷ (1 ÷ T1 − 1 ÷ T2)<br>R = 8,314 J/(mol·K); T en kelvin (°C + 273,15)</code>
+<p>A es el factor preexponencial (frecuencia de choques con la orientación adecuada) y tiene las mismas unidades que k.</p>
+<h2>Ejemplo</h2>
+<p>Una reacción tiene k = 0,0012 s⁻¹ a 25 °C y k = 0,0048 s⁻¹ a 45 °C: va 4 veces más rápida. Su energía de activación es 8,314 × ln 4 ÷ (1/298,15 − 1/318,15) = <strong>54,7 kJ/mol</strong>, y la velocidad se multiplica por 2 por cada 10 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto mayor es la energía de activación, más sensible es la reacción a la temperatura. La regla práctica de que «la velocidad se duplica cada 10 °C» corresponde a energías de activación de unos 50 kJ/mol cerca de la temperatura ambiente. Un catalizador reduce Ea y acelera la reacción sin cambiar el equilibrio. Para un valor más fiable, mide k a varias temperaturas y ajusta una recta de ln k frente a 1/T: su pendiente es −Ea/R.</p>
+""",
+        "faq": [
+            ("¿En qué unidades pongo las constantes?", "En las que quieras, siempre que las dos estén en la misma unidad. La energía de activación solo depende de su cociente."),
+            ("¿Por qué la temperatura tiene que ir en kelvin?", "Porque la ecuación usa 1/T y en Celsius el cero no es el cero absoluto. La calculadora pasa los grados Celsius a kelvin sumando 273,15."),
+            ("¿Sirve para cualquier reacción?", "Funciona bien para la mayoría de reacciones en un rango moderado de temperaturas. En reacciones enzimáticas, por encima de cierta temperatura la enzima se desnaturaliza y la velocidad cae."),
+        ],
+        "relacionadas": ["vida-media-reaccion-primer-orden", "energia-libre-gibbs-espontaneidad", "ley-de-hess-entalpia", "ley-gases-ideales"],
+    },
 ]

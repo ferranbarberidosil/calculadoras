@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la ecuación de Arrhenius: energía de activación y constante de velocidad a otra temperatura | TodoCalcula</title>
+<meta name="description" content="Calcula la energía de activación a partir de dos constantes de velocidad, o la constante a otra temperatura con la ecuación de Arrhenius.">
+<link rel="canonical" href="https://todocalcula.es/ley-arrhenius-energia-activacion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la ecuación de Arrhenius: energía de activación y constante de velocidad a otra temperatura | TodoCalcula">
+<meta property="og:description" content="Calcula la energía de activación a partir de dos constantes de velocidad, o la constante a otra temperatura con la ecuación de Arrhenius.">
+<meta property="og:url" content="https://todocalcula.es/ley-arrhenius-energia-activacion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ecuación de Arrhenius", "url": "https://todocalcula.es/ley-arrhenius-energia-activacion/", "description": "Calcula la energía de activación a partir de dos constantes de velocidad, o la constante a otra temperatura con la ecuación de Arrhenius.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿En qué unidades pongo las constantes?", "acceptedAnswer": {"@type": "Answer", "text": "En las que quieras, siempre que las dos estén en la misma unidad. La energía de activación solo depende de su cociente."}}, {"@type": "Question", "name": "¿Por qué la temperatura tiene que ir en kelvin?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la ecuación usa 1/T y en Celsius el cero no es el cero absoluto. La calculadora pasa los grados Celsius a kelvin sumando 273,15."}}, {"@type": "Question", "name": "¿Sirve para cualquier reacción?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona bien para la mayoría de reacciones en un rango moderado de temperaturas. En reacciones enzimáticas, por encima de cierta temperatura la enzima se desnaturaliza y la velocidad cae."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ecuación de Arrhenius", "item": "https://todocalcula.es/ley-arrhenius-energia-activacion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ecuación de Arrhenius</span></nav>
+  <h1>Calculadora de la ecuación de Arrhenius</h1>
+  <p class="intro">Elige qué quieres calcular. Pon las temperaturas en grados Celsius y las constantes de velocidad en la misma unidad. La energía de activación va en kJ/mol.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m"><span class="et">Qué quieres calcular</span><select id="m" name="m"><option value="ea" selected>La energía de activación (conozco k a dos temperaturas)</option><option value="k2">La constante k a otra temperatura (conozco la energía de activación)</option></select></label><label class="campo" for="t1"><span class="et">Temperatura 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="t1" name="t1" value="25"><span>°C</span></div></label><label class="campo" for="k1"><span class="et">Constante de velocidad a la temperatura 1</span><input type="number" inputmode="decimal" step="any" min="0" id="k1" name="k1" value="0.0012"></label><label class="campo" for="t2"><span class="et">Temperatura 2</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="t2" name="t2" value="45"><span>°C</span></div></label><label class="campo" for="k2" data-segun="{&quot;m&quot;: {&quot;k2&quot;: null}}"><span class="et">Constante de velocidad a la temperatura 2</span><input type="number" inputmode="decimal" step="any" min="0" id="k2" name="k2" value="0.0048"></label><label class="campo" for="ea" data-segun="{&quot;m&quot;: {&quot;ea&quot;: null}}"><span class="et">Energía de activación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ea" name="ea" value="50"><span>kJ/mol</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La ecuación de Arrhenius relaciona la constante de velocidad de una reacción con la temperatura:</p>
+<code class="formula">k = A · e^(−Ea ÷ (R · T))<br>con dos temperaturas: ln(k2 ÷ k1) = (Ea ÷ R) · (1 ÷ T1 − 1 ÷ T2)<br>Ea = R · ln(k2 ÷ k1) ÷ (1 ÷ T1 − 1 ÷ T2)<br>R = 8,314 J/(mol·K); T en kelvin (°C + 273,15)</code>
+<p>A es el factor preexponencial (frecuencia de choques con la orientación adecuada) y tiene las mismas unidades que k.</p>
+<h2>Ejemplo</h2>
+<p>Una reacción tiene k = 0,0012 s⁻¹ a 25 °C y k = 0,0048 s⁻¹ a 45 °C: va 4 veces más rápida. Su energía de activación es 8,314 × ln 4 ÷ (1/298,15 − 1/318,15) = <strong>54,7 kJ/mol</strong>, y la velocidad se multiplica por 2 por cada 10 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto mayor es la energía de activación, más sensible es la reacción a la temperatura. La regla práctica de que «la velocidad se duplica cada 10 °C» corresponde a energías de activación de unos 50 kJ/mol cerca de la temperatura ambiente. Un catalizador reduce Ea y acelera la reacción sin cambiar el equilibrio. Para un valor más fiable, mide k a varias temperaturas y ajusta una recta de ln k frente a 1/T: su pendiente es −Ea/R.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿En qué unidades pongo las constantes?</summary><p>En las que quieras, siempre que las dos estén en la misma unidad. La energía de activación solo depende de su cociente.</p></details><details><summary>¿Por qué la temperatura tiene que ir en kelvin?</summary><p>Porque la ecuación usa 1/T y en Celsius el cero no es el cero absoluto. La calculadora pasa los grados Celsius a kelvin sumando 273,15.</p></details><details><summary>¿Sirve para cualquier reacción?</summary><p>Funciona bien para la mayoría de reacciones en un rango moderado de temperaturas. En reacciones enzimáticas, por encima de cierta temperatura la enzima se desnaturaliza y la velocidad cae.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../vida-media-reaccion-primer-orden/"><strong>Calculadora de cinética de primer orden y vida media</strong><span>Calcula cuánto reactivo queda en una reacción de primer orden, la constante de velocidad k y la vida media t½, o k a partir de dos medidas.</span></a><a class="tarjeta" href="../energia-libre-gibbs-espontaneidad/"><strong>Calculadora de la energía libre de Gibbs (ΔG = ΔH − TΔS)</strong><span>Calcula la energía libre de Gibbs ΔG = ΔH − TΔS, si la reacción es espontánea, a qué temperatura cambia y la constante de equilibrio K.</span></a><a class="tarjeta" href="../ley-de-hess-entalpia/"><strong>Calculadora de la ley de Hess: entalpía de reacción</strong><span>Calcula la entalpía de una reacción a partir de las entalpías de formación de reactivos y productos (ley de Hess) y si es exotérmica o endotérmica.</span></a><a class="tarjeta" href="../ley-gases-ideales/"><strong>Calculadora de la ley de los gases ideales (PV = nRT)</strong><span>Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m", "tipo": "opciones"}, {"id": "t1", "tipo": "numero"}, {"id": "k1", "tipo": "numero"}, {"id": "t2", "tipo": "numero"}, {"id": "k2", "tipo": "numero"}, {"id": "ea", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+function g(x) { if (x === 0) return "0"; var a = Math.abs(x); var s = (a >= 0.001 && a < 1e6) ? String(+x.toPrecision(4)) : x.toExponential(3).replace(/e\+?/, " × 10^"); return s.replace(".", ","); }
+var R = 8.314462618, T1 = +v.t1 + 273.15, T2 = +v.t2 + 273.15, k1 = +v.k1, k2, Ea;
+if (!(T1 > 0 && T2 > 0)) return "Las temperaturas tienen que estar por encima del cero absoluto (−273,15 °C).";
+if (T1 === T2) return "Las dos temperaturas tienen que ser distintas.";
+if (!(k1 > 0)) return "Pon la constante de velocidad a la temperatura 1.";
+if (v.m === "ea") {
+  k2 = +v.k2;
+  if (!(k2 > 0)) return "Pon la constante de velocidad a la temperatura 2.";
+  Ea = R * Math.log(k2 / k1) / (1 / T1 - 1 / T2);
+} else {
+  Ea = +v.ea * 1000;
+  if (!(Ea >= 0)) return "Pon la energía de activación.";
+  k2 = k1 * Math.exp(-Ea / R * (1 / T2 - 1 / T1));
+}
+var A = k1 * Math.exp(Ea / (R * T1)), q = k2 / k1, q10 = Math.pow(q, 10 / (T2 - T1));
+var r = [];
+if (v.m === "ea") r.push(["Energía de activación (kJ/mol)", Ea / 1000, "num"]); else r.push(["Constante de velocidad a la temperatura 2", g(k2), "texto"]);
+r.push(["Cuántas veces cambia la velocidad (k2 ÷ k1)", q, "num"], ["Factor por cada 10 °C (Q10)", q10, "num"], ["Factor preexponencial A", g(A), "texto"]);
+if (v.m === "ea") r.push(["Constante de velocidad a la temperatura 2", g(k2), "texto"]); else r.push(["Energía de activación (kJ/mol)", Ea / 1000, "num"]);
+if (Ea < 0) r.push(["Aviso", "La energía de activación sale negativa: la velocidad baja al subir la temperatura, algo poco habitual", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

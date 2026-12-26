@@ -5951,4 +5951,86 @@ return [["Pies por minuto (ft/min)", ms * 60 / 0.3048, "num"], ["Metros por segu
         ],
         "relacionadas": ["metros-por-segundo-a-km-h", "metros-pies", "velocidad-corte-rpm"],
     },
+    {
+        "slug": "angstrom-a-nanometros",
+        "titulo": "Angstroms a nanómetros",
+        "titulo_seo": "Convertir angstroms (Å) a nanómetros, picómetros, micras y metros, y al revés",
+        "categoria": "conversores",
+        "descripcion": "Pasa angstroms (Å) a nanómetros, picómetros, micras y metros, y al revés. Útil para longitudes de onda, radios atómicos y enlaces químicos.",
+        "palabras": ["angstrom a nanometro", "angstroms a nm", "nm a angstrom", "angstrom a metros", "convertir angstrom", "angstrom a picometros", "1 angstrom en metros", "a a nm"],
+        "intro": "Pon la longitud y elige en qué unidad está. Verás el equivalente en angstroms, nanómetros, picómetros, micras, milímetros y metros.",
+        "campos": [
+            {"id": "x", "etiqueta": "Longitud", "valor": 5500, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad de la longitud", "tipo": "opciones", "valor": "a",
+             "opciones": [("a", "Angstroms (Å)"), ("nm", "Nanómetros (nm)"), ("pm", "Picómetros (pm)"), ("um", "Micras (µm)"), ("m", "Metros (m)")]},
+        ],
+        "calculo": r"""
+function g(x) { if (x === 0) return "0"; var a = Math.abs(x); var s = (a >= 0.001 && a < 1e9) ? String(+x.toPrecision(6)) : (function (z) { var q = z.split("e"); return String(+q[0]) + " × 10^" + (+q[1]); })(x.toExponential(4)); var p = s.split(" "); var e = p[0].split("."); e[0] = e[0].replace(/\B(?=(\d{3})+(?!\d))/g, "."); p[0] = e.join(","); return p.join(" "); }
+var x = +v.x;
+if (!(x > 0)) return "Pon una longitud mayor que 0.";
+var f = {a: 1e-10, nm: 1e-9, pm: 1e-12, um: 1e-6, m: 1}[v.u];
+if (!f) return "Elige una unidad.";
+var m = x * f;
+return [["Angstroms (Å)", g(m / 1e-10), "texto"], ["Nanómetros (nm)", g(m / 1e-9), "texto"], ["Picómetros (pm)", g(m / 1e-12), "texto"],
+  ["Micras (µm)", g(m / 1e-6), "texto"], ["Milímetros (mm)", g(m / 1e-3), "texto"], ["Metros (m)", g(m), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El angstrom (Å) es una unidad de longitud muy pequeña, que vale exactamente una diezmilmillonésima de metro. No forma parte del Sistema Internacional, pero se sigue usando mucho en química, cristalografía y espectroscopía:</p>
+<code class="formula">1 Å = 10⁻¹⁰ m = 0,1 nm = 100 pm = 0,0001 µm<br>nanómetros = angstroms ÷ 10 · angstroms = nanómetros × 10</code>
+<h2>Ejemplo</h2>
+<p>La luz verde, de 5.500 Å, mide <strong>550 nm</strong>, es decir, 0,55 micras o 5,5 × 10⁻⁷ m. Un enlace C–H mide unos 1,09 Å, que son 109 picómetros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El angstrom tiene el tamaño típico de un átomo: los radios atómicos van de 0,3 a 3 Å, y por eso es cómodo para hablar de enlaces y redes cristalinas. En óptica y en el Sistema Internacional se prefiere el nanómetro: basta con dividir entre 10. Los picómetros se usan cuando hace falta más precisión en distancias de enlace.</p>
+""",
+        "faq": [
+            ("¿Cuántos nanómetros es un angstrom?", "0,1 nm. Diez angstroms forman un nanómetro."),
+            ("¿Cuántos metros tiene un angstrom?", "10⁻¹⁰ m, es decir, 0,0000000001 metros."),
+            ("¿Cómo se escribe el símbolo del angstrom?", "Con la letra Å (A con un círculo encima). El nombre viene del físico sueco Anders Jonas Ångström."),
+        ],
+        "relacionadas": ["micras-a-mils-grosor", "energia-foton", "pulgadas-a-milimetros", "metros-pies"],
+    },
+    {
+        "slug": "mils-angulares-a-grados",
+        "titulo": "Milésimas angulares (mil, mrad) a grados y MOA",
+        "titulo_seo": "Convertir milésimas angulares (mil OTAN, mrad) a grados y MOA, y tamaño a una distancia",
+        "categoria": "conversores",
+        "descripcion": "Pasa milésimas angulares (mil OTAN de 6.400 y miliradianes) a grados y minutos de ángulo (MOA), y calcula cuánto mide eso a una distancia.",
+        "palabras": ["mil a grados", "milesimas a grados", "mrad a moa", "moa a mrad", "miliradian a grados", "mil otan 6400", "milesimas artilleria", "mil dot distancia"],
+        "intro": "Pon el ángulo y elige su unidad. Si añades la distancia, verás también cuánto mide ese ángulo a esa distancia, en centímetros.",
+        "campos": [
+            {"id": "x", "etiqueta": "Ángulo", "valor": 1, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad del ángulo", "tipo": "opciones", "valor": "mrad",
+             "opciones": [("mrad", "Miliradianes (mrad)"), ("otan", "Milésimas OTAN (6.400 por vuelta)"), ("grad", "Grados (°)"), ("moa", "Minutos de ángulo (MOA)")]},
+            {"id": "d", "etiqueta": "Distancia al objetivo (opcional)", "valor": 100, "paso": "any", "min": 0, "unidad": "metros"},
+        ],
+        "calculo": r"""
+var x = +v.x, d = +v.d;
+if (!isFinite(x) || x === 0) return "Pon un ángulo distinto de 0.";
+var rad = v.u === "mrad" ? x / 1000 : v.u === "otan" ? x * 2 * Math.PI / 6400 : v.u === "grad" ? x * Math.PI / 180 : x * Math.PI / (180 * 60);
+var gr = rad * 180 / Math.PI;
+var r = [["Grados (°)", gr, "num"], ["Miliradianes (mrad)", rad * 1000, "num"], ["Milésimas OTAN (6.400)", rad * 6400 / (2 * Math.PI), "num"],
+  ["Minutos de ángulo (MOA)", gr * 60, "num"], ["Radianes", rad, "num"]];
+if (d > 0) {
+  r.push(["Tamaño a esa distancia (cm)", 2 * d * Math.tan(Math.abs(rad) / 2) * 100, "num"], ["Tamaño aproximado con la regla del miliradián (cm)", Math.abs(rad) * d * 100, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las milésimas angulares se usan en miras, prismáticos y artillería porque permiten pasar de ángulo a tamaño con una simple multiplicación. Hay dos que se confunden a menudo:</p>
+<code class="formula">1 mrad = 0,001 rad = 0,0573° = 3,438 MOA<br>1 milésima OTAN = 360° ÷ 6.400 = 0,05625° = 0,982 mrad<br>1 MOA = 1/60 de grado = 0,2909 mrad<br>tamaño ≈ ángulo (mrad) × distancia ÷ 1.000</code>
+<p>El tamaño exacto es 2 × distancia × tan(ángulo ÷ 2); para ángulos pequeños coincide con la regla del miliradián.</p>
+<h2>Ejemplo</h2>
+<p>1 mrad son <strong>0,0573°</strong> o <strong>3,44 MOA</strong>. A 100 metros, 1 mrad cubre <strong>10 cm</strong>, y 1 MOA, unos 2,9 cm. Al revés, si un objeto de 1,8 m de alto ocupa 6 mrad en la retícula, está a unos 1,8 × 1.000 ÷ 6 = 300 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las miras con retícula y torretas en mrad suelen corregir 0,1 mrad por clic (1 cm a 100 m), y las de MOA, 1/4 de MOA por clic (unos 0,73 cm a 100 m). La milésima OTAN de 6.400 es la que usan las brújulas militares y la artillería; algunos países usan otras divisiones (6.000 o 6.300), así que comprueba la de tu equipo.</p>
+""",
+        "faq": [
+            ("¿Un mil es lo mismo que un miliradián?", "Casi. El miliradián exacto divide la vuelta en unas 6.283 partes; la milésima OTAN la divide en 6.400 para que salgan números redondos. La diferencia es de un 1,8 %."),
+            ("¿Cuántos centímetros es 1 MOA a 100 metros?", "Unos 2,91 cm. A menudo se redondea a 3 cm, y en yardas se dice que 1 MOA son 1,047 pulgadas a 100 yardas."),
+            ("¿Cómo calculo la distancia con la retícula mil-dot?", "Distancia en metros = tamaño del objeto en metros × 1.000 ÷ milésimas que ocupa en la retícula."),
+        ],
+        "relacionadas": ["grados-a-radianes", "grados-minutos-segundos", "pendiente-porcentaje-grados", "velocidad-angular-rpm"],
+    },
 ]

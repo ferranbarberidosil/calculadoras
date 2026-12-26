@@ -6795,4 +6795,53 @@ return r;
         ],
         "relacionadas": ["coste-calefaccion-pellets", "gasto-calefaccion", "consumo-electrodomesticos"],
     },
+    {
+        "slug": "hervidor-o-microondas-calentar-agua",
+        "titulo": "¿Qué gasta menos para calentar agua: hervidor, microondas o vitrocerámica?",
+        "titulo_seo": "Hervidor, microondas, vitrocerámica, inducción o gas: cuánto cuesta calentar agua con cada uno",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara cuánto cuesta calentar agua con hervidor eléctrico, microondas, vitrocerámica, inducción o gas, cada vez y al año, según los litros y el precio.",
+        "palabras": ["hervidor o microondas", "que gasta menos hervidor o microondas", "coste calentar agua", "calentar agua microondas consumo", "hervidor electrico consumo", "vitroceramica o hervidor", "cuanto cuesta hervir agua"],
+        "intro": "Pon cuánta agua calientas cada vez, a qué temperatura sale del grifo y hasta dónde la calientas, el precio de la luz y, si tienes, el del gas. Verás lo que cuesta con cada aparato.",
+        "campos": [
+            {"id": "l", "etiqueta": "Agua que calientas cada vez", "valor": 0.5, "paso": "any", "min": 0, "unidad": "litros", "ayuda": "Una taza grande son unos 0,25 litros."},
+            {"id": "ti", "etiqueta": "Temperatura del agua del grifo", "valor": 15, "paso": "any", "unidad": "°C"},
+            {"id": "tf", "etiqueta": "Temperatura final", "valor": 95, "paso": "any", "unidad": "°C"},
+            {"id": "pl", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "pg", "etiqueta": "Precio del gas (opcional)", "valor": 0.07, "paso": "any", "min": 0, "unidad": "€/kWh", "ayuda": "Pon 0 si no tienes cocina de gas."},
+            {"id": "n", "etiqueta": "Veces al día", "valor": 3, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+var l = +v.l, ti = +v.ti, tf = +v.tf, pl = +v.pl, pg = +v.pg, n = +v.n;
+if (!(l > 0)) return "Pon los litros de agua.";
+if (!(tf > ti)) return "La temperatura final tiene que ser mayor que la inicial.";
+if (tf > 100) return "El agua no pasa de 100 °C a presión normal.";
+if (!(pl >= 0)) return "Pon el precio de la luz.";
+var q = l * 4.186 * (tf - ti) / 3600;
+var ap = [["Hervidor eléctrico", 0.85, pl], ["Placa de inducción", 0.85, pl], ["Vitrocerámica radiante", 0.72, pl], ["Microondas", 0.55, pl]];
+if (pg > 0) ap.push(["Cocina de gas", 0.45, pg]);
+var r = [["Energía que necesita el agua (kWh)", q, "num"]], mej = null;
+ap.forEach(function (a) { var c = q / a[1] * a[2]; if (!mej || c < mej[1]) mej = [a[0], c]; r.push([a[0] + ": coste cada vez (céntimos)", c * 100, "num"]); });
+r.splice(1, 0, ["Lo más barato", mej[0], "texto"]);
+ap.forEach(function (a) { r.push([a[0] + ": coste al año", q / a[1] * a[2] * n * 365, "eur"]); });
+r.push(["Ahorro al año del hervidor frente al microondas", (q / 0.55 - q / 0.85) * pl * n * 365, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Calentar un litro de agua un grado necesita siempre la misma energía, 4,186 kJ. Lo que cambia de un aparato a otro es cuánta energía se pierde por el camino (su eficiencia):</p>
+<code class="formula">energía del agua (kWh) = litros × 4,186 × (T final − T inicial) ÷ 3.600<br>energía gastada = energía del agua ÷ eficiencia<br>coste = energía gastada × precio del kWh</code>
+<p>Eficiencias orientativas usadas: hervidor e inducción, 85 %; vitrocerámica radiante, 72 %; microondas, 55 % (pierde energía al convertir la electricidad en microondas y en el ventilador); gas, 45 %.</p>
+<h2>Ejemplo</h2>
+<p>Medio litro de 15 a 95 °C necesita 0,5 × 4,186 × 80 ÷ 3.600 = 0,0465 kWh. Con la luz a 0,15 €/kWh, cuesta <strong>0,82 céntimos</strong> con el hervidor y <strong>1,27 céntimos</strong> con el microondas. Con el gas a 0,07 €/kWh, sale a 0,72 céntimos: el gas gasta más energía, pero cada kWh es más barato. Tres veces al día, el hervidor ahorra unos 4,9 € al año frente al microondas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El gran ahorro no está en el aparato, sino en calentar solo el agua que vas a usar: un hervidor lleno para una taza gasta cuatro veces más. Para una sola taza, el microondas no pierde tanto porque no calienta la jarra. Las eficiencias reales cambian con la cal, el tamaño del recipiente y la tapa, así que toma el resultado como una comparación orientativa.</p>
+""",
+        "faq": [
+            ("¿Gasta más el microondas o el hervidor?", "Para la misma cantidad de agua, el hervidor suele gastar menos porque calienta el agua directamente y pierde menos energía. La diferencia por cada taza es de céntimos."),
+            ("¿Y la inducción frente al hervidor?", "Son parecidos en eficiencia. El hervidor suele ser más rápido porque tiene más potencia y no calienta una olla."),
+            ("¿Sale más barato con gas?", "Depende de los precios. El gas aprovecha menos la energía, pero si su kWh cuesta menos de la mitad que el de la luz, puede salir más barato."),
+        ],
+        "relacionadas": ["tiempo-hervir-agua", "consumo-electrodomesticos", "microondas-potencia", "consumo-electrico"],
+    },
 ]

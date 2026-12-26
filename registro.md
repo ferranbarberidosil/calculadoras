@@ -337,3 +337,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Día a día, Tecnología y Jardín: coste de la calefacción con aerotermia, coste anual de una web, producción de pimientos, producción de calabacín y lechugas por metro cuadrado; añadidas 15 ideas nuevas a cola.md) | 1661 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 15 ideas nuevas a cola.md) | 1661 |
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión y Ciencia: MACD, media móvil exponencial EMA, oscilador estocástico, VWAP y energía libre de Gibbs) | 1666 |
+| 2026-12-26 | 5 (publicadas directamente, Ciencia, Conversores y Día a día: cinética de primer orden, ecuación de Arrhenius, angstroms a nanómetros, milésimas angulares a grados y MOA, y coste de calentar agua con hervidor, microondas o vitrocerámica) | 1671 |
