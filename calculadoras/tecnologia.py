@@ -6647,4 +6647,86 @@ return [["Duración de las pilas", dias / 30.4375, "meses"],
         ],
         "relacionadas": ["pilas-recargables-o-desechables", "duracion-bateria-portatil", "edpi-sensibilidad-raton", "consumo-aparatos-en-espera"],
     },
+{
+        "slug": "cambiar-bateria-o-movil-nuevo",
+        "titulo": "¿Cambiar la batería del móvil o comprar uno nuevo?",
+        "titulo_seo": "¿Compensa cambiar la batería del móvil o comprar uno nuevo? Calculadora",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Compara lo que cuesta al año cambiar la batería del móvil y alargar su vida con lo que cuesta comprar uno nuevo, descontando lo que sacas por el viejo.",
+        "palabras": ["cambiar bateria movil o comprar nuevo", "merece la pena cambiar bateria movil", "precio cambio bateria iphone", "alargar vida movil", "cambiar bateria compensa", "movil nuevo o reparar"],
+        "intro": "Pon lo que cuesta cambiar la batería y cuántos años más crees que te durará el móvil con ella. Para el nuevo, su precio, los años que lo usarías y lo que sacarías vendiendo el viejo.",
+        "campos": [
+            {"id": "pb", "etiqueta": "Precio del cambio de batería", "valor": 70, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ab", "etiqueta": "Años más que te durará con la batería nueva", "valor": 2, "paso": "any", "min": 0.1, "unidad": "años"},
+            {"id": "pn", "etiqueta": "Precio del móvil nuevo", "valor": 600, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "an", "etiqueta": "Años que usarías el nuevo", "valor": 4, "paso": "any", "min": 0.1, "unidad": "años"},
+            {"id": "vv", "etiqueta": "Lo que sacas vendiendo el viejo", "valor": 80, "paso": "any", "min": 0, "unidad": "€", "ayuda": "Si te lo quedas o lo regalas, pon 0. Con la batería nueva se suele vender algo mejor, pero aquí no se cuenta."},
+        ],
+        "calculo": r"""
+var pb = +v.pb, ab = +v.ab, pn = +v.pn, an = +v.an, vv = +v.vv;
+if (!(ab > 0 && an > 0)) return "Pon los años de uso de cada opción.";
+if (vv > pn) return "Lo que sacas por el viejo no puede superar el precio del nuevo.";
+var cb = pb / ab, cn = (pn - vv) / an;
+var r = [["Batería nueva: coste al año", cb, "eur"], ["Móvil nuevo: coste al año", cn, "eur"],
+         [cb <= cn ? "Cambiar la batería te ahorra al año" : "El móvil nuevo te ahorra al año", Math.abs(cn - cb), "eur"]];
+if (cn > 0) r.push(["La batería compensa si el móvil aguanta al menos", Math.ceil(pb / cn * 12) + " meses", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se compara lo que te cuesta cada año de uso con cada opción:</p>
+<code class="formula">batería = precio del cambio ÷ años extra<br>móvil nuevo = (precio del nuevo − venta del viejo) ÷ años de uso<br>la batería compensa si el móvil dura más de: precio del cambio ÷ coste anual del nuevo</code>
+<h2>Ejemplo</h2>
+<p>Cambiar la batería por 70 € y alargar el móvil 2 años sale a 35 € al año. Un móvil de 600 €, vendiendo el viejo por 80 € y usándolo 4 años, sale a 520 ÷ 4 = 130 € al año. Cambiar la batería ahorra <strong>95 € al año</strong>, y compensa en cuanto el móvil aguante 7 meses más (70 ÷ 130 × 12 = 6,5).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una batería pierde capacidad con los ciclos de carga: cuando baja de un 80 % se nota que dura poco, y a veces el móvil se ralentiza para no apagarse. Si lo demás funciona bien, cambiarla suele ser lo más barato y lo que menos residuos genera. Lo que no arregla es lo que falta: actualizaciones de seguridad que ya no llegan, poco almacenamiento o una cámara que se ha quedado corta.</p>
+""",
+        "faq": [
+            ("¿Cuándo hay que cambiar la batería del móvil?", "Cuando su capacidad baja del 80 % de la original, se apaga con carga o no llega al final del día. Muchos móviles muestran la salud de la batería en los ajustes."),
+            ("¿Cuántos años puede durar un móvil?", "Depende de la marca y de los años de actualizaciones que dé. Con una batería nueva, muchos móviles aguantan bien 5 años o más."),
+            ("¿Es mejor el servicio oficial o una tienda de reparación?", "El oficial suele ser más caro, pero usa piezas originales y no da avisos de pieza desconocida. En otra tienda, pregunta por la garantía de la batería."),
+        ],
+        "relacionadas": ["ciclos-carga-bateria-vida", "coste-total-movil-al-ano", "espacio-fotos-movil"],
+    },
+    {
+        "slug": "lumenes-proyector-segun-sala",
+        "titulo": "Lúmenes que necesita un proyector según la sala",
+        "titulo_seo": "¿Cuántos lúmenes necesito en un proyector? Calculadora según pantalla y luz",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos lúmenes ANSI necesita un proyector según el tamaño de la imagen, la ganancia de la pantalla y la luz que hay en la sala.",
+        "palabras": ["cuantos lumenes necesita un proyector", "lumenes proyector salon", "lumenes ansi pantalla 100 pulgadas", "proyector sala con luz lumenes", "brillo proyector calcular", "foot lamberts proyector"],
+        "intro": "Pon el tamaño de la imagen en pulgadas, su formato, la ganancia de la pantalla (1 en una pared blanca o una pantalla normal) y cuánta luz hay en la sala.",
+        "campos": [
+            {"id": "d", "etiqueta": "Diagonal de la imagen", "valor": 100, "paso": "any", "min": 1, "unidad": "pulgadas"},
+            {"id": "f", "etiqueta": "Formato", "tipo": "opciones", "valor": "1.7778", "opciones": [("1.7778", "16:9 (cine en casa, televisión)"), ("1.6", "16:10 (presentaciones)"), ("1.3333", "4:3"), ("2.3333", "21:9 (cinemascope)")]},
+            {"id": "g", "etiqueta": "Ganancia de la pantalla", "valor": 1, "paso": "any", "min": 0.1, "ayuda": "Pared blanca o pantalla mate: 1. Pantallas de alta ganancia: 1,3-1,5. Grises para salas con luz: 0,8-1."},
+            {"id": "luz", "etiqueta": "Luz de la sala", "tipo": "opciones", "valor": "16", "opciones": [("16", "A oscuras, como un cine (16 fL)"), ("30", "Penumbra, persianas bajadas (30 fL)"), ("50", "Luz ambiente, salón de día con luz suave (50 fL)"), ("80", "Muy iluminada, aula u oficina (80 fL)")]},
+            {"id": "mg", "etiqueta": "Margen por desgaste y modo eco", "valor": 20, "paso": "any", "min": 0, "unidad": "%", "ayuda": "La lámpara pierde brillo con las horas y los modos de imagen reales dan menos lúmenes que los anunciados."},
+        ],
+        "calculo": r"""
+var d = +v.d * 0.0254, r = +v.f, g = +v.g, fl = +v.luz, mg = +v.mg / 100;
+if (!(d > 0 && g > 0)) return "Pon el tamaño de la imagen y la ganancia de la pantalla.";
+var h = d / Math.sqrt(1 + r * r), w = h * r, a = w * h, ft2 = a * 10.7639;
+var lm = fl * ft2 / g;
+return [["Lúmenes ANSI recomendados", lm * (1 + mg), "int"], ["Lúmenes sin margen", lm, "int"],
+        ["Ancho de la imagen (m)", w, "num"], ["Alto de la imagen (m)", h, "num"], ["Superficie (m²)", a, "num"],
+        ["Brillo en la pantalla (nits, cd/m²)", fl * 3.426, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El brillo de la imagen depende de los lúmenes del proyector, de lo grande que es la imagen (la luz se reparte en más superficie) y de la ganancia de la pantalla. En la unidad que usan los instaladores, el foot-lambert (fL):</p>
+<code class="formula">lúmenes = brillo deseado (fL) × superficie (pies²) ÷ ganancia</code>
+<p>Para una sala de cine a oscuras la referencia es de unos 16 fL (unos 55 nits). Con luz en la sala hace falta mucho más brillo para que la imagen no se vea lavada.</p>
+<h2>Ejemplo</h2>
+<p>Una imagen de 100 pulgadas en 16:9 mide 2,21 × 1,25 m: 2,76 m², que son 29,7 pies². A oscuras y con ganancia 1: 16 × 29,7 = 475 lúmenes; con un 20 % de margen, unos <strong>570 lúmenes ANSI</strong>. En un salón con luz ambiente (50 fL) harían falta unos 1.780.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Fíjate en los lúmenes ANSI, no en los "lúmenes de la fuente de luz" ni en otras cifras que algunos fabricantes inflan. Más lúmenes de los necesarios en una sala a oscuras cansan la vista: muchos proyectores tienen modos más suaves. Con luz en la sala, además de brillo ayuda mucho una pantalla que rechace la luz ambiente.</p>
+""",
+        "faq": [
+            ("¿Cuántos lúmenes necesito para 100 pulgadas?", "A oscuras, con unos 500 a 700 lúmenes ANSI basta. En un salón con algo de luz, entre 1.500 y 2.500, y con mucha luz, más de 3.000."),
+            ("¿Qué es la ganancia de una pantalla?", "Cuánto refleja hacia el espectador comparado con una superficie blanca mate, que vale 1. Una ganancia de 1,3 da un 30 % más de brillo de frente, pero menos desde los lados."),
+            ("¿Son iguales los lúmenes ANSI y los ISO?", "Se miden de forma parecida y dan valores similares. Desconfía de los proyectores baratos que anuncian miles de lúmenes sin decir cuáles."),
+        ],
+        "relacionadas": ["tamano-imagen-proyector", "consumo-proyector-anual", "lux-a-lumenes", "distancia-ideal-television"],
+    },
 ]

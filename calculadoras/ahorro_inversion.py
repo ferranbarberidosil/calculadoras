@@ -6631,4 +6631,126 @@ return r;
         ],
         "relacionadas": ["dividendos", "rentabilidad-alquiler", "precio-valor-contable", "yield-on-cost"],
     },
+{
+        "slug": "puntos-pivote-trading",
+        "titulo": "Puntos pivote: soportes y resistencias",
+        "titulo_seo": "Calculadora de puntos pivote (pivot points): soportes y resistencias clásicos y Fibonacci",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el punto pivote y los soportes y resistencias del día a partir del máximo, el mínimo y el cierre de la sesión anterior. Clásicos y Fibonacci.",
+        "palabras": ["puntos pivote", "pivot points calculadora", "soportes y resistencias", "punto pivote trading", "pivot fibonacci", "r1 s1 pivot", "analisis tecnico pivotes"],
+        "intro": "Pon el máximo, el mínimo y el precio de cierre de la sesión anterior (del día, la semana o el mes) y elige el método.",
+        "campos": [
+            {"id": "h", "etiqueta": "Máximo de la sesión anterior", "valor": 110, "paso": "any", "min": 0},
+            {"id": "l", "etiqueta": "Mínimo de la sesión anterior", "valor": 100, "paso": "any", "min": 0},
+            {"id": "c", "etiqueta": "Cierre de la sesión anterior", "valor": 105, "paso": "any", "min": 0},
+            {"id": "m", "etiqueta": "Método", "tipo": "opciones", "valor": "clasico", "opciones": [("clasico", "Clásico (floor trader)"), ("fibo", "Fibonacci")]},
+        ],
+        "calculo": r"""
+var h = +v.h, l = +v.l, c = +v.c;
+if (!(h > 0 && l > 0 && c > 0)) return "Pon el máximo, el mínimo y el cierre.";
+if (l > h) return "El mínimo no puede ser mayor que el máximo.";
+if (c > h || c < l) return "El cierre tiene que estar entre el mínimo y el máximo.";
+var p = (h + l + c) / 3, rg = h - l, r1, r2, r3, s1, s2, s3;
+if (v.m === "clasico") { r1 = 2 * p - l; s1 = 2 * p - h; r2 = p + rg; s2 = p - rg; r3 = h + 2 * (p - l); s3 = l - 2 * (h - p); }
+else { r1 = p + 0.382 * rg; r2 = p + 0.618 * rg; r3 = p + rg; s1 = p - 0.382 * rg; s2 = p - 0.618 * rg; s3 = p - rg; }
+return [["Punto pivote (P)", p, "num"], ["Resistencia 3 (R3)", r3, "num"], ["Resistencia 2 (R2)", r2, "num"], ["Resistencia 1 (R1)", r1, "num"],
+        ["Soporte 1 (S1)", s1, "num"], ["Soporte 2 (S2)", s2, "num"], ["Soporte 3 (S3)", s3, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El punto pivote es la media del máximo, el mínimo y el cierre de la sesión anterior. A partir de él se calculan niveles por encima (resistencias) y por debajo (soportes):</p>
+<code class="formula">P = (máximo + mínimo + cierre) ÷ 3<br>Clásico: R1 = 2P − mínimo · S1 = 2P − máximo · R2 = P + rango · S2 = P − rango<br>R3 = máximo + 2 (P − mínimo) · S3 = mínimo − 2 (máximo − P)<br>Fibonacci: R = P + rango × 0,382 / 0,618 / 1 · S = P − rango × 0,382 / 0,618 / 1</code>
+<p>El rango es el máximo menos el mínimo.</p>
+<h2>Ejemplo</h2>
+<p>Con máximo 110, mínimo 100 y cierre 105: P = 315 ÷ 3 = <strong>105</strong>. Con el método clásico, R1 = 110, R2 = 115 y R3 = 120; S1 = 100, S2 = 95 y S3 = 90. Con Fibonacci, R1 = 108,82 y S1 = 101,18.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Muchos operadores miran si el precio está por encima o por debajo del pivote para ver el sesgo del día, y usan los soportes y las resistencias como zonas donde el precio podría frenarse. Son niveles orientativos, no predicciones: funcionan en parte porque mucha gente los mira. Con datos semanales o mensuales salen pivotes para plazos más largos. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué datos uso para los pivotes diarios?", "El máximo, el mínimo y el cierre de la sesión del día anterior. Para los semanales, los de la semana anterior."),
+            ("¿Qué diferencia hay entre los pivotes clásicos y los de Fibonacci?", "El punto pivote es el mismo. Cambia la distancia de los soportes y las resistencias: en Fibonacci se toman el 38,2 %, el 61,8 % y el 100 % del rango anterior."),
+            ("¿Sirven para cualquier mercado?", "Se usan en acciones, índices, divisas y criptomonedas. En mercados que no cierran, como las criptomonedas, hay que elegir una hora de corte para la sesión."),
+        ],
+        "relacionadas": ["retroceso-fibonacci-trading", "ratio-riesgo-beneficio", "tamano-posicion-trading"],
+    },
+    {
+        "slug": "retroceso-fibonacci-trading",
+        "titulo": "Retrocesos y extensiones de Fibonacci",
+        "titulo_seo": "Calculadora de retrocesos de Fibonacci: niveles 38,2 %, 50 % y 61,8 % y extensiones",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula los niveles de retroceso de Fibonacci (23,6 %, 38,2 %, 50 %, 61,8 % y 78,6 %) y las extensiones de un movimiento al alza o a la baja.",
+        "palabras": ["retroceso fibonacci", "niveles fibonacci trading", "fibonacci 61.8", "extension fibonacci", "fibonacci acciones calcular", "retrocesos fibonacci bolsa"],
+        "intro": "Pon el máximo y el mínimo del movimiento y di si fue una subida (el precio fue del mínimo al máximo) o una bajada.",
+        "campos": [
+            {"id": "hi", "etiqueta": "Máximo del movimiento", "valor": 150, "paso": "any", "min": 0},
+            {"id": "lo", "etiqueta": "Mínimo del movimiento", "valor": 100, "paso": "any", "min": 0},
+            {"id": "t", "etiqueta": "Tendencia", "tipo": "opciones", "valor": "sube", "opciones": [("sube", "Subida: del mínimo al máximo"), ("baja", "Bajada: del máximo al mínimo")]},
+        ],
+        "calculo": r"""
+var hi = +v.hi, lo = +v.lo;
+if (!(hi > 0 && lo >= 0)) return "Pon el máximo y el mínimo del movimiento.";
+if (!(hi > lo)) return "El máximo tiene que ser mayor que el mínimo.";
+var rg = hi - lo, up = v.t === "sube", niv = [23.6, 38.2, 50, 61.8, 78.6], ext = [127.2, 161.8, 261.8], r = [];
+for (var i = 0; i < niv.length; i++) r.push(["Retroceso del " + niv[i].toLocaleString("es-ES") + " %", up ? hi - rg * niv[i] / 100 : lo + rg * niv[i] / 100, "num"]);
+for (var j = 0; j < ext.length; j++) { var e = up ? lo + rg * ext[j] / 100 : hi - rg * ext[j] / 100;
+  if (e >= 0) r.push(["Extensión del " + ext[j].toLocaleString("es-ES") + " %", e, "num"]); }
+r.push(["Recorrido del movimiento", rg, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los retrocesos marcan hasta dónde podría corregir el precio una parte del movimiento anterior. Los porcentajes salen de la sucesión de Fibonacci (61,8 % es la razón áurea inversa, 38,2 % su complemento) y el 50 % se añade por costumbre:</p>
+<code class="formula">Subida: nivel = máximo − (máximo − mínimo) × % · extensión = mínimo + recorrido × %<br>Bajada: nivel = mínimo + (máximo − mínimo) × % · extensión = máximo − recorrido × %</code>
+<h2>Ejemplo</h2>
+<p>Una acción sube de 100 a 150 (50 de recorrido). Los retrocesos quedan en 138,20 (23,6 %), 130,90 (38,2 %), 125 (50 %), <strong>119,10 (61,8 %)</strong> y 110,70 (78,6 %). Si después sigue subiendo, las extensiones del 127,2 % y del 161,8 % están en 163,60 y 180,90.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los niveles de 38,2 %, 50 % y 61,8 % son los más vigilados: si el precio corrige y rebota en ellos, muchos lo ven como señal de que la tendencia sigue. Si rompe el 78,6 %, el movimiento anterior suele darse por terminado. Son herramientas de análisis técnico, no garantías, y funcionan mejor junto con otros indicios. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué máximo y mínimo elijo?", "Los extremos del último movimiento claro: en una subida, el mínimo de donde arrancó y el máximo al que llegó antes de corregir."),
+            ("¿Por qué se usa el 50 % si no es de Fibonacci?", "Por tradición: muchos operadores ven que el precio suele corregir la mitad de un movimiento, y se incluye junto a los niveles de Fibonacci."),
+            ("¿Qué son las extensiones?", "Posibles objetivos si el precio supera el máximo (o el mínimo, en una bajada): el 127,2 % y el 161,8 % del recorrido anterior son los más usados."),
+        ],
+        "relacionadas": ["puntos-pivote-trading", "ratio-riesgo-beneficio", "sucesion-fibonacci"],
+    },
+    {
+        "slug": "per-ajustado-cape-shiller",
+        "titulo": "PER ajustado al ciclo (CAPE de Shiller)",
+        "titulo_seo": "Calculadora del CAPE de Shiller (PER ajustado al ciclo de 10 años)",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el CAPE o PER de Shiller de un índice o una acción: el precio dividido entre la media de los beneficios reales de los últimos 10 años.",
+        "palabras": ["cape shiller", "per ajustado al ciclo", "cape ratio calcular", "per shiller", "pe10", "bolsa cara o barata cape", "per ciclico"],
+        "intro": "Pon el precio actual y los beneficios por acción de cada uno de los últimos 10 años, ya ajustados por la inflación (en euros o dólares de hoy), separados por espacios.",
+        "campos": [
+            {"id": "p", "etiqueta": "Precio actual (de la acción o del índice)", "valor": 5000, "paso": "any", "min": 0},
+            {"id": "bpa", "etiqueta": "Beneficios por acción de los últimos años, ajustados por inflación", "tipo": "texto", "valor": "180 190 200 160 210 220 230 200 240 250", "ejemplo": "Por ejemplo: 180 190 200 160 210 220 230 200 240 250"},
+        ],
+        "calculo": r"""
+var p = +v.p, xs = String(v.bpa || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!(p > 0)) return "Pon el precio actual.";
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los beneficios por acción separados por espacios.";
+var m = xs.reduce(function (a, b) { return a + b; }, 0) / xs.length;
+if (!(m > 0)) return "La media de los beneficios tiene que ser positiva.";
+var cape = p / m, r = [["CAPE (PER ajustado al ciclo)", cape, "num"], ["Media de los beneficios", m, "num"],
+  ["Rentabilidad por beneficios (1 ÷ CAPE)", 100 / cape, "pct"], ["PER con el último beneficio", xs[xs.length - 1] > 0 ? p / xs[xs.length - 1] : "Beneficio negativo", xs[xs.length - 1] > 0 ? "num" : "texto"],
+  ["Años usados", xs.length, "int"]];
+if (xs.length !== 10) r.push(["Aviso", "El CAPE clásico usa 10 años; has puesto " + xs.length, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El PER normal divide el precio entre el beneficio del último año, que puede estar muy inflado en una buena racha o hundido en una crisis. El economista Robert Shiller propuso usar la media de los beneficios de 10 años, ajustados por la inflación, para suavizar el ciclo económico:</p>
+<code class="formula">CAPE = precio actual ÷ media de los beneficios reales de los últimos 10 años<br>rentabilidad por beneficios = 1 ÷ CAPE</code>
+<h2>Ejemplo</h2>
+<p>Un índice a 5.000 puntos con unos beneficios reales de 180, 190, 200, 160, 210, 220, 230, 200, 240 y 250 tiene una media de 208: CAPE = 5.000 ÷ 208 = <strong>24,0</strong>. Su rentabilidad por beneficios es del 4,16 %. Con solo el último año (250), el PER sería 20.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un CAPE alto indica que el mercado está caro en relación con sus beneficios históricos, y suele ir seguido de rentabilidades más bajas a 10 años vista, aunque no sirve para saber cuándo va a caer. En los datos de Shiller para el S&P 500 desde finales del siglo XIX, la media está por debajo de 20. Compara cada mercado consigo mismo: unos países y sectores cotizan siempre a CAPE más altos que otros. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Cómo ajusto los beneficios por la inflación?", "Multiplica el beneficio de cada año por el IPC de hoy y divídelo entre el IPC de ese año. Así todos quedan en dinero de hoy."),
+            ("¿Qué es un CAPE alto?", "Depende del mercado, pero en el S&P 500 un CAPE por encima de 30 solo se ha visto en 1929, en la burbuja de las puntocom de 2000 y en los últimos años."),
+            ("¿Sirve para una acción concreta?", "Sí, aunque se usa sobre todo con índices. En una empresa, los cambios de negocio en 10 años pueden hacer que la media de beneficios diga poco."),
+        ],
+        "relacionadas": ["per-acciones", "ratio-peg-acciones", "valor-intrinseco-graham", "rentabilidad-real-inflacion"],
+    },
 ]

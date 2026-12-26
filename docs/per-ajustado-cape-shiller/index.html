@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del CAPE de Shiller (PER ajustado al ciclo de 10 años) | TodoCalcula</title>
+<meta name="description" content="Calcula el CAPE o PER de Shiller de un índice o una acción: el precio dividido entre la media de los beneficios reales de los últimos 10 años.">
+<link rel="canonical" href="https://todocalcula.es/per-ajustado-cape-shiller/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del CAPE de Shiller (PER ajustado al ciclo de 10 años) | TodoCalcula">
+<meta property="og:description" content="Calcula el CAPE o PER de Shiller de un índice o una acción: el precio dividido entre la media de los beneficios reales de los últimos 10 años.">
+<meta property="og:url" content="https://todocalcula.es/per-ajustado-cape-shiller/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PER ajustado al ciclo (CAPE de Shiller)", "url": "https://todocalcula.es/per-ajustado-cape-shiller/", "description": "Calcula el CAPE o PER de Shiller de un índice o una acción: el precio dividido entre la media de los beneficios reales de los últimos 10 años.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo ajusto los beneficios por la inflación?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica el beneficio de cada año por el IPC de hoy y divídelo entre el IPC de ese año. Así todos quedan en dinero de hoy."}}, {"@type": "Question", "name": "¿Qué es un CAPE alto?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del mercado, pero en el S&P 500 un CAPE por encima de 30 solo se ha visto en 1929, en la burbuja de las puntocom de 2000 y en los últimos años."}}, {"@type": "Question", "name": "¿Sirve para una acción concreta?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, aunque se usa sobre todo con índices. En una empresa, los cambios de negocio en 10 años pueden hacer que la media de beneficios diga poco."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "PER ajustado al ciclo (CAPE de Shiller)", "item": "https://todocalcula.es/per-ajustado-cape-shiller/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>PER ajustado al ciclo (CAPE de Shiller)</span></nav>
+  <h1>PER ajustado al ciclo (CAPE de Shiller)</h1>
+  <p class="intro">Pon el precio actual y los beneficios por acción de cada uno de los últimos 10 años, ya ajustados por la inflación (en euros o dólares de hoy), separados por espacios.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="p"><span class="et">Precio actual (de la acción o del índice)</span><input type="number" inputmode="decimal" step="any" min="0" id="p" name="p" value="5000"></label><label class="campo" for="bpa"><span class="et">Beneficios por acción de los últimos años, ajustados por inflación</span><input type="text" autocomplete="off" id="bpa" name="bpa" value="180 190 200 160 210 220 230 200 240 250" placeholder="Por ejemplo: 180 190 200 160 210 220 230 200 240 250"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El PER normal divide el precio entre el beneficio del último año, que puede estar muy inflado en una buena racha o hundido en una crisis. El economista Robert Shiller propuso usar la media de los beneficios de 10 años, ajustados por la inflación, para suavizar el ciclo económico:</p>
+<code class="formula">CAPE = precio actual ÷ media de los beneficios reales de los últimos 10 años<br>rentabilidad por beneficios = 1 ÷ CAPE</code>
+<h2>Ejemplo</h2>
+<p>Un índice a 5.000 puntos con unos beneficios reales de 180, 190, 200, 160, 210, 220, 230, 200, 240 y 250 tiene una media de 208: CAPE = 5.000 ÷ 208 = <strong>24,0</strong>. Su rentabilidad por beneficios es del 4,16 %. Con solo el último año (250), el PER sería 20.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un CAPE alto indica que el mercado está caro en relación con sus beneficios históricos, y suele ir seguido de rentabilidades más bajas a 10 años vista, aunque no sirve para saber cuándo va a caer. En los datos de Shiller para el S&P 500 desde finales del siglo XIX, la media está por debajo de 20. Compara cada mercado consigo mismo: unos países y sectores cotizan siempre a CAPE más altos que otros. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo ajusto los beneficios por la inflación?</summary><p>Multiplica el beneficio de cada año por el IPC de hoy y divídelo entre el IPC de ese año. Así todos quedan en dinero de hoy.</p></details><details><summary>¿Qué es un CAPE alto?</summary><p>Depende del mercado, pero en el S&amp;P 500 un CAPE por encima de 30 solo se ha visto en 1929, en la burbuja de las puntocom de 2000 y en los últimos años.</p></details><details><summary>¿Sirve para una acción concreta?</summary><p>Sí, aunque se usa sobre todo con índices. En una empresa, los cambios de negocio en 10 años pueden hacer que la media de beneficios diga poco.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../per-acciones/"><strong>PER de una acción y precio objetivo</strong><span>Calcula el PER de una acción a partir de su precio y beneficio por acción, la rentabilidad del beneficio y un precio objetivo según el PER que consideres justo.</span></a><a class="tarjeta" href="../ratio-peg-acciones/"><strong>Ratio PEG de una acción (PER entre crecimiento)</strong><span>Calcula el PER y el ratio PEG de una acción con su precio, el beneficio por acción y el crecimiento esperado, y el PEGY si reparte dividendo.</span></a><a class="tarjeta" href="../valor-intrinseco-graham/"><strong>Valor intrínseco de una acción con la fórmula de Graham</strong><span>Calcula el valor intrínseco de una acción con la fórmula de Benjamin Graham y el margen de seguridad frente a su precio actual.</span></a><a class="tarjeta" href="../rentabilidad-real-inflacion/"><strong>Rentabilidad real descontando la inflación</strong><span>Calcula la rentabilidad real de un depósito, un fondo o un alquiler descontando la inflación y, si quieres, los impuestos: lo que de verdad gana tu dinero.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "p", "tipo": "numero"}, {"id": "bpa", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var p = +v.p, xs = String(v.bpa || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!(p > 0)) return "Pon el precio actual.";
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los beneficios por acción separados por espacios.";
+var m = xs.reduce(function (a, b) { return a + b; }, 0) / xs.length;
+if (!(m > 0)) return "La media de los beneficios tiene que ser positiva.";
+var cape = p / m, r = [["CAPE (PER ajustado al ciclo)", cape, "num"], ["Media de los beneficios", m, "num"],
+  ["Rentabilidad por beneficios (1 ÷ CAPE)", 100 / cape, "pct"], ["PER con el último beneficio", xs[xs.length - 1] > 0 ? p / xs[xs.length - 1] : "Beneficio negativo", xs[xs.length - 1] > 0 ? "num" : "texto"],
+  ["Años usados", xs.length, "int"]];
+if (xs.length !== 10) r.push(["Aviso", "El CAPE clásico usa 10 años; has puesto " + xs.length, "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

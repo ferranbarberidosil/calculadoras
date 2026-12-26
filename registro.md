@@ -330,3 +330,4 @@
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; descartada 1 idea repetida y añadidas 12 ideas nuevas a cola.md) | 1631 |
 | 2026-12-26 | 5 (publicadas directamente, Ciencia y Conversores: pH de un tampón con Henderson-Hasselbalch, CO2 en una habitación según la ventilación, temperatura de equilibrio de un planeta, temperatura de ebullición en la olla a presión y onzas líquidas a mililitros) | 1636 |
 | 2026-12-26 | 5 (publicadas directamente, Conversores y Compras y negocio: pulgadas de mercurio a hectopascales, precio de un vino en carta, coworking o alquilar oficina, coste por cliente de un buzoneo y coste por contacto de un stand en una feria) | 1641 |
+| 2026-12-26 | 5 (publicadas directamente, Tecnología y Ahorro e inversión: cambiar la batería o comprar un móvil nuevo, lúmenes de un proyector según la sala, puntos pivote, retrocesos de Fibonacci y CAPE de Shiller; añadidas 15 ideas nuevas a cola.md) | 1646 |

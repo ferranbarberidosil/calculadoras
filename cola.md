@@ -27,11 +27,26 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] cambiar-bateria-o-movil-nuevo — compensa cambiar la batería del móvil o comprar uno nuevo, por coste y años de uso (tecnologia-e-informatica)
-- [ ] lumenes-proyector-segun-sala — lúmenes que necesita un proyector según el tamaño de la imagen y la luz de la sala (tecnologia-e-informatica)
+- [ ] bandas-bollinger-calcular — bandas de Bollinger (media y desviación de 20 sesiones) a partir de una lista de cierres (ahorro-e-inversion)
+- [ ] rsi-indice-fuerza-relativa — RSI de 14 sesiones a partir de una lista de cierres: sobrecompra y sobreventa (ahorro-e-inversion)
+- [ ] atr-volatilidad-stop-loss — ATR (rango verdadero medio) y dónde poner el stop loss según la volatilidad (ahorro-e-inversion)
+- [ ] trailing-stop-dinamico — dónde queda un stop dinámico según el máximo alcanzado y cuánto beneficio asegura (ahorro-e-inversion)
+- [ ] coste-spread-compraventa — cuánto cuesta el diferencial entre precio de compra y de venta (spread) en acciones, divisas o criptomonedas (ahorro-e-inversion)
+- [ ] ecuacion-nernst-potencial — potencial de un electrodo o una pila con la ecuación de Nernst según las concentraciones (ciencia)
+- [ ] constante-equilibrio-quimico-kc — constante de equilibrio Kc y hacia dónde se desplaza una reacción (cociente Q) (ciencia)
+- [ ] normalidad-disolucion-equivalentes — normalidad de una disolución a partir de la masa, los equivalentes y el volumen (ciencia)
+- [ ] micras-a-mils-grosor — micras a milésimas de pulgada (mils) para el grosor de plásticos, láminas y pintura (conversores)
+- [ ] coste-calefaccion-aerotermia — coste anual de calentar la casa con aerotermia según el SCOP y el precio de la luz (dia-a-dia)
+- [ ] coste-web-anual-dominio-hosting — coste al año de tener una web: dominio, hosting, plantilla y mantenimiento (tecnologia-e-informatica)
+- [ ] produccion-pimiento-kilos — kilos de pimientos que da una planta y un huerto según el tipo (jardin-y-campo)
+- [ ] produccion-calabacin-kilos — kilos de calabacines por planta y cuántas plantas poner para una familia (jardin-y-campo)
+- [ ] lechugas-por-metro-cuadrado — cuántas lechugas caben por metro cuadrado y cada cuánto sembrar para tener todo el año (jardin-y-campo)
+- [ ] pies-por-minuto-a-metros-por-segundo — velocidad en pies por minuto (ascensores, ventiladores, mecanizado) a metros por segundo y al revés (conversores)
 
 ## Hechas
 
+- [x] cambiar-bateria-o-movil-nuevo — publicada el 2026-12-26
+- [x] lumenes-proyector-segun-sala — publicada el 2026-12-26
 - [x] pulgadas-mercurio-a-hectopascales — publicada el 2026-12-26
 - [x] precio-carta-vino-restaurante — publicada el 2026-12-26
 - [x] coworking-o-alquilar-oficina — publicada el 2026-12-26
