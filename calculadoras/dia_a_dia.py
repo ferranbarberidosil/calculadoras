@@ -7214,7 +7214,7 @@ return r;
         "titulo": "Cuánta luz gasta el hervidor de agua",
         "titulo_seo": "Consumo del hervidor de agua: kWh y euros al año según cuántas veces lo usas",
         "categoria": "dia-a-dia",
-        "descripcion": "Calcula los kWh y lo que cuesta al año el hervidor de agua según cuántas veces lo pones al día y cuánta agua hierves, y cuánto ahorras hirviendo solo la que usas.",
+        "descripcion": "Calcula los kWh y lo que cuesta al año el hervidor de agua según las veces que lo pones y el agua que hierves, y cuánto ahorras hirviendo solo la que usas.",
         "palabras": ["cuanto gasta un hervidor de agua", "consumo hervidor agua", "cuanta luz gasta un hervidor", "hervidor electrico consumo al año", "coste hervir agua hervidor", "hervidor gasta mucha luz", "consumo tetera electrica"],
         "intro": "Pon cuántas veces pones el hervidor al día, cuánta agua sueles echar y cuánta usas de verdad (por ejemplo, una taza son unos 0,25 litros). La potencia solo sirve para calcular cuánto tarda.",
         "campos": [

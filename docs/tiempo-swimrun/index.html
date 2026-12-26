@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de swimrun: tiempo total según los tramos de nado y de carrera | TodoCalcula</title>
+<meta name="description" content="Calcula tu tiempo en un swimrun tramo a tramo según los kilómetros de carrera, los de nado, tus ritmos y lo que pierdes al entrar y salir del agua.">
+<link rel="canonical" href="https://todocalcula.es/tiempo-swimrun/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de swimrun: tiempo total según los tramos de nado y de carrera | TodoCalcula">
+<meta property="og:description" content="Calcula tu tiempo en un swimrun tramo a tramo según los kilómetros de carrera, los de nado, tus ritmos y lo que pierdes al entrar y salir del agua.">
+<meta property="og:url" content="https://todocalcula.es/tiempo-swimrun/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de tiempo de swimrun", "url": "https://todocalcula.es/tiempo-swimrun/", "description": "Calcula tu tiempo en un swimrun tramo a tramo según los kilómetros de carrera, los de nado, tus ritmos y lo que pierdes al entrar y salir del agua.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un swimrun?", "acceptedAnswer": {"@type": "Answer", "text": "Una prueba de resistencia en la naturaleza en la que se alternan tramos de carrera y de natación, normalmente en aguas abiertas, sin cambiarse de ropa ni de calzado. Nació en Suecia en 2006 con la ÖtillÖ."}}, {"@type": "Question", "name": "¿Cuánto más lento se nada con zapatillas?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del nadador y de las zapatillas: muchos pierden entre 5 y 15 segundos cada 100 m. El pull buoy y las palas, permitidos en la mayoría de pruebas, ayudan a compensarlo."}}, {"@type": "Question", "name": "¿Qué proporción de nado y carrera tiene un swimrun?", "acceptedAnswer": {"@type": "Answer", "text": "Varía con cada prueba, pero lo habitual es que se corra entre 6 y 10 veces más distancia de la que se nada."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Deporte y entrenamiento", "item": "https://todocalcula.es/categoria/deporte-y-entrenamiento/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de tiempo de swimrun", "item": "https://todocalcula.es/tiempo-swimrun/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a> › <span>Calculadora de tiempo de swimrun</span></nav>
+  <h1>Calculadora de tiempo de swimrun</h1>
+  <p class="intro">Escribe los tramos en orden: «c» para carrera y «n» para nado, seguidos de los kilómetros, separados por punto y coma. Pon tus ritmos con las zapatillas y el neopreno puestos, que en un swimrun no se cambian.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tr"><span class="et">Tramos: c km o n km; …</span><input type="text" autocomplete="off" id="tr" name="tr" value="c 6; n 0.6; c 4; n 1; c 3.5; n 0.4; c 5" placeholder="Por ejemplo: c 6; n 0.6; c 4; n 1"></label><label class="campo" for="mc"><span class="et">Ritmo corriendo: minutos por km</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="mc" name="mc" value="6"><span>min</span></div><small>Con neopreno y por sendero se suele ir de 30 segundos a un minuto por km más lento que en asfalto.</small></label><label class="campo" for="sc"><span class="et">Ritmo corriendo: segundos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="59" id="sc" name="sc" value="0"><span>s</span></div></label><label class="campo" for="mn"><span class="et">Ritmo nadando: minutos por 100 m</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="mn" name="mn" value="2"><span>min</span></div><small>Con zapatillas se suele nadar algo más lento, aunque las palas y el pull buoy compensan.</small></label><label class="campo" for="sn"><span class="et">Ritmo nadando: segundos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="59" id="sn" name="sn" value="30"><span>s</span></div></label><label class="campo" for="t"><span class="et">Tiempo en cada entrada o salida del agua</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="t" name="t" value="30"><span>s</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">tiempo corriendo = km de carrera × ritmo por km<br>tiempo nadando = km de nado × 10 × ritmo por 100 m<br>total = carrera + nado + cambios × tiempo de cada entrada o salida</code>
+<p>En un swimrun se alterna nadar y correr muchas veces sin cambiarse: se corre con el neopreno y se nada con las zapatillas. No hay boxes, pero en cada entrada al agua (ponerse las gafas, colocar el pull buoy) y en cada salida (quitarse las gafas, subir por rocas) se pierden unos segundos, que es el tiempo de cada cambio.</p>
+<h2>Ejemplo</h2>
+<p>Siete tramos con 18,5 km corriendo y 2 km nadando, a 6:00 el km y 2:30 los 100 m, con 30 segundos en cada uno de los 6 cambios: 18,5 × 6:00 = 1:51:00 corriendo, 20 × 2:30 = 50:00 nadando y 3:00 en cambios. En total, <strong>2:44:00</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada swimrun tiene su recorrido: los hay cortos de 10-15 km y largos de más de 50 km, casi siempre con mucha más carrera que nado. Los tiempos reales dependen mucho del terreno (rocas, barro, desnivel), del agua (corrientes, olas, frío) y de la orientación. Muchas pruebas se corren por parejas que tienen que ir juntas: usa el ritmo del más lento. Revisa también los tiempos de corte de la organización con los pasos por cada tramo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un swimrun?</summary><p>Una prueba de resistencia en la naturaleza en la que se alternan tramos de carrera y de natación, normalmente en aguas abiertas, sin cambiarse de ropa ni de calzado. Nació en Suecia en 2006 con la ÖtillÖ.</p></details><details><summary>¿Cuánto más lento se nada con zapatillas?</summary><p>Depende del nadador y de las zapatillas: muchos pierden entre 5 y 15 segundos cada 100 m. El pull buoy y las palas, permitidos en la mayoría de pruebas, ayudan a compensarlo.</p></details><details><summary>¿Qué proporción de nado y carrera tiene un swimrun?</summary><p>Varía con cada prueba, pero lo habitual es que se corra entre 6 y 10 veces más distancia de la que se nada.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tiempo-acuatlon/"><strong>Calculadora de tiempo de acuatlón</strong><span>Calcula tu tiempo en un acuatlón sprint, estándar o de larga distancia según tus ritmos de carrera y de natación y las transiciones.</span></a><a class="tarjeta" href="../tiempo-triatlon/"><strong>Calculadora de tiempo de triatlón</strong><span>Calcula tu tiempo en un triatlón sprint, olímpico, medio Ironman o Ironman según tu ritmo de natación, tu velocidad en bici, tu ritmo a pie y las transiciones.</span></a><a class="tarjeta" href="../tiempo-natacion-aguas-abiertas/"><strong>Calculadora de tiempo de natación en aguas abiertas</strong><span>Calcula cuánto tardarás en una travesía a nado en el mar, un lago o un río a partir de tu ritmo en piscina, el neopreno, el oleaje y la corriente.</span></a><a class="tarjeta" href="../ritmo-natacion/"><strong>Calculadora de ritmo de natación por 100 metros</strong><span>Calcula tu ritmo de natación por cada 100 metros y tu velocidad, o tu velocidad crítica de nado (CSS) con los tiempos de 400 y 200 metros.</span></a><a class="tarjeta" href="../una-repeticion-maxima/"><strong>Calculadora de 1RM (repetición máxima) en press de banca, sentadilla o peso muerto</strong><span>Estima tu repetición máxima (1RM) a partir del peso que levantas y las repeticiones que haces, con las fórmulas de Epley, Brzycki y Lombardi.</span></a><a class="tarjeta" href="../porcentajes-1rm/"><strong>Tabla de pesos según los porcentajes de tu 1RM</strong><span>Escribe tu 1RM y obtén los kilos que corresponden a cada porcentaje, del 50 % al 100 %, con las repeticiones aproximadas que puedes hacer con cada uno.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tr", "tipo": "texto"}, {"id": "mc", "tipo": "numero"}, {"id": "sc", "tipo": "numero"}, {"id": "mn", "tipo": "numero"}, {"id": "sn", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.tr || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+if (!filas.length) return "Escribe los tramos, por ejemplo: c 6; n 0.6; c 4.";
+var T = [], i;
+for (i = 0; i < filas.length; i++) {
+  var m = filas[i].match(/^([cnCN])\s*([0-9]+(?:[.,][0-9]+)?)$/);
+  if (!m) return "El tramo " + (i + 1) + " («" + filas[i] + "») tiene que ser «c» o «n» seguido de los kilómetros.";
+  var km = parseFloat(m[2].replace(",", "."));
+  if (!(km > 0)) return "El tramo " + (i + 1) + " tiene que tener más de 0 km.";
+  T.push([m[1].toLowerCase(), km]);
+}
+var rc = v.mc * 60 + +v.sc, rn = v.mn * 60 + +v.sn, tt = +v.t || 0;
+var kc = 0, kn = 0, cambios = 0;
+for (i = 0; i < T.length; i++) { if (T[i][0] === "c") kc += T[i][1]; else kn += T[i][1]; if (i > 0 && T[i][0] !== T[i - 1][0]) cambios++; }
+if (kc > 0 && !(rc > 0)) return "Pon tu ritmo corriendo.";
+if (kn > 0 && !(rn > 0)) return "Pon tu ritmo nadando.";
+if (tt < 0) return "El tiempo de cada cambio no puede ser negativo.";
+var sc = kc * rc, sn = kn * 10 * rn, st = cambios * tt, tot = sc + sn + st;
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; };
+var r = [["Tiempo total", hms(tot), "texto"], ["Corriendo (" + String(Math.round(kc * 100) / 100).replace(".", ",") + " km)", hms(sc), "texto"],
+  ["Nadando (" + String(Math.round(kn * 100) / 100).replace(".", ",") + " km)", hms(sn), "texto"], ["Entradas y salidas del agua (" + cambios + ")", hms(st), "texto"],
+  ["Distancia total (km)", kc + kn, "num"], ["Peso del nado en el tiempo total", sn / tot * 100, "pct"]];
+var acc = 0;
+for (i = 0; i < T.length && T.length <= 30; i++) {
+  acc += T[i][0] === "c" ? T[i][1] * rc : T[i][1] * 10 * rn;
+  if (i > 0 && T[i][0] !== T[i - 1][0]) acc += tt;
+  r.push(["Paso al acabar el tramo " + (i + 1) + " (" + (T[i][0] === "c" ? "carrera" : "nado") + ")", hms(acc), "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
