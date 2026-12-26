@@ -6365,4 +6365,239 @@ return r;
         ],
         "relacionadas": ["minutos-grabacion-tarjeta-sd", "tamano-foto-raw-camara", "fps-a-milisegundos", "regla-500-fotografia-estrellas"],
     },
+    {
+        "slug": "coste-por-foto-impresa-casa",
+        "titulo": "Calculadora del coste de imprimir fotos en casa o en la tienda",
+        "titulo_seo": "¿Cuánto cuesta imprimir una foto en casa? Tinta y papel frente a la tienda",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto te cuesta cada foto impresa en casa con la tinta y el papel, y compáralo con lo que pagas en una tienda o en una web de revelado.",
+        "palabras": ["coste imprimir foto en casa", "cuanto cuesta imprimir una foto", "imprimir fotos en casa o revelar", "coste tinta por foto", "precio revelar fotos", "papel fotografico coste por hoja", "imprimir fotos 10x15"],
+        "intro": "Pon lo que te cuestan los cartuchos y cuántas fotos dan, el precio del papel fotográfico y lo que cobra la tienda o la web por foto. Verás qué sale más barato para las fotos que quieres imprimir.",
+        "campos": [
+            {"id": "tinta", "etiqueta": "Precio de los cartuchos (todos los colores)", "valor": 45, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "rend", "etiqueta": "Fotos que imprimen esos cartuchos", "valor": 150, "paso": 1, "min": 0, "unidad": "fotos"},
+            {"id": "papel", "etiqueta": "Precio del paquete de papel fotográfico", "valor": 10, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "hojas", "etiqueta": "Hojas del paquete", "valor": 50, "paso": 1, "min": 0, "unidad": "hojas"},
+            {"id": "tienda", "etiqueta": "Precio por foto en la tienda o la web", "valor": 0.25, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "envio", "etiqueta": "Gastos de envío o desplazamiento del pedido", "valor": 3, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "n", "etiqueta": "Fotos que quieres imprimir", "valor": 50, "paso": 1, "min": 0, "unidad": "fotos"},
+        ],
+        "calculo": r"""
+var tinta = +v.tinta || 0, rend = +v.rend, papel = +v.papel || 0, hojas = +v.hojas, tienda = +v.tienda || 0, envio = +v.envio || 0, n = Math.round(+v.n);
+if (!(rend > 0)) return "Pon cuántas fotos imprimen los cartuchos.";
+if (!(hojas > 0)) return "Pon cuántas hojas trae el paquete de papel.";
+if (!(n > 0)) return "Pon cuántas fotos quieres imprimir.";
+var porFoto = tinta / rend + papel / hojas;
+var casa = porFoto * n, fuera = tienda * n + envio;
+var r = [["Coste por foto en casa", porFoto, "eur"],
+         ["Total imprimiendo en casa", casa, "eur"],
+         ["Total en la tienda o la web", fuera, "eur"]];
+if (casa < fuera) r.push(["Más barato", "En casa: ahorras " + (fuera - casa).toLocaleString("es-ES", { style: "currency", currency: "EUR" }), "texto"]);
+else if (fuera < casa) r.push(["Más barato", "En la tienda o la web: ahorras " + (casa - fuera).toLocaleString("es-ES", { style: "currency", currency: "EUR" }), "texto"]);
+else r.push(["Más barato", "Cuesta lo mismo", "texto"]);
+if (tienda < porFoto) r.push(["Fotos a partir de las que compensa la tienda", Math.floor(envio / (porFoto - tienda)) + 1, "int"]);
+else r.push(["Aviso", "Cada foto en casa cuesta lo mismo o menos que en la tienda: siempre compensa imprimir en casa", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coste de cada foto en casa es la parte de tinta que gasta más la hoja de papel. La tinta se reparte entre las fotos que imprimen los cartuchos; los fabricantes suelen dar ese rendimiento en fotos de 10 × 15 cm medido con la norma ISO/IEC 29103.</p>
+<code class="formula">coste por foto en casa = precio de los cartuchos ÷ fotos que imprimen + precio del papel ÷ hojas<br>total en casa = coste por foto × fotos<br>total fuera = precio por foto × fotos + envío</code>
+<h2>Ejemplo</h2>
+<p>Con cartuchos de 45 € que imprimen 150 fotos, la tinta cuesta 0,30 € por foto. El papel, a 10 € las 50 hojas, añade 0,20 €. Cada foto en casa sale a <strong>0,50 €</strong> y 50 fotos cuestan 25 €. En una web a 0,25 € por foto con 3 € de envío pagas 15,50 €: ahorras 9,50 € revelándolas fuera.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la tienda cobra menos por foto que lo que te cuesta en casa, la calculadora te dice a partir de cuántas fotos compensa el pedido: por debajo de esa cifra, los gastos de envío hacen que te salga más barato imprimir en casa. En el ejemplo, la tienda compensa a partir de 13 fotos. Si cada foto en casa te cuesta menos que en la tienda, siempre te sale más barato imprimirlas tú. Ten en cuenta que las fotos de prueba y los atascos también gastan tinta y papel.</p>
+""",
+        "faq": [
+            ("¿Dónde veo cuántas fotos imprime un cartucho?", "En la caja o en la web del fabricante, como rendimiento en fotos de 10 × 15 cm. Si solo indica páginas de texto, ese dato no sirve para fotos, que gastan mucha más tinta."),
+            ("¿Las tintas compatibles salen más baratas?", "Suelen costar bastante menos por foto, pero la calidad y la duración de los colores pueden ser peores. Pon su precio y su rendimiento para compararlas."),
+            ("¿Qué tamaño de foto tiene en cuenta?", "El que corresponda a los datos que pongas. Lo habitual es 10 × 15 cm; para tamaños mayores el gasto de tinta y el precio de la tienda son más altos."),
+        ],
+        "relacionadas": ["coste-por-pagina-impresora", "tamano-impresion-pixeles", "consumo-impresora-laser-tinta", "megapixeles-tras-recortar-foto"],
+    },
+    {
+        "slug": "coste-hora-videojuego",
+        "titulo": "Calculadora del coste por hora de un videojuego",
+        "titulo_seo": "¿Cuánto te cuesta cada hora de juego? Videojuego, consola o suscripción",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto te cuesta cada hora de juego de un videojuego, una consola o una suscripción, y compáralo con otro ocio como el cine.",
+        "palabras": ["coste por hora videojuego", "cuanto cuesta cada hora de juego", "precio por hora juego", "merece la pena comprar un juego", "coste suscripcion juegos por hora", "coste consola por hora", "euros por hora de juego"],
+        "intro": "Pon lo que pagaste, la suscripción si la tienes, cuántas horas juegas al mes y durante cuántos meses. Si piensas venderlo después, pon por cuánto. Verás el coste real de cada hora de juego.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de compra (juego o consola)", "valor": 70, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "sub", "etiqueta": "Suscripción mensual (si pagas una)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "meses", "etiqueta": "Meses que lo vas a usar", "valor": 6, "paso": 1, "min": 0, "unidad": "meses"},
+            {"id": "horas", "etiqueta": "Horas de juego al mes", "valor": 20, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "venta", "etiqueta": "Por cuánto lo venderás al final (opcional)", "valor": 20, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "otro", "etiqueta": "Coste por hora del ocio con el que comparas (cine, salir…)", "valor": 4.5, "paso": "any", "min": 0, "unidad": "€/hora"},
+        ],
+        "calculo": r"""
+var precio = +v.precio || 0, sub = +v.sub || 0, meses = +v.meses, horas = +v.horas, venta = +v.venta || 0, otro = +v.otro || 0;
+if (!(meses > 0)) return "Pon durante cuántos meses lo vas a usar.";
+if (!(horas > 0)) return "Pon cuántas horas juegas al mes.";
+var coste = precio + sub * meses - venta;
+if (coste < 0) return "Lo que recuperas al venderlo es mayor que lo que pagas: revisa los datos.";
+var h = horas * meses, ph = coste / h;
+var r = [["Coste por hora de juego", ph, "eur"],
+         ["Coste total", coste, "eur"],
+         ["Horas de juego en total", h, "num"]];
+if (otro > 0) {
+  r.push(["Comparado con el otro ocio", ph < otro ? "Te sale " + (otro / ph).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " veces más barato por hora" : "Te sale más caro por hora que el otro ocio", "texto"]);
+  r.push(["Horas del otro ocio que pagarías con el mismo dinero", coste / otro, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coste real es lo que pagas al comprarlo, más la suscripción de los meses que la mantengas, menos lo que recuperes si lo vendes. Eso se reparte entre todas las horas que juegas:</p>
+<code class="formula">coste total = precio + suscripción × meses − precio de venta<br>horas = horas al mes × meses<br>coste por hora = coste total ÷ horas</code>
+<h2>Ejemplo</h2>
+<p>Un juego de 70 € al que juegas 20 horas al mes durante 6 meses y que luego vendes por 20 € te cuesta 50 € por 120 horas: <strong>0,42 € por hora</strong>. Una entrada de cine de 9 € para una película de 2 horas sale a 4,50 € la hora, unas 11 veces más.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuantas más horas juegues, más barato sale cada una: un juego caro que juegas mucho puede salir más barato que uno rebajado que abandonas pronto. Con una consola, pon su precio y las horas que juegas con ella en total, sumando todos los juegos; para saber lo que te cuesta cada juego, haz el cálculo aparte con el precio de cada uno. La luz que gasta la consola es aparte.</p>
+""",
+        "faq": [
+            ("¿Cuánto es un buen coste por hora para un videojuego?", "Como referencia, por debajo de 1 € por hora ya sale más barato que casi cualquier ocio fuera de casa, como el cine, un concierto o una salida a cenar."),
+            ("¿Compensa más una suscripción que comprar los juegos?", "Depende de cuántos juegos del catálogo uses. Calcula el coste por hora de la suscripción con las horas de todos los juegos que juegas con ella y compáralo con comprar solo los que de verdad te interesan."),
+            ("¿Cuenta la luz que gasta la consola?", "No. Si quieres añadirla, calcula aparte el consumo de la consola y súmalo al coste total."),
+        ],
+        "relacionadas": ["coste-suscripciones-streaming-anual", "consumo-consola-anual", "tiempo-descarga-juego-consola", "coste-por-uso"],
+    },
+    {
+        "slug": "coste-total-movil-al-ano",
+        "titulo": "Calculadora de lo que cuesta tu móvil al año",
+        "titulo_seo": "¿Cuánto cuesta de verdad tu móvil al año? Terminal, tarifa, funda y seguro",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula lo que te cuesta tu móvil al año y al mes, sumando el terminal repartido en los años que lo usas, la tarifa, los accesorios y el seguro.",
+        "palabras": ["cuanto cuesta un movil al año", "coste total movil", "coste real del movil", "gasto anual movil tarifa", "coste movil al mes", "cuanto gasto en el movil", "movil caro o barato a largo plazo"],
+        "intro": "Pon lo que pagaste por el móvil, cuántos años lo vas a usar y por cuánto lo venderás, y añade la tarifa, los accesorios y el seguro. Verás lo que te cuesta de verdad cada año y cada mes.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del móvil", "valor": 800, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "anios", "etiqueta": "Años que lo vas a usar", "valor": 3, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "venta", "etiqueta": "Por cuánto lo venderás al final (opcional)", "valor": 150, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tarifa", "etiqueta": "Tarifa mensual", "valor": 15, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "acc", "etiqueta": "Fundas, protectores y cargadores al año", "valor": 25, "paso": "any", "min": 0, "unidad": "€/año"},
+            {"id": "seguro", "etiqueta": "Seguro del móvil", "valor": 0, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "rep", "etiqueta": "Reparaciones y otros gastos al año", "valor": 0, "paso": "any", "min": 0, "unidad": "€/año"},
+        ],
+        "calculo": r"""
+var precio = +v.precio || 0, anios = +v.anios, venta = +v.venta || 0, tarifa = +v.tarifa || 0, acc = +v.acc || 0, seguro = +v.seguro || 0, rep = +v.rep || 0;
+if (!(anios > 0)) return "Pon cuántos años vas a usar el móvil.";
+if (venta > precio) return "El precio de venta no puede ser mayor que lo que pagaste.";
+var terminal = (precio - venta) / anios;
+var anual = terminal + tarifa * 12 + acc + seguro * 12 + rep;
+return [["Coste al año", anual, "eur"],
+        ["Coste al mes", anual / 12, "eur"],
+        ["Coste al día", anual / 365, "eur"],
+        ["Parte del terminal al año", terminal, "eur"],
+        ["Tarifa al año", tarifa * 12, "eur"],
+        ["Coste en todos los años de uso", anual * anios, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El terminal se reparte entre los años que lo usas, descontando lo que recuperas al venderlo. A eso se suman los gastos que se repiten cada año:</p>
+<code class="formula">terminal al año = (precio − precio de venta) ÷ años de uso<br>coste al año = terminal al año + tarifa × 12 + accesorios + seguro × 12 + reparaciones</code>
+<h2>Ejemplo</h2>
+<p>Un móvil de 800 € que usas 3 años y vendes por 150 € te cuesta 216,67 € al año. Con una tarifa de 15 € al mes (180 € al año) y 25 € en fundas y protectores, el total es de <strong>421,67 € al año</strong>, unos 35,14 € al mes. En los 3 años habrás gastado 1.265 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La forma más eficaz de bajar el coste es alargar los años de uso: el mismo móvil usado 4 años en lugar de 2 reduce a menos de la mitad lo que te cuesta el terminal cada año. Si lo compras a plazos con la operadora, pon el precio total que pagas con los intereses. Compara este resultado con un móvil más barato para ver cuánto te cuesta al mes la diferencia.</p>
+""",
+        "faq": [
+            ("¿Cuánto se gasta de media en el móvil al mes?", "Depende mucho del terminal y la tarifa. Con un móvil de gama media que dura varios años y una tarifa sencilla, es fácil quedarse por debajo de 25 € al mes; con un móvil de gama alta que cambias cada dos años, se superan con facilidad los 50 €."),
+            ("¿Compensa el seguro del móvil?", "Súmalo a lo largo de los años de uso y compáralo con lo que costaría la reparación más habitual, como la pantalla, y con la franquicia que tendrías que pagar."),
+            ("¿Por cuánto se vende un móvil usado?", "Depende de la marca, el estado y los años. Mira lo que piden por tu modelo en webs de segunda mano para ponerlo en el cálculo."),
+        ],
+        "relacionadas": ["coste-financiar-movil-plazos", "precio-por-gb-tarifa-movil", "coste-carga-dispositivos-anual", "coste-por-uso"],
+    },
+    {
+        "slug": "megapixeles-tras-recortar-foto",
+        "titulo": "Calculadora de megapíxeles al recortar una foto o usar el zoom digital",
+        "titulo_seo": "Megapíxeles que te quedan al recortar una foto o hacer zoom digital",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los megapíxeles y la resolución que te quedan al recortar una foto o usar el zoom digital, y el tamaño máximo para imprimirla bien.",
+        "palabras": ["megapixeles al recortar foto", "zoom digital megapixeles", "resolucion tras recortar", "cuantos megapixeles pierdo con el zoom", "recorte foto calidad", "zoom digital 2x megapixeles", "megapixeles recorte imprimir"],
+        "intro": "Pon los megapíxeles de tu cámara o tu móvil, la proporción de la foto y cuánto haces zoom o qué parte conservas al recortar. Verás la resolución que te queda y hasta qué tamaño puedes imprimirla.",
+        "campos": [
+            {"id": "mp", "etiqueta": "Megapíxeles de la foto original", "valor": 24, "paso": "any", "min": 0, "unidad": "MP"},
+            {"id": "prop", "etiqueta": "Proporción de la foto", "tipo": "opciones", "valor": "1.5", "opciones": [("1.5", "3:2 (cámaras réflex y sin espejo)"), ("1.3333333333", "4:3 (la mayoría de móviles)"), ("1.7777777778", "16:9 (panorámica)"), ("1", "1:1 (cuadrada)")]},
+            {"id": "modo", "etiqueta": "Qué haces", "tipo": "opciones", "valor": "zoom", "opciones": [("zoom", "Zoom digital"), ("recorte", "Recorto la foto manteniendo la proporción")]},
+            {"id": "f", "etiqueta": "Aumentos del zoom digital", "valor": 2, "paso": "any", "min": 0,
+             "segun": {"modo": {"zoom": "Aumentos del zoom digital (por ejemplo, 2 para 2×)", "recorte": "Parte del ancho que conservas (%)"}}},
+        ],
+        "calculo": r"""
+var mp = +v.mp, a = +v.prop, f = +v.f;
+if (!(mp > 0)) return "Pon los megapíxeles de la foto.";
+if (!(a > 0)) a = 1.5;
+var k;
+if (v.modo === "recorte") { if (!(f > 0 && f <= 100)) return "Pon qué parte del ancho conservas, entre 1 y 100 %."; k = f / 100; }
+else { if (!(f >= 1)) return "Pon los aumentos del zoom digital, 1 o más."; k = 1 / f; }
+var w0 = Math.sqrt(mp * 1e6 * a), h0 = w0 / a;
+var w = Math.round(w0 * k), h = Math.round(h0 * k);
+var mpn = w * h / 1e6;
+var cm = function (px) { return (px / 300 * 2.54).toLocaleString("es-ES", { maximumFractionDigits: 1 }); };
+return [["Megapíxeles que te quedan", mpn, "num"],
+        ["Resolución", w.toLocaleString("es-ES") + " × " + h.toLocaleString("es-ES") + " píxeles", "texto"],
+        ["Píxeles que conservas", k * k * 100, "pct"],
+        ["Tamaño máximo de impresión a 300 ppp", cm(w) + " × " + cm(h) + " cm", "texto"],
+        ["Tamaño máximo de impresión a 150 ppp (pósteres)", (w / 150 * 2.54).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " × " + (h / 150 * 2.54).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " cm", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El zoom digital no acerca la imagen: recorta el centro de la foto y lo amplía. Si haces zoom de 2 aumentos, te quedas con la mitad del ancho y la mitad del alto, es decir, con la cuarta parte de los píxeles. Al recortar una foto manteniendo la proporción pasa lo mismo.</p>
+<code class="formula">ancho original = √(megapíxeles × proporción)<br>parte conservada = 1 ÷ aumentos (o el % del ancho que conservas)<br>megapíxeles nuevos = megapíxeles × parte conservada²</code>
+<h2>Ejemplo</h2>
+<p>Una foto de 24 megapíxeles en 3:2 mide 6.000 × 4.000 píxeles. Con zoom digital de 2 aumentos te quedan 3.000 × 2.000 píxeles: <strong>6 megapíxeles</strong>, la cuarta parte. A 300 píxeles por pulgada se puede imprimir bien hasta unos 25,4 × 16,9 cm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para verla en una pantalla Full HD bastan unos 2 megapíxeles, y para una 4K, unos 8. Para imprimir, 300 píxeles por pulgada es la calidad habitual de una foto vista de cerca; un póster que se mira a distancia queda bien con 150. Muchos móviles con varias cámaras cambian a otra lente al hacer zoom, y en ese caso no pierdes resolución como aquí; el cálculo vale para el zoom puramente digital o el recorte.</p>
+""",
+        "faq": [
+            ("¿Cuántos megapíxeles pierdo con zoom digital 2x?", "Tres cuartas partes: te queda la cuarta parte. Con 4 aumentos te queda la dieciseisava parte, y con 10, la centésima."),
+            ("¿Es lo mismo hacer zoom digital que recortar después?", "En resolución, sí: los dos se quedan con la misma parte de los píxeles. Recortar después te deja elegir el encuadre y conservar la foto completa por si acaso."),
+            ("¿Cuántos megapíxeles necesito para imprimir una foto de 10 × 15 cm?", "Unos 2,2 megapíxeles a 300 píxeles por pulgada (1.800 × 1.200 píxeles)."),
+        ],
+        "relacionadas": ["tamano-impresion-pixeles", "factor-recorte-sensor-focal", "espacio-fotos-movil", "coste-por-foto-impresa-casa"],
+    },
+    {
+        "slug": "ampliar-o-cambiar-ordenador",
+        "titulo": "Calculadora: ¿ampliar el ordenador o comprar uno nuevo?",
+        "titulo_seo": "¿Compensa ampliar la RAM o el SSD o comprar un ordenador nuevo?",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Compara el coste por año de ampliar la RAM o el SSD de tu ordenador con el de comprar uno nuevo, según los años que te durará cada opción.",
+        "palabras": ["ampliar ram o comprar ordenador nuevo", "compensa ampliar ordenador", "cambiar ssd o comprar portatil", "merece la pena ampliar la ram", "renovar ordenador o mejorar", "ampliar portatil viejo", "coste por año ordenador"],
+        "intro": "Pon lo que te cuesta la ampliación y cuántos años más te durará el ordenador con ella, y el precio del nuevo y los años que te durará. Si vendes el viejo al comprar el nuevo, pon por cuánto.",
+        "campos": [
+            {"id": "amp", "etiqueta": "Coste de la ampliación (RAM, SSD, montaje)", "valor": 90, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "aa", "etiqueta": "Años más que te durará con la ampliación", "valor": 2, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "nuevo", "etiqueta": "Precio del ordenador nuevo", "valor": 800, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "an", "etiqueta": "Años que te durará el nuevo", "valor": 6, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "venta", "etiqueta": "Por cuánto venderías el viejo ahora (opcional)", "valor": 100, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var amp = +v.amp || 0, aa = +v.aa, nuevo = +v.nuevo || 0, an = +v.an, venta = +v.venta || 0;
+if (!(aa > 0)) return "Pon cuántos años más te durará el ordenador ampliado.";
+if (!(an > 0)) return "Pon cuántos años te durará el ordenador nuevo.";
+var ca = amp / aa, cn = Math.max(0, nuevo - venta) / an;
+var veredicto = ca < cn ? "Compensa ampliar" : (cn < ca ? "Compensa comprar uno nuevo" : "Sale igual");
+return [["Qué compensa", veredicto, "texto"],
+        ["Coste por año ampliando", ca, "eur"],
+        ["Coste por año con uno nuevo", cn, "eur"],
+        ["Diferencia por año", Math.abs(cn - ca), "eur"],
+        ["Precio máximo de la ampliación para que compense", cn * aa, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para comparar dos opciones que duran distinto tiempo, se reparte el coste de cada una entre los años que te sirve. Si al comprar el nuevo vendes el viejo, ese dinero se descuenta del precio:</p>
+<code class="formula">coste por año ampliando = coste de la ampliación ÷ años más que dura<br>coste por año con uno nuevo = (precio del nuevo − venta del viejo) ÷ años que dura</code>
+<h2>Ejemplo</h2>
+<p>Ampliar la RAM y cambiar el disco por un SSD por 90 € y alargar el ordenador 2 años sale a <strong>45 € al año</strong>. Un ordenador nuevo de 800 €, vendiendo el viejo por 100 € y usándolo 6 años, sale a 116,67 € al año. Compensa ampliar: ahorras unos 71,67 € al año, siempre que el ordenador ampliado te sirva para lo que haces.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Ampliar suele compensar cuando el ordenador va lento por falta de memoria o por tener un disco duro mecánico, y el procesador todavía da la talla. Si el problema es el procesador, la gráfica, la batería o que ya no recibe actualizaciones del sistema, la ampliación alarga poco su vida. Sé realista con los años: un ordenador ampliado muy viejo puede fallar antes de lo previsto, y entonces sumarías el coste de los dos.</p>
+""",
+        "faq": [
+            ("¿Qué mejora más un ordenador viejo, la RAM o el SSD?", "Si todavía tiene un disco duro mecánico, el cambio a SSD es la mejora que más se nota al arrancar y abrir programas. La RAM ayuda sobre todo si trabajas con muchas pestañas o programas a la vez."),
+            ("¿Se puede ampliar cualquier portátil?", "No. Muchos portátiles finos llevan la memoria soldada a la placa y no se puede cambiar. Míralo en las especificaciones del fabricante antes de comprar la pieza."),
+            ("¿Cuántos años dura un ordenador?", "Un ordenador de sobremesa suele dar servicio de 5 a 8 años y un portátil, de 4 a 6, según el uso y la gama. Depende también de que siga recibiendo actualizaciones del sistema."),
+        ],
+        "relacionadas": ["vida-util-ssd", "consumo-ordenador", "coste-por-tb-disco", "fuente-alimentacion-pc"],
+    },
 ]

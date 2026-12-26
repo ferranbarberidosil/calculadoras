@@ -27,12 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] coste-por-foto-impresa-casa — cuánto cuesta imprimir una foto en casa (tinta y papel) frente a la tienda o la web (tecnologia-e-informatica)
-- [ ] coste-hora-videojuego — cuánto te cuesta cada hora de juego de un videojuego, una consola o una suscripción (tecnologia-e-informatica)
-- [ ] coste-total-movil-al-ano — lo que cuesta de verdad tu móvil al año: terminal, tarifa, funda, protector y seguro (tecnologia-e-informatica)
-- [ ] megapixeles-tras-recortar-foto — megapíxeles que te quedan al recortar una foto o usar el zoom digital (tecnologia-e-informatica)
-- [ ] ancho-banda-subida-camaras-ip — velocidad de subida que necesitas para ver varias cámaras IP desde fuera de casa (tecnologia-e-informatica)
-- [ ] ampliar-o-cambiar-ordenador — compensa ampliar la RAM o el SSD del ordenador o comprar uno nuevo, por coste y años de uso (tecnologia-e-informatica)
 - [ ] duracion-pilas-raton-teclado — cuántos meses duran las pilas de un ratón o un teclado inalámbrico según los mAh y el consumo (tecnologia-e-informatica)
 - [ ] coste-anual-colegio-hijo — lo que cuesta al año un hijo en el colegio: comedor, material, uniforme, libros y extraescolares (dia-a-dia)
 - [ ] lavanderia-autoservicio-o-casa — lavar y secar en una lavandería autoservicio o en casa: coste por colada y al año (dia-a-dia)
@@ -45,6 +39,12 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] coste-por-foto-impresa-casa — publicada el 2026-12-26
+- [x] coste-hora-videojuego — publicada el 2026-12-26
+- [x] coste-total-movil-al-ano — publicada el 2026-12-26
+- [x] megapixeles-tras-recortar-foto — publicada el 2026-12-26
+- [x] ampliar-o-cambiar-ordenador — publicada el 2026-12-26
+- [x] ancho-banda-subida-camaras-ip — descartada (repetida: ya existe ancho-banda-necesario)
 - [x] esfuerzo-hipoteca-con-subida-sueldo — publicada el 2026-12-26
 - [x] cuota-hipoteca-por-metros-cuadrados — publicada el 2026-12-26
 - [x] lavavajillas-o-a-mano — publicada el 2026-12-26

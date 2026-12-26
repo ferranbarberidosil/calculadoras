@@ -324,3 +324,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Día a día: consumo de una manta eléctrica, coste por taza de café de cápsulas o grano, agua embotellada o del grifo, pilas recargables o desechables y tupper o comer fuera) | 1611 |
 | 2026-12-26 | 5 (publicadas directamente, Préstamos e hipotecas y Día a día: peso de la hipoteca en el sueldo con los años, cuota de hipoteca según los metros cuadrados, lavavajillas o fregar a mano, consumo de un tendedero eléctrico y coste de la comida desperdiciada; añadidas 15 ideas nuevas a cola.md) | 1616 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; descartadas 8 ideas repetidas y añadidas 15 ideas nuevas a cola.md) | 1616 |
+| 2026-12-26 | 5 (publicadas directamente, Tecnología e informática: coste de imprimir fotos en casa o en la tienda, coste por hora de un videojuego, lo que cuesta el móvil al año, megapíxeles al recortar o hacer zoom y ampliar o cambiar el ordenador; descartada 1 idea repetida) | 1621 |
