@@ -6420,7 +6420,7 @@ return [["Coste real al mes", totalA / 12, "eur"], ["Coste al año", totalA, "eu
         "titulo": "Primera cuota de la hipoteca: cuánto pagarás según el día de la firma",
         "titulo_seo": "Primera cuota de la hipoteca: intereses de los días entre la firma y el primer pago",
         "categoria": "prestamos-e-hipotecas",
-        "descripcion": "Calcula cuánto será la primera cuota de tu hipoteca o préstamo según los días que pasan entre la firma y el primer pago, y cuánto cambia frente a una cuota normal.",
+        "descripcion": "Calcula la primera cuota de tu hipoteca o préstamo según los días entre la firma y el primer pago, y cuánto cambia frente a una cuota normal.",
         "palabras": ["primera cuota hipoteca", "primera cuota hipoteca mas alta", "intereses primer mes hipoteca", "periodo irregular primera cuota", "dias entre firma y primera cuota", "por que la primera cuota es mas cara"],
         "intro": "La primera cuota casi nunca es igual que las demás: paga los intereses de los días reales que pasan desde la firma. Pon las fechas de tu escritura o de la FEIN.",
         "campos": [
