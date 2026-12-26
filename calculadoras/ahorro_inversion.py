@@ -7481,4 +7481,272 @@ return r;
         ],
         "relacionadas": ["media-movil-exponencial-ema-trading", "macd-indicador-calcular", "adx-indice-direccional-medio", "retroceso-fibonacci-trading"],
     },
+    {
+        "slug": "trix-indicador-triple-ema",
+        "titulo": "Calculadora del TRIX",
+        "titulo_seo": "Calculadora del TRIX: tasa de cambio de la triple media exponencial y línea de señal",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el TRIX (variación porcentual de una triple EMA) y su línea de señal a partir de una lista de cierres, y te dice si hay cruce alcista o bajista.",
+        "palabras": ["trix", "indicador trix", "calcular trix", "triple ema", "trix 15", "trix señal", "triple exponential average", "trix trading"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con el periodo 15 y la señal de 9 hacen falta al menos 52 cierres.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "49.7 50.07 51.0 51.53 52.02 51.67 50.72 49.99 49.29 50.29 50.55 51.54 51.37 50.72 50.26 49.86 49.71 50.3 50.86 51.65 51.55 52.01 51.49 50.61 49.84 50.85 50.43 49.71 49.78 49.02 49.93 51.12 51.37 52.62 52.22 53.0 52.76 54.03 54.91 55.1 54.16 54.75 55.91 55.75 55.2 56.27 56.77 57.29 58.02 58.84 60.07 61.25 60.54 61.39 62.64 62.9 64.13 65.28 66.18 65.85", "ejemplo": "Por ejemplo: 49.7 50.07 51.0 51.53 ..."},
+            {"id": "n", "etiqueta": "Periodo de cada media exponencial", "valor": 15, "unidad": "sesiones", "min": 2, "paso": 1},
+            {"id": "s", "etiqueta": "Periodo de la línea de señal", "valor": 9, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (x) { return x !== ""; }).map(function (x) { return parseFloat(x.replace(",", ".")); });
+if (xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe solo precios positivos separados por espacios.";
+var n = Math.round(+v.n), s = Math.round(+v.s);
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (!(s >= 1)) return "El periodo de la señal tiene que ser de al menos 1 sesión.";
+if (xs.length < 3 * n - 1) return "Con periodo " + n + " hacen falta al menos " + (3 * n - 1) + " cierres; has puesto " + xs.length + ".";
+function ema(a, p) { var r = [], k = 2 / (p + 1), m = 0, i; for (i = 0; i < a.length; i++) { if (i < p - 1) { m += a[i]; } else if (i === p - 1) { m = (m + a[i]) / p; r.push(m); } else { m = a[i] * k + m * (1 - k); r.push(m); } } return r; }
+var e3 = ema(ema(ema(xs, n), n), n), tx = [], i;
+for (i = 1; i < e3.length; i++) tx.push(100 * (e3[i] - e3[i - 1]) / e3[i - 1]);
+var u = tx.length - 1, t = tx[u];
+var r = [["TRIX", t, "num"]];
+if (tx.length >= s) {
+  var sg = ema(tx, s), g = sg[sg.length - 1], h = t - g;
+  r.push(["Línea de señal", g, "num"], ["Diferencia TRIX − señal", h, "num"]);
+  if (sg.length >= 2) { var gp = sg[sg.length - 2], tp = tx[u - 1];
+    r.push(["Cruce", tp <= gp && t > g ? "Cruce alcista en la última sesión: el TRIX pasa por encima de la señal" : tp >= gp && t < g ? "Cruce bajista en la última sesión: el TRIX pasa por debajo de la señal" : (t > g ? "Sin cruce: el TRIX sigue por encima de la señal" : "Sin cruce: el TRIX sigue por debajo de la señal"), "texto"]); }
+}
+r.push(["Tendencia de la triple media", t > 0 ? "Sube (TRIX positivo)" : t < 0 ? "Baja (TRIX negativo)" : "Plana (TRIX en cero)", "texto"], ["Triple media exponencial", e3[e3.length - 1], "num"]);
+if (u >= 1) r.push(["TRIX de la sesión anterior", tx[u - 1], "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El TRIX, de Jack Hutson (1983), suaviza el precio tres veces con una media exponencial y mide cuánto cambia esa triple media de una sesión a otra:</p>
+<code class="formula">EMA1 = EMA(cierres, n) · EMA2 = EMA(EMA1, n) · EMA3 = EMA(EMA2, n)<br>TRIX = 100 × (EMA3 de hoy − EMA3 de ayer) ÷ EMA3 de ayer<br>señal = EMA(TRIX, periodo de la señal)</code>
+<p>Cada media exponencial empieza con la media simple de sus n primeros valores y después sigue con EMA = valor × k + EMA anterior × (1 − k), con k = 2 ÷ (n + 1). Por eso hacen falta unas 3n sesiones antes del primer TRIX, y más para la señal.</p>
+<h2>Ejemplo</h2>
+<p>Con los 60 cierres del ejemplo, periodo 15 y señal de 9, el TRIX sale <strong>0,72</strong> y la señal, 0,59: la triple media sube un 0,72 % por sesión y el TRIX está por encima de su señal, una lectura alcista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un TRIX por encima de cero indica que la tendencia suavizada sube, y por debajo, que baja. El triple suavizado filtra el ruido de los movimientos pequeños, así que da menos señales que el MACD, pero llega más tarde. Muchos operadores miran el cruce del TRIX con su señal y los cruces de la línea del cero. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en el TRIX?", "El más habitual es 15 sesiones, con una señal de 9. Algunas plataformas usan 12, 14 o 18; un periodo más corto reacciona antes pero da más señales falsas."),
+            ("¿Por qué mi TRIX no coincide con el de mi plataforma?", "Las medias exponenciales arrastran toda la historia y cada plataforma las arranca de una forma. Con más cierres anteriores, el resultado se acerca."),
+            ("¿En qué se diferencia el TRIX del MACD?", "Los dos miden el impulso con medias exponenciales, pero el TRIX suaviza tres veces y se expresa en porcentaje, así que es más lento y filtra más el ruido."),
+        ],
+        "relacionadas": ["macd-indicador-calcular", "media-movil-exponencial-ema-trading", "rsi-indice-fuerza-relativa", "adx-indice-direccional-medio"],
+    },
+    {
+        "slug": "momentum-tasa-cambio-roc",
+        "titulo": "Calculadora del momentum y la tasa de cambio (ROC)",
+        "titulo_seo": "Calculadora del momentum y del ROC (rate of change) de una lista de cierres",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el momentum (diferencia de precio) y la tasa de cambio ROC en porcentaje respecto a hace n sesiones, a partir de una lista de cierres.",
+        "palabras": ["momentum", "indicador momentum", "roc", "rate of change", "tasa de cambio", "calcular roc", "momentum trading", "roc 12"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente, separados por espacios, y el número de sesiones hacia atrás con el que quieres comparar.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "52.62 52.22 53.0 52.76 54.03 54.91 55.1 54.16 54.75 55.91 55.75 55.2 56.27 56.77 57.29 58.02 58.84 60.07 61.25 60.54", "ejemplo": "Por ejemplo: 52.62 52.22 53.0 ..."},
+            {"id": "n", "etiqueta": "Periodo", "valor": 10, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (x) { return x !== ""; }).map(function (x) { return parseFloat(x.replace(",", ".")); });
+if (xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe solo precios positivos separados por espacios.";
+var n = Math.round(+v.n), u = xs.length - 1;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (xs.length < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " cierres; has puesto " + xs.length + ".";
+var c = xs[u], a = xs[u - n], mo = c - a, roc = 100 * (c / a - 1);
+var r = [["ROC (tasa de cambio)", roc, "pct"], ["Momentum (diferencia de precio)", mo, "num"], ["Momentum como cociente (× 100)", 100 * c / a, "num"],
+  ["Cierre de hoy", c, "num"], ["Cierre de hace " + n + " sesiones", a, "num"]];
+if (xs.length >= n + 2) {
+  var rp = 100 * (xs[u - 1] / xs[u - 1 - n] - 1);
+  r.push(["ROC de la sesión anterior", rp, "pct"], ["Impulso", roc > 0 && roc > rp ? "Alcista y acelerando" : roc > 0 ? "Alcista pero frenando" : roc < 0 && roc < rp ? "Bajista y acelerando" : roc < 0 ? "Bajista pero frenando" : "Neutro", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los dos indicadores comparan el cierre de hoy con el de hace n sesiones:</p>
+<code class="formula">momentum = cierre de hoy − cierre de hace n sesiones<br>ROC = (cierre de hoy ÷ cierre de hace n sesiones − 1) × 100</code>
+<p>Algunas plataformas muestran el momentum como cociente, cierre de hoy ÷ cierre de hace n × 100, donde 100 es la línea neutra. La calculadora te da las tres versiones.</p>
+<h2>Ejemplo</h2>
+<p>Con los 20 cierres del ejemplo y periodo 10, el cierre de hoy es 60,54 y el de hace 10 sesiones, 55,91. El momentum es 4,63 y el ROC, (60,54 ÷ 55,91 − 1) × 100 = <strong>8,28 %</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un ROC positivo indica que el precio está más alto que hace n sesiones, y negativo, más bajo. Más que el valor en sí, se mira si sube o baja: un ROC positivo que se reduce indica que la subida pierde fuerza. El ROC, al ir en porcentaje, permite comparar valores de precios muy distintos; el momentum en euros, no. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa para el ROC?", "Es habitual usar 12 o 14 sesiones para el corto plazo, y 25 o más para tendencias largas. En gráficos semanales, 52 semanas da la variación anual."),
+            ("¿En qué se diferencian el momentum y el ROC?", "Miden lo mismo: el momentum en unidades de precio y el ROC en porcentaje. El ROC sirve para comparar acciones con precios distintos."),
+            ("¿Qué es una divergencia en el momentum?", "Cuando el precio marca un máximo nuevo pero el ROC no, la subida pierde fuerza. Muchos lo leen como aviso de un posible giro."),
+        ],
+        "relacionadas": ["rsi-indice-fuerza-relativa", "macd-indicador-calcular", "rentabilidad-inversion", "williams-r-indicador"],
+    },
+    {
+        "slug": "parabolic-sar-indicador",
+        "titulo": "Calculadora del Parabolic SAR",
+        "titulo_seo": "Calculadora del Parabolic SAR de Wilder: stop dinámico con factor de aceleración",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Parabolic SAR de Wilder a partir de máximos y mínimos, con el factor de aceleración, la tendencia y el SAR para la próxima sesión.",
+        "palabras": ["parabolic sar", "sar parabolico", "calcular parabolic sar", "indicador sar", "stop and reverse", "factor de aceleracion sar", "sar wilder"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo y el mínimo separados por un espacio (si añades el cierre, se ignora), y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo; …", "tipo": "texto", "valor": "50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 51.74 50.8; 51.59 50.75"},
+            {"id": "a0", "etiqueta": "Factor de aceleración inicial", "valor": 0.02, "paso": "any", "min": 0},
+            {"id": "st", "etiqueta": "Incremento del factor", "valor": 0.02, "paso": "any", "min": 0},
+            {"id": "mx", "etiqueta": "Factor de aceleración máximo", "valor": 0.2, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length < 2 || t.length > 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo y el mínimo.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  H.push(t[0]); L.push(t[1]);
+}
+var a0 = +v.a0, st = +v.st, mx = +v.mx;
+if (!(a0 > 0 && mx >= a0 && st >= 0 && mx <= 1)) return "El factor inicial tiene que ser positivo, el máximo no menor que el inicial y no mayor que 1.";
+var N = H.length;
+if (N < 3) return "Hacen falta al menos 3 sesiones.";
+var up = H[1] + L[1] >= H[0] + L[0], sar = up ? L[0] : H[0], ep = up ? H[1] : L[1], af = a0, ult = 1, giros = 0;
+for (i = 2; i < N; i++) {
+  sar = sar + af * (ep - sar);
+  if (up) {
+    sar = Math.min(sar, L[i - 1], L[i - 2]);
+    if (L[i] < sar) { up = false; sar = ep; ep = L[i]; af = a0; ult = i; giros++; }
+    else if (H[i] > ep) { ep = H[i]; af = Math.min(af + st, mx); }
+  } else {
+    sar = Math.max(sar, H[i - 1], H[i - 2]);
+    if (H[i] > sar) { up = true; sar = ep; ep = H[i]; af = a0; ult = i; giros++; }
+    else if (L[i] < ep) { ep = L[i]; af = Math.min(af + st, mx); }
+  }
+}
+var nx = sar + af * (ep - sar);
+nx = up ? Math.min(nx, L[N - 1], L[N - 2]) : Math.max(nx, H[N - 1], H[N - 2]);
+return [["SAR para la próxima sesión", nx, "num"], ["SAR de la última sesión", sar, "num"], ["Tendencia", up ? "Alcista: el SAR va por debajo del precio" : "Bajista: el SAR va por encima del precio", "texto"],
+  ["Punto extremo (EP)", ep, "num"], ["Factor de aceleración actual", af, "num"], ["Sesiones desde el último giro", N - 1 - ult, "int"], ["Giros en el periodo", giros, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Parabolic SAR («stop and reverse») de J. Welles Wilder (1978) es un stop que se acerca al precio cada sesión, cada vez más deprisa:</p>
+<code class="formula">SAR de mañana = SAR de hoy + FA × (EP − SAR de hoy)</code>
+<p>El punto extremo (EP) es el máximo más alto de la tendencia alcista, o el mínimo más bajo de la bajista. El factor de aceleración (FA) empieza en 0,02 y sube 0,02 cada vez que hay un EP nuevo, hasta 0,20. En tendencia alcista, el SAR nunca puede quedar por encima de los mínimos de las dos últimas sesiones (y al revés en la bajista). Cuando el precio toca el SAR, la tendencia se da la vuelta: el nuevo SAR es el EP anterior y el factor vuelve a 0,02. La tendencia inicial se toma de comparar las dos primeras sesiones.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, la tendencia es alcista desde la primera sesión, el punto extremo es 66,55 y el factor ya está en el máximo de 0,20. El SAR de la última sesión sale 63,36 y el de la próxima, 63,36 + 0,20 × (66,55 − 63,36) = <strong>64,00</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Mientras el SAR está por debajo del precio, la tendencia se considera alcista y el SAR sirve como stop de protección que sube cada día. Si el precio lo cruza, el sistema da la vuelta. Funciona bien con tendencias claras y da muchas señales falsas en mercados laterales; por eso se suele combinar con el ADX. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué valores se usan en el Parabolic SAR?", "Los de Wilder: factor inicial 0,02, incremento 0,02 y máximo 0,20. Con valores más altos el SAR se acerca antes al precio y gira más a menudo."),
+            ("¿Por qué mi SAR no coincide con el de mi plataforma?", "Porque depende de dónde empieza la serie: cada plataforma arranca con más o menos historia y elige la tendencia inicial a su manera. Tras unos cuantos giros, los valores coinciden."),
+            ("¿Sirve el Parabolic SAR como stop loss?", "Muchos lo usan como stop dinámico: se sigue la posición mientras el precio no toque el SAR. En mercados sin tendencia salta a menudo."),
+        ],
+        "relacionadas": ["atr-volatilidad-stop-loss", "adx-indice-direccional-medio", "trailing-stop-dinamico", "media-movil-exponencial-ema-trading"],
+    },
+    {
+        "slug": "canales-keltner-calcular",
+        "titulo": "Calculadora de los canales de Keltner",
+        "titulo_seo": "Calculadora de los canales de Keltner: EMA central y bandas con el ATR",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula los canales de Keltner (media exponencial y bandas a k veces el ATR) a partir de máximos, mínimos y cierres, y dónde está el último cierre.",
+        "palabras": ["canales de keltner", "keltner channel", "calcular keltner", "bandas keltner", "keltner atr", "keltner ema 20", "indicador keltner"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"},
+            {"id": "n", "etiqueta": "Periodo de la media exponencial", "valor": 20, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "m", "etiqueta": "Periodo del ATR", "valor": 10, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "k", "etiqueta": "Multiplicador del ATR", "valor": 2, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n), m = Math.round(+v.m), k = +v.k;
+if (!(n >= 1 && m >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+if (!(k >= 0)) return "El multiplicador no puede ser negativo.";
+var need = Math.max(n, m + 1);
+if (S.length < need) return "Con estos periodos hacen falta al menos " + need + " sesiones; has puesto " + S.length + ".";
+var kk = 2 / (n + 1), e = 0;
+for (i = 0; i < S.length; i++) { if (i < n) { e += S[i][2]; if (i === n - 1) e = e / n; } else e = S[i][2] * kk + e * (1 - kk); }
+var atr = 0;
+for (i = 1; i < S.length; i++) {
+  var tr = Math.max(S[i][0] - S[i][1], Math.abs(S[i][0] - S[i - 1][2]), Math.abs(S[i][1] - S[i - 1][2]));
+  if (i <= m) { atr += tr; if (i === m) atr = atr / m; } else atr = (atr * (m - 1) + tr) / m;
+}
+var up = e + k * atr, lo = e - k * atr, c = S[S.length - 1][2];
+var pos = c > up ? "Por encima de la banda superior: impulso alcista fuerte" : c < lo ? "Por debajo de la banda inferior: impulso bajista fuerte" : c >= e ? "Dentro del canal, en la mitad de arriba" : "Dentro del canal, en la mitad de abajo";
+var r = [["Banda superior", up, "num"], ["Línea central (EMA)", e, "num"], ["Banda inferior", lo, "num"], ["ATR", atr, "num"], ["Ancho del canal", up - lo, "num"], ["Último cierre", c, "num"], ["Posición del cierre", pos, "texto"]];
+if (up > lo) r.push(["Posición dentro del canal (0 % abajo, 100 % arriba)", (c - lo) / (up - lo) * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La versión moderna de los canales de Keltner, popularizada por Linda Bradford Raschke, rodea una media exponencial con dos bandas a una distancia proporcional a la volatilidad:</p>
+<code class="formula">línea central = EMA de los cierres (n sesiones)<br>banda superior = línea central + k × ATR<br>banda inferior = línea central − k × ATR</code>
+<p>El ATR es la media de Wilder del rango verdadero: el mayor de máximo − mínimo, |máximo − cierre anterior| y |mínimo − cierre anterior|. La EMA empieza con la media simple de los n primeros cierres, y el ATR, con la media de los m primeros rangos. Los valores más habituales son EMA de 20, ATR de 10 y k = 2.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, la EMA de 20 sale 60,26 y el ATR de 10, 1,45. Las bandas quedan en <strong>63,17 y 57,36</strong>, y el último cierre, 65,85, está por encima de la banda superior.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un cierre por encima de la banda superior suele leerse como señal de fuerza en una tendencia alcista, y por debajo de la inferior, de debilidad. En mercados laterales, el precio tiende a moverse entre las bandas. Los canales de Keltner se parecen a las bandas de Bollinger, pero usan el ATR en lugar de la desviación típica, así que se ensanchan y estrechan de forma más suave. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre Keltner y Bollinger?", "Bollinger mide la volatilidad con la desviación típica de los cierres y Keltner con el ATR, que tiene en cuenta los máximos, los mínimos y los huecos. Keltner suele ser más estable."),
+            ("¿Qué valores se usan en los canales de Keltner?", "Lo más habitual es una EMA de 20 sesiones, un ATR de 10 y un multiplicador de 2. Algunos usan 1,5 para un canal más estrecho."),
+            ("¿Qué era el canal de Keltner original?", "Chester Keltner, en 1960, usaba una media simple de 10 sesiones del precio típico y el rango medio diario. La versión con EMA y ATR es la que usan hoy casi todas las plataformas."),
+        ],
+        "relacionadas": ["bandas-bollinger-calcular", "atr-volatilidad-stop-loss", "media-movil-exponencial-ema-trading", "canales-donchian-calcular"],
+    },
+    {
+        "slug": "canales-donchian-calcular",
+        "titulo": "Calculadora de los canales de Donchian",
+        "titulo_seo": "Calculadora de los canales de Donchian: máximo, mínimo y media de n sesiones",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula los canales de Donchian (máximo y mínimo de las últimas n sesiones y su punto medio) y si la última sesión rompe el canal anterior.",
+        "palabras": ["canales de donchian", "donchian channel", "calcular donchian", "donchian 20", "ruptura donchian", "tortugas trading donchian", "indicador donchian"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 20, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n), N = S.length;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n) return "Con periodo " + n + " hacen falta al menos " + n + " sesiones; has puesto " + N + ".";
+function canal(fin) { var a = -Infinity, b = Infinity; for (var j = fin - n + 1; j <= fin; j++) { a = Math.max(a, S[j][0]); b = Math.min(b, S[j][1]); } return [a, b]; }
+var c = canal(N - 1), up = c[0], lo = c[1], md = (up + lo) / 2, cl = S[N - 1][2];
+var r = [["Banda superior (máximo de " + n + " sesiones)", up, "num"], ["Línea media", md, "num"], ["Banda inferior (mínimo de " + n + " sesiones)", lo, "num"],
+  ["Ancho del canal", up - lo, "num"], ["Ancho respecto a la media", md > 0 ? (up - lo) / md * 100 : 0, "pct"]];
+if (up > lo) r.push(["Posición del cierre en el canal (0 % abajo, 100 % arriba)", (cl - lo) / (up - lo) * 100, "pct"]);
+if (N >= n + 1) {
+  var p = canal(N - 2);
+  r.push(["Ruptura en la última sesión", S[N - 1][0] > p[0] ? "Alcista: el máximo supera el canal anterior (" + p[0] + ")" : S[N - 1][1] < p[1] ? "Bajista: el mínimo perfora el canal anterior (" + p[1] + ")" : "Sin ruptura: la sesión queda dentro del canal anterior", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los canales de Donchian, de Richard Donchian, son los más sencillos de todos:</p>
+<code class="formula">banda superior = máximo más alto de las últimas n sesiones<br>banda inferior = mínimo más bajo de las últimas n sesiones<br>línea media = (banda superior + banda inferior) ÷ 2</code>
+<p>Las n sesiones incluyen la última. Para ver si hay ruptura, la calculadora compara la última sesión con el canal de las n sesiones anteriores: si su máximo supera aquel máximo, hay ruptura alcista; si su mínimo queda por debajo de aquel mínimo, bajista.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 20, el máximo de las últimas 20 sesiones es 66,55 y el mínimo, 53,75. La línea media es <strong>60,15</strong> y el canal mide 12,80. La última sesión, con máximo 66,24, no supera el máximo anterior de 66,55, así que no hay ruptura.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El sistema de las «tortugas» de Richard Dennis compraba al superar el máximo de 20 o 55 sesiones y vendía al perforar el mínimo de 10 o 20. Un canal que se estrecha indica poca volatilidad, a menudo antes de un movimiento fuerte. Como las bandas solo cambian cuando entra o sale un máximo o un mínimo, el canal se mueve a escalones. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en los canales de Donchian?", "El clásico es 20 sesiones, que es aproximadamente un mes de bolsa. Para tendencias largas se usa 55, y 10 para salidas rápidas."),
+            ("¿Qué diferencia hay con las bandas de Bollinger?", "Donchian usa solo el máximo y el mínimo del periodo; Bollinger, la desviación típica alrededor de una media. Donchian marca niveles que el precio ha tocado de verdad."),
+            ("¿Cuenta la sesión de hoy en el canal?", "En esta calculadora sí, como en la mayoría de plataformas. Para buscar rupturas se compara la sesión de hoy con el canal de las sesiones anteriores."),
+        ],
+        "relacionadas": ["canales-keltner-calcular", "bandas-bollinger-calcular", "puntos-pivote-trading", "atr-volatilidad-stop-loss"],
+    },
 ]

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de los canales de Keltner: EMA central y bandas con el ATR | TodoCalcula</title>
+<meta name="description" content="Calcula los canales de Keltner (media exponencial y bandas a k veces el ATR) a partir de máximos, mínimos y cierres, y dónde está el último cierre.">
+<link rel="canonical" href="https://todocalcula.es/canales-keltner-calcular/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de los canales de Keltner: EMA central y bandas con el ATR | TodoCalcula">
+<meta property="og:description" content="Calcula los canales de Keltner (media exponencial y bandas a k veces el ATR) a partir de máximos, mínimos y cierres, y dónde está el último cierre.">
+<meta property="og:url" content="https://todocalcula.es/canales-keltner-calcular/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de los canales de Keltner", "url": "https://todocalcula.es/canales-keltner-calcular/", "description": "Calcula los canales de Keltner (media exponencial y bandas a k veces el ATR) a partir de máximos, mínimos y cierres, y dónde está el último cierre.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre Keltner y Bollinger?", "acceptedAnswer": {"@type": "Answer", "text": "Bollinger mide la volatilidad con la desviación típica de los cierres y Keltner con el ATR, que tiene en cuenta los máximos, los mínimos y los huecos. Keltner suele ser más estable."}}, {"@type": "Question", "name": "¿Qué valores se usan en los canales de Keltner?", "acceptedAnswer": {"@type": "Answer", "text": "Lo más habitual es una EMA de 20 sesiones, un ATR de 10 y un multiplicador de 2. Algunos usan 1,5 para un canal más estrecho."}}, {"@type": "Question", "name": "¿Qué era el canal de Keltner original?", "acceptedAnswer": {"@type": "Answer", "text": "Chester Keltner, en 1960, usaba una media simple de 10 sesiones del precio típico y el rango medio diario. La versión con EMA y ATR es la que usan hoy casi todas las plataformas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de los canales de Keltner", "item": "https://todocalcula.es/canales-keltner-calcular/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de los canales de Keltner</span></nav>
+  <h1>Calculadora de los canales de Keltner</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo cierre; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85" placeholder="Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"></label><label class="campo" for="n"><span class="et">Periodo de la media exponencial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="20"><span>sesiones</span></div></label><label class="campo" for="m"><span class="et">Periodo del ATR</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="m" name="m" value="10"><span>sesiones</span></div></label><label class="campo" for="k"><span class="et">Multiplicador del ATR</span><input type="number" inputmode="decimal" step="any" min="0" id="k" name="k" value="2"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La versión moderna de los canales de Keltner, popularizada por Linda Bradford Raschke, rodea una media exponencial con dos bandas a una distancia proporcional a la volatilidad:</p>
+<code class="formula">línea central = EMA de los cierres (n sesiones)<br>banda superior = línea central + k × ATR<br>banda inferior = línea central − k × ATR</code>
+<p>El ATR es la media de Wilder del rango verdadero: el mayor de máximo − mínimo, |máximo − cierre anterior| y |mínimo − cierre anterior|. La EMA empieza con la media simple de los n primeros cierres, y el ATR, con la media de los m primeros rangos. Los valores más habituales son EMA de 20, ATR de 10 y k = 2.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, la EMA de 20 sale 60,26 y el ATR de 10, 1,45. Las bandas quedan en <strong>63,17 y 57,36</strong>, y el último cierre, 65,85, está por encima de la banda superior.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un cierre por encima de la banda superior suele leerse como señal de fuerza en una tendencia alcista, y por debajo de la inferior, de debilidad. En mercados laterales, el precio tiende a moverse entre las bandas. Los canales de Keltner se parecen a las bandas de Bollinger, pero usan el ATR en lugar de la desviación típica, así que se ensanchan y estrechan de forma más suave. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre Keltner y Bollinger?</summary><p>Bollinger mide la volatilidad con la desviación típica de los cierres y Keltner con el ATR, que tiene en cuenta los máximos, los mínimos y los huecos. Keltner suele ser más estable.</p></details><details><summary>¿Qué valores se usan en los canales de Keltner?</summary><p>Lo más habitual es una EMA de 20 sesiones, un ATR de 10 y un multiplicador de 2. Algunos usan 1,5 para un canal más estrecho.</p></details><details><summary>¿Qué era el canal de Keltner original?</summary><p>Chester Keltner, en 1960, usaba una media simple de 10 sesiones del precio típico y el rango medio diario. La versión con EMA y ATR es la que usan hoy casi todas las plataformas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../bandas-bollinger-calcular/"><strong>Calculadora de bandas de Bollinger</strong><span>Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.</span></a><a class="tarjeta" href="../atr-volatilidad-stop-loss/"><strong>Calculadora del ATR y del stop loss por volatilidad</strong><span>Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.</span></a><a class="tarjeta" href="../media-movil-exponencial-ema-trading/"><strong>Calculadora de la media móvil exponencial (EMA)</strong><span>Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.</span></a><a class="tarjeta" href="../canales-donchian-calcular/"><strong>Calculadora de los canales de Donchian</strong><span>Calcula los canales de Donchian (máximo y mínimo de las últimas n sesiones y su punto medio) y si la última sesión rompe el canal anterior.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "n", "tipo": "numero"}, {"id": "m", "tipo": "numero"}, {"id": "k", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n), m = Math.round(+v.m), k = +v.k;
+if (!(n >= 1 && m >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+if (!(k >= 0)) return "El multiplicador no puede ser negativo.";
+var need = Math.max(n, m + 1);
+if (S.length < need) return "Con estos periodos hacen falta al menos " + need + " sesiones; has puesto " + S.length + ".";
+var kk = 2 / (n + 1), e = 0;
+for (i = 0; i < S.length; i++) { if (i < n) { e += S[i][2]; if (i === n - 1) e = e / n; } else e = S[i][2] * kk + e * (1 - kk); }
+var atr = 0;
+for (i = 1; i < S.length; i++) {
+  var tr = Math.max(S[i][0] - S[i][1], Math.abs(S[i][0] - S[i - 1][2]), Math.abs(S[i][1] - S[i - 1][2]));
+  if (i <= m) { atr += tr; if (i === m) atr = atr / m; } else atr = (atr * (m - 1) + tr) / m;
+}
+var up = e + k * atr, lo = e - k * atr, c = S[S.length - 1][2];
+var pos = c > up ? "Por encima de la banda superior: impulso alcista fuerte" : c < lo ? "Por debajo de la banda inferior: impulso bajista fuerte" : c >= e ? "Dentro del canal, en la mitad de arriba" : "Dentro del canal, en la mitad de abajo";
+var r = [["Banda superior", up, "num"], ["Línea central (EMA)", e, "num"], ["Banda inferior", lo, "num"], ["ATR", atr, "num"], ["Ancho del canal", up - lo, "num"], ["Último cierre", c, "num"], ["Posición del cierre", pos, "texto"]];
+if (up > lo) r.push(["Posición dentro del canal (0 % abajo, 100 % arriba)", (c - lo) / (up - lo) * 100, "pct"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

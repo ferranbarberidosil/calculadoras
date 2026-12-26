@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] trix-indicador-triple-ema — TRIX: tasa de cambio de una triple media exponencial y su línea de señal (ahorro-e-inversion)
-- [ ] momentum-tasa-cambio-roc — momentum y tasa de cambio (ROC) de una lista de cierres (ahorro-e-inversion)
-- [ ] parabolic-sar-indicador — Parabolic SAR de Wilder a partir de máximos y mínimos, con el factor de aceleración (ahorro-e-inversion)
-- [ ] canales-keltner-calcular — canales de Keltner con la EMA y el ATR (ahorro-e-inversion)
-- [ ] canales-donchian-calcular — canales de Donchian: máximo y mínimo de n sesiones y su media (ahorro-e-inversion)
 - [ ] aroon-indicador-calcular — Aroon arriba, Aroon abajo y oscilador Aroon (ahorro-e-inversion)
 - [ ] ecuacion-van-der-waals-gas-real — ecuación de Van der Waals: presión de un gas real frente al gas ideal (ciencia)
 - [ ] consumo-vitroceramica-anual — cuánto gasta al año la vitrocerámica o la placa de inducción según las horas de uso (dia-a-dia)
@@ -44,6 +39,12 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-luz-por-receta-horno — cuánto cuesta en luz una receta concreta al horno según la potencia y los minutos (cocina-y-recetas)
 
 ## Hechas
+
+- [x] trix-indicador-triple-ema — publicada el 2026-12-26
+- [x] momentum-tasa-cambio-roc — publicada el 2026-12-26
+- [x] parabolic-sar-indicador — publicada el 2026-12-26
+- [x] canales-keltner-calcular — publicada el 2026-12-26
+- [x] canales-donchian-calcular — publicada el 2026-12-26
 
 - [x] consumo-microondas-anual — publicada el 2026-12-26
 - [x] consumo-tostadora-anual — publicada el 2026-12-26

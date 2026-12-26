@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de los canales de Donchian: máximo, mínimo y media de n sesiones | TodoCalcula</title>
+<meta name="description" content="Calcula los canales de Donchian (máximo y mínimo de las últimas n sesiones y su punto medio) y si la última sesión rompe el canal anterior.">
+<link rel="canonical" href="https://todocalcula.es/canales-donchian-calcular/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de los canales de Donchian: máximo, mínimo y media de n sesiones | TodoCalcula">
+<meta property="og:description" content="Calcula los canales de Donchian (máximo y mínimo de las últimas n sesiones y su punto medio) y si la última sesión rompe el canal anterior.">
+<meta property="og:url" content="https://todocalcula.es/canales-donchian-calcular/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de los canales de Donchian", "url": "https://todocalcula.es/canales-donchian-calcular/", "description": "Calcula los canales de Donchian (máximo y mínimo de las últimas n sesiones y su punto medio) y si la última sesión rompe el canal anterior.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué periodo se usa en los canales de Donchian?", "acceptedAnswer": {"@type": "Answer", "text": "El clásico es 20 sesiones, que es aproximadamente un mes de bolsa. Para tendencias largas se usa 55, y 10 para salidas rápidas."}}, {"@type": "Question", "name": "¿Qué diferencia hay con las bandas de Bollinger?", "acceptedAnswer": {"@type": "Answer", "text": "Donchian usa solo el máximo y el mínimo del periodo; Bollinger, la desviación típica alrededor de una media. Donchian marca niveles que el precio ha tocado de verdad."}}, {"@type": "Question", "name": "¿Cuenta la sesión de hoy en el canal?", "acceptedAnswer": {"@type": "Answer", "text": "En esta calculadora sí, como en la mayoría de plataformas. Para buscar rupturas se compara la sesión de hoy con el canal de las sesiones anteriores."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de los canales de Donchian", "item": "https://todocalcula.es/canales-donchian-calcular/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de los canales de Donchian</span></nav>
+  <h1>Calculadora de los canales de Donchian</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo cierre; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85" placeholder="Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"></label><label class="campo" for="n"><span class="et">Periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="20"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Los canales de Donchian, de Richard Donchian, son los más sencillos de todos:</p>
+<code class="formula">banda superior = máximo más alto de las últimas n sesiones<br>banda inferior = mínimo más bajo de las últimas n sesiones<br>línea media = (banda superior + banda inferior) ÷ 2</code>
+<p>Las n sesiones incluyen la última. Para ver si hay ruptura, la calculadora compara la última sesión con el canal de las n sesiones anteriores: si su máximo supera aquel máximo, hay ruptura alcista; si su mínimo queda por debajo de aquel mínimo, bajista.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 20, el máximo de las últimas 20 sesiones es 66,55 y el mínimo, 53,75. La línea media es <strong>60,15</strong> y el canal mide 12,80. La última sesión, con máximo 66,24, no supera el máximo anterior de 66,55, así que no hay ruptura.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El sistema de las «tortugas» de Richard Dennis compraba al superar el máximo de 20 o 55 sesiones y vendía al perforar el mínimo de 10 o 20. Un canal que se estrecha indica poca volatilidad, a menudo antes de un movimiento fuerte. Como las bandas solo cambian cuando entra o sale un máximo o un mínimo, el canal se mueve a escalones. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué periodo se usa en los canales de Donchian?</summary><p>El clásico es 20 sesiones, que es aproximadamente un mes de bolsa. Para tendencias largas se usa 55, y 10 para salidas rápidas.</p></details><details><summary>¿Qué diferencia hay con las bandas de Bollinger?</summary><p>Donchian usa solo el máximo y el mínimo del periodo; Bollinger, la desviación típica alrededor de una media. Donchian marca niveles que el precio ha tocado de verdad.</p></details><details><summary>¿Cuenta la sesión de hoy en el canal?</summary><p>En esta calculadora sí, como en la mayoría de plataformas. Para buscar rupturas se compara la sesión de hoy con el canal de las sesiones anteriores.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../canales-keltner-calcular/"><strong>Calculadora de los canales de Keltner</strong><span>Calcula los canales de Keltner (media exponencial y bandas a k veces el ATR) a partir de máximos, mínimos y cierres, y dónde está el último cierre.</span></a><a class="tarjeta" href="../bandas-bollinger-calcular/"><strong>Calculadora de bandas de Bollinger</strong><span>Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.</span></a><a class="tarjeta" href="../puntos-pivote-trading/"><strong>Puntos pivote: soportes y resistencias</strong><span>Calcula el punto pivote y los soportes y resistencias del día a partir del máximo, el mínimo y el cierre de la sesión anterior. Clásicos y Fibonacci.</span></a><a class="tarjeta" href="../atr-volatilidad-stop-loss/"><strong>Calculadora del ATR y del stop loss por volatilidad</strong><span>Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n), N = S.length;
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n) return "Con periodo " + n + " hacen falta al menos " + n + " sesiones; has puesto " + N + ".";
+function canal(fin) { var a = -Infinity, b = Infinity; for (var j = fin - n + 1; j <= fin; j++) { a = Math.max(a, S[j][0]); b = Math.min(b, S[j][1]); } return [a, b]; }
+var c = canal(N - 1), up = c[0], lo = c[1], md = (up + lo) / 2, cl = S[N - 1][2];
+var r = [["Banda superior (máximo de " + n + " sesiones)", up, "num"], ["Línea media", md, "num"], ["Banda inferior (mínimo de " + n + " sesiones)", lo, "num"],
+  ["Ancho del canal", up - lo, "num"], ["Ancho respecto a la media", md > 0 ? (up - lo) / md * 100 : 0, "pct"]];
+if (up > lo) r.push(["Posición del cierre en el canal (0 % abajo, 100 % arriba)", (cl - lo) / (up - lo) * 100, "pct"]);
+if (N >= n + 1) {
+  var p = canal(N - 2);
+  r.push(["Ruptura en la última sesión", S[N - 1][0] > p[0] ? "Alcista: el máximo supera el canal anterior (" + p[0] + ")" : S[N - 1][1] < p[1] ? "Bajista: el mínimo perfora el canal anterior (" + p[1] + ")" : "Sin ruptura: la sesión queda dentro del canal anterior", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

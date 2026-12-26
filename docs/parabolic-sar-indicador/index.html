@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del Parabolic SAR de Wilder: stop dinámico con factor de aceleración | TodoCalcula</title>
+<meta name="description" content="Calcula el Parabolic SAR de Wilder a partir de máximos y mínimos, con el factor de aceleración, la tendencia y el SAR para la próxima sesión.">
+<link rel="canonical" href="https://todocalcula.es/parabolic-sar-indicador/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del Parabolic SAR de Wilder: stop dinámico con factor de aceleración | TodoCalcula">
+<meta property="og:description" content="Calcula el Parabolic SAR de Wilder a partir de máximos y mínimos, con el factor de aceleración, la tendencia y el SAR para la próxima sesión.">
+<meta property="og:url" content="https://todocalcula.es/parabolic-sar-indicador/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del Parabolic SAR", "url": "https://todocalcula.es/parabolic-sar-indicador/", "description": "Calcula el Parabolic SAR de Wilder a partir de máximos y mínimos, con el factor de aceleración, la tendencia y el SAR para la próxima sesión.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué valores se usan en el Parabolic SAR?", "acceptedAnswer": {"@type": "Answer", "text": "Los de Wilder: factor inicial 0,02, incremento 0,02 y máximo 0,20. Con valores más altos el SAR se acerca antes al precio y gira más a menudo."}}, {"@type": "Question", "name": "¿Por qué mi SAR no coincide con el de mi plataforma?", "acceptedAnswer": {"@type": "Answer", "text": "Porque depende de dónde empieza la serie: cada plataforma arranca con más o menos historia y elige la tendencia inicial a su manera. Tras unos cuantos giros, los valores coinciden."}}, {"@type": "Question", "name": "¿Sirve el Parabolic SAR como stop loss?", "acceptedAnswer": {"@type": "Answer", "text": "Muchos lo usan como stop dinámico: se sigue la posición mientras el precio no toque el SAR. En mercados sin tendencia salta a menudo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del Parabolic SAR", "item": "https://todocalcula.es/parabolic-sar-indicador/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del Parabolic SAR</span></nav>
+  <h1>Calculadora del Parabolic SAR</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo y el mínimo separados por un espacio (si añades el cierre, se ignora), y separa las sesiones con punto y coma.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85" placeholder="Por ejemplo: 51.74 50.8; 51.59 50.75"></label><label class="campo" for="a0"><span class="et">Factor de aceleración inicial</span><input type="number" inputmode="decimal" step="any" min="0" id="a0" name="a0" value="0.02"></label><label class="campo" for="st"><span class="et">Incremento del factor</span><input type="number" inputmode="decimal" step="any" min="0" id="st" name="st" value="0.02"></label><label class="campo" for="mx"><span class="et">Factor de aceleración máximo</span><input type="number" inputmode="decimal" step="any" min="0" id="mx" name="mx" value="0.2"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El Parabolic SAR («stop and reverse») de J. Welles Wilder (1978) es un stop que se acerca al precio cada sesión, cada vez más deprisa:</p>
+<code class="formula">SAR de mañana = SAR de hoy + FA × (EP − SAR de hoy)</code>
+<p>El punto extremo (EP) es el máximo más alto de la tendencia alcista, o el mínimo más bajo de la bajista. El factor de aceleración (FA) empieza en 0,02 y sube 0,02 cada vez que hay un EP nuevo, hasta 0,20. En tendencia alcista, el SAR nunca puede quedar por encima de los mínimos de las dos últimas sesiones (y al revés en la bajista). Cuando el precio toca el SAR, la tendencia se da la vuelta: el nuevo SAR es el EP anterior y el factor vuelve a 0,02. La tendencia inicial se toma de comparar las dos primeras sesiones.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, la tendencia es alcista desde la primera sesión, el punto extremo es 66,55 y el factor ya está en el máximo de 0,20. El SAR de la última sesión sale 63,36 y el de la próxima, 63,36 + 0,20 × (66,55 − 63,36) = <strong>64,00</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Mientras el SAR está por debajo del precio, la tendencia se considera alcista y el SAR sirve como stop de protección que sube cada día. Si el precio lo cruza, el sistema da la vuelta. Funciona bien con tendencias claras y da muchas señales falsas en mercados laterales; por eso se suele combinar con el ADX. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué valores se usan en el Parabolic SAR?</summary><p>Los de Wilder: factor inicial 0,02, incremento 0,02 y máximo 0,20. Con valores más altos el SAR se acerca antes al precio y gira más a menudo.</p></details><details><summary>¿Por qué mi SAR no coincide con el de mi plataforma?</summary><p>Porque depende de dónde empieza la serie: cada plataforma arranca con más o menos historia y elige la tendencia inicial a su manera. Tras unos cuantos giros, los valores coinciden.</p></details><details><summary>¿Sirve el Parabolic SAR como stop loss?</summary><p>Muchos lo usan como stop dinámico: se sigue la posición mientras el precio no toque el SAR. En mercados sin tendencia salta a menudo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../atr-volatilidad-stop-loss/"><strong>Calculadora del ATR y del stop loss por volatilidad</strong><span>Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.</span></a><a class="tarjeta" href="../adx-indice-direccional-medio/"><strong>Calculadora del ADX, +DI y −DI</strong><span>Calcula el ADX, el +DI y el −DI de Wilder a partir de máximos, mínimos y cierres, y te dice si hay tendencia y hacia dónde va.</span></a><a class="tarjeta" href="../trailing-stop-dinamico/"><strong>Calculadora de trailing stop (stop dinámico)</strong><span>Calcula dónde queda un trailing stop según el máximo (o el mínimo) alcanzado y la distancia, y cuánto beneficio o pérdida asegura si salta.</span></a><a class="tarjeta" href="../media-movil-exponencial-ema-trading/"><strong>Calculadora de la media móvil exponencial (EMA)</strong><span>Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "a0", "tipo": "numero"}, {"id": "st", "tipo": "numero"}, {"id": "mx", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length < 2 || t.length > 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo y el mínimo.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  H.push(t[0]); L.push(t[1]);
+}
+var a0 = +v.a0, st = +v.st, mx = +v.mx;
+if (!(a0 > 0 && mx >= a0 && st >= 0 && mx <= 1)) return "El factor inicial tiene que ser positivo, el máximo no menor que el inicial y no mayor que 1.";
+var N = H.length;
+if (N < 3) return "Hacen falta al menos 3 sesiones.";
+var up = H[1] + L[1] >= H[0] + L[0], sar = up ? L[0] : H[0], ep = up ? H[1] : L[1], af = a0, ult = 1, giros = 0;
+for (i = 2; i < N; i++) {
+  sar = sar + af * (ep - sar);
+  if (up) {
+    sar = Math.min(sar, L[i - 1], L[i - 2]);
+    if (L[i] < sar) { up = false; sar = ep; ep = L[i]; af = a0; ult = i; giros++; }
+    else if (H[i] > ep) { ep = H[i]; af = Math.min(af + st, mx); }
+  } else {
+    sar = Math.max(sar, H[i - 1], H[i - 2]);
+    if (H[i] > sar) { up = true; sar = ep; ep = H[i]; af = a0; ult = i; giros++; }
+    else if (L[i] < ep) { ep = L[i]; af = Math.min(af + st, mx); }
+  }
+}
+var nx = sar + af * (ep - sar);
+nx = up ? Math.min(nx, L[N - 1], L[N - 2]) : Math.max(nx, H[N - 1], H[N - 2]);
+return [["SAR para la próxima sesión", nx, "num"], ["SAR de la última sesión", sar, "num"], ["Tendencia", up ? "Alcista: el SAR va por debajo del precio" : "Bajista: el SAR va por encima del precio", "texto"],
+  ["Punto extremo (EP)", ep, "num"], ["Factor de aceleración actual", af, "num"], ["Sesiones desde el último giro", N - 1 - ult, "int"], ["Giros en el periodo", giros, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

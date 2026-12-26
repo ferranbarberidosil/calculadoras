@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del TRIX: tasa de cambio de la triple media exponencial y línea de señal | TodoCalcula</title>
+<meta name="description" content="Calcula el TRIX (variación porcentual de una triple EMA) y su línea de señal a partir de una lista de cierres, y te dice si hay cruce alcista o bajista.">
+<link rel="canonical" href="https://todocalcula.es/trix-indicador-triple-ema/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del TRIX: tasa de cambio de la triple media exponencial y línea de señal | TodoCalcula">
+<meta property="og:description" content="Calcula el TRIX (variación porcentual de una triple EMA) y su línea de señal a partir de una lista de cierres, y te dice si hay cruce alcista o bajista.">
+<meta property="og:url" content="https://todocalcula.es/trix-indicador-triple-ema/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del TRIX", "url": "https://todocalcula.es/trix-indicador-triple-ema/", "description": "Calcula el TRIX (variación porcentual de una triple EMA) y su línea de señal a partir de una lista de cierres, y te dice si hay cruce alcista o bajista.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué periodo se usa en el TRIX?", "acceptedAnswer": {"@type": "Answer", "text": "El más habitual es 15 sesiones, con una señal de 9. Algunas plataformas usan 12, 14 o 18; un periodo más corto reacciona antes pero da más señales falsas."}}, {"@type": "Question", "name": "¿Por qué mi TRIX no coincide con el de mi plataforma?", "acceptedAnswer": {"@type": "Answer", "text": "Las medias exponenciales arrastran toda la historia y cada plataforma las arranca de una forma. Con más cierres anteriores, el resultado se acerca."}}, {"@type": "Question", "name": "¿En qué se diferencia el TRIX del MACD?", "acceptedAnswer": {"@type": "Answer", "text": "Los dos miden el impulso con medias exponenciales, pero el TRIX suaviza tres veces y se expresa en porcentaje, así que es más lento y filtra más el ruido."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del TRIX", "item": "https://todocalcula.es/trix-indicador-triple-ema/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del TRIX</span></nav>
+  <h1>Calculadora del TRIX</h1>
+  <p class="intro">Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con el periodo 15 y la señal de 9 hacen falta al menos 52 cierres.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Precios de cierre (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="49.7 50.07 51.0 51.53 52.02 51.67 50.72 49.99 49.29 50.29 50.55 51.54 51.37 50.72 50.26 49.86 49.71 50.3 50.86 51.65 51.55 52.01 51.49 50.61 49.84 50.85 50.43 49.71 49.78 49.02 49.93 51.12 51.37 52.62 52.22 53.0 52.76 54.03 54.91 55.1 54.16 54.75 55.91 55.75 55.2 56.27 56.77 57.29 58.02 58.84 60.07 61.25 60.54 61.39 62.64 62.9 64.13 65.28 66.18 65.85" placeholder="Por ejemplo: 49.7 50.07 51.0 51.53 ..."></label><label class="campo" for="n"><span class="et">Periodo de cada media exponencial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="2" id="n" name="n" value="15"><span>sesiones</span></div></label><label class="campo" for="s"><span class="et">Periodo de la línea de señal</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="s" name="s" value="9"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El TRIX, de Jack Hutson (1983), suaviza el precio tres veces con una media exponencial y mide cuánto cambia esa triple media de una sesión a otra:</p>
+<code class="formula">EMA1 = EMA(cierres, n) · EMA2 = EMA(EMA1, n) · EMA3 = EMA(EMA2, n)<br>TRIX = 100 × (EMA3 de hoy − EMA3 de ayer) ÷ EMA3 de ayer<br>señal = EMA(TRIX, periodo de la señal)</code>
+<p>Cada media exponencial empieza con la media simple de sus n primeros valores y después sigue con EMA = valor × k + EMA anterior × (1 − k), con k = 2 ÷ (n + 1). Por eso hacen falta unas 3n sesiones antes del primer TRIX, y más para la señal.</p>
+<h2>Ejemplo</h2>
+<p>Con los 60 cierres del ejemplo, periodo 15 y señal de 9, el TRIX sale <strong>0,72</strong> y la señal, 0,59: la triple media sube un 0,72 % por sesión y el TRIX está por encima de su señal, una lectura alcista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un TRIX por encima de cero indica que la tendencia suavizada sube, y por debajo, que baja. El triple suavizado filtra el ruido de los movimientos pequeños, así que da menos señales que el MACD, pero llega más tarde. Muchos operadores miran el cruce del TRIX con su señal y los cruces de la línea del cero. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué periodo se usa en el TRIX?</summary><p>El más habitual es 15 sesiones, con una señal de 9. Algunas plataformas usan 12, 14 o 18; un periodo más corto reacciona antes pero da más señales falsas.</p></details><details><summary>¿Por qué mi TRIX no coincide con el de mi plataforma?</summary><p>Las medias exponenciales arrastran toda la historia y cada plataforma las arranca de una forma. Con más cierres anteriores, el resultado se acerca.</p></details><details><summary>¿En qué se diferencia el TRIX del MACD?</summary><p>Los dos miden el impulso con medias exponenciales, pero el TRIX suaviza tres veces y se expresa en porcentaje, así que es más lento y filtra más el ruido.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../media-movil-exponencial-ema-trading/"><strong>Calculadora de la media móvil exponencial (EMA)</strong><span>Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.</span></a><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../adx-indice-direccional-medio/"><strong>Calculadora del ADX, +DI y −DI</strong><span>Calcula el ADX, el +DI y el −DI de Wilder a partir de máximos, mínimos y cierres, y te dice si hay tendencia y hacia dónde va.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "n", "tipo": "numero"}, {"id": "s", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (x) { return x !== ""; }).map(function (x) { return parseFloat(x.replace(",", ".")); });
+if (xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe solo precios positivos separados por espacios.";
+var n = Math.round(+v.n), s = Math.round(+v.s);
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (!(s >= 1)) return "El periodo de la señal tiene que ser de al menos 1 sesión.";
+if (xs.length < 3 * n - 1) return "Con periodo " + n + " hacen falta al menos " + (3 * n - 1) + " cierres; has puesto " + xs.length + ".";
+function ema(a, p) { var r = [], k = 2 / (p + 1), m = 0, i; for (i = 0; i < a.length; i++) { if (i < p - 1) { m += a[i]; } else if (i === p - 1) { m = (m + a[i]) / p; r.push(m); } else { m = a[i] * k + m * (1 - k); r.push(m); } } return r; }
+var e3 = ema(ema(ema(xs, n), n), n), tx = [], i;
+for (i = 1; i < e3.length; i++) tx.push(100 * (e3[i] - e3[i - 1]) / e3[i - 1]);
+var u = tx.length - 1, t = tx[u];
+var r = [["TRIX", t, "num"]];
+if (tx.length >= s) {
+  var sg = ema(tx, s), g = sg[sg.length - 1], h = t - g;
+  r.push(["Línea de señal", g, "num"], ["Diferencia TRIX − señal", h, "num"]);
+  if (sg.length >= 2) { var gp = sg[sg.length - 2], tp = tx[u - 1];
+    r.push(["Cruce", tp <= gp && t > g ? "Cruce alcista en la última sesión: el TRIX pasa por encima de la señal" : tp >= gp && t < g ? "Cruce bajista en la última sesión: el TRIX pasa por debajo de la señal" : (t > g ? "Sin cruce: el TRIX sigue por encima de la señal" : "Sin cruce: el TRIX sigue por debajo de la señal"), "texto"]); }
+}
+r.push(["Tendencia de la triple media", t > 0 ? "Sube (TRIX positivo)" : t < 0 ? "Baja (TRIX negativo)" : "Plana (TRIX en cero)", "texto"], ["Triple media exponencial", e3[e3.length - 1], "num"]);
+if (u >= 1) r.push(["TRIX de la sesión anterior", tx[u - 1], "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
