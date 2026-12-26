@@ -7249,4 +7249,236 @@ return r;
         ],
         "relacionadas": ["oscilador-estocastico-calcular", "rsi-indice-fuerza-relativa", "macd-indicador-calcular", "atr-volatilidad-stop-loss"],
     },
+    {
+        "slug": "obv-on-balance-volume",
+        "titulo": "Calculadora del OBV (On Balance Volume)",
+        "titulo_seo": "Calculadora del On Balance Volume (OBV): volumen acumulado y divergencias con el precio",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el On Balance Volume (OBV) a partir de los cierres y volúmenes de cada sesión y te dice si el volumen confirma la tendencia del precio.",
+        "palabras": ["obv", "on balance volume", "calcular obv", "indicador obv", "volumen en balance", "obv trading", "divergencia obv"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el cierre y el volumen separados por un espacio, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: cierre volumen; …", "tipo": "texto", "valor": "54.16 15000; 54.75 26000; 55.91 25000; 55.75 12000; 55.2 19000; 56.27 27000; 56.77 23000; 57.29 28000; 58.02 26000; 58.84 10000; 60.07 27000; 61.25 8000; 60.54 23000; 61.39 16000; 62.64 25000; 62.9 15000; 64.13 14000; 65.28 30000; 66.18 23000; 65.85 25000", "ejemplo": "Por ejemplo: 54.16 15000; 54.75 26000; 55.91 25000"},
+            {"id": "n", "etiqueta": "Sesiones para medir la tendencia", "valor": 10, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 2 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene dos números: cierre y volumen.";
+  if (t[1] < 0) return "En la sesión " + (i + 1) + " el volumen es negativo.";
+  S.push(t);
+}
+if (S.length < 2) return "Hacen falta al menos 2 sesiones.";
+var n = Math.round(+v.n);
+if (!(n >= 1)) return "Las sesiones para la tendencia tienen que ser al menos 1.";
+if (n > S.length - 1) n = S.length - 1;
+var obv = [0], sube = 0, baja = 0;
+for (i = 1; i < S.length; i++) {
+  var d = S[i][0] > S[i - 1][0] ? S[i][1] : S[i][0] < S[i - 1][0] ? -S[i][1] : 0;
+  if (d > 0) sube++; else if (d < 0) baja++;
+  obv.push(obv[i - 1] + d);
+}
+var u = S.length - 1, dO = obv[u] - obv[u - n], dP = S[u][0] - S[u - n][0];
+var lect = dP > 0 && dO > 0 ? "El volumen confirma la subida" : dP < 0 && dO < 0 ? "El volumen confirma la bajada" :
+  dP > 0 && dO <= 0 ? "Divergencia bajista: el precio sube pero el OBV no" : dP < 0 && dO >= 0 ? "Divergencia alcista: el precio baja pero el OBV no" : "Precio sin cambios en el periodo";
+return [["OBV actual", obv[u], "int"], ["Cambio del OBV en las últimas " + n + " sesiones", dO, "int"],
+  ["Cambio del precio en las últimas " + n + " sesiones", dP, "num"], ["Lectura", lect, "texto"],
+  ["Sesiones al alza (suman volumen)", sube, "int"], ["Sesiones a la baja (restan volumen)", baja, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El On Balance Volume, de Joseph Granville, acumula el volumen sesión a sesión con el signo del movimiento del precio:</p>
+<code class="formula">si el cierre sube: OBV = OBV anterior + volumen<br>si el cierre baja: OBV = OBV anterior − volumen<br>si el cierre no cambia: OBV = OBV anterior</code>
+<p>La calculadora empieza el OBV en 0 en la primera sesión. El valor absoluto no importa: lo que cuenta es hacia dónde se mueve.</p>
+<h2>Ejemplo</h2>
+<p>Con las 20 sesiones del ejemplo, el precio sube en 15 sesiones y baja en 4. El OBV termina en <strong>244.000</strong>. En las últimas 10 sesiones el OBV ha subido 110.000 y el precio, 7,01: el volumen confirma la subida.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el precio y el OBV suben juntos, la subida viene acompañada de volumen comprador. Una divergencia (el precio marca máximos y el OBV no) puede avisar de que la tendencia pierde fuerza. Es una señal más, nunca una garantía, y en valores con poco volumen se distorsiona con facilidad. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Por qué mi OBV no coincide con el de mi plataforma?", "Porque el OBV depende de la sesión desde la que se empieza a acumular. Compara la dirección y las divergencias, no el número exacto."),
+            ("¿Qué es una divergencia del OBV?", "Que el precio y el OBV se mueven en sentidos distintos. Si el precio sube y el OBV baja, la subida tiene poco volumen detrás."),
+            ("¿Sirve el OBV para criptomonedas?", "Se puede calcular igual con cualquier activo que tenga volumen, pero el volumen de las criptomonedas varía mucho entre plataformas."),
+        ],
+        "relacionadas": ["vwap-precio-medio-ponderado-volumen", "rsi-indice-fuerza-relativa", "macd-indicador-calcular", "media-movil"],
+    },
+    {
+        "slug": "cci-indice-canal-commodities",
+        "titulo": "Calculadora del CCI (Commodity Channel Index)",
+        "titulo_seo": "Calculadora del CCI (Commodity Channel Index) a partir de máximos, mínimos y cierres",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el CCI de la última sesión con el precio típico, su media y la desviación media, y te dice si está por encima de +100 o por debajo de −100.",
+        "palabras": ["cci", "commodity channel index", "calcular cci", "indicador cci", "cci 20", "cci trading", "indice canal de mercancias"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 20, "unidad": "sesiones", "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var T = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  T.push((t[0] + t[1] + t[2]) / 3);
+}
+var n = Math.round(+v.n);
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (T.length < n) return "Hacen falta al menos " + n + " sesiones; has puesto " + T.length + ".";
+function cci(k) {
+  var m = 0, d = 0, x;
+  for (x = k - n + 1; x <= k; x++) m += T[x];
+  m /= n;
+  for (x = k - n + 1; x <= k; x++) d += Math.abs(T[x] - m);
+  d /= n;
+  return [d > 0 ? (T[k] - m) / (0.015 * d) : 0, m, d];
+}
+var u = T.length - 1, c = cci(u);
+var z = c[0] > 100 ? "Por encima de +100: fuerza alcista o sobrecompra" : c[0] < -100 ? "Por debajo de −100: fuerza bajista o sobreventa" : "Entre −100 y +100: zona normal";
+var r = [["CCI", c[0], "num"], ["Zona", z, "texto"], ["Precio típico de la última sesión", T[u], "num"], ["Media del precio típico", c[1], "num"], ["Desviación media", c[2], "num"]];
+if (u >= n) r.push(["CCI de la sesión anterior", cci(u - 1)[0], "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El CCI, de Donald Lambert (1980), mide cuánto se aleja el precio de su media en unidades de desviación media:</p>
+<code class="formula">precio típico (PT) = (máximo + mínimo + cierre) ÷ 3<br>media = media simple del PT en n sesiones<br>desviación media = media de |PT − media| en esas n sesiones<br>CCI = (PT − media) ÷ (0,015 × desviación media)</code>
+<p>La constante 0,015 la eligió Lambert para que la mayoría de los valores, entre el 70 y el 80 %, cayeran entre −100 y +100.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 20, el precio típico de la última sesión es 65,76, la media del periodo es 59,66 y la desviación media, 3,33. El CCI sale <strong>122</strong>: el precio está muy por encima de su media, en zona de fuerza alcista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por encima de +100 el precio está inusualmente alto respecto a su media: unos lo leen como sobrecompra y otros como el inicio de una tendencia alcista. Por debajo de −100, al revés. Como no tiene límites, en tendencias fuertes puede llegar a ±200 o más. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en el CCI?", "Lambert usaba 20 sesiones, que es el valor más habitual. Con 14 es más rápido y con 50 o más sigue tendencias largas."),
+            ("¿El CCI solo sirve para materias primas?", "No. Nació para materias primas, de ahí su nombre, pero se usa igual con acciones, índices o divisas."),
+            ("¿Por qué el CCI puede pasar de 100?", "Porque no está acotado como el RSI. Mide desviaciones, así que en movimientos fuertes puede llegar a valores muy altos."),
+        ],
+        "relacionadas": ["rsi-indice-fuerza-relativa", "bandas-bollinger-calcular", "williams-r-indicador", "oscilador-estocastico-calcular"],
+    },
+    {
+        "slug": "adx-indice-direccional-medio",
+        "titulo": "Calculadora del ADX, +DI y −DI",
+        "titulo_seo": "Calculadora del ADX (índice direccional medio), +DI y −DI: fuerza de la tendencia",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el ADX, el +DI y el −DI de Wilder a partir de máximos, mínimos y cierres, y te dice si hay tendencia y hacia dónde va.",
+        "palabras": ["adx", "calcular adx", "indicador adx", "average directional index", "indice direccional medio", "dmi", "+di -di", "adx 14"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma. Con periodo 14 hacen falta al menos 28 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 14, "unidad": "sesiones", "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n);
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (S.length < 2 * n) return "Con periodo " + n + " hacen falta al menos " + (2 * n) + " sesiones; has puesto " + S.length + ".";
+var tr = 0, pm = 0, mm = 0, pdi = 0, mdi = 0, dx = [], adx = null, adxPrev = null;
+for (i = 1; i < S.length; i++) {
+  var h = S[i][0], l = S[i][1], cp = S[i - 1][2];
+  var TR = Math.max(h - l, Math.abs(h - cp), Math.abs(l - cp));
+  var up = h - S[i - 1][0], dn = S[i - 1][1] - l;
+  var P = up > dn && up > 0 ? up : 0, M = dn > up && dn > 0 ? dn : 0;
+  if (i <= n) { tr += TR; pm += P; mm += M; } else { tr = tr - tr / n + TR; pm = pm - pm / n + P; mm = mm - mm / n + M; }
+  if (i >= n) {
+    pdi = tr > 0 ? 100 * pm / tr : 0; mdi = tr > 0 ? 100 * mm / tr : 0;
+    var d = pdi + mdi > 0 ? 100 * Math.abs(pdi - mdi) / (pdi + mdi) : 0;
+    dx.push(d);
+    if (dx.length === n) adx = dx.reduce(function (a, b) { return a + b; }, 0) / n;
+    else if (dx.length > n) { adxPrev = adx; adx = (adx * (n - 1) + d) / n; }
+  }
+}
+var f = adx < 20 ? "Sin tendencia clara (ADX menor de 20)" : adx < 25 ? "Tendencia débil o incipiente (ADX entre 20 y 25)" : adx < 40 ? "Tendencia fuerte (ADX entre 25 y 40)" : "Tendencia muy fuerte (ADX de 40 o más)";
+var r = [["ADX", adx, "num"], ["+DI", pdi, "num"], ["−DI", mdi, "num"], ["Fuerza", f, "texto"],
+  ["Dirección", pdi > mdi ? "Alcista: +DI por encima de −DI" : pdi < mdi ? "Bajista: −DI por encima de +DI" : "Sin dirección: +DI igual a −DI", "texto"], ["DX de la última sesión", dx[dx.length - 1], "num"]];
+if (adxPrev !== null) r.push(["ADX de la sesión anterior", adxPrev, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El sistema direccional de J. Welles Wilder (1978) compara cuánto sube el máximo y cuánto baja el mínimo de cada sesión respecto a la anterior:</p>
+<code class="formula">rango verdadero (TR) = mayor de: máximo − mínimo, |máximo − cierre anterior|, |mínimo − cierre anterior|<br>+DM = máximo − máximo anterior, si es mayor que el −DM y positivo; si no, 0<br>−DM = mínimo anterior − mínimo, si es mayor que el +DM y positivo; si no, 0<br>+DI = 100 × +DM suavizado ÷ TR suavizado · −DI = 100 × −DM suavizado ÷ TR suavizado<br>DX = 100 × |+DI − −DI| ÷ (+DI + −DI)<br>ADX = media suavizada del DX</code>
+<p>El suavizado es el de Wilder: la primera vez se suman n valores y después, suavizado = anterior − anterior ÷ n + valor nuevo. El primer ADX es la media de los n primeros DX, y luego ADX = (ADX anterior × (n − 1) + DX) ÷ n. Por eso hacen falta unas 2n sesiones, y el valor se estabiliza con más historia.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 14, el +DI sale 51,4 y el −DI, 10,4. El ADX es <strong>68,2</strong>: una tendencia alcista muy fuerte.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ADX mide la fuerza de la tendencia, no su dirección: sube igual en una caída fuerte que en una subida fuerte. La dirección la dan el +DI y el −DI. Por debajo de 20 suele hablarse de mercado lateral, y por encima de 25, de tendencia. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Por qué mi ADX no coincide con el de mi plataforma?", "Porque el suavizado de Wilder arrastra toda la historia: con más sesiones anteriores, el valor cambia un poco. Pega más sesiones para acercarte."),
+            ("¿Un ADX alto significa que el precio va a subir?", "No. Significa que hay una tendencia fuerte, hacia arriba o hacia abajo. Mira si el +DI o el −DI está por encima."),
+            ("¿Qué es el cruce de +DI y −DI?", "Cuando el +DI cruza por encima del −DI, muchos lo leen como señal alcista, y al revés. Wilder lo combinaba con un ADX alto para filtrar señales falsas."),
+        ],
+        "relacionadas": ["atr-volatilidad-stop-loss", "macd-indicador-calcular", "rsi-indice-fuerza-relativa", "cci-indice-canal-commodities"],
+    },
+    {
+        "slug": "ichimoku-kinko-hyo-calcular",
+        "titulo": "Calculadora del Ichimoku Kinko Hyo",
+        "titulo_seo": "Calculadora del Ichimoku: Tenkan-sen, Kijun-sen, Senkou Span A y B y la nube",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula las líneas del Ichimoku (Tenkan, Kijun, Senkou A y B) a partir de máximos, mínimos y cierres, y te dice si el precio está sobre la nube.",
+        "palabras": ["ichimoku", "calcular ichimoku", "tenkan sen", "kijun sen", "senkou span", "nube ichimoku", "ichimoku kinko hyo", "kumo"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma. Con los periodos 9, 26 y 52 hacen falta al menos 52 sesiones, y 77 para ver la nube de hoy.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "50.06 49.02 49.74; 49.54 48.42 48.91; 48.65 47.81 48.04; 48.3 47.77 48.04; 48.88 47.72 48.02; 48.23 46.57 47.53; 48.38 46.88 47.86; 47.86 46.54 46.97; 46.59 45.85 46.3; 47.52 46.51 47.18; 48.15 47.01 47.65; 47.04 46.43 46.79; 47.89 46.9 47.35; 48.26 47.26 47.7; 49.29 48.13 48.53; 49.47 47.95 48.85; 49.96 48.55 49.53; 49.33 47.99 48.8; 48.74 47.92 48.15; 49.5 48.03 48.69; 50.15 48.94 49.7; 50.73 49.51 50.07; 51.96 50.42 51.0; 51.78 50.77 51.53; 53.01 51.16 52.02; 52.18 50.94 51.67; 51.29 50.39 50.72; 50.24 49.18 49.99; 49.69 48.78 49.29; 50.55 49.73 50.29; 51.46 49.69 50.55; 51.96 51.01 51.54; 52.28 50.4 51.37; 51.06 50.33 50.72; 50.85 49.59 50.26; 50.06 49.32 49.86; 50.36 48.75 49.71; 50.91 49.61 50.3; 51.1 49.94 50.86; 52.55 50.81 51.65; 52.07 51.27 51.55; 52.26 51.76 52.01; 51.82 51.02 51.49; 50.81 50.29 50.61; 50.33 49.62 49.84; 51.54 50.53 50.85; 50.91 49.94 50.43; 50.59 48.72 49.71; 50.37 49.51 49.78; 49.49 48.61 49.02; 50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 50.06 49.02 49.74; 49.54 48.42 48.91"},
+            {"id": "a", "etiqueta": "Periodo de la Tenkan-sen", "valor": 9, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "b", "etiqueta": "Periodo de la Kijun-sen y desplazamiento", "valor": 26, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "c", "etiqueta": "Periodo de la Senkou Span B", "valor": 52, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var a = Math.round(+v.a), b = Math.round(+v.b), c = Math.round(+v.c);
+if (!(a >= 1 && b >= 1 && c >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+var mx = Math.max(a, b, c);
+if (S.length < mx) return "Hacen falta al menos " + mx + " sesiones; has puesto " + S.length + ".";
+function med(k, p) { var hh = -Infinity, ll = Infinity; for (var x = k - p + 1; x <= k; x++) { if (S[x][0] > hh) hh = S[x][0]; if (S[x][1] < ll) ll = S[x][1]; } return (hh + ll) / 2; }
+var u = S.length - 1, ten = med(u, a), kij = med(u, b), sa = (ten + kij) / 2, sb = med(u, c), p = S[u][2];
+var r = [["Tenkan-sen", ten, "num"], ["Kijun-sen", kij, "num"], ["Senkou Span A (se dibuja " + b + " sesiones adelante)", sa, "num"],
+  ["Senkou Span B (se dibuja " + b + " sesiones adelante)", sb, "num"], ["Nube futura", sa > sb ? "Alcista (A por encima de B)" : sa < sb ? "Bajista (B por encima de A)" : "Plana (A igual a B)", "texto"],
+  ["Último cierre (Chikou Span, se dibuja " + b + " sesiones atrás)", p, "num"],
+  ["Tenkan frente a Kijun", ten > kij ? "Tenkan por encima: impulso alcista" : ten < kij ? "Tenkan por debajo: impulso bajista" : "Iguales", "texto"]];
+var k = u - b;
+if (k >= mx - 1) {
+  var na = (med(k, a) + med(k, b)) / 2, nb = med(k, c), top = Math.max(na, nb), bot = Math.min(na, nb);
+  r.push(["Nube de hoy: parte alta", top, "num"], ["Nube de hoy: parte baja", bot, "num"],
+    ["Precio frente a la nube de hoy", p > top ? "Por encima de la nube: tendencia alcista" : p < bot ? "Por debajo de la nube: tendencia bajista" : "Dentro de la nube: sin tendencia clara", "texto"]);
+} else {
+  r.push(["Nube de hoy", "Hacen falta " + (mx + b) + " sesiones para calcularla", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Ichimoku, creado por Goichi Hosoda, usa puntos medios entre el máximo y el mínimo de varios periodos:</p>
+<code class="formula">Tenkan-sen = (máximo + mínimo de las últimas 9 sesiones) ÷ 2<br>Kijun-sen = (máximo + mínimo de las últimas 26 sesiones) ÷ 2<br>Senkou Span A = (Tenkan + Kijun) ÷ 2, dibujada 26 sesiones adelante<br>Senkou Span B = (máximo + mínimo de las últimas 52 sesiones) ÷ 2, dibujada 26 sesiones adelante<br>Chikou Span = cierre de hoy, dibujado 26 sesiones atrás</code>
+<p>La nube (kumo) es el espacio entre la Senkou A y la Senkou B. La nube que está debajo del precio de hoy se calculó hace 26 sesiones; la calculadora la obtiene si pegas suficientes sesiones.</p>
+<h2>Ejemplo</h2>
+<p>Con las 80 sesiones del ejemplo, la Tenkan-sen es 63,08 y la Kijun-sen, 59,22. La Senkou A sale 61,15 y la Senkou B, 57,58: la nube futura es alcista. La nube de hoy va de 49,68 a 51,06 y el último cierre, 65,85, está <strong>por encima de la nube</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El precio por encima de la nube indica tendencia alcista, y por debajo, bajista. El cruce de la Tenkan por encima de la Kijun se considera señal alcista, más fuerte si ocurre sobre la nube. Una nube gruesa actúa como soporte o resistencia más sólida que una fina. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Por qué los periodos son 9, 26 y 52?", "Hosoda los diseñó cuando en Japón se trabajaba seis días a la semana: 9 sesiones es semana y media, 26 un mes y 52 dos meses. Algunos operadores los adaptan, por ejemplo a 10, 30 y 60 en criptomonedas."),
+            ("¿Qué es la Chikou Span?", "Es el cierre de hoy dibujado 26 sesiones atrás. Si queda por encima del precio de entonces, confirma la fuerza alcista."),
+            ("¿Qué significa que el precio esté dentro de la nube?", "Que no hay una tendencia clara. Muchos operadores esperan a que salga por arriba o por abajo."),
+        ],
+        "relacionadas": ["media-movil-exponencial-ema-trading", "macd-indicador-calcular", "adx-indice-direccional-medio", "retroceso-fibonacci-trading"],
+    },
 ]

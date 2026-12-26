@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del Ichimoku: Tenkan-sen, Kijun-sen, Senkou Span A y B y la nube | TodoCalcula</title>
+<meta name="description" content="Calcula las líneas del Ichimoku (Tenkan, Kijun, Senkou A y B) a partir de máximos, mínimos y cierres, y te dice si el precio está sobre la nube.">
+<link rel="canonical" href="https://todocalcula.es/ichimoku-kinko-hyo-calcular/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del Ichimoku: Tenkan-sen, Kijun-sen, Senkou Span A y B y la nube | TodoCalcula">
+<meta property="og:description" content="Calcula las líneas del Ichimoku (Tenkan, Kijun, Senkou A y B) a partir de máximos, mínimos y cierres, y te dice si el precio está sobre la nube.">
+<meta property="og:url" content="https://todocalcula.es/ichimoku-kinko-hyo-calcular/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del Ichimoku Kinko Hyo", "url": "https://todocalcula.es/ichimoku-kinko-hyo-calcular/", "description": "Calcula las líneas del Ichimoku (Tenkan, Kijun, Senkou A y B) a partir de máximos, mínimos y cierres, y te dice si el precio está sobre la nube.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué los periodos son 9, 26 y 52?", "acceptedAnswer": {"@type": "Answer", "text": "Hosoda los diseñó cuando en Japón se trabajaba seis días a la semana: 9 sesiones es semana y media, 26 un mes y 52 dos meses. Algunos operadores los adaptan, por ejemplo a 10, 30 y 60 en criptomonedas."}}, {"@type": "Question", "name": "¿Qué es la Chikou Span?", "acceptedAnswer": {"@type": "Answer", "text": "Es el cierre de hoy dibujado 26 sesiones atrás. Si queda por encima del precio de entonces, confirma la fuerza alcista."}}, {"@type": "Question", "name": "¿Qué significa que el precio esté dentro de la nube?", "acceptedAnswer": {"@type": "Answer", "text": "Que no hay una tendencia clara. Muchos operadores esperan a que salga por arriba o por abajo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del Ichimoku Kinko Hyo", "item": "https://todocalcula.es/ichimoku-kinko-hyo-calcular/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del Ichimoku Kinko Hyo</span></nav>
+  <h1>Calculadora del Ichimoku Kinko Hyo</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma. Con los periodos 9, 26 y 52 hacen falta al menos 52 sesiones, y 77 para ver la nube de hoy.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo cierre; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="50.06 49.02 49.74; 49.54 48.42 48.91; 48.65 47.81 48.04; 48.3 47.77 48.04; 48.88 47.72 48.02; 48.23 46.57 47.53; 48.38 46.88 47.86; 47.86 46.54 46.97; 46.59 45.85 46.3; 47.52 46.51 47.18; 48.15 47.01 47.65; 47.04 46.43 46.79; 47.89 46.9 47.35; 48.26 47.26 47.7; 49.29 48.13 48.53; 49.47 47.95 48.85; 49.96 48.55 49.53; 49.33 47.99 48.8; 48.74 47.92 48.15; 49.5 48.03 48.69; 50.15 48.94 49.7; 50.73 49.51 50.07; 51.96 50.42 51.0; 51.78 50.77 51.53; 53.01 51.16 52.02; 52.18 50.94 51.67; 51.29 50.39 50.72; 50.24 49.18 49.99; 49.69 48.78 49.29; 50.55 49.73 50.29; 51.46 49.69 50.55; 51.96 51.01 51.54; 52.28 50.4 51.37; 51.06 50.33 50.72; 50.85 49.59 50.26; 50.06 49.32 49.86; 50.36 48.75 49.71; 50.91 49.61 50.3; 51.1 49.94 50.86; 52.55 50.81 51.65; 52.07 51.27 51.55; 52.26 51.76 52.01; 51.82 51.02 51.49; 50.81 50.29 50.61; 50.33 49.62 49.84; 51.54 50.53 50.85; 50.91 49.94 50.43; 50.59 48.72 49.71; 50.37 49.51 49.78; 49.49 48.61 49.02; 50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85" placeholder="Por ejemplo: 50.06 49.02 49.74; 49.54 48.42 48.91"></label><label class="campo" for="a"><span class="et">Periodo de la Tenkan-sen</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="a" name="a" value="9"><span>sesiones</span></div></label><label class="campo" for="b"><span class="et">Periodo de la Kijun-sen y desplazamiento</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="b" name="b" value="26"><span>sesiones</span></div></label><label class="campo" for="c"><span class="et">Periodo de la Senkou Span B</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="c" name="c" value="52"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El Ichimoku, creado por Goichi Hosoda, usa puntos medios entre el máximo y el mínimo de varios periodos:</p>
+<code class="formula">Tenkan-sen = (máximo + mínimo de las últimas 9 sesiones) ÷ 2<br>Kijun-sen = (máximo + mínimo de las últimas 26 sesiones) ÷ 2<br>Senkou Span A = (Tenkan + Kijun) ÷ 2, dibujada 26 sesiones adelante<br>Senkou Span B = (máximo + mínimo de las últimas 52 sesiones) ÷ 2, dibujada 26 sesiones adelante<br>Chikou Span = cierre de hoy, dibujado 26 sesiones atrás</code>
+<p>La nube (kumo) es el espacio entre la Senkou A y la Senkou B. La nube que está debajo del precio de hoy se calculó hace 26 sesiones; la calculadora la obtiene si pegas suficientes sesiones.</p>
+<h2>Ejemplo</h2>
+<p>Con las 80 sesiones del ejemplo, la Tenkan-sen es 63,08 y la Kijun-sen, 59,22. La Senkou A sale 61,15 y la Senkou B, 57,58: la nube futura es alcista. La nube de hoy va de 49,68 a 51,06 y el último cierre, 65,85, está <strong>por encima de la nube</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El precio por encima de la nube indica tendencia alcista, y por debajo, bajista. El cruce de la Tenkan por encima de la Kijun se considera señal alcista, más fuerte si ocurre sobre la nube. Una nube gruesa actúa como soporte o resistencia más sólida que una fina. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué los periodos son 9, 26 y 52?</summary><p>Hosoda los diseñó cuando en Japón se trabajaba seis días a la semana: 9 sesiones es semana y media, 26 un mes y 52 dos meses. Algunos operadores los adaptan, por ejemplo a 10, 30 y 60 en criptomonedas.</p></details><details><summary>¿Qué es la Chikou Span?</summary><p>Es el cierre de hoy dibujado 26 sesiones atrás. Si queda por encima del precio de entonces, confirma la fuerza alcista.</p></details><details><summary>¿Qué significa que el precio esté dentro de la nube?</summary><p>Que no hay una tendencia clara. Muchos operadores esperan a que salga por arriba o por abajo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../media-movil-exponencial-ema-trading/"><strong>Calculadora de la media móvil exponencial (EMA)</strong><span>Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.</span></a><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../adx-indice-direccional-medio/"><strong>Calculadora del ADX, +DI y −DI</strong><span>Calcula el ADX, el +DI y el −DI de Wilder a partir de máximos, mínimos y cierres, y te dice si hay tendencia y hacia dónde va.</span></a><a class="tarjeta" href="../retroceso-fibonacci-trading/"><strong>Retrocesos y extensiones de Fibonacci</strong><span>Calcula los niveles de retroceso de Fibonacci (23,6 %, 38,2 %, 50 %, 61,8 % y 78,6 %) y las extensiones de un movimiento al alza o a la baja.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var a = Math.round(+v.a), b = Math.round(+v.b), c = Math.round(+v.c);
+if (!(a >= 1 && b >= 1 && c >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+var mx = Math.max(a, b, c);
+if (S.length < mx) return "Hacen falta al menos " + mx + " sesiones; has puesto " + S.length + ".";
+function med(k, p) { var hh = -Infinity, ll = Infinity; for (var x = k - p + 1; x <= k; x++) { if (S[x][0] > hh) hh = S[x][0]; if (S[x][1] < ll) ll = S[x][1]; } return (hh + ll) / 2; }
+var u = S.length - 1, ten = med(u, a), kij = med(u, b), sa = (ten + kij) / 2, sb = med(u, c), p = S[u][2];
+var r = [["Tenkan-sen", ten, "num"], ["Kijun-sen", kij, "num"], ["Senkou Span A (se dibuja " + b + " sesiones adelante)", sa, "num"],
+  ["Senkou Span B (se dibuja " + b + " sesiones adelante)", sb, "num"], ["Nube futura", sa > sb ? "Alcista (A por encima de B)" : sa < sb ? "Bajista (B por encima de A)" : "Plana (A igual a B)", "texto"],
+  ["Último cierre (Chikou Span, se dibuja " + b + " sesiones atrás)", p, "num"],
+  ["Tenkan frente a Kijun", ten > kij ? "Tenkan por encima: impulso alcista" : ten < kij ? "Tenkan por debajo: impulso bajista" : "Iguales", "texto"]];
+var k = u - b;
+if (k >= mx - 1) {
+  var na = (med(k, a) + med(k, b)) / 2, nb = med(k, c), top = Math.max(na, nb), bot = Math.min(na, nb);
+  r.push(["Nube de hoy: parte alta", top, "num"], ["Nube de hoy: parte baja", bot, "num"],
+    ["Precio frente a la nube de hoy", p > top ? "Por encima de la nube: tendencia alcista" : p < bot ? "Por debajo de la nube: tendencia bajista" : "Dentro de la nube: sin tendencia clara", "texto"]);
+} else {
+  r.push(["Nube de hoy", "Hacen falta " + (mx + b) + " sesiones para calcularla", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

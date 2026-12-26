@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del ADX (índice direccional medio), +DI y −DI: fuerza de la tendencia | TodoCalcula</title>
+<meta name="description" content="Calcula el ADX, el +DI y el −DI de Wilder a partir de máximos, mínimos y cierres, y te dice si hay tendencia y hacia dónde va.">
+<link rel="canonical" href="https://todocalcula.es/adx-indice-direccional-medio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del ADX (índice direccional medio), +DI y −DI: fuerza de la tendencia | TodoCalcula">
+<meta property="og:description" content="Calcula el ADX, el +DI y el −DI de Wilder a partir de máximos, mínimos y cierres, y te dice si hay tendencia y hacia dónde va.">
+<meta property="og:url" content="https://todocalcula.es/adx-indice-direccional-medio/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del ADX, +DI y −DI", "url": "https://todocalcula.es/adx-indice-direccional-medio/", "description": "Calcula el ADX, el +DI y el −DI de Wilder a partir de máximos, mínimos y cierres, y te dice si hay tendencia y hacia dónde va.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué mi ADX no coincide con el de mi plataforma?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el suavizado de Wilder arrastra toda la historia: con más sesiones anteriores, el valor cambia un poco. Pega más sesiones para acercarte."}}, {"@type": "Question", "name": "¿Un ADX alto significa que el precio va a subir?", "acceptedAnswer": {"@type": "Answer", "text": "No. Significa que hay una tendencia fuerte, hacia arriba o hacia abajo. Mira si el +DI o el −DI está por encima."}}, {"@type": "Question", "name": "¿Qué es el cruce de +DI y −DI?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando el +DI cruza por encima del −DI, muchos lo leen como señal alcista, y al revés. Wilder lo combinaba con un ADX alto para filtrar señales falsas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del ADX, +DI y −DI", "item": "https://todocalcula.es/adx-indice-direccional-medio/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del ADX, +DI y −DI</span></nav>
+  <h1>Calculadora del ADX, +DI y −DI</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma. Con periodo 14 hacen falta al menos 28 sesiones.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo cierre; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85" placeholder="Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"></label><label class="campo" for="n"><span class="et">Periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="2" id="n" name="n" value="14"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El sistema direccional de J. Welles Wilder (1978) compara cuánto sube el máximo y cuánto baja el mínimo de cada sesión respecto a la anterior:</p>
+<code class="formula">rango verdadero (TR) = mayor de: máximo − mínimo, |máximo − cierre anterior|, |mínimo − cierre anterior|<br>+DM = máximo − máximo anterior, si es mayor que el −DM y positivo; si no, 0<br>−DM = mínimo anterior − mínimo, si es mayor que el +DM y positivo; si no, 0<br>+DI = 100 × +DM suavizado ÷ TR suavizado · −DI = 100 × −DM suavizado ÷ TR suavizado<br>DX = 100 × |+DI − −DI| ÷ (+DI + −DI)<br>ADX = media suavizada del DX</code>
+<p>El suavizado es el de Wilder: la primera vez se suman n valores y después, suavizado = anterior − anterior ÷ n + valor nuevo. El primer ADX es la media de los n primeros DX, y luego ADX = (ADX anterior × (n − 1) + DX) ÷ n. Por eso hacen falta unas 2n sesiones, y el valor se estabiliza con más historia.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 14, el +DI sale 51,4 y el −DI, 10,4. El ADX es <strong>68,2</strong>: una tendencia alcista muy fuerte.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ADX mide la fuerza de la tendencia, no su dirección: sube igual en una caída fuerte que en una subida fuerte. La dirección la dan el +DI y el −DI. Por debajo de 20 suele hablarse de mercado lateral, y por encima de 25, de tendencia. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué mi ADX no coincide con el de mi plataforma?</summary><p>Porque el suavizado de Wilder arrastra toda la historia: con más sesiones anteriores, el valor cambia un poco. Pega más sesiones para acercarte.</p></details><details><summary>¿Un ADX alto significa que el precio va a subir?</summary><p>No. Significa que hay una tendencia fuerte, hacia arriba o hacia abajo. Mira si el +DI o el −DI está por encima.</p></details><details><summary>¿Qué es el cruce de +DI y −DI?</summary><p>Cuando el +DI cruza por encima del −DI, muchos lo leen como señal alcista, y al revés. Wilder lo combinaba con un ADX alto para filtrar señales falsas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../atr-volatilidad-stop-loss/"><strong>Calculadora del ATR y del stop loss por volatilidad</strong><span>Calcula el ATR (rango verdadero medio) a partir de máximos, mínimos y cierres, y dónde poner el stop loss a un número de ATR del precio de entrada.</span></a><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../cci-indice-canal-commodities/"><strong>Calculadora del CCI (Commodity Channel Index)</strong><span>Calcula el CCI de la última sesión con el precio típico, su media y la desviación media, y te dice si está por encima de +100 o por debajo de −100.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  S.push(t);
+}
+var n = Math.round(+v.n);
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (S.length < 2 * n) return "Con periodo " + n + " hacen falta al menos " + (2 * n) + " sesiones; has puesto " + S.length + ".";
+var tr = 0, pm = 0, mm = 0, pdi = 0, mdi = 0, dx = [], adx = null, adxPrev = null;
+for (i = 1; i < S.length; i++) {
+  var h = S[i][0], l = S[i][1], cp = S[i - 1][2];
+  var TR = Math.max(h - l, Math.abs(h - cp), Math.abs(l - cp));
+  var up = h - S[i - 1][0], dn = S[i - 1][1] - l;
+  var P = up > dn && up > 0 ? up : 0, M = dn > up && dn > 0 ? dn : 0;
+  if (i <= n) { tr += TR; pm += P; mm += M; } else { tr = tr - tr / n + TR; pm = pm - pm / n + P; mm = mm - mm / n + M; }
+  if (i >= n) {
+    pdi = tr > 0 ? 100 * pm / tr : 0; mdi = tr > 0 ? 100 * mm / tr : 0;
+    var d = pdi + mdi > 0 ? 100 * Math.abs(pdi - mdi) / (pdi + mdi) : 0;
+    dx.push(d);
+    if (dx.length === n) adx = dx.reduce(function (a, b) { return a + b; }, 0) / n;
+    else if (dx.length > n) { adxPrev = adx; adx = (adx * (n - 1) + d) / n; }
+  }
+}
+var f = adx < 20 ? "Sin tendencia clara (ADX menor de 20)" : adx < 25 ? "Tendencia débil o incipiente (ADX entre 20 y 25)" : adx < 40 ? "Tendencia fuerte (ADX entre 25 y 40)" : "Tendencia muy fuerte (ADX de 40 o más)";
+var r = [["ADX", adx, "num"], ["+DI", pdi, "num"], ["−DI", mdi, "num"], ["Fuerza", f, "texto"],
+  ["Dirección", pdi > mdi ? "Alcista: +DI por encima de −DI" : pdi < mdi ? "Bajista: −DI por encima de +DI" : "Sin dirección: +DI igual a −DI", "texto"], ["DX de la última sesión", dx[dx.length - 1], "num"]];
+if (adxPrev !== null) r.push(["ADX de la sesión anterior", adxPrev, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

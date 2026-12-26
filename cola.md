@@ -27,13 +27,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] obv-on-balance-volume — On Balance Volume (OBV) de una lista de cierres y volúmenes, y su tendencia (ahorro-e-inversion)
-- [ ] cci-indice-canal-commodities — CCI (Commodity Channel Index) a partir de máximos, mínimos y cierres (ahorro-e-inversion)
-- [ ] adx-indice-direccional-medio — ADX, +DI y −DI: fuerza de la tendencia a partir de máximos, mínimos y cierres (ahorro-e-inversion)
-- [ ] ichimoku-kinko-hyo-calcular — líneas del Ichimoku: Tenkan, Kijun, Senkou A y B (ahorro-e-inversion)
 - [ ] clausius-clapeyron-presion-vapor — ecuación de Clausius-Clapeyron: presión de vapor a otra temperatura o entalpía de vaporización (ciencia)
 - [ ] ley-raoult-presion-vapor-disolucion — ley de Raoult: presión de vapor de una disolución según la fracción molar (ciencia)
-- [ ] parsecs-a-anos-luz — parsecs a años luz, unidades astronómicas y kilómetros, y al revés (conversores)
 - [ ] produccion-berenjena-kilos — kilos de berenjenas por planta y cuántas plantas poner para una familia (jardin-y-campo)
 - [ ] produccion-cebolla-kilos — kilos de cebollas por metro cuadrado y cuántas plantar para todo el año (jardin-y-campo)
 - [ ] produccion-sandia-melon-kilos — cuántas sandías o melones da una planta y cuántas poner (jardin-y-campo)
@@ -41,10 +36,15 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] consumo-robot-cocina-anual — cuánto gasta al año un robot de cocina tipo Thermomix según las recetas (dia-a-dia)
 - [ ] consumo-campana-extractora-anual — cuánto gasta la campana extractora al año con motor y luz (dia-a-dia)
 - [ ] tiempo-duatlon — tiempo total de un duatlón con las dos carreras, la bici y las transiciones (deporte-y-entrenamiento)
-- [ ] precio-por-terabyte-almacenamiento — precio por TB de discos duros, SSD y nube para comparar (tecnologia-e-informatica)
 
 ## Hechas
 
+- [x] obv-on-balance-volume — publicada el 2026-12-26
+- [x] cci-indice-canal-commodities — publicada el 2026-12-26
+- [x] adx-indice-direccional-medio — publicada el 2026-12-26
+- [x] ichimoku-kinko-hyo-calcular — publicada el 2026-12-26
+- [x] parsecs-a-anos-luz — publicada el 2026-12-26
+- [x] precio-por-terabyte-almacenamiento — descartada (ya existe coste-por-tb-disco)
 - [x] ancho-banda-pantalla-hdmi — publicada el 2026-12-26
 - [x] produccion-pepino-kilos — publicada el 2026-12-26
 - [x] produccion-judias-verdes-kilos — publicada el 2026-12-26

@@ -6033,4 +6033,44 @@ return r;
         ],
         "relacionadas": ["grados-a-radianes", "grados-minutos-segundos", "pendiente-porcentaje-grados", "velocidad-angular-rpm"],
     },
+    {
+        "slug": "parsecs-a-anos-luz",
+        "titulo": "Parsecs a años luz",
+        "titulo_seo": "Convertir parsecs a años luz, unidades astronómicas y kilómetros, y al revés",
+        "categoria": "conversores",
+        "descripcion": "Pasa parsecs a años luz, unidades astronómicas, kilómetros y metros, y al revés. Incluye kiloparsecs y megaparsecs para galaxias.",
+        "palabras": ["parsec a años luz", "parsecs a años luz", "cuantos años luz es un parsec", "años luz a parsecs", "parsec a km", "megaparsec a años luz", "kiloparsec", "unidad astronomica a parsec"],
+        "intro": "Pon la distancia y elige en qué unidad está. Verás el equivalente en parsecs, años luz, unidades astronómicas, kilómetros y metros.",
+        "campos": [
+            {"id": "x", "etiqueta": "Distancia", "valor": 1.3, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad de la distancia", "tipo": "opciones", "valor": "pc",
+             "opciones": [("pc", "Parsecs (pc)"), ("kpc", "Kiloparsecs (kpc)"), ("mpc", "Megaparsecs (Mpc)"), ("al", "Años luz"), ("ua", "Unidades astronómicas (ua)"), ("km", "Kilómetros")]},
+        ],
+        "calculo": r"""
+function g(x) { if (x === 0) return "0"; var a = Math.abs(x); var s = (a >= 0.001 && a < 1e9) ? String(+x.toPrecision(6)) : (function (z) { var q = z.split("e"); return String(+q[0]) + " × 10^" + (+q[1]); })(x.toExponential(4)); var p = s.split(" "); var e = p[0].split("."); e[0] = e[0].replace(/\B(?=(\d{3})+(?!\d))/g, "."); p[0] = e.join(","); return p.join(" "); }
+var x = +v.x;
+if (!(x > 0)) return "Pon una distancia mayor que 0.";
+var UA = 149597870700, PC = UA * 648000 / Math.PI, AL = 9460730472580800;
+var f = {pc: PC, kpc: PC * 1e3, mpc: PC * 1e6, al: AL, ua: UA, km: 1000}[v.u];
+if (!f) return "Elige una unidad.";
+var m = x * f;
+return [["Parsecs (pc)", g(m / PC), "texto"], ["Años luz", g(m / AL), "texto"], ["Unidades astronómicas (ua)", g(m / UA), "texto"],
+  ["Kilómetros", g(m / 1000), "texto"], ["Metros", g(m), "texto"], ["Kiloparsecs (kpc)", g(m / PC / 1e3), "texto"], ["Megaparsecs (Mpc)", g(m / PC / 1e6), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un parsec es la distancia a la que una unidad astronómica (la distancia media Tierra-Sol) se ve con un ángulo de un segundo de arco. La Unión Astronómica Internacional lo fijó en 2015 como exactamente 648.000 ÷ π unidades astronómicas, y la unidad astronómica vale 149.597.870.700 m desde 2012:</p>
+<code class="formula">1 pc = 648.000 ÷ π ua ≈ 206.265 ua ≈ 3,0857 × 10¹³ km ≈ 3,2616 años luz<br>1 año luz = 9.460.730.472.580.800 m (año juliano de 365,25 días a la velocidad de la luz)</code>
+<h2>Ejemplo</h2>
+<p>Próxima Centauri, la estrella más cercana al Sol, está a unos 1,3 parsecs: <strong>4,24 años luz</strong>, unas 268.000 unidades astronómicas o 4 × 10¹³ km.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los astrónomos prefieren el parsec porque sale directamente de medir el paralaje: una estrella con un paralaje de p segundos de arco está a 1 ÷ p parsecs. Las distancias dentro de la Vía Láctea se dan en kiloparsecs (el centro de la galaxia está a unos 8 kpc) y las de otras galaxias, en megaparsecs.</p>
+""",
+        "faq": [
+            ("¿Cuántos años luz tiene un parsec?", "Unos 3,26 años luz. Al revés, un año luz son unos 0,307 parsecs."),
+            ("¿El parsec es una unidad de tiempo?", "No, es una unidad de distancia, igual que el año luz, aunque su nombre suene a otra cosa."),
+            ("¿Cuántos años luz es un megaparsec?", "Un megaparsec es un millón de parsecs, unos 3,26 millones de años luz."),
+        ],
+        "relacionadas": ["anos-luz-a-km", "ley-de-hubble-distancia", "distancia-horizonte-altura", "angstrom-a-nanometros"],
+    },
 ]

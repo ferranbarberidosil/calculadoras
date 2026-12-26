@@ -340,3 +340,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Ciencia, Conversores y Día a día: cinética de primer orden, ecuación de Arrhenius, angstroms a nanómetros, milésimas angulares a grados y MOA, y coste de calentar agua con hervidor, microondas o vitrocerámica) | 1671 |
 | 2026-12-26 | 5 (publicadas directamente, Tecnología, Jardín, Día a día y Ahorro e inversión: ancho de banda HDMI y DisplayPort, producción de pepino, judías verdes por metro de fila, coste por km de la bici eléctrica y Williams %R; descartada monotonia-carga-entrenamiento-foster por duplicada; añadidas 15 ideas nuevas a cola.md) | 1676 |
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; añadidas 15 ideas nuevas a cola.md) | 1676 |
+| 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión y Conversores: OBV, CCI, ADX con +DI y −DI, Ichimoku y parsecs a años luz; descartada precio-por-terabyte-almacenamiento por duplicada de coste-por-tb-disco) | 1681 |

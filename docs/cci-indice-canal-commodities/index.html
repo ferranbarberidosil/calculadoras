@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del CCI (Commodity Channel Index) a partir de máximos, mínimos y cierres | TodoCalcula</title>
+<meta name="description" content="Calcula el CCI de la última sesión con el precio típico, su media y la desviación media, y te dice si está por encima de +100 o por debajo de −100.">
+<link rel="canonical" href="https://todocalcula.es/cci-indice-canal-commodities/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del CCI (Commodity Channel Index) a partir de máximos, mínimos y cierres | TodoCalcula">
+<meta property="og:description" content="Calcula el CCI de la última sesión con el precio típico, su media y la desviación media, y te dice si está por encima de +100 o por debajo de −100.">
+<meta property="og:url" content="https://todocalcula.es/cci-indice-canal-commodities/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del CCI (Commodity Channel Index)", "url": "https://todocalcula.es/cci-indice-canal-commodities/", "description": "Calcula el CCI de la última sesión con el precio típico, su media y la desviación media, y te dice si está por encima de +100 o por debajo de −100.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué periodo se usa en el CCI?", "acceptedAnswer": {"@type": "Answer", "text": "Lambert usaba 20 sesiones, que es el valor más habitual. Con 14 es más rápido y con 50 o más sigue tendencias largas."}}, {"@type": "Question", "name": "¿El CCI solo sirve para materias primas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nació para materias primas, de ahí su nombre, pero se usa igual con acciones, índices o divisas."}}, {"@type": "Question", "name": "¿Por qué el CCI puede pasar de 100?", "acceptedAnswer": {"@type": "Answer", "text": "Porque no está acotado como el RSI. Mide desviaciones, así que en movimientos fuertes puede llegar a valores muy altos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del CCI (Commodity Channel Index)", "item": "https://todocalcula.es/cci-indice-canal-commodities/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del CCI (Commodity Channel Index)</span></nav>
+  <h1>Calculadora del CCI (Commodity Channel Index)</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon máximo, mínimo y cierre separados por espacios, y separa las sesiones con punto y coma.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo cierre; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85" placeholder="Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"></label><label class="campo" for="n"><span class="et">Periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="2" id="n" name="n" value="20"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El CCI, de Donald Lambert (1980), mide cuánto se aleja el precio de su media en unidades de desviación media:</p>
+<code class="formula">precio típico (PT) = (máximo + mínimo + cierre) ÷ 3<br>media = media simple del PT en n sesiones<br>desviación media = media de |PT − media| en esas n sesiones<br>CCI = (PT − media) ÷ (0,015 × desviación media)</code>
+<p>La constante 0,015 la eligió Lambert para que la mayoría de los valores, entre el 70 y el 80 %, cayeran entre −100 y +100.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 20, el precio típico de la última sesión es 65,76, la media del periodo es 59,66 y la desviación media, 3,33. El CCI sale <strong>122</strong>: el precio está muy por encima de su media, en zona de fuerza alcista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por encima de +100 el precio está inusualmente alto respecto a su media: unos lo leen como sobrecompra y otros como el inicio de una tendencia alcista. Por debajo de −100, al revés. Como no tiene límites, en tendencias fuertes puede llegar a ±200 o más. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué periodo se usa en el CCI?</summary><p>Lambert usaba 20 sesiones, que es el valor más habitual. Con 14 es más rápido y con 50 o más sigue tendencias largas.</p></details><details><summary>¿El CCI solo sirve para materias primas?</summary><p>No. Nació para materias primas, de ahí su nombre, pero se usa igual con acciones, índices o divisas.</p></details><details><summary>¿Por qué el CCI puede pasar de 100?</summary><p>Porque no está acotado como el RSI. Mide desviaciones, así que en movimientos fuertes puede llegar a valores muy altos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../bandas-bollinger-calcular/"><strong>Calculadora de bandas de Bollinger</strong><span>Calcula las bandas de Bollinger a partir de una lista de cierres: media móvil, banda superior e inferior, ancho de banda y %B del último precio.</span></a><a class="tarjeta" href="../williams-r-indicador/"><strong>Calculadora del Williams %R</strong><span>Calcula el indicador Williams %R de las últimas sesiones a partir de máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.</span></a><a class="tarjeta" href="../oscilador-estocastico-calcular/"><strong>Calculadora del oscilador estocástico (%K y %D)</strong><span>Calcula el oscilador estocástico %K y su media %D a partir de los máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var T = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene tres números: máximo, mínimo y cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  T.push((t[0] + t[1] + t[2]) / 3);
+}
+var n = Math.round(+v.n);
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+if (T.length < n) return "Hacen falta al menos " + n + " sesiones; has puesto " + T.length + ".";
+function cci(k) {
+  var m = 0, d = 0, x;
+  for (x = k - n + 1; x <= k; x++) m += T[x];
+  m /= n;
+  for (x = k - n + 1; x <= k; x++) d += Math.abs(T[x] - m);
+  d /= n;
+  return [d > 0 ? (T[k] - m) / (0.015 * d) : 0, m, d];
+}
+var u = T.length - 1, c = cci(u);
+var z = c[0] > 100 ? "Por encima de +100: fuerza alcista o sobrecompra" : c[0] < -100 ? "Por debajo de −100: fuerza bajista o sobreventa" : "Entre −100 y +100: zona normal";
+var r = [["CCI", c[0], "num"], ["Zona", z, "texto"], ["Precio típico de la última sesión", T[u], "num"], ["Media del precio típico", c[1], "num"], ["Desviación media", c[2], "num"]];
+if (u >= n) r.push(["CCI de la sesión anterior", cci(u - 1)[0], "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

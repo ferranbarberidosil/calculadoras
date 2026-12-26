@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del On Balance Volume (OBV): volumen acumulado y divergencias con el precio | TodoCalcula</title>
+<meta name="description" content="Calcula el On Balance Volume (OBV) a partir de los cierres y volúmenes de cada sesión y te dice si el volumen confirma la tendencia del precio.">
+<link rel="canonical" href="https://todocalcula.es/obv-on-balance-volume/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del On Balance Volume (OBV): volumen acumulado y divergencias con el precio | TodoCalcula">
+<meta property="og:description" content="Calcula el On Balance Volume (OBV) a partir de los cierres y volúmenes de cada sesión y te dice si el volumen confirma la tendencia del precio.">
+<meta property="og:url" content="https://todocalcula.es/obv-on-balance-volume/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del OBV (On Balance Volume)", "url": "https://todocalcula.es/obv-on-balance-volume/", "description": "Calcula el On Balance Volume (OBV) a partir de los cierres y volúmenes de cada sesión y te dice si el volumen confirma la tendencia del precio.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué mi OBV no coincide con el de mi plataforma?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el OBV depende de la sesión desde la que se empieza a acumular. Compara la dirección y las divergencias, no el número exacto."}}, {"@type": "Question", "name": "¿Qué es una divergencia del OBV?", "acceptedAnswer": {"@type": "Answer", "text": "Que el precio y el OBV se mueven en sentidos distintos. Si el precio sube y el OBV baja, la subida tiene poco volumen detrás."}}, {"@type": "Question", "name": "¿Sirve el OBV para criptomonedas?", "acceptedAnswer": {"@type": "Answer", "text": "Se puede calcular igual con cualquier activo que tenga volumen, pero el volumen de las criptomonedas varía mucho entre plataformas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del OBV (On Balance Volume)", "item": "https://todocalcula.es/obv-on-balance-volume/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del OBV (On Balance Volume)</span></nav>
+  <h1>Calculadora del OBV (On Balance Volume)</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon el cierre y el volumen separados por un espacio, y separa las sesiones con punto y coma.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: cierre volumen; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="54.16 15000; 54.75 26000; 55.91 25000; 55.75 12000; 55.2 19000; 56.27 27000; 56.77 23000; 57.29 28000; 58.02 26000; 58.84 10000; 60.07 27000; 61.25 8000; 60.54 23000; 61.39 16000; 62.64 25000; 62.9 15000; 64.13 14000; 65.28 30000; 66.18 23000; 65.85 25000" placeholder="Por ejemplo: 54.16 15000; 54.75 26000; 55.91 25000"></label><label class="campo" for="n"><span class="et">Sesiones para medir la tendencia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="10"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El On Balance Volume, de Joseph Granville, acumula el volumen sesión a sesión con el signo del movimiento del precio:</p>
+<code class="formula">si el cierre sube: OBV = OBV anterior + volumen<br>si el cierre baja: OBV = OBV anterior − volumen<br>si el cierre no cambia: OBV = OBV anterior</code>
+<p>La calculadora empieza el OBV en 0 en la primera sesión. El valor absoluto no importa: lo que cuenta es hacia dónde se mueve.</p>
+<h2>Ejemplo</h2>
+<p>Con las 20 sesiones del ejemplo, el precio sube en 15 sesiones y baja en 4. El OBV termina en <strong>244.000</strong>. En las últimas 10 sesiones el OBV ha subido 110.000 y el precio, 7,01: el volumen confirma la subida.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el precio y el OBV suben juntos, la subida viene acompañada de volumen comprador. Una divergencia (el precio marca máximos y el OBV no) puede avisar de que la tendencia pierde fuerza. Es una señal más, nunca una garantía, y en valores con poco volumen se distorsiona con facilidad. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué mi OBV no coincide con el de mi plataforma?</summary><p>Porque el OBV depende de la sesión desde la que se empieza a acumular. Compara la dirección y las divergencias, no el número exacto.</p></details><details><summary>¿Qué es una divergencia del OBV?</summary><p>Que el precio y el OBV se mueven en sentidos distintos. Si el precio sube y el OBV baja, la subida tiene poco volumen detrás.</p></details><details><summary>¿Sirve el OBV para criptomonedas?</summary><p>Se puede calcular igual con cualquier activo que tenga volumen, pero el volumen de las criptomonedas varía mucho entre plataformas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../vwap-precio-medio-ponderado-volumen/"><strong>Calculadora del VWAP (precio medio ponderado por volumen)</strong><span>Calcula el VWAP, el precio medio ponderado por volumen, de una lista de operaciones o velas, y lo compara con el último precio y con la media simple.</span></a><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../media-movil/"><strong>Calculadora de media móvil</strong><span>Calcula la media móvil simple, ponderada o exponencial de una serie de datos con el periodo que elijas. Pega los valores y listo.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var S = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 2 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " no tiene dos números: cierre y volumen.";
+  if (t[1] < 0) return "En la sesión " + (i + 1) + " el volumen es negativo.";
+  S.push(t);
+}
+if (S.length < 2) return "Hacen falta al menos 2 sesiones.";
+var n = Math.round(+v.n);
+if (!(n >= 1)) return "Las sesiones para la tendencia tienen que ser al menos 1.";
+if (n > S.length - 1) n = S.length - 1;
+var obv = [0], sube = 0, baja = 0;
+for (i = 1; i < S.length; i++) {
+  var d = S[i][0] > S[i - 1][0] ? S[i][1] : S[i][0] < S[i - 1][0] ? -S[i][1] : 0;
+  if (d > 0) sube++; else if (d < 0) baja++;
+  obv.push(obv[i - 1] + d);
+}
+var u = S.length - 1, dO = obv[u] - obv[u - n], dP = S[u][0] - S[u - n][0];
+var lect = dP > 0 && dO > 0 ? "El volumen confirma la subida" : dP < 0 && dO < 0 ? "El volumen confirma la bajada" :
+  dP > 0 && dO <= 0 ? "Divergencia bajista: el precio sube pero el OBV no" : dP < 0 && dO >= 0 ? "Divergencia alcista: el precio baja pero el OBV no" : "Precio sin cambios en el periodo";
+return [["OBV actual", obv[u], "int"], ["Cambio del OBV en las últimas " + n + " sesiones", dO, "int"],
+  ["Cambio del precio en las últimas " + n + " sesiones", dP, "num"], ["Lectura", lect, "texto"],
+  ["Sesiones al alza (suman volumen)", sube, "int"], ["Sesiones a la baja (restan volumen)", baja, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
