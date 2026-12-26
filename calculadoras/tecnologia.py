@@ -6822,4 +6822,51 @@ return r;
         ],
         "relacionadas": ["ppi-pantalla", "fps-a-milisegundos", "pulgadas-pantalla", "bitrate-streaming-obs"],
     },
+    {
+        "slug": "consumo-nas-anual",
+        "titulo": "Cuánta luz gasta un NAS encendido todo el año",
+        "titulo_seo": "Consumo de un NAS: kWh y euros al año según los discos y la hibernación",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y lo que cuesta al año un NAS encendido las 24 horas según los discos, su consumo girando y en reposo, y las horas de hibernación.",
+        "palabras": ["cuanto gasta un nas", "consumo nas al año", "consumo nas synology", "nas gasta mucha luz", "consumo disco duro nas", "hibernacion discos nas ahorro", "coste electrico nas"],
+        "intro": "Pon el consumo del NAS sin discos (viene en su ficha), cuántos discos tiene, lo que gasta cada disco girando y en reposo (en la ficha del disco) y cuántas horas al día están girando.",
+        "campos": [
+            {"id": "b", "etiqueta": "Consumo del NAS sin discos", "valor": 10, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Un NAS doméstico de 2 a 4 bahías suele gastar de 5 a 15 W sin contar los discos; uno con procesador de PC, de 15 a 30 W."},
+            {"id": "n", "etiqueta": "Número de discos", "valor": 4, "paso": 1, "min": 0},
+            {"id": "wa", "etiqueta": "Consumo de cada disco girando", "valor": 5, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Discos de 3,5″: de 3 a 8 W según el modelo. SSD: de 1 a 3 W."},
+            {"id": "wr", "etiqueta": "Consumo de cada disco en reposo (hibernando)", "valor": 0.8, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "h", "etiqueta": "Horas al día con los discos girando", "valor": 10, "paso": "any", "min": 0, "max": 24, "unidad": "h",
+             "ayuda": "Si no tienes activada la hibernación de los discos, pon 24."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var b = +v.b, n = Math.round(+v.n), wa = +v.wa, wr = +v.wr || 0, h = +v.h, p = +v.p;
+if (!(b >= 0) || !(n >= 0) || !(wa >= 0) || wr < 0) return "Los consumos y el número de discos no pueden ser negativos.";
+if (!(b + n * wa > 0)) return "Pon el consumo del NAS o de los discos.";
+if (!(h >= 0 && h <= 24)) return "Las horas al día tienen que estar entre 0 y 24.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var pa = b + n * wa, pr = b + n * wr, kd = (pa * h + pr * (24 - h)) / 1000, k = kd * 365, k24 = pa * 24 * 365 / 1000;
+var r = [["Coste al año", k * p, "eur"], ["Consumo al año (kWh)", k, "num"], ["Coste al mes", k * p / 12, "eur"], ["Potencia con los discos girando (W)", pa, "num"],
+  ["Potencia con los discos en reposo (W)", pr, "num"], ["Potencia media (W)", kd * 1000 / 24, "num"], ["De eso, los discos (kWh al año)", n * (wa * h + wr * (24 - h)) * 365 / 1000, "num"]];
+if (h < 24) r.push(["Lo que ahorras al año con la hibernación", (k24 - k) * p, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">potencia girando = NAS sin discos + discos × vatios girando<br>potencia en reposo = NAS sin discos + discos × vatios en reposo<br>kWh al año = (potencia girando × horas + potencia en reposo × (24 − horas)) ÷ 1.000 × 365</code>
+<p>Un NAS está encendido todo el año, así que lo que cuenta es su consumo medio, no el máximo. Los discos mecánicos gastan bastante mientras giran, aunque no se esté leyendo ni escribiendo nada. Si activas la hibernación, se paran tras un rato sin uso y gastan menos de 1 W cada uno.</p>
+<h2>Ejemplo</h2>
+<p>Un NAS de 10 W con 4 discos de 5 W girando 10 horas al día y a 0,8 W en reposo el resto: 30 W × 10 h + 13,2 W × 14 h = 484,8 Wh al día, 177 kWh al año. A 0,15 €/kWh, <strong>unos 26,54 € al año</strong>. Sin hibernación, con los discos siempre girando, serían 263 kWh y 39,42 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La hibernación ahorra luz y ruido, pero cada arranque de los discos tarda unos segundos y los desgasta un poco: si el NAS se usa a todas horas, puede no compensar. Los discos con más capacidad suelen gastar lo mismo que los pequeños, así que pocos discos grandes gastan menos que muchos pequeños para la misma capacidad. Si quieres ver el consumo real, mídelo con un enchufe medidor durante unos días.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta un NAS al año?", "Uno doméstico de 2 a 4 discos gasta normalmente entre 100 y 300 kWh al año, de 15 a 45 € a 0,15 €/kWh."),
+            ("¿Merece la pena la hibernación de los discos?", "Si el NAS pasa muchas horas sin uso, sí: con 4 discos de 5 W que pasan 10 horas al día parados se ahorran unos 60 kWh al año, unos 9 €. Si se usa todo el día, los arranques constantes no compensan."),
+            ("¿Gastan menos los SSD en un NAS?", "Sí: un SSD gasta de 1 a 3 W frente a los 3-8 W de un disco mecánico, pero cuesta mucho más por terabyte."),
+        ],
+        "relacionadas": ["almacenamiento-nas-anios", "coste-electrico-servidor", "consumo-router-wifi-anual", "coste-por-tb-disco"],
+    },
 ]

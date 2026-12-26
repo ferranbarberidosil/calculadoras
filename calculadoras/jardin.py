@@ -6753,4 +6753,100 @@ return r;
         ],
         "relacionadas": ["produccion-calabacin-kilos", "produccion-pepino-kilos", "huerto-metros-familia", "produccion-huerto"],
     },
+    {
+        "slug": "produccion-ajo-kilos",
+        "titulo": "Cuántos ajos da un metro cuadrado y cuántos dientes plantar",
+        "titulo_seo": "Producción de ajo: kilos por metro cuadrado y cuántos dientes plantar para todo el año",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos y cabezas de ajo salen de tu bancal y cuántos metros, dientes y cabezas de siembra hacen falta para tener ajo todo el año.",
+        "palabras": ["cuantos ajos por metro cuadrado", "produccion ajo por metro", "cuantos dientes de ajo plantar", "kilos de ajo por m2", "ajo huerto produccion", "cuantas cabezas de ajo sembrar", "marco plantacion ajo"],
+        "intro": "Pon los metros cuadrados que tienes o piensas dedicar al ajo, cuántos sois en casa, cuánto ajo coméis y cuántas semanas quieres cubrir con la cosecha.",
+        "campos": [
+            {"id": "c", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "1.2",
+             "opciones": [("1.2", "Huerto familiar con buen suelo (unos 1,2 kg/m²)"), ("0.7", "Suelo pobre o poco riego (unos 0,7 kg/m²)"), ("propio", "Mis propios kilos por metro cuadrado")]},
+            {"id": "km", "etiqueta": "Kilos por metro cuadrado", "valor": 1.2, "paso": "any", "min": 0, "unidad": "kg/m²",
+             "segun": {"c": {"1.2": None, "0.7": None}}},
+            {"id": "m2", "etiqueta": "Superficie de ajos", "valor": 4, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Ajo que come cada persona a la semana", "valor": 40, "unidad": "g", "paso": "any", "min": 0, "ayuda": "Una cabeza mediana pesa unos 50 g y un diente, de 4 a 6 g."},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 52, "unidad": "semanas", "paso": 1, "min": 1, "ayuda": "Bien secos y colgados, los ajos aguantan de 6 a 10 meses según la variedad."},
+        ],
+        "calculo": r"""
+var km = v.c === "propio" ? +v.km : Number(v.c), m2 = +v.m2, p = +v.p, cs = +v.cs / 1000, s = +v.s;
+if (!(km > 0)) return "Pon los kilos por metro cuadrado.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "El ajo por persona no puede ser negativo.";
+var nec = p * cs * s, sup = nec / km, dpm = 25;
+var r = [["Superficie que os hace falta (m²)", sup, "num"], ["Dientes que plantar para esa superficie (a 25 por m²)", Math.ceil(sup * dpm), "int"],
+  ["Cabezas de siembra para esa superficie (unos 10 dientes cada una)", Math.ceil(sup * dpm / 10), "int"], ["Ajo que coméis en ese tiempo (kg)", nec, "num"]];
+if (m2 > 0) {
+  var tot = m2 * km;
+  r.push(["Cosecha con tu superficie (kg)", tot, "num"], ["Cabezas aproximadas que cosecharás", tot / 0.05, "int"], ["Dientes para tu superficie", Math.ceil(m2 * dpm), "int"],
+    ["Semanas que os dura la cosecha", p * cs > 0 ? tot / (p * cs) : 0, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un huerto familiar, el ajo se planta diente a diente a unos 10-15 cm en filas separadas 25-30 cm, unos 25 dientes por metro cuadrado. Cada diente da una cabeza de 40 a 60 g, así que, como orientación, salen entre 0,7 y 1,5 kg por metro cuadrado. La cuenta es:</p>
+<code class="formula">lo que coméis = personas × kg por persona y semana × semanas<br>superficie necesaria = lo que coméis ÷ kg por m²<br>dientes = superficie × 25 · cabezas de siembra = dientes ÷ 10</code>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 40 g de ajo por persona y semana y quiere tener todo el año necesita 4 × 0,04 × 52 = 8,32 kg. Con 1,2 kg/m² hacen falta <strong>unos 6,9 m²</strong>, 174 dientes, que salen de unas 18 cabezas. Con 4 m² cosecharíais 4,8 kg, ajo para unas 30 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Planta solo los dientes grandes de fuera de la cabeza, que dan cabezas más grandes, y usa ajo de siembra sano en lugar del del supermercado, que puede venir tratado para que no brote o no estar adaptado a tu clima. En la mayor parte de España se planta en otoño y se cosecha a principios de verano, cuando las hojas de abajo se secan. Para la próxima temporada, guarda de la cosecha las mejores cabezas. Son valores orientativos: el suelo, el clima y la variedad cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántos dientes de ajo caben en un metro cuadrado?", "Unos 25 si los plantas a 10-15 cm en filas de 25-30 cm. Si los aprietas más, las cabezas salen más pequeñas."),
+            ("¿Cuántos kilos de ajo salen de un metro cuadrado?", "En un huerto familiar, entre 0,7 y 1,5 kg, unas 15 a 30 cabezas medianas."),
+            ("¿Cuándo se plantan los ajos?", "En la mayor parte de España, de octubre a diciembre, para cosecharlos en junio o julio. En zonas muy frías se pueden plantar a finales de invierno."),
+        ],
+        "relacionadas": ["produccion-cebolla-kilos", "huerto-metros-familia", "densidad-siembra-cultivos", "calendario-siembra-cosecha"],
+    },
+    {
+        "slug": "produccion-guisantes-habas-kilos",
+        "titulo": "Cuántos guisantes o habas da un metro de fila y cuántos sembrar",
+        "titulo_seo": "Producción de guisantes y habas: kilos por metro de fila y cuántas semillas sembrar",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de vainas y de grano desgranado salen de tus filas de guisantes o habas, y cuántos metros y semillas hacen falta.",
+        "palabras": ["cuantos guisantes por metro", "produccion guisantes huerto", "cuantas habas por metro", "produccion habas huerto", "kilos de habas por planta", "cuantas semillas de guisante sembrar", "cuantas habas sembrar"],
+        "intro": "Elige el cultivo y pon los metros de fila que tienes o piensas sembrar. Si quieres saber cuánto sembrar, pon también los kilos de grano desgranado que te gustaría cosechar.",
+        "campos": [
+            {"id": "cu", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "guisante",
+             "opciones": [("guisante", "Guisantes"), ("haba", "Habas")]},
+            {"id": "c", "etiqueta": "Condiciones", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Huerto familiar con buen suelo y riego"), ("0.6", "Suelo pobre, poco riego o mal año")]},
+            {"id": "m", "etiqueta": "Metros de fila", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "q", "etiqueta": "Grano desgranado que quieres cosechar", "valor": 3, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+var C = { guisante: [0.8, 0.4, 20, 0.25], haba: [1.2, 0.3, 8, 2] };
+var c = C[v.cu], f = Number(v.c), m = +v.m, q = +v.q || 0;
+if (!c) return "Elige el cultivo.";
+if (!(f > 0)) return "Elige las condiciones.";
+if (m < 0 || q < 0) return "Los metros y los kilos no pueden ser negativos.";
+if (!(m > 0 || q > 0)) return "Pon los metros de fila o los kilos que quieres cosechar.";
+var kv = c[0] * f, kg = kv * c[1], r = [];
+if (m > 0) r.push(["Vainas que cosecharás (kg)", kv * m, "num"], ["Grano desgranado (kg)", kg * m, "num"], ["Semillas para tus metros", Math.ceil(m * c[2]), "int"], ["Peso de esas semillas (g)", m * c[2] * c[3], "num"]);
+if (q > 0) { var mq = q / kg; r.push(["Metros de fila para " + q + " kg de grano", mq, "num"], ["Semillas para esos metros", Math.ceil(mq * c[2]), "int"], ["Vainas que tendrás que desgranar (kg)", q / c[1], "num"]); }
+r.push(["Rendimiento por metro de fila (kg de vaina)", kv, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Como orientación, en un huerto familiar con buen suelo y riego, una fila de guisantes da unos 0,8 kg de vainas frescas por metro, y una de habas, unos 1,2 kg. Al desgranarlas, el grano pesa alrededor del 40 % de la vaina en el guisante y del 30 % en la haba. La cuenta es:</p>
+<code class="formula">vainas = metros × kg de vaina por metro<br>grano = vainas × fracción de grano<br>metros necesarios = kg de grano que quieres ÷ kg de grano por metro</code>
+<p>Para las semillas se usa una siembra típica: guisantes cada 5 cm (20 por metro, de unos 0,25 g cada una) y habas a golpes de 2 semillas cada 25 cm (8 por metro, de unos 2 g cada una).</p>
+<h2>Ejemplo</h2>
+<p>Diez metros de guisantes en buenas condiciones dan unos 8 kg de vainas y <strong>3,2 kg de guisantes desgranados</strong>, y hacen falta 200 semillas, unos 50 g. Para cosechar 3 kg de grano bastan 9,4 metros de fila.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los guisantes y las habas se siembran en otoño o a finales de invierno, según la zona, y se cosechan en primavera. Recoger las vainas a menudo, cuando están tiernas, hace que la planta siga dando más. Además, como todas las leguminosas, dejan nitrógeno en el suelo, así que van bien antes de un cultivo exigente como el tomate o la calabaza. Son valores orientativos: la variedad, el clima y el riego cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántos guisantes salen de un metro de fila?", "En un huerto familiar, de 0,5 a 1 kg de vainas, que se quedan en unos 200 a 400 g de guisantes desgranados."),
+            ("¿Cuántas habas da una planta?", "Una planta de haba suele dar de 150 a 300 g de vainas, según la variedad y el año. Con 8 semillas por metro salen alrededor de 1,2 kg de vaina por metro."),
+            ("¿A qué distancia se siembran las habas?", "Es habitual sembrarlas a golpes de 2 o 3 semillas cada 20-30 cm, en filas separadas de 50 a 70 cm."),
+        ],
+        "relacionadas": ["produccion-ajo-kilos", "huerto-metros-familia", "rotacion-cultivos-huerto", "densidad-siembra-cultivos"],
+    },
 ]

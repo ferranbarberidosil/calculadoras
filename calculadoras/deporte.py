@@ -6071,4 +6071,72 @@ return [["Tiempo total", hms(tot), "texto"], ["Primera carrera", hms(c1), "texto
         ],
         "relacionadas": ["tiempo-triatlon", "ritmo-carrera", "velocidad-a-ritmo", "calorias-ciclismo"],
     },
+    {
+        "slug": "tiempo-acuatlon",
+        "titulo": "Calculadora de tiempo de acuatlón",
+        "titulo_seo": "Calculadora de acuatlón: tiempo total con las dos carreras, la natación y las transiciones",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu tiempo en un acuatlón sprint, estándar o de larga distancia según tus ritmos de carrera y de natación y las transiciones.",
+        "palabras": ["calculadora acuatlon", "tiempo acuatlon", "acuatlon distancias", "acuatlon sprint", "acuatlon estandar", "ritmo acuatlon", "cuanto se tarda en un acuatlon"],
+        "intro": "Elige la distancia y pon tus ritmos previstos. La segunda carrera suele salir más lenta que la primera porque se corre después de nadar.",
+        "campos": [
+            {"id": "dist", "etiqueta": "Distancia", "tipo": "opciones", "valor": "estandar",
+             "opciones": [("sprint", "Sprint (1,25 km / 500 m / 1,25 km)"), ("estandar", "Estándar (2,5 km / 1.000 m / 2,5 km)"), ("larga", "Larga (5 km / 2.000 m / 5 km)"),
+                          ("fria", "Estándar en aguas frías (1.000 m nadando y 5 km corriendo)"), ("otra", "Otra: pongo las distancias")]},
+            {"id": "d1", "etiqueta": "Distancia de la primera carrera", "valor": 2.5, "paso": "any", "min": 0, "unidad": "km",
+             "segun": {"dist": {"sprint": None, "estandar": None, "larga": None, "fria": None}}},
+            {"id": "dn", "etiqueta": "Distancia nadando", "valor": 1000, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"dist": {"sprint": None, "estandar": None, "larga": None, "fria": None}}},
+            {"id": "d2", "etiqueta": "Distancia de la segunda carrera", "valor": 2.5, "paso": "any", "min": 0, "unidad": "km",
+             "segun": {"dist": {"sprint": None, "estandar": None, "larga": None, "fria": None}}},
+            {"id": "m1", "etiqueta": "Ritmo de la primera carrera: minutos por km", "valor": 4, "paso": 1, "min": 0, "unidad": "min",
+             "segun": {"dist": {"fria": None}}},
+            {"id": "s1", "etiqueta": "Ritmo de la primera carrera: segundos", "valor": 45, "paso": 1, "min": 0, "max": 59, "unidad": "s",
+             "segun": {"dist": {"fria": None}}},
+            {"id": "mn", "etiqueta": "Ritmo nadando: minutos por 100 m", "valor": 2, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "sn", "etiqueta": "Ritmo nadando: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "m2", "etiqueta": "Ritmo de la segunda carrera: minutos por km", "valor": 5, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s2", "etiqueta": "Ritmo de la segunda carrera: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "t1", "etiqueta": "Transición 1 (carrera a agua)", "valor": 1, "paso": "any", "min": 0, "unidad": "min",
+             "segun": {"dist": {"fria": None}}},
+            {"id": "t2", "etiqueta": "Transición 2 (agua a carrera)", "valor": 1.5, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var D = { sprint: [1.25, 500, 1.25], estandar: [2.5, 1000, 2.5], larga: [5, 2000, 5], fria: [0, 1000, 5] };
+var d = v.dist === "otra" ? [+v.d1, +v.dn, +v.d2] : D[v.dist];
+if (!d) return "Elige la distancia.";
+if (d[0] < 0 || d[1] < 0 || d[2] < 0) return "Las distancias no pueden ser negativas.";
+var r1 = v.m1 * 60 + +v.s1, rn = v.mn * 60 + +v.sn, r2 = v.m2 * 60 + +v.s2;
+if (d[0] > 0 && !(r1 > 0)) return "Pon tu ritmo de la primera carrera.";
+if (d[1] > 0 && !(rn > 0)) return "Pon tu ritmo nadando.";
+if (d[2] > 0 && !(r2 > 0)) return "Pon tu ritmo de la segunda carrera.";
+if (v.t1 < 0 || v.t2 < 0) return "Las transiciones no pueden ser negativas.";
+var c1 = d[0] > 0 ? d[0] * r1 : 0, sn = d[1] / 100 * rn, c2 = d[2] > 0 ? d[2] * r2 : 0;
+var st = (d[0] > 0 && d[1] > 0 ? +v.t1 * 60 : 0) + (d[1] > 0 && d[2] > 0 ? +v.t2 * 60 : 0), tot = c1 + sn + c2 + st;
+if (!(tot > 0)) return "Pon las distancias y los ritmos.";
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; };
+var r = [["Tiempo total", hms(tot), "texto"]];
+if (d[0] > 0) r.push(["Primera carrera", hms(c1), "texto"]);
+r.push(["Natación", hms(sn), "texto"]);
+if (d[2] > 0) r.push(["Segunda carrera", hms(c2), "texto"]);
+r.push(["Transiciones", hms(st), "texto"], ["Peso de la natación en el tiempo total", sn / tot * 100, "pct"]);
+if (d[0] + d[2] > 0) r.push(["Ritmo medio a pie (min/km)", (function (s) { s = Math.round(s); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + s % 60; })((c1 + c2) / (d[0] + d[2])), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">primera carrera = km × ritmo por km<br>natación = metros ÷ 100 × ritmo por 100 m<br>segunda carrera = km × ritmo por km<br>total = las tres partes + las transiciones</code>
+<p>Las distancias son las del reglamento de competición de World Triathlon (anexo A): sprint, 1,25 km corriendo, 500 m nadando y 1,25 km corriendo; estándar, 2,5 km, 1.000 m y 2,5 km; y larga, 5 km, 2.000 m y 5 km. Cuando el agua está demasiado fría para nadar con poca ropa después de correr, se hace solo la natación y luego una carrera de doble distancia (1.000 m y 5 km en la estándar). Cada prueba puede cambiar las distancias: si la tuya es distinta, elige «Otra».</p>
+<h2>Ejemplo</h2>
+<p>En un acuatlón estándar a 4:45 el km la primera carrera, 2:00 los 100 m nadando y 5:00 el km la segunda, con 1 y 1,5 minutos de transiciones: 11:53 + 20:00 + 12:30 + 2:30 = <strong>46:53</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En un acuatlón la natación pesa mucho más que en un triatlón, porque no hay bici: suele ser entre un tercio y la mitad del tiempo total. La primera transición es la más complicada: hay que entrar al agua con el pulso alto, y a menudo ponerse el gorro y las gafas sobre la marcha. Calcula tu ritmo de natación en aguas abiertas, que suele ser algo más lento que en piscina.</p>
+""",
+        "faq": [
+            ("¿Qué distancias tiene un acuatlón?", "Según World Triathlon, el sprint es 1,25 km de carrera, 500 m de natación y 1,25 km de carrera; el estándar, 2,5 km, 1.000 m y 2,5 km; y el largo, 5 km, 2.000 m y 5 km."),
+            ("¿Qué es un acuatlón en aguas frías?", "Cuando el agua está fría, se elimina la primera carrera: se nada primero y después se corre el doble, por ejemplo 1.000 m y 5 km en la distancia estándar."),
+            ("¿Se nada con neopreno en un acuatlón?", "Depende de la temperatura del agua, que marca el reglamento de cada competición. Con neopreno se suele nadar más rápido, pero la transición es más lenta."),
+        ],
+        "relacionadas": ["tiempo-triatlon", "tiempo-duatlon", "ritmo-natacion", "tiempo-natacion-aguas-abiertas"],
+    },
 ]

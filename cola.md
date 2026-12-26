@@ -27,14 +27,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] consumo-nas-anual — cuánta luz gasta un NAS encendido todo el año según los discos (tecnologia-e-informatica)
-- [ ] tiempo-acuatlon — tiempo total de un acuatlón con las dos carreras, la natación y la transición (deporte-y-entrenamiento)
-- [ ] produccion-ajo-kilos — kilos de ajos por metro cuadrado y cuántos dientes plantar para todo el año (jardin-y-campo)
-- [ ] produccion-guisantes-habas-kilos — kilos de guisantes o habas por metro de fila y cuántos sembrar (jardin-y-campo)
-- [ ] coste-luz-por-receta-horno — cuánto cuesta en luz una receta concreta al horno según la potencia y los minutos (cocina-y-recetas)
+- [ ] ultimate-oscillator-indicador — Ultimate Oscillator de Larry Williams con 7, 14 y 28 sesiones (ahorro-e-inversion)
+- [ ] chaikin-money-flow-cmf — Chaikin Money Flow (CMF) a partir de máximos, mínimos, cierres y volumen (ahorro-e-inversion)
+- [ ] mfi-money-flow-index — Money Flow Index (MFI): el RSI ponderado por volumen (ahorro-e-inversion)
+- [ ] awesome-oscillator-ao — Awesome Oscillator de Bill Williams con las medias de 5 y 34 del precio medio (ahorro-e-inversion)
+- [ ] media-movil-hull-hma — media móvil de Hull (HMA) de una lista de cierres (ahorro-e-inversion)
+- [ ] temperatura-final-mezcla-calorimetria — temperatura final al mezclar dos líquidos o un sólido y un líquido a distinta temperatura (ciencia)
+- [ ] consumo-hervidor-agua-anual — cuánta luz gasta el hervidor de agua al año según las tazas al día (dia-a-dia)
+- [ ] consumo-freidora-aire-anual — cuánta luz gasta la freidora de aire al año según la potencia y los minutos (dia-a-dia)
+- [ ] coste-luz-freidora-aire-receta — cuánto cuesta en luz una receta en la freidora de aire frente al horno (cocina-y-recetas)
+- [ ] tiempo-swimrun — tiempo total de un swimrun según los tramos de nado y de carrera (deporte-y-entrenamiento)
+- [ ] produccion-puerro-kilos — kilos de puerros por metro cuadrado y cuántos plantones poner (jardin-y-campo)
+- [ ] produccion-zanahoria-kilos — kilos de zanahorias por metro cuadrado y cuántas semillas sembrar (jardin-y-campo)
+- [ ] produccion-espinaca-acelga-kilos — kilos de espinacas o acelgas por metro cuadrado y cuántas plantas poner (jardin-y-campo)
+- [ ] consumo-bomba-pozo-anual — cuánta luz gasta la bomba del pozo según los litros que saca y la altura (jardin-y-campo)
+- [ ] consumo-nevera-bebidas-anual — cuánta luz gasta una nevera pequeña de bebidas o vinoteca al año (dia-a-dia)
 
 ## Hechas
 
+- [x] consumo-nas-anual — publicada el 2026-12-26
+- [x] tiempo-acuatlon — publicada el 2026-12-26
+- [x] produccion-ajo-kilos — publicada el 2026-12-26
+- [x] produccion-guisantes-habas-kilos — publicada el 2026-12-26
+- [x] coste-luz-por-receta-horno — publicada el 2026-12-26
 - [x] aroon-indicador-calcular — publicada el 2026-12-26
 - [x] ecuacion-van-der-waals-gas-real — publicada el 2026-12-26
 - [x] consumo-vitroceramica-anual — publicada el 2026-12-26

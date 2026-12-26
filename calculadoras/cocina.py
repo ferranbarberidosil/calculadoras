@@ -7547,4 +7547,50 @@ return [["Almendra molida cruda (g)", 250 * k, "int"], ["Azúcar (g)", 250 * k, 
         ],
         "relacionadas": ["bizcocho-molde-cantidades", "cambiar-molde-receta", "masa-quesada-pasiega", "mazapan-casero-cantidades"],
     },
+    {
+        "slug": "coste-luz-por-receta-horno",
+        "titulo": "Cuánto cuesta en luz una receta al horno",
+        "titulo_seo": "Coste de luz de una receta al horno: precalentado, cocción y precio por ración",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto cuesta en luz hacer una receta al horno eléctrico según la potencia, los minutos de precalentado y de cocción, y el coste por ración.",
+        "palabras": ["cuanto cuesta encender el horno", "coste luz horno receta", "cuanto gasta el horno en una hora", "precio hacer bizcocho horno luz", "coste horno por receta", "cuanto cuesta hornear", "gasto horno electrico receta"],
+        "intro": "Pon la potencia del horno (viene en la etiqueta de la puerta o en el manual), los minutos que lo precalientas y los de cocción, y cuántas raciones salen de la receta.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia del horno", "valor": 2500, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Los hornos domésticos suelen tener entre 2.000 y 3.500 W."},
+            {"id": "pre", "etiqueta": "Minutos de precalentado", "valor": 10, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "coc", "etiqueta": "Minutos de cocción", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "fr", "etiqueta": "Temperatura de la receta", "tipo": "opciones", "valor": "0.5",
+             "opciones": [("0.4", "Baja: 150-170 °C (resistencias encendidas alrededor del 40 % del tiempo)"), ("0.5", "Media: 180-200 °C (alrededor del 50 %)"), ("0.65", "Alta: 220-250 °C o gratinar (alrededor del 65 %)")]},
+            {"id": "rac", "etiqueta": "Raciones que salen", "valor": 4, "paso": 1, "min": 1},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = +v.w, pre = +v.pre || 0, coc = +v.coc, f = Number(v.fr), rac = Math.round(+v.rac), p = +v.p;
+if (!(w > 0)) return "Pon la potencia del horno en vatios.";
+if (pre < 0) return "El precalentado no puede ser negativo.";
+if (!(coc > 0)) return "Pon los minutos de cocción.";
+if (!(f > 0)) return "Elige la temperatura de la receta.";
+if (!(rac >= 1)) return "Pon cuántas raciones salen.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+var kp = w / 1000 * pre / 60, kc = w / 1000 * f * coc / 60, k = kp + kc;
+return [["Coste de la receta", k * p, "eur"], ["Coste por ración", k * p / rac, "eur"], ["Consumo total (kWh)", k, "num"], ["Del precalentado (kWh)", kp, "num"],
+  ["De la cocción (kWh)", kc, "num"], ["Coste del precalentado", kp * p, "eur"], ["Ahorro si apagas el horno 5 minutos antes", w / 1000 * f * Math.min(5, coc) / 60 * p, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh del precalentado = potencia (W) ÷ 1.000 × minutos ÷ 60<br>kWh de la cocción = potencia (W) ÷ 1.000 × fracción encendida × minutos ÷ 60<br>coste por ración = (kWh totales × precio) ÷ raciones</code>
+<p>Mientras precalienta, el horno va a toda potencia. Cuando llega a la temperatura, el termostato enciende y apaga las resistencias para mantenerla: cuanto más alta es la temperatura, más tiempo pasan encendidas, porque el horno pierde más calor. La fracción elegida es una aproximación de ese tiempo encendido.</p>
+<h2>Ejemplo</h2>
+<p>Una receta de 45 minutos a 180 °C en un horno de 2.500 W, con 10 minutos de precalentado: 2,5 × 10 ÷ 60 = 0,42 kWh de precalentado y 2,5 × 0,5 × 45 ÷ 60 = 0,94 kWh de cocción. En total, 1,35 kWh: <strong>unos 20 céntimos</strong> a 0,15 €/kWh, 5 céntimos por ración si salen cuatro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Hornear sale más barato de lo que parece, pero el precalentado pesa mucho en las recetas cortas: en unas galletas de 12 minutos puede ser casi la mitad del gasto. Para ahorrar, aprovecha cada encendido para hornear varias cosas a la vez, no abras la puerta durante la cocción y apaga el horno unos minutos antes de acabar, que el calor residual termina el trabajo. Muchas recetas de asados y guisos al horno no necesitan precalentado.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta encender el horno una hora?", "Un horno de 2.500 W a 180-200 °C gasta de media 1,2 a 1,5 kWh en una hora, contando el precalentado: entre 18 y 23 céntimos a 0,15 €/kWh."),
+            ("¿Cuánto cuesta en luz hacer un bizcocho?", "Un bizcocho de 35-40 minutos a 180 °C con 10 de precalentado gasta alrededor de 1,2 kWh, unos 18 céntimos a 0,15 €/kWh."),
+            ("¿Gasta menos el horno con ventilador?", "Suele poder hornearse a unos 20 °C menos y a veces en menos tiempo, así que gasta algo menos para la misma receta."),
+        ],
+        "relacionadas": ["consumo-horno-electrico-anual", "coste-receta-racion", "horno-convencional-ventilador", "coste-cocinar-induccion-gas"],
+    },
 ]

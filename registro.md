@@ -346,3 +346,4 @@
 | 2026-12-26 | 0 (fin de la tanda: 15 publicadas en total; descartada 1 idea duplicada y añadidas 15 ideas nuevas a cola.md) | 1691 |
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión: TRIX, momentum y ROC, Parabolic SAR, canales de Keltner y canales de Donchian) | 1696 |
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión, Ciencia y Día a día: Aroon, ecuación de Van der Waals, consumo de la vitrocerámica o la inducción, de la plancha del pelo y coste de calentar la piscina con bomba de calor) | 1701 |
+| 2026-12-26 | 5 (publicadas directamente, Tecnología, Deporte, Jardín y Cocina: consumo de un NAS, tiempo de acuatlón, producción de ajo, de guisantes y habas, y coste de luz de una receta al horno; añadidas 15 ideas nuevas a cola.md) | 1706 |
