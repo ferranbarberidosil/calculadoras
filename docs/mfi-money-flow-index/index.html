@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del Money Flow Index (MFI): el RSI ponderado por volumen | TodoCalcula</title>
+<meta name="description" content="Calcula el Money Flow Index (MFI) de 14 sesiones con el precio típico y el volumen, y si el valor está en sobrecompra o sobreventa.">
+<link rel="canonical" href="https://todocalcula.es/mfi-money-flow-index/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del Money Flow Index (MFI): el RSI ponderado por volumen | TodoCalcula">
+<meta property="og:description" content="Calcula el Money Flow Index (MFI) de 14 sesiones con el precio típico y el volumen, y si el valor está en sobrecompra o sobreventa.">
+<meta property="og:url" content="https://todocalcula.es/mfi-money-flow-index/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del Money Flow Index (MFI)", "url": "https://todocalcula.es/mfi-money-flow-index/", "description": "Calcula el Money Flow Index (MFI) de 14 sesiones con el precio típico y el volumen, y si el valor está en sobrecompra o sobreventa.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿En qué se diferencia el MFI del RSI?", "acceptedAnswer": {"@type": "Answer", "text": "El RSI solo usa los cierres. El MFI usa el precio típico de la sesión y lo multiplica por el volumen, así que una subida con mucho volumen pesa más que una con poco."}}, {"@type": "Question", "name": "¿Qué niveles se usan en el MFI?", "acceptedAnswer": {"@type": "Answer", "text": "Lo habitual es 80 para la sobrecompra y 20 para la sobreventa. El periodo más usado es 14 sesiones."}}, {"@type": "Question", "name": "¿Qué pasa si no hay ninguna sesión bajista en el periodo?", "acceptedAnswer": {"@type": "Answer", "text": "El flujo negativo es cero y el MFI vale 100, el máximo posible."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del Money Flow Index (MFI)", "item": "https://todocalcula.es/mfi-money-flow-index/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del Money Flow Index (MFI)</span></nav>
+  <h1>Calculadora del Money Flow Index (MFI)</h1>
+  <p class="intro">Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo, el cierre y el volumen separados por espacios, y separa las sesiones con punto y coma. Con periodo 14 hacen falta al menos 15 sesiones.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ses"><span class="et">Sesiones: máximo mínimo cierre volumen; …</span><input type="text" autocomplete="off" id="ses" name="ses" value="50.26 49.71 49.93 18000; 51.74 50.8 51.12 22000; 51.59 50.75 51.37 15000; 53.51 51.86 52.62 26000; 52.71 51.89 52.22 25000; 53.63 52.18 53.0 12000; 53.14 51.91 52.76 19000; 54.91 53.19 54.03 27000; 55.7 54.53 54.91 23000; 55.58 54.88 55.1 28000; 54.58 53.75 54.16 26000; 55.72 54.19 54.75 10000; 56.9 54.95 55.91 27000; 56.13 55.37 55.75 8000; 55.56 54.5 55.2 23000; 57.14 55.69 56.27 16000; 57.61 56.5 56.77 25000; 58.22 56.46 57.29 15000; 58.6 57.68 58.02 14000; 59.31 58.0 58.84 30000; 60.59 59.55 60.07 23000; 62.03 60.91 61.25 25000; 60.86 59.62 60.54 21000; 61.71 60.53 61.39 17000; 63.37 62.16 62.64 29000; 63.2 62.69 62.9 13000; 64.85 63.51 64.13 24000; 65.83 64.38 65.28 22000; 66.55 65.78 66.18 20000; 66.24 65.18 65.85 18000" placeholder="Por ejemplo: 51.74 50.8 51.12 22000; 51.59 50.75 51.37 15000"></label><label class="campo" for="n"><span class="et">Periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="14"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El MFI, de Gene Quong y Avrum Soudack, es como el RSI pero con volumen: no solo mira si el precio sube o baja, sino cuánto dinero se mueve en cada sesión.</p>
+<code class="formula">precio típico = (máximo + mínimo + cierre) ÷ 3<br>flujo de dinero = precio típico × volumen<br>flujo positivo = suma del flujo de las sesiones en que el precio típico sube<br>flujo negativo = suma del flujo de las sesiones en que baja<br>MFI = 100 − 100 ÷ (1 + flujo positivo ÷ flujo negativo)</code>
+<p>Se suman las últimas n sesiones; cada una se compara con la anterior. Si el precio típico no cambia, esa sesión no cuenta.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 14, el flujo positivo de las últimas 14 sesiones es 15.749.827 y el negativo, 2.450.760. La relación es 6,43 y el MFI, 100 − 100 ÷ (1 + 6,43) = <strong>86,5</strong>: sobrecompra, con el flujo positivo más de seis veces mayor que el negativo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El MFI va de 0 a 100. Por encima de 80 se considera sobrecompra y por debajo de 20, sobreventa (algunos usan 90 y 10 para tener menos señales). Lo más útil son las divergencias: si el precio marca un máximo nuevo y el MFI no, la subida se hace con menos dinero. En tendencias fuertes puede quedarse mucho tiempo en los extremos. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿En qué se diferencia el MFI del RSI?</summary><p>El RSI solo usa los cierres. El MFI usa el precio típico de la sesión y lo multiplica por el volumen, así que una subida con mucho volumen pesa más que una con poco.</p></details><details><summary>¿Qué niveles se usan en el MFI?</summary><p>Lo habitual es 80 para la sobrecompra y 20 para la sobreventa. El periodo más usado es 14 sesiones.</p></details><details><summary>¿Qué pasa si no hay ninguna sesión bajista en el periodo?</summary><p>El flujo negativo es cero y el MFI vale 100, el máximo posible.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../chaikin-money-flow-cmf/"><strong>Calculadora del Chaikin Money Flow (CMF)</strong><span>Calcula el Chaikin Money Flow (CMF) de 20 o 21 sesiones a partir de máximos, mínimos, cierres y volumen, y si domina la compra o la venta.</span></a><a class="tarjeta" href="../obv-on-balance-volume/"><strong>Calculadora del OBV (On Balance Volume)</strong><span>Calcula el On Balance Volume (OBV) a partir de los cierres y volúmenes de cada sesión y te dice si el volumen confirma la tendencia del precio.</span></a><a class="tarjeta" href="../oscilador-estocastico-calcular/"><strong>Calculadora del oscilador estocástico (%K y %D)</strong><span>Calcula el oscilador estocástico %K y su media %D a partir de los máximos, mínimos y cierres, y te dice si está en sobrecompra o sobreventa.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ses", "tipo": "texto"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], V = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 4 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo, el cierre y el volumen.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (4 >= 3 && (t[2] > t[0] || t[2] < t[1])) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  if (4 === 4 && t[3] < 0) return "En la sesión " + (i + 1) + " el volumen es negativo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]); V.push(t[3]);
+}
+var N = H.length;
+
+var n = Math.round(+v.n);
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " sesiones; has puesto " + N + ".";
+var TP = [];
+for (i = 0; i < N; i++) TP[i] = (H[i] + L[i] + C[i]) / 3;
+function mfi(fin) { var p = 0, q = 0; for (var j = fin - n + 1; j <= fin; j++) { var f = TP[j] * V[j]; if (TP[j] > TP[j - 1]) p += f; else if (TP[j] < TP[j - 1]) q += f; }
+  return [q === 0 ? (p === 0 ? 50 : 100) : 100 - 100 / (1 + p / q), p, q]; }
+var u = N - 1, m = mfi(u), x = m[0];
+var lec = x >= 80 ? "Sobrecompra (80 o más)" : x <= 20 ? "Sobreventa (20 o menos)" : x > 50 ? "Zona neutra con sesgo alcista" : x < 50 ? "Zona neutra con sesgo bajista" : "Neutro";
+var r = [["Money Flow Index", x, "num"], ["Lectura", lec, "texto"], ["Flujo de dinero positivo", m[1], "num"], ["Flujo de dinero negativo", m[2], "num"],
+  ["Ratio de flujo (positivo ÷ negativo)", m[2] > 0 ? m[1] / m[2] : "Sin flujo negativo", m[2] > 0 ? "num" : "texto"], ["Precio típico de la última sesión", TP[u], "num"]];
+if (N >= n + 2) r.push(["MFI de la sesión anterior", mfi(u - 1)[0], "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

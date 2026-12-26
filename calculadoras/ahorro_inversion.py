@@ -7806,4 +7806,280 @@ return r;
         ],
         "relacionadas": ["adx-indice-direccional-medio", "canales-donchian-calcular", "oscilador-estocastico-calcular", "parabolic-sar-indicador"],
     },
+    {
+        "slug": "ultimate-oscillator-indicador",
+        "titulo": "Calculadora del Ultimate Oscillator",
+        "titulo_seo": "Calculadora del Ultimate Oscillator de Larry Williams (7, 14 y 28 sesiones)",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Ultimate Oscillator de Larry Williams con tres periodos (7, 14 y 28 sesiones) a partir de máximos, mínimos y cierres, y si hay sobrecompra.",
+        "palabras": ["ultimate oscillator", "oscilador ultimate", "oscilador definitivo", "ultimate oscillator larry williams", "calcular ultimate oscillator", "uo indicador", "ultimate oscillator 7 14 28"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo y el cierre separados por espacios, y separa las sesiones con punto y coma. Con los periodos 7, 14 y 28 hacen falta al menos 29 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre; …", "tipo": "texto", "valor": "50.26 49.71 49.93; 51.74 50.8 51.12; 51.59 50.75 51.37; 53.51 51.86 52.62; 52.71 51.89 52.22; 53.63 52.18 53.0; 53.14 51.91 52.76; 54.91 53.19 54.03; 55.7 54.53 54.91; 55.58 54.88 55.1; 54.58 53.75 54.16; 55.72 54.19 54.75; 56.9 54.95 55.91; 56.13 55.37 55.75; 55.56 54.5 55.2; 57.14 55.69 56.27; 57.61 56.5 56.77; 58.22 56.46 57.29; 58.6 57.68 58.02; 59.31 58.0 58.84; 60.59 59.55 60.07; 62.03 60.91 61.25; 60.86 59.62 60.54; 61.71 60.53 61.39; 63.37 62.16 62.64; 63.2 62.69 62.9; 64.85 63.51 64.13; 65.83 64.38 65.28; 66.55 65.78 66.18; 66.24 65.18 65.85", "ejemplo": "Por ejemplo: 51.74 50.8 51.12; 51.59 50.75 51.37"},
+            {"id": "a", "etiqueta": "Periodo corto", "valor": 7, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "b", "etiqueta": "Periodo medio", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "c", "etiqueta": "Periodo largo", "valor": 28, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], V = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo y el cierre.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (3 >= 3 && (t[2] > t[0] || t[2] < t[1])) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  if (3 === 4 && t[3] < 0) return "En la sesión " + (i + 1) + " el volumen es negativo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]); V.push(t[3]);
+}
+var N = H.length;
+
+var a = Math.round(+v.a), b = Math.round(+v.b), c = Math.round(+v.c);
+if (!(a >= 1 && b > a && c > b)) return "Los periodos tienen que ir de menor a mayor: corto < medio < largo.";
+if (N < c + 1) return "Con periodo largo " + c + " hacen falta al menos " + (c + 1) + " sesiones; has puesto " + N + ".";
+var BP = [], TR = [];
+for (i = 1; i < N; i++) { var lo = Math.min(L[i], C[i - 1]), hi = Math.max(H[i], C[i - 1]); BP[i] = C[i] - lo; TR[i] = hi - lo; }
+function med(n, fin) { var sb = 0, st = 0; for (var j = fin - n + 1; j <= fin; j++) { sb += BP[j]; st += TR[j]; } return st > 0 ? sb / st : 0.5; }
+function uo(fin) { return 100 * (4 * med(a, fin) + 2 * med(b, fin) + med(c, fin)) / 7; }
+var u = N - 1, x = uo(u), A = med(a, u), B = med(b, u), Cc = med(c, u);
+var lec = x >= 70 ? "Sobrecompra (70 o más)" : x <= 30 ? "Sobreventa (30 o menos)" : x > 50 ? "Zona neutra con sesgo alcista" : "Zona neutra con sesgo bajista";
+var r = [["Ultimate Oscillator", x, "num"], ["Lectura", lec, "texto"],
+  ["Media del periodo corto (presión compradora ÷ rango)", A, "num"], ["Media del periodo medio", B, "num"], ["Media del periodo largo", Cc, "num"],
+  ["Presión compradora de la última sesión", BP[u], "num"], ["Rango verdadero de la última sesión", TR[u], "num"]];
+if (N >= c + 2) r.push(["Ultimate Oscillator de la sesión anterior", uo(u - 1), "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Larry Williams creó en 1976 este oscilador para evitar las señales falsas de los osciladores de un solo periodo: mezcla tres periodos con más peso en el corto. En cada sesión se calculan la presión compradora (BP) y el rango verdadero (TR):</p>
+<code class="formula">BP = cierre − mínimo(mínimo de hoy, cierre de ayer)<br>TR = máximo(máximo de hoy, cierre de ayer) − mínimo(mínimo de hoy, cierre de ayer)<br>media del periodo = suma de BP ÷ suma de TR<br>UO = 100 × (4 × media de 7 + 2 × media de 14 + media de 28) ÷ 7</code>
+<p>Como cada media va de 0 a 1, el oscilador va de 0 a 100. La primera sesión solo sirve para tener el cierre de ayer.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo, las medias de 7, 14 y 28 sesiones salen 0,652, 0,605 y 0,567. El oscilador es 100 × (4 × 0,652 + 2 × 0,605 + 0,567) ÷ 7 = <strong>62,6</strong>: zona neutra con sesgo alcista, sin llegar a la sobrecompra.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por encima de 70 se habla de sobrecompra y por debajo de 30, de sobreventa. Williams no proponía operar solo por esos niveles, sino por divergencias: una señal de compra aparece cuando el precio marca un mínimo más bajo y el oscilador no, con ese mínimo del oscilador por debajo de 30, y se confirma cuando el oscilador supera el máximo que hizo entre los dos mínimos. En una tendencia fuerte puede quedarse mucho tiempo en sobrecompra. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodos usa el Ultimate Oscillator?", "Los originales son 7, 14 y 28 sesiones, cada uno el doble del anterior, con pesos 4, 2 y 1. Puedes cambiarlos, pero conviene mantener la proporción."),
+            ("¿Por qué mezcla tres periodos?", "Porque un oscilador de un solo periodo corto da muchas señales falsas. Al combinar tres, un movimiento tiene que notarse en varios plazos a la vez para llevar el oscilador a los extremos."),
+            ("¿Qué es la presión compradora?", "Lo que ha subido el cierre desde el punto más bajo entre el mínimo de hoy y el cierre de ayer. Si el cierre queda arriba del rango, la presión compradora es alta."),
+        ],
+        "relacionadas": ["oscilador-estocastico-calcular", "williams-r-indicador", "rsi-indice-fuerza-relativa", "atr-volatilidad-stop-loss"],
+    },
+    {
+        "slug": "chaikin-money-flow-cmf",
+        "titulo": "Calculadora del Chaikin Money Flow (CMF)",
+        "titulo_seo": "Calculadora del Chaikin Money Flow (CMF): flujo de dinero con máximos, mínimos, cierres y volumen",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Chaikin Money Flow (CMF) de 20 o 21 sesiones a partir de máximos, mínimos, cierres y volumen, y si domina la compra o la venta.",
+        "palabras": ["chaikin money flow", "cmf", "calcular cmf", "indicador chaikin", "flujo de dinero chaikin", "cmf 20", "money flow chaikin trading"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo, el cierre y el volumen separados por espacios, y separa las sesiones con punto y coma.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre volumen; …", "tipo": "texto", "valor": "50.26 49.71 49.93 18000; 51.74 50.8 51.12 22000; 51.59 50.75 51.37 15000; 53.51 51.86 52.62 26000; 52.71 51.89 52.22 25000; 53.63 52.18 53.0 12000; 53.14 51.91 52.76 19000; 54.91 53.19 54.03 27000; 55.7 54.53 54.91 23000; 55.58 54.88 55.1 28000; 54.58 53.75 54.16 26000; 55.72 54.19 54.75 10000; 56.9 54.95 55.91 27000; 56.13 55.37 55.75 8000; 55.56 54.5 55.2 23000; 57.14 55.69 56.27 16000; 57.61 56.5 56.77 25000; 58.22 56.46 57.29 15000; 58.6 57.68 58.02 14000; 59.31 58.0 58.84 30000; 60.59 59.55 60.07 23000; 62.03 60.91 61.25 25000; 60.86 59.62 60.54 21000; 61.71 60.53 61.39 17000; 63.37 62.16 62.64 29000; 63.2 62.69 62.9 13000; 64.85 63.51 64.13 24000; 65.83 64.38 65.28 22000; 66.55 65.78 66.18 20000; 66.24 65.18 65.85 18000", "ejemplo": "Por ejemplo: 51.74 50.8 51.12 22000; 51.59 50.75 51.37 15000"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 20, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], V = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 4 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo, el cierre y el volumen.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (4 >= 3 && (t[2] > t[0] || t[2] < t[1])) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  if (4 === 4 && t[3] < 0) return "En la sesión " + (i + 1) + " el volumen es negativo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]); V.push(t[3]);
+}
+var N = H.length;
+
+var n = Math.round(+v.n);
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n) return "Con periodo " + n + " hacen falta al menos " + n + " sesiones; has puesto " + N + ".";
+var M = [];
+for (i = 0; i < N; i++) M[i] = H[i] > L[i] ? ((C[i] - L[i]) - (H[i] - C[i])) / (H[i] - L[i]) : 0;
+function cmf(fin) { var sm = 0, sv = 0; for (var j = fin - n + 1; j <= fin; j++) { sm += M[j] * V[j]; sv += V[j]; } return sv > 0 ? sm / sv : 0; }
+var u = N - 1, x = cmf(u), sv = 0, sm = 0;
+for (i = u - n + 1; i <= u; i++) { sv += V[i]; sm += M[i] * V[i]; }
+var lec = x >= 0.25 ? "Presión compradora fuerte" : x > 0.05 ? "Predomina la compra" : x <= -0.25 ? "Presión vendedora fuerte" : x < -0.05 ? "Predomina la venta" : "Equilibrio entre compra y venta";
+function f3(z) { return z.toFixed(3).replace(".", ","); }
+var r = [["Chaikin Money Flow", f3(x), "texto"], ["Lectura", lec, "texto"], ["Volumen de flujo de dinero del periodo", sm, "num"], ["Volumen total del periodo", sv, "int"],
+  ["Multiplicador de la última sesión", f3(M[u]), "texto"]];
+if (N >= n + 1) { var x0 = cmf(u - 1); r.push(["CMF de la sesión anterior", f3(x0), "texto"]);
+  if (x0 <= 0 && x > 0) r.push(["Cruce", "Pasa a positivo en la última sesión", "texto"]); else if (x0 >= 0 && x < 0) r.push(["Cruce", "Pasa a negativo en la última sesión", "texto"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Marc Chaikin parte de una idea sencilla: si una sesión cierra cerca del máximo, ha dominado la compra; si cierra cerca del mínimo, la venta. Ese «dónde cierra» se pondera con el volumen:</p>
+<code class="formula">multiplicador = [(cierre − mínimo) − (máximo − cierre)] ÷ (máximo − mínimo)<br>volumen de flujo = multiplicador × volumen<br>CMF = suma del volumen de flujo de n sesiones ÷ suma del volumen de n sesiones</code>
+<p>El multiplicador vale +1 si cierra en el máximo, −1 si cierra en el mínimo y 0 si cierra justo en medio. Si el máximo y el mínimo coinciden, se toma 0. El CMF va de −1 a +1.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 20, la suma del volumen de flujo de las últimas 20 sesiones es 787 y el volumen total, 406.000. El CMF es 787 ÷ 406.000 = <strong>0,002</strong>: prácticamente equilibrio entre compra y venta, aunque en la última sesión pasa a positivo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un CMF positivo indica acumulación (se compra más de lo que se vende) y uno negativo, distribución. Cuanto más lejos de cero, más clara es la presión; por encima de +0,25 o por debajo de −0,25 se considera fuerte. Un precio que sube con el CMF bajando es una divergencia: la subida tiene poco apoyo del volumen. El indicador no mira los huecos entre sesiones, solo dónde cierra cada una dentro de su rango. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en el Chaikin Money Flow?", "Lo más habitual es 20 o 21 sesiones, aproximadamente un mes de bolsa."),
+            ("¿Qué diferencia hay entre el CMF y la línea de acumulación/distribución?", "Usan el mismo volumen de flujo, pero la línea A/D lo acumula desde el principio y el CMF lo suma solo en un periodo y lo divide por el volumen, así que siempre queda entre −1 y +1."),
+            ("¿Qué diferencia hay con el OBV?", "El OBV suma o resta todo el volumen según el cierre suba o baje respecto a ayer. El CMF reparte el volumen según dónde cierra la sesión dentro de su rango."),
+        ],
+        "relacionadas": ["obv-on-balance-volume", "mfi-money-flow-index", "vwap-precio-medio-ponderado-volumen", "rsi-indice-fuerza-relativa"],
+    },
+    {
+        "slug": "mfi-money-flow-index",
+        "titulo": "Calculadora del Money Flow Index (MFI)",
+        "titulo_seo": "Calculadora del Money Flow Index (MFI): el RSI ponderado por volumen",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Money Flow Index (MFI) de 14 sesiones con el precio típico y el volumen, y si el valor está en sobrecompra o sobreventa.",
+        "palabras": ["money flow index", "mfi", "calcular mfi", "indice de flujo de dinero", "mfi 14", "mfi indicador", "rsi con volumen"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo, el mínimo, el cierre y el volumen separados por espacios, y separa las sesiones con punto y coma. Con periodo 14 hacen falta al menos 15 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo cierre volumen; …", "tipo": "texto", "valor": "50.26 49.71 49.93 18000; 51.74 50.8 51.12 22000; 51.59 50.75 51.37 15000; 53.51 51.86 52.62 26000; 52.71 51.89 52.22 25000; 53.63 52.18 53.0 12000; 53.14 51.91 52.76 19000; 54.91 53.19 54.03 27000; 55.7 54.53 54.91 23000; 55.58 54.88 55.1 28000; 54.58 53.75 54.16 26000; 55.72 54.19 54.75 10000; 56.9 54.95 55.91 27000; 56.13 55.37 55.75 8000; 55.56 54.5 55.2 23000; 57.14 55.69 56.27 16000; 57.61 56.5 56.77 25000; 58.22 56.46 57.29 15000; 58.6 57.68 58.02 14000; 59.31 58.0 58.84 30000; 60.59 59.55 60.07 23000; 62.03 60.91 61.25 25000; 60.86 59.62 60.54 21000; 61.71 60.53 61.39 17000; 63.37 62.16 62.64 29000; 63.2 62.69 62.9 13000; 64.85 63.51 64.13 24000; 65.83 64.38 65.28 22000; 66.55 65.78 66.18 20000; 66.24 65.18 65.85 18000", "ejemplo": "Por ejemplo: 51.74 50.8 51.12 22000; 51.59 50.75 51.37 15000"},
+            {"id": "n", "etiqueta": "Periodo", "valor": 14, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var H = [], L = [], C = [], V = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length !== 4 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo, el mínimo, el cierre y el volumen.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  if (4 >= 3 && (t[2] > t[0] || t[2] < t[1])) return "En la sesión " + (i + 1) + " el cierre no está entre el mínimo y el máximo.";
+  if (4 === 4 && t[3] < 0) return "En la sesión " + (i + 1) + " el volumen es negativo.";
+  H.push(t[0]); L.push(t[1]); C.push(t[2]); V.push(t[3]);
+}
+var N = H.length;
+
+var n = Math.round(+v.n);
+if (!(n >= 1)) return "El periodo tiene que ser de al menos 1 sesión.";
+if (N < n + 1) return "Con periodo " + n + " hacen falta al menos " + (n + 1) + " sesiones; has puesto " + N + ".";
+var TP = [];
+for (i = 0; i < N; i++) TP[i] = (H[i] + L[i] + C[i]) / 3;
+function mfi(fin) { var p = 0, q = 0; for (var j = fin - n + 1; j <= fin; j++) { var f = TP[j] * V[j]; if (TP[j] > TP[j - 1]) p += f; else if (TP[j] < TP[j - 1]) q += f; }
+  return [q === 0 ? (p === 0 ? 50 : 100) : 100 - 100 / (1 + p / q), p, q]; }
+var u = N - 1, m = mfi(u), x = m[0];
+var lec = x >= 80 ? "Sobrecompra (80 o más)" : x <= 20 ? "Sobreventa (20 o menos)" : x > 50 ? "Zona neutra con sesgo alcista" : x < 50 ? "Zona neutra con sesgo bajista" : "Neutro";
+var r = [["Money Flow Index", x, "num"], ["Lectura", lec, "texto"], ["Flujo de dinero positivo", m[1], "num"], ["Flujo de dinero negativo", m[2], "num"],
+  ["Ratio de flujo (positivo ÷ negativo)", m[2] > 0 ? m[1] / m[2] : "Sin flujo negativo", m[2] > 0 ? "num" : "texto"], ["Precio típico de la última sesión", TP[u], "num"]];
+if (N >= n + 2) r.push(["MFI de la sesión anterior", mfi(u - 1)[0], "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El MFI, de Gene Quong y Avrum Soudack, es como el RSI pero con volumen: no solo mira si el precio sube o baja, sino cuánto dinero se mueve en cada sesión.</p>
+<code class="formula">precio típico = (máximo + mínimo + cierre) ÷ 3<br>flujo de dinero = precio típico × volumen<br>flujo positivo = suma del flujo de las sesiones en que el precio típico sube<br>flujo negativo = suma del flujo de las sesiones en que baja<br>MFI = 100 − 100 ÷ (1 + flujo positivo ÷ flujo negativo)</code>
+<p>Se suman las últimas n sesiones; cada una se compara con la anterior. Si el precio típico no cambia, esa sesión no cuenta.</p>
+<h2>Ejemplo</h2>
+<p>Con las 30 sesiones del ejemplo y periodo 14, el flujo positivo de las últimas 14 sesiones es 15.749.827 y el negativo, 2.450.760. La relación es 6,43 y el MFI, 100 − 100 ÷ (1 + 6,43) = <strong>86,5</strong>: sobrecompra, con el flujo positivo más de seis veces mayor que el negativo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El MFI va de 0 a 100. Por encima de 80 se considera sobrecompra y por debajo de 20, sobreventa (algunos usan 90 y 10 para tener menos señales). Lo más útil son las divergencias: si el precio marca un máximo nuevo y el MFI no, la subida se hace con menos dinero. En tendencias fuertes puede quedarse mucho tiempo en los extremos. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿En qué se diferencia el MFI del RSI?", "El RSI solo usa los cierres. El MFI usa el precio típico de la sesión y lo multiplica por el volumen, así que una subida con mucho volumen pesa más que una con poco."),
+            ("¿Qué niveles se usan en el MFI?", "Lo habitual es 80 para la sobrecompra y 20 para la sobreventa. El periodo más usado es 14 sesiones."),
+            ("¿Qué pasa si no hay ninguna sesión bajista en el periodo?", "El flujo negativo es cero y el MFI vale 100, el máximo posible."),
+        ],
+        "relacionadas": ["rsi-indice-fuerza-relativa", "chaikin-money-flow-cmf", "obv-on-balance-volume", "oscilador-estocastico-calcular"],
+    },
+    {
+        "slug": "awesome-oscillator-ao",
+        "titulo": "Calculadora del Awesome Oscillator (AO)",
+        "titulo_seo": "Calculadora del Awesome Oscillator de Bill Williams: medias de 5 y 34 del precio medio",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el Awesome Oscillator de Bill Williams con las medias simples de 5 y 34 sesiones del precio medio, el color de la barra y el cruce de la línea cero.",
+        "palabras": ["awesome oscillator", "oscilador asombroso", "ao bill williams", "calcular awesome oscillator", "awesome oscillator formula", "ao 5 34", "oscilador impresionante"],
+        "intro": "Pega las sesiones de la más antigua a la más reciente. En cada una pon el máximo y el mínimo separados por un espacio (si añades el cierre, se ignora), y separa las sesiones con punto y coma. Con 5 y 34 sesiones hacen falta al menos 34 sesiones.",
+        "campos": [
+            {"id": "ses", "etiqueta": "Sesiones: máximo mínimo; …", "tipo": "texto", "valor": "49.8 49.1; 50.2 49.4; 49.9 49.2; 50.5 49.7; 50.1 49.5; 50.6 49.9; 50.26 49.71; 51.74 50.8; 51.59 50.75; 53.51 51.86; 52.71 51.89; 53.63 52.18; 53.14 51.91; 54.91 53.19; 55.7 54.53; 55.58 54.88; 54.58 53.75; 55.72 54.19; 56.9 54.95; 56.13 55.37; 55.56 54.5; 57.14 55.69; 57.61 56.5; 58.22 56.46; 58.6 57.68; 59.31 58.0; 60.59 59.55; 62.03 60.91; 60.86 59.62; 61.71 60.53; 63.37 62.16; 63.2 62.69; 64.85 63.51; 65.83 64.38; 66.55 65.78; 66.24 65.18", "ejemplo": "Por ejemplo: 51.74 50.8; 51.59 50.75"},
+            {"id": "a", "etiqueta": "Media rápida", "valor": 5, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "b", "etiqueta": "Media lenta", "valor": 34, "unidad": "sesiones", "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var filas = String(v.ses || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+var P = [], i;
+for (i = 0; i < filas.length; i++) {
+  var t = filas[i].split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  if (t.length < 2 || t.length > 3 || t.some(function (x) { return !isFinite(x); })) return "La sesión " + (i + 1) + " tiene que tener el máximo y el mínimo.";
+  if (t[1] > t[0]) return "En la sesión " + (i + 1) + " el mínimo es mayor que el máximo.";
+  P.push((t[0] + t[1]) / 2);
+}
+var a = Math.round(+v.a), b = Math.round(+v.b), N = P.length;
+if (!(a >= 1 && b > a)) return "La media rápida tiene que tener menos sesiones que la lenta.";
+if (N < b) return "Con media lenta de " + b + " hacen falta al menos " + b + " sesiones; has puesto " + N + ".";
+function sma(n, fin) { var s = 0; for (var j = fin - n + 1; j <= fin; j++) s += P[j]; return s / n; }
+function ao(fin) { return sma(a, fin) - sma(b, fin); }
+var u = N - 1, x = ao(u), r = [["Awesome Oscillator", x, "num"], ["Media de " + a + " sesiones del precio medio", sma(a, u), "num"], ["Media de " + b + " sesiones del precio medio", sma(b, u), "num"]];
+if (N >= b + 1) {
+  var x0 = ao(u - 1);
+  r.push(["AO de la sesión anterior", x0, "num"], ["Barra", x > x0 ? "Verde: sube respecto a la anterior" : x < x0 ? "Roja: baja respecto a la anterior" : "Igual que la anterior", "texto"]);
+  if (x0 <= 0 && x > 0) r.push(["Cruce de la línea cero", "Alcista: pasa de negativo a positivo", "texto"]);
+  else if (x0 >= 0 && x < 0) r.push(["Cruce de la línea cero", "Bajista: pasa de positivo a negativo", "texto"]);
+  else r.push(["Cruce de la línea cero", "No hay cruce en la última sesión", "texto"]);
+}
+r.push(["Lectura", x > 0 ? "Por encima de cero: el impulso a corto plazo es alcista" : x < 0 ? "Por debajo de cero: el impulso a corto plazo es bajista" : "En cero", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Awesome Oscillator, de Bill Williams, compara el impulso de las últimas 5 sesiones con el de las últimas 34. No usa el cierre, sino el punto medio de cada sesión:</p>
+<code class="formula">precio medio = (máximo + mínimo) ÷ 2<br>AO = media simple de 5 sesiones del precio medio − media simple de 34 sesiones del precio medio</code>
+<p>Cada valor se dibuja como una barra: verde si es mayor que la anterior y roja si es menor.</p>
+<h2>Ejemplo</h2>
+<p>Con las 36 sesiones del ejemplo, la media de 5 sesiones del precio medio es 64,82 y la de 34, 56,47. El AO es 64,82 − 56,47 = <strong>8,35</strong>, y la barra es verde, porque la anterior era 8,23.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un AO positivo indica que el precio medio de los últimos días está por encima del de las últimas semanas: impulso alcista. Williams describió tres señales: el cruce de la línea cero, el «platillo» (dos barras que bajan y una que sube, todo por encima de cero, o al revés por debajo) y los «dos picos» (dos mínimos por debajo de cero con el segundo menos profundo). Como todas las medias, va con retraso respecto al precio. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre el Awesome Oscillator y el MACD?", "Los dos restan una media corta de una larga. El MACD usa medias exponenciales de 12 y 26 cierres; el AO, medias simples de 5 y 34 precios medios, y no tiene línea de señal."),
+            ("¿Qué significan las barras verdes y rojas?", "Una barra verde es mayor que la anterior y una roja, menor. No indican si el AO es positivo o negativo, sino si el impulso aumenta o disminuye."),
+            ("¿Por qué usa el precio medio y no el cierre?", "Williams consideraba que el punto medio del rango refleja mejor dónde se ha negociado la sesión que el cierre, que puede ser un precio aislado."),
+        ],
+        "relacionadas": ["macd-indicador-calcular", "momentum-tasa-cambio-roc", "media-movil", "media-movil-exponencial-ema-trading"],
+    },
+    {
+        "slug": "media-movil-hull-hma",
+        "titulo": "Calculadora de la media móvil de Hull (HMA)",
+        "titulo_seo": "Calculadora de la media móvil de Hull (HMA): fórmula, pendiente y comparación con la media simple",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la media móvil de Hull (HMA) de una lista de cierres con las medias ponderadas WMA, su pendiente y si el precio está por encima o por debajo.",
+        "palabras": ["media movil de hull", "hull moving average", "hma", "calcular hma", "hma formula", "media hull trading", "hma 9", "media movil ponderada wma"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente y elige el periodo. Con periodo n hacen falta n + √n − 1 cierres (11 con periodo 9).",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "20.1 20.4 20.2 20.8 21.1 21 21.5 21.9 21.6 22 22.4 22.1 21.8 21.5 21.9 22.3 22.8 23.1 22.9 23.4", "ejemplo": "Por ejemplo: 20.1 20.4 20.2 20.8 ..."},
+            {"id": "n", "etiqueta": "Periodo de la media", "valor": 9, "unidad": "sesiones", "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+var n = Math.round(+v.n);
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+if (!(n >= 2)) return "El periodo tiene que ser de al menos 2 sesiones.";
+var h = Math.floor(n / 2), q = Math.floor(Math.sqrt(n)), N = xs.length, need = n + q - 1;
+if (N < need) return "Con periodo " + n + " hacen falta al menos " + need + " cierres; has puesto " + N + ".";
+function wma(arr, k, fin) { var s = 0, w = 0; for (var j = 0; j < k; j++) { s += arr[fin - j] * (k - j); w += k - j; } return s / w; }
+var D = [];
+for (var i = n - 1; i < N; i++) D[i] = 2 * wma(xs, h, i) - wma(xs, n, i);
+function hma(fin) { return wma(D, q, fin); }
+var u = N - 1, x = hma(u), c = xs[u], s = 0;
+for (i = u - n + 1; i <= u; i++) s += xs[i];
+var r = [["Media de Hull (HMA)", x, "num"], ["Media ponderada de " + h + " sesiones", wma(xs, h, u), "num"], ["Media ponderada de " + n + " sesiones", wma(xs, n, u), "num"],
+  ["Media simple de " + n + " sesiones, para comparar", s / n, "num"], ["Último cierre", c, "num"],
+  ["Precio frente a la HMA", c > x ? "Por encima" : c < x ? "Por debajo" : "Igual", "texto"]];
+if (N >= need + 1) { var x0 = hma(u - 1); r.push(["HMA de la sesión anterior", x0, "num"], ["Pendiente", x > x0 ? "Sube: tendencia alcista" : x < x0 ? "Baja: tendencia bajista" : "Plana", "texto"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Alan Hull diseñó en 2005 esta media para que siga al precio casi sin retraso y siendo suave. Usa medias móviles ponderadas (WMA), en las que el cierre más reciente pesa n, el anterior n − 1 y así hasta 1:</p>
+<code class="formula">D = 2 × WMA(n ÷ 2) − WMA(n)<br>HMA = WMA de los últimos √n valores de D</code>
+<p>n ÷ 2 y √n se redondean hacia abajo: con periodo 9 se usan WMA de 4 y de 9 cierres, y la WMA final es de 3 valores. Restar la media larga del doble de la corta compensa el retraso, y la última media suaviza el resultado.</p>
+<h2>Ejemplo</h2>
+<p>Con los 20 cierres del ejemplo y periodo 9, la WMA de 4 sesiones del último día es 23,13 y la de 9, 22,70. Haciendo lo mismo en los tres últimos días y ponderando 3, 2 y 1, la HMA sale <strong>23,39</strong>, frente a una media simple de 9 sesiones de 22,42: la de Hull va mucho más pegada al último cierre (23,4).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo más habitual es mirar la pendiente: si la HMA sube, la tendencia es alcista, y si baja, bajista. Al reaccionar tan rápido, en mercados laterales cambia de dirección a menudo y da señales falsas. Por la forma en que compensa el retraso, puede pasarse de los precios: en una subida fuerte puede quedar incluso por encima del último cierre. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodo se usa en la media de Hull?", "Hull sugería periodos más cortos para operar a corto plazo y más largos para tendencias. Los más usados son 9, 16, 20 y 55 sesiones; 9 es el valor por defecto en muchas plataformas."),
+            ("¿Qué es una media móvil ponderada (WMA)?", "Una media en la que cada cierre pesa según lo reciente que es: con 4 sesiones, el último cuenta 4 veces, el anterior 3, luego 2 y el más antiguo 1, y se divide entre 10."),
+            ("¿Es mejor la HMA que la EMA?", "Reacciona antes que la EMA del mismo periodo, pero también se gira más con el ruido. Ninguna es mejor en todos los casos."),
+        ],
+        "relacionadas": ["media-movil-exponencial-ema-trading", "media-movil", "macd-indicador-calcular", "trix-indicador-triple-ema"],
+    },
 ]

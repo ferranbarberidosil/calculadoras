@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] ultimate-oscillator-indicador — Ultimate Oscillator de Larry Williams con 7, 14 y 28 sesiones (ahorro-e-inversion)
-- [ ] chaikin-money-flow-cmf — Chaikin Money Flow (CMF) a partir de máximos, mínimos, cierres y volumen (ahorro-e-inversion)
-- [ ] mfi-money-flow-index — Money Flow Index (MFI): el RSI ponderado por volumen (ahorro-e-inversion)
-- [ ] awesome-oscillator-ao — Awesome Oscillator de Bill Williams con las medias de 5 y 34 del precio medio (ahorro-e-inversion)
-- [ ] media-movil-hull-hma — media móvil de Hull (HMA) de una lista de cierres (ahorro-e-inversion)
 - [ ] temperatura-final-mezcla-calorimetria — temperatura final al mezclar dos líquidos o un sólido y un líquido a distinta temperatura (ciencia)
 - [ ] consumo-hervidor-agua-anual — cuánta luz gasta el hervidor de agua al año según las tazas al día (dia-a-dia)
 - [ ] consumo-freidora-aire-anual — cuánta luz gasta la freidora de aire al año según la potencia y los minutos (dia-a-dia)
@@ -45,6 +40,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] media-movil-hull-hma — publicada el 2026-12-26
+- [x] awesome-oscillator-ao — publicada el 2026-12-26
+- [x] mfi-money-flow-index — publicada el 2026-12-26
+- [x] chaikin-money-flow-cmf — publicada el 2026-12-26
+- [x] ultimate-oscillator-indicador — publicada el 2026-12-26
 - [x] consumo-nas-anual — publicada el 2026-12-26
 - [x] tiempo-acuatlon — publicada el 2026-12-26
 - [x] produccion-ajo-kilos — publicada el 2026-12-26
