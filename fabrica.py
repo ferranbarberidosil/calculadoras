@@ -98,6 +98,9 @@ def cabecera(titulo, descripcion, url, prefijo, extra_head=""):
 <meta property="og:url" content="{esc(url)}">
 <meta property="og:site_name" content="{esc(config.SITE_NAME)}">
 <meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{esc(titulo)}">
+<meta name="twitter:description" content="{esc(descripcion)}">
 {verif}
 <link rel="icon" href="{prefijo}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefijo}assets/estilos.css">
@@ -263,6 +266,14 @@ def tarjetas(calcs, prefijo):
     )
 
 
+# La portada solo muestra unas pocas por apartado; el buscador usa buscar.json con todas.
+PORTADA_POR_CAT = 12
+
+
+def indice_busqueda(calcs):
+    return json.dumps([[c["slug"], c["titulo"], c["descripcion"], " ".join(c.get("palabras", []))] for c in calcs], ensure_ascii=False, separators=(",", ":"))
+
+
 def pagina_portada(calcs):
     prefijo = ""
     secciones = ""
@@ -270,9 +281,11 @@ def pagina_portada(calcs):
         del_cat = [c for c in calcs if c["categoria"] == k]
         if not del_cat:
             continue
+        mas = f'<p class="ver-todas"><a href="categoria/{k}/">Ver las {len(del_cat)} calculadoras de {esc(nombre.lower())} →</a></p>' if len(del_cat) > PORTADA_POR_CAT else ""
         secciones += f"""<section class="cat" id="{k}">
   <h2><a href="categoria/{k}/">{esc(nombre)}</a> <small>{len(del_cat)}</small></h2>
-  <div class="rejilla">{tarjetas(del_cat, prefijo)}</div>
+  <div class="rejilla">{tarjetas(del_cat[:PORTADA_POR_CAT], prefijo)}</div>
+  {mas}
 </section>"""
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": config.SITE_NAME, "url": config.BASE_URL + "/", "inLanguage": "es"}
     return (
@@ -285,6 +298,7 @@ def pagina_portada(calcs):
     <input id="buscar" type="search" placeholder="Busca una calculadora: hipoteca, IVA, sueldo…" autocomplete="off">
     <p class="contador">{len(calcs)} calculadoras disponibles</p>
   </section>
+  <section id="resultados" class="cat" hidden><h2>Resultados</h2><div class="rejilla"></div></section>
   <p id="sin-resultados" class="aviso" hidden>No hay ninguna calculadora con ese nombre todavía.</p>
   {secciones}
 </main>
@@ -363,6 +377,7 @@ def generar(todas):
     if (RAIZ / "estado.json").exists():
         shutil.copy(RAIZ / "estado.json", SALIDA / "estado.json")
     escribir(SALIDA / "index.html", pagina_portada(calcs))
+    escribir(SALIDA / "buscar.json", indice_busqueda(calcs))
     escribir(SALIDA / "404.html", pagina_404())
     urls = [config.BASE_URL + "/"]
     for k in config.CATEGORIAS:
