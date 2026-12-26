@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEM de una pila: potencial estándar con el cátodo y el ánodo, energía de Gibbs y constante de equilibrio | TodoCalcula</title>
+<meta name="description" content="Calcula la fuerza electromotriz estándar de una pila con los potenciales de reducción del cátodo y del ánodo, si es espontánea, ΔG° y la constante K.">
+<link rel="canonical" href="https://todocalcula.es/fem-pila-potenciales-estandar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FEM de una pila: potencial estándar con el cátodo y el ánodo, energía de Gibbs y constante de equilibrio | TodoCalcula">
+<meta property="og:description" content="Calcula la fuerza electromotriz estándar de una pila con los potenciales de reducción del cátodo y del ánodo, si es espontánea, ΔG° y la constante K.">
+<meta property="og:url" content="https://todocalcula.es/fem-pila-potenciales-estandar/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la fem de una pila con potenciales estándar", "url": "https://todocalcula.es/fem-pila-potenciales-estandar/", "description": "Calcula la fuerza electromotriz estándar de una pila con los potenciales de reducción del cátodo y del ánodo, si es espontánea, ΔG° y la constante K.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo sé cuál es el cátodo?", "acceptedAnswer": {"@type": "Answer", "text": "En una pila que funciona, el cátodo es el electrodo con el potencial de reducción más alto y el ánodo, el más bajo. Así la fem sale positiva."}}, {"@type": "Question", "name": "¿Hay que multiplicar el potencial si ajusto la reacción?", "acceptedAnswer": {"@type": "Answer", "text": "No. El potencial es una propiedad intensiva: no cambia aunque multipliques la semirreacción para igualar los electrones. Lo que sí cambia con n es ΔG°."}}, {"@type": "Question", "name": "¿Qué pasa si las concentraciones no son 1 M?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces la fem cambia y se calcula con la ecuación de Nernst, que corrige el potencial estándar según el cociente de reacción."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la fem de una pila con potenciales estándar", "item": "https://todocalcula.es/fem-pila-potenciales-estandar/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la fem de una pila con potenciales estándar</span></nav>
+  <h1>Calculadora de la fem de una pila con potenciales estándar</h1>
+  <p class="intro">Elige el electrodo donde se produce la reducción (cátodo) y donde se produce la oxidación (ánodo). Los potenciales son los estándar de reducción a 25 °C.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="c"><span class="et">Cátodo (se reduce)</span><select id="c" name="c"><option value="Li">Li⁺/Li (−3,04 V)</option><option value="K">K⁺/K (−2,93 V)</option><option value="Ca">Ca²⁺/Ca (−2,87 V)</option><option value="Na">Na⁺/Na (−2,71 V)</option><option value="Mg">Mg²⁺/Mg (−2,37 V)</option><option value="Al">Al³⁺/Al (−1,66 V)</option><option value="Zn">Zn²⁺/Zn (−0,76 V)</option><option value="Cr">Cr³⁺/Cr (−0,74 V)</option><option value="Fe">Fe²⁺/Fe (−0,44 V)</option><option value="Cd">Cd²⁺/Cd (−0,40 V)</option><option value="Co">Co²⁺/Co (−0,28 V)</option><option value="Ni">Ni²⁺/Ni (−0,25 V)</option><option value="Sn">Sn²⁺/Sn (−0,14 V)</option><option value="Pb">Pb²⁺/Pb (−0,13 V)</option><option value="H">2H⁺/H₂ (0,00 V, electrodo de hidrógeno)</option><option value="Cu" selected>Cu²⁺/Cu (+0,34 V)</option><option value="I">I₂/I⁻ (+0,54 V)</option><option value="Fe3">Fe³⁺/Fe²⁺ (+0,77 V)</option><option value="Ag">Ag⁺/Ag (+0,80 V)</option><option value="Br">Br₂/Br⁻ (+1,07 V)</option><option value="O">O₂/H₂O en medio ácido (+1,23 V)</option><option value="Cl">Cl₂/Cl⁻ (+1,36 V)</option><option value="Au">Au³⁺/Au (+1,50 V)</option><option value="Mn">MnO₄⁻/Mn²⁺ en medio ácido (+1,51 V)</option><option value="F">F₂/F⁻ (+2,87 V)</option></select></label><label class="campo" for="a"><span class="et">Ánodo (se oxida)</span><select id="a" name="a"><option value="Li">Li⁺/Li (−3,04 V)</option><option value="K">K⁺/K (−2,93 V)</option><option value="Ca">Ca²⁺/Ca (−2,87 V)</option><option value="Na">Na⁺/Na (−2,71 V)</option><option value="Mg">Mg²⁺/Mg (−2,37 V)</option><option value="Al">Al³⁺/Al (−1,66 V)</option><option value="Zn" selected>Zn²⁺/Zn (−0,76 V)</option><option value="Cr">Cr³⁺/Cr (−0,74 V)</option><option value="Fe">Fe²⁺/Fe (−0,44 V)</option><option value="Cd">Cd²⁺/Cd (−0,40 V)</option><option value="Co">Co²⁺/Co (−0,28 V)</option><option value="Ni">Ni²⁺/Ni (−0,25 V)</option><option value="Sn">Sn²⁺/Sn (−0,14 V)</option><option value="Pb">Pb²⁺/Pb (−0,13 V)</option><option value="H">2H⁺/H₂ (0,00 V, electrodo de hidrógeno)</option><option value="Cu">Cu²⁺/Cu (+0,34 V)</option><option value="I">I₂/I⁻ (+0,54 V)</option><option value="Fe3">Fe³⁺/Fe²⁺ (+0,77 V)</option><option value="Ag">Ag⁺/Ag (+0,80 V)</option><option value="Br">Br₂/Br⁻ (+1,07 V)</option><option value="O">O₂/H₂O en medio ácido (+1,23 V)</option><option value="Cl">Cl₂/Cl⁻ (+1,36 V)</option><option value="Au">Au³⁺/Au (+1,50 V)</option><option value="Mn">MnO₄⁻/Mn²⁺ en medio ácido (+1,51 V)</option><option value="F">F₂/F⁻ (+2,87 V)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">E°pila = E°cátodo − E°ánodo<br>ΔG° = −n × F × E°pila<br>K = e<sup>n × F × E° ÷ (R × T)</sup></code>
+<p>Los dos potenciales son de reducción, tal como aparecen en las tablas: en el cátodo se produce la reducción y en el ánodo la oxidación. F = 96.485 C/mol es la constante de Faraday, R = 8,314 J/(mol·K) y T = 298,15 K. n es el número de electrones de la reacción ajustada: el mínimo común múltiplo de los de las dos semirreacciones. Los potenciales estándar a 25 °C son los que dan las tablas de referencia (CRC Handbook of Chemistry and Physics), redondeados a dos decimales.</p>
+<h2>Ejemplo</h2>
+<p>En la pila Daniell, el cobre se reduce (Cu²⁺/Cu, +0,34 V) y el cinc se oxida (Zn²⁺/Zn, −0,76 V): E° = 0,34 − (−0,76) = <strong>1,10 V</strong>. Con n = 2, ΔG° = −2 × 96.485 × 1,10 = −212,3 kJ/mol, y la constante de equilibrio es enorme, unos 1,5 × 10<sup>37</sup>: la reacción va prácticamente completa.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la fem sale positiva, la pila funciona espontáneamente; si sale negativa, la reacción va al revés y habría que intercambiar los electrodos (o aplicar corriente, como en una electrólisis). Los valores son en condiciones estándar: disoluciones 1 M, gases a 1 bar y 25 °C. Con otras concentraciones, el potencial real se calcula con la ecuación de Nernst.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo sé cuál es el cátodo?</summary><p>En una pila que funciona, el cátodo es el electrodo con el potencial de reducción más alto y el ánodo, el más bajo. Así la fem sale positiva.</p></details><details><summary>¿Hay que multiplicar el potencial si ajusto la reacción?</summary><p>No. El potencial es una propiedad intensiva: no cambia aunque multipliques la semirreacción para igualar los electrones. Lo que sí cambia con n es ΔG°.</p></details><details><summary>¿Qué pasa si las concentraciones no son 1 M?</summary><p>Entonces la fem cambia y se calcula con la ecuación de Nernst, que corrige el potencial estándar según el cociente de reacción.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-nernst-potencial/"><strong>Calculadora de la ecuación de Nernst</strong><span>Calcula con la ecuación de Nernst el potencial de un electrodo o de una pila fuera de las condiciones estándar, según las concentraciones y la temperatura.</span></a><a class="tarjeta" href="../energia-libre-gibbs-espontaneidad/"><strong>Calculadora de la energía libre de Gibbs (ΔG = ΔH − TΔS)</strong><span>Calcula la energía libre de Gibbs ΔG = ΔH − TΔS, si la reacción es espontánea, a qué temperatura cambia y la constante de equilibrio K.</span></a><a class="tarjeta" href="../constante-equilibrio-quimico-kc/"><strong>Constante de equilibrio Kc y cociente de reacción Q</strong><span>Calcula la constante de equilibrio Kc de una reacción aA + bB ⇌ cC + dD con las concentraciones, o compara Q con Kc para saber hacia dónde se desplaza.</span></a><a class="tarjeta" href="../entalpia-reaccion-energias-enlace/"><strong>Calculadora de la entalpía de reacción con energías de enlace</strong><span>Calcula la entalpía aproximada de una reacción con las energías de enlace medias: suma de los enlaces que se rompen menos los que se forman.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "c", "tipo": "opciones"}, {"id": "a", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var P = {Li: [-3.04, 1], K: [-2.93, 1], Ca: [-2.87, 2], Na: [-2.71, 1], Mg: [-2.37, 2], Al: [-1.66, 3], Zn: [-0.76, 2], Cr: [-0.74, 3], Fe: [-0.44, 2], Cd: [-0.40, 2],
+  Co: [-0.28, 2], Ni: [-0.25, 2], Sn: [-0.14, 2], Pb: [-0.13, 2], H: [0, 2], Cu: [0.34, 2], I: [0.54, 2], Fe3: [0.77, 1], Ag: [0.80, 1], Br: [1.07, 2],
+  O: [1.23, 4], Cl: [1.36, 2], Au: [1.50, 3], Mn: [1.51, 5], F: [2.87, 2]};
+var c = P[v.c], a = P[v.a];
+if (!c || !a) return "Elige el cátodo y el ánodo.";
+if (v.c === v.a) return "El cátodo y el ánodo tienen que ser distintos.";
+function mcd(x, y) { return y ? mcd(y, x % y) : x; }
+var e = c[0] - a[0], n = c[1] * a[1] / mcd(c[1], a[1]), F = 96485, R = 8.314, T = 298.15;
+var dg = -n * F * e / 1000, lk = n * F * e / (R * T) / Math.LN10;
+var k = Math.abs(lk) < 4 ? Math.pow(10, lk).toPrecision(3).replace(".", ",") : (Math.pow(10, lk - Math.floor(lk))).toFixed(2).replace(".", ",") + " × 10^" + Math.floor(lk);
+return [["FEM estándar de la pila (V)", e, "num"], ["¿Es espontánea?", e > 0 ? "Sí: funciona como pila tal como está montada" : e < 0 ? "No: funcionaría al revés (intercambia cátodo y ánodo)" : "Está en equilibrio", "texto"],
+  ["Potencial del cátodo (V)", c[0], "num"], ["Potencial del ánodo (V)", a[0], "num"], ["Electrones intercambiados (n)", n, "int"],
+  ["Energía de Gibbs estándar ΔG° (kJ/mol)", dg, "num"], ["Constante de equilibrio K a 25 °C", k, "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

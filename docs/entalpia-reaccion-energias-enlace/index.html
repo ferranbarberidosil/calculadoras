@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entalpía de reacción con energías de enlace: enlaces rotos menos enlaces formados | TodoCalcula</title>
+<meta name="description" content="Calcula la entalpía aproximada de una reacción con las energías de enlace medias: suma de los enlaces que se rompen menos los que se forman.">
+<link rel="canonical" href="https://todocalcula.es/entalpia-reaccion-energias-enlace/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Entalpía de reacción con energías de enlace: enlaces rotos menos enlaces formados | TodoCalcula">
+<meta property="og:description" content="Calcula la entalpía aproximada de una reacción con las energías de enlace medias: suma de los enlaces que se rompen menos los que se forman.">
+<meta property="og:url" content="https://todocalcula.es/entalpia-reaccion-energias-enlace/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la entalpía de reacción con energías de enlace", "url": "https://todocalcula.es/entalpia-reaccion-energias-enlace/", "description": "Calcula la entalpía aproximada de una reacción con las energías de enlace medias: suma de los enlaces que se rompen menos los que se forman.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué se restan los enlaces formados?", "acceptedAnswer": {"@type": "Answer", "text": "Porque formar un enlace libera energía. La entalpía es lo que cuesta romper los enlaces de los reactivos menos lo que se recupera al formar los de los productos."}}, {"@type": "Question", "name": "¿Por qué no coincide con la entalpía de los libros?", "acceptedAnswer": {"@type": "Answer", "text": "Porque las energías de enlace son medias de muchas moléculas. El resultado suele desviarse unos pocos kJ/mol, o más si hay líquidos o sólidos."}}, {"@type": "Question", "name": "¿Qué energía tiene el doble enlace C=O?", "acceptedAnswer": {"@type": "Answer", "text": "De media, unos 799 kJ/mol, el valor que se usa para el CO2. En aldehídos y cetonas es algo menor, unos 745 kJ/mol."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la entalpía de reacción con energías de enlace", "item": "https://todocalcula.es/entalpia-reaccion-energias-enlace/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la entalpía de reacción con energías de enlace</span></nav>
+  <h1>Calculadora de la entalpía de reacción con energías de enlace</h1>
+  <p class="intro">Escribe los enlaces que se rompen en los reactivos y los que se forman en los productos, cada uno con cuántas veces aparece. Usa - para simple, = para doble y # para triple (por ejemplo, C-H 4; O=O 2). Si quieres usar tu propio valor, añade la energía en kJ/mol después del número (C-H 4 412).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="rot"><span class="et">Enlaces que se rompen (reactivos)</span><input type="text" autocomplete="off" id="rot" name="rot" value="C-H 4; O=O 2" placeholder="Por ejemplo: C-H 4; O=O 2"></label><label class="campo" for="for"><span class="et">Enlaces que se forman (productos)</span><input type="text" autocomplete="off" id="for" name="for" value="C=O 2; O-H 4" placeholder="Por ejemplo: C=O 2; O-H 4"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Romper un enlace cuesta energía y formarlo la libera. Con las energías de enlace medias se puede estimar la entalpía de una reacción en fase gaseosa:</p>
+<code class="formula">ΔH ≈ Σ energías de los enlaces que se rompen − Σ energías de los enlaces que se forman</code>
+<p>Se usan las energías medias de enlace en kJ/mol que recogen los libros de química general: C–H 413, C–C 348, C=C 614, C≡C 839, O–H 463, O=O 495, C=O 799, C–O 358, H–H 436, N≡N 941, N–H 391, H–Cl 431, Cl–Cl 242, entre otras. Si el enunciado da otros valores, añádelos después del número de enlaces.</p>
+<h2>Ejemplo</h2>
+<p>En la combustión del metano, CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O, se rompen 4 enlaces C–H y 2 O=O: 4 × 413 + 2 × 495 = 2.642 kJ. Se forman 2 enlaces C=O y 4 O–H: 2 × 799 + 4 × 463 = 3.450 kJ. La entalpía es 2.642 − 3.450 = <strong>−808 kJ/mol</strong>: exotérmica. El valor real con agua en vapor es de unos −802 kJ/mol.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si sale negativo, los enlaces de los productos son más fuertes que los de los reactivos y la reacción desprende calor. El resultado es una aproximación: la energía real de un enlace cambia según la molécula, y el método solo vale para sustancias en estado gaseoso. Para un valor exacto se usan las entalpías de formación con la ley de Hess.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué se restan los enlaces formados?</summary><p>Porque formar un enlace libera energía. La entalpía es lo que cuesta romper los enlaces de los reactivos menos lo que se recupera al formar los de los productos.</p></details><details><summary>¿Por qué no coincide con la entalpía de los libros?</summary><p>Porque las energías de enlace son medias de muchas moléculas. El resultado suele desviarse unos pocos kJ/mol, o más si hay líquidos o sólidos.</p></details><details><summary>¿Qué energía tiene el doble enlace C=O?</summary><p>De media, unos 799 kJ/mol, el valor que se usa para el CO2. En aldehídos y cetonas es algo menor, unos 745 kJ/mol.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-hess-entalpia/"><strong>Calculadora de la ley de Hess: entalpía de reacción</strong><span>Calcula la entalpía de una reacción a partir de las entalpías de formación de reactivos y productos (ley de Hess) y si es exotérmica o endotérmica.</span></a><a class="tarjeta" href="../energia-libre-gibbs-espontaneidad/"><strong>Calculadora de la energía libre de Gibbs (ΔG = ΔH − TΔS)</strong><span>Calcula la energía libre de Gibbs ΔG = ΔH − TΔS, si la reacción es espontánea, a qué temperatura cambia y la constante de equilibrio K.</span></a><a class="tarjeta" href="../ecuacion-nernst-potencial/"><strong>Calculadora de la ecuación de Nernst</strong><span>Calcula con la ecuación de Nernst el potencial de un electrodo o de una pila fuera de las condiciones estándar, según las concentraciones y la temperatura.</span></a><a class="tarjeta" href="../fem-pila-potenciales-estandar/"><strong>Calculadora de la fem de una pila con potenciales estándar</strong><span>Calcula la fuerza electromotriz estándar de una pila con los potenciales de reducción del cátodo y del ánodo, si es espontánea, ΔG° y la constante K.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "rot", "tipo": "texto"}, {"id": "for", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var E = {"H-H": 436, "C-H": 413, "C-C": 348, "C=C": 614, "C#C": 839, "N-H": 391, "O-H": 463, "O=O": 495, "N#N": 941, "C=O": 799, "C-O": 358, "C#O": 1072,
+  "H-Cl": 431, "Cl-Cl": 242, "C-Cl": 328, "H-F": 567, "F-F": 155, "C-F": 485, "H-Br": 366, "Br-Br": 193, "H-I": 299, "I-I": 151,
+  "N-N": 163, "N=N": 418, "O-O": 146, "C-N": 293, "C=N": 615, "C#N": 891, "N=O": 607, "S-H": 339};
+function norm(b) { b = b.replace(/≡/g, "#").replace(/–|—/g, "-"); var m = b.match(/^([A-Z][a-z]?)([-=#])([A-Z][a-z]?)$/); if (!m) return null;
+  var k1 = m[1] + m[2] + m[3], k2 = m[3] + m[2] + m[1]; return E[k1] !== undefined ? k1 : E[k2] !== undefined ? k2 : k1; }
+function suma(txt, nombre) {
+  var partes = String(txt || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+  if (!partes.length) return "Escribe los enlaces que " + nombre + ".";
+  var tot = 0, n = 0;
+  for (var i = 0; i < partes.length; i++) {
+    var t = partes[i].split(/\s+/), k = norm(t[0]);
+    if (!k) return "No entiendo el enlace «" + t[0] + "». Escríbelo como C-H, O=O o N#N.";
+    var c = t.length > 1 ? parseFloat(t[1].replace(",", ".")) : 1;
+    if (!(c > 0)) return "El número de enlaces de «" + t[0] + "» tiene que ser mayor que cero.";
+    var e = t.length > 2 ? parseFloat(t[2].replace(",", ".")) : E[k];
+    if (e === undefined) return "No tengo la energía media del enlace " + k + ". Añádela después del número, en kJ/mol.";
+    if (!(e > 0)) return "La energía del enlace " + k + " tiene que ser mayor que cero.";
+    tot += c * e; n += c;
+  }
+  return [tot, n];
+}
+var a = suma(v.rot, "se rompen"); if (typeof a === "string") return a;
+var b = suma(v["for"], "se forman"); if (typeof b === "string") return b;
+var dh = a[0] - b[0];
+return [["Entalpía de reacción aproximada (kJ/mol)", dh, "num"], ["Tipo de reacción", dh < 0 ? "Exotérmica: desprende calor" : dh > 0 ? "Endotérmica: absorbe calor" : "Ni desprende ni absorbe calor", "texto"],
+  ["Energía para romper los enlaces (kJ/mol)", a[0], "num"], ["Energía que se libera al formar los enlaces (kJ/mol)", b[0], "num"],
+  ["Enlaces rotos", a[1], "num"], ["Enlaces formados", b[1], "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

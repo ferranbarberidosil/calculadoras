@@ -7137,4 +7137,54 @@ return r;
         ],
         "relacionadas": ["produccion-brocoli-coliflor-kilos", "huerto-metros-familia", "densidad-siembra-cultivos", "produccion-espinaca-acelga-kilos"],
     },
+    {
+        "slug": "produccion-remolacha-rabanos-kilos",
+        "titulo": "Cuántos kilos de remolachas o rábanos da un metro cuadrado y cuánta semilla sembrar",
+        "titulo_seo": "Producción de remolacha y rábanos: kilos por metro cuadrado y cuánta semilla sembrar",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de remolacha o rábanos salen de tu bancal, cuánta semilla hace falta y cuántos metros necesitas para tu familia.",
+        "palabras": ["cuantas remolachas por metro cuadrado", "produccion remolacha por m2", "cuantos rabanos por metro cuadrado", "semilla de rabano por metro", "kilos de remolacha huerto", "marco siembra remolacha", "cuantos rabanos sembrar"],
+        "intro": "Elige el cultivo, pon los metros cuadrados que tienes, cuántos sois en casa, cuánto coméis a la semana y cuántas semanas quieres cubrir.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "remolacha", "opciones": [["remolacha", "Remolacha de mesa"], ["rabano", "Rábano (redondo o alargado de primavera)"]]},
+            {"id": "rd", "etiqueta": "Rendimiento", "tipo": "opciones", "valor": "1", "opciones": [["1", "Huerto familiar con suelo suelto y riego"], ["0.6", "Suelo pesado, pedregoso o poco riego"]]},
+            {"id": "m2", "etiqueta": "Superficie que tienes", "valor": 2, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "cs", "etiqueta": "Lo que come cada persona a la semana", "valor": 150, "paso": "any", "min": 0, "unidad": "g", "ayuda": "Una remolacha mediana pesa unos 150 g y un rábano redondo, unos 20 g."},
+            {"id": "s", "etiqueta": "Semanas que quieres cubrir", "valor": 8, "unidad": "semanas", "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var D = {remolacha: [3, 0.15, 1.5, "8-10 cm entre plantas y 30 cm entre filas", 10], rabano: [1.5, 0.02, 2, "3-5 cm entre plantas y 15-20 cm entre filas", 4]};
+var d = D[v.c]; if (!d) return "Elige el cultivo.";
+var rd = Number(v.rd), m2 = +v.m2, p = +v.p, cs = +v.cs / 1000, s = +v.s;
+if (!(rd > 0)) return "Elige el rendimiento.";
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(cs >= 0)) return "Lo que coméis no puede ser negativo.";
+if (!(s >= 1)) return "Pon las semanas que quieres cubrir.";
+var km = d[0] * rd, kg = p * cs * s, sup = kg / km;
+var r = [["Superficie que os hace falta (m²)", sup, "num"], ["Semilla para esa superficie (g)", sup * d[2], "num"],
+  ["Kilos que coméis en ese tiempo", kg, "num"], ["Piezas aproximadas", kg / d[1], "int"], ["Kilos por metro cuadrado", km, "num"],
+  ["Marco de siembra orientativo", d[3], "texto"], ["Semanas de la siembra a la cosecha", d[4] === 4 ? "De 3 a 6" : "De 8 a 12", "texto"]];
+if (m2 > 0) { var tot = m2 * km;
+  r.push(["Cosecha con tu superficie (kg)", tot, "num"], ["Semilla para tu superficie (g)", m2 * d[2], "num"], ["Semanas que os dura", p * cs > 0 ? tot / (p * cs) : 0, "num"]); }
+if (v.c === "rabano" && s > 4) r.push(["Consejo", "Siembra en tandas cada 2-3 semanas: el rábano se pone hueco y picante si se deja en la tierra", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Como orientación para un huerto familiar con buen suelo se toma:</p>
+<code class="formula">remolacha: unos 3 kg por m², raíces de unos 150 g, 1,5 g de semilla por m²<br>rábano: unos 1,5 kg por m² en cada siembra, unos 20 g por rábano, 2 g de semilla por m²<br>superficie = kilos que coméis ÷ kilos por m²</code>
+<p>La semilla incluye lo que se pierde al aclarar: la «semilla» de la remolacha es en realidad un glomérulo con varias semillas, y de cada golpe salen dos o tres plantas, de las que se deja la más fuerte. Con suelo pesado o poco riego se multiplica la cosecha por 0,6.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de cuatro que come 150 g de remolacha por persona a la semana durante 8 semanas necesita 4,8 kg, unas 32 remolachas. A 3 kg/m² hacen falta <strong>1,6 m²</strong> y unos 2,4 g de semilla. Con 2 m² salen unos 6 kg, para 10 semanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las dos son raíces que quieren un suelo suelto, sin piedras ni estiércol fresco. El rábano es el cultivo más rápido del huerto: en tres a seis semanas está listo, así que conviene sembrar poco y a menudo. La remolacha tarda de dos a tres meses y aguanta un tiempo en la tierra; sus hojas tiernas también se comen como las acelgas. Son valores orientativos: la variedad, el suelo y el clima cambian mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántas remolachas caben en un metro cuadrado?", "Unas 30 o 40 a 8-10 cm entre plantas y 30 cm entre filas. Si no aclaras, salen muchas pero pequeñas."),
+            ("¿Cuánto tarda un rábano en salir?", "Los rábanos redondos de primavera están listos en 3 a 6 semanas desde la siembra; los de invierno, más grandes, tardan más."),
+            ("¿Por qué los rábanos salen huecos o picantes?", "Por dejarlos demasiado tiempo en la tierra, por el calor o por falta de agua. Hay que cosecharlos en cuanto tienen el tamaño adecuado."),
+        ],
+        "relacionadas": ["produccion-zanahoria-kilos", "produccion-cebolla-kilos", "huerto-metros-familia", "densidad-siembra-cultivos"],
+    },
 ]

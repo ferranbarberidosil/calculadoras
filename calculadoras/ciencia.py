@@ -6862,4 +6862,105 @@ return r;
         ],
         "relacionadas": ["calor-especifico", "fusion-hielo-agua-mezcla", "calor-latente", "ley-enfriamiento-newton"],
     },
+    {
+        "slug": "entalpia-reaccion-energias-enlace",
+        "titulo": "Calculadora de la entalpía de reacción con energías de enlace",
+        "titulo_seo": "Entalpía de reacción con energías de enlace: enlaces rotos menos enlaces formados",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la entalpía aproximada de una reacción con las energías de enlace medias: suma de los enlaces que se rompen menos los que se forman.",
+        "palabras": ["entalpia de reaccion energias de enlace", "energia de enlace", "calcular entalpia con enlaces", "enlaces rotos menos formados", "tabla energias de enlace", "variacion de entalpia enlaces", "reaccion exotermica endotermica enlaces"],
+        "intro": "Escribe los enlaces que se rompen en los reactivos y los que se forman en los productos, cada uno con cuántas veces aparece. Usa - para simple, = para doble y # para triple (por ejemplo, C-H 4; O=O 2). Si quieres usar tu propio valor, añade la energía en kJ/mol después del número (C-H 4 412).",
+        "campos": [
+            {"id": "rot", "etiqueta": "Enlaces que se rompen (reactivos)", "tipo": "texto", "valor": "C-H 4; O=O 2", "ejemplo": "Por ejemplo: C-H 4; O=O 2"},
+            {"id": "for", "etiqueta": "Enlaces que se forman (productos)", "tipo": "texto", "valor": "C=O 2; O-H 4", "ejemplo": "Por ejemplo: C=O 2; O-H 4"},
+        ],
+        "calculo": r"""
+var E = {"H-H": 436, "C-H": 413, "C-C": 348, "C=C": 614, "C#C": 839, "N-H": 391, "O-H": 463, "O=O": 495, "N#N": 941, "C=O": 799, "C-O": 358, "C#O": 1072,
+  "H-Cl": 431, "Cl-Cl": 242, "C-Cl": 328, "H-F": 567, "F-F": 155, "C-F": 485, "H-Br": 366, "Br-Br": 193, "H-I": 299, "I-I": 151,
+  "N-N": 163, "N=N": 418, "O-O": 146, "C-N": 293, "C=N": 615, "C#N": 891, "N=O": 607, "S-H": 339};
+function norm(b) { b = b.replace(/≡/g, "#").replace(/–|—/g, "-"); var m = b.match(/^([A-Z][a-z]?)([-=#])([A-Z][a-z]?)$/); if (!m) return null;
+  var k1 = m[1] + m[2] + m[3], k2 = m[3] + m[2] + m[1]; return E[k1] !== undefined ? k1 : E[k2] !== undefined ? k2 : k1; }
+function suma(txt, nombre) {
+  var partes = String(txt || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+  if (!partes.length) return "Escribe los enlaces que " + nombre + ".";
+  var tot = 0, n = 0;
+  for (var i = 0; i < partes.length; i++) {
+    var t = partes[i].split(/\s+/), k = norm(t[0]);
+    if (!k) return "No entiendo el enlace «" + t[0] + "». Escríbelo como C-H, O=O o N#N.";
+    var c = t.length > 1 ? parseFloat(t[1].replace(",", ".")) : 1;
+    if (!(c > 0)) return "El número de enlaces de «" + t[0] + "» tiene que ser mayor que cero.";
+    var e = t.length > 2 ? parseFloat(t[2].replace(",", ".")) : E[k];
+    if (e === undefined) return "No tengo la energía media del enlace " + k + ". Añádela después del número, en kJ/mol.";
+    if (!(e > 0)) return "La energía del enlace " + k + " tiene que ser mayor que cero.";
+    tot += c * e; n += c;
+  }
+  return [tot, n];
+}
+var a = suma(v.rot, "se rompen"); if (typeof a === "string") return a;
+var b = suma(v["for"], "se forman"); if (typeof b === "string") return b;
+var dh = a[0] - b[0];
+return [["Entalpía de reacción aproximada (kJ/mol)", dh, "num"], ["Tipo de reacción", dh < 0 ? "Exotérmica: desprende calor" : dh > 0 ? "Endotérmica: absorbe calor" : "Ni desprende ni absorbe calor", "texto"],
+  ["Energía para romper los enlaces (kJ/mol)", a[0], "num"], ["Energía que se libera al formar los enlaces (kJ/mol)", b[0], "num"],
+  ["Enlaces rotos", a[1], "num"], ["Enlaces formados", b[1], "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Romper un enlace cuesta energía y formarlo la libera. Con las energías de enlace medias se puede estimar la entalpía de una reacción en fase gaseosa:</p>
+<code class="formula">ΔH ≈ Σ energías de los enlaces que se rompen − Σ energías de los enlaces que se forman</code>
+<p>Se usan las energías medias de enlace en kJ/mol que recogen los libros de química general: C–H 413, C–C 348, C=C 614, C≡C 839, O–H 463, O=O 495, C=O 799, C–O 358, H–H 436, N≡N 941, N–H 391, H–Cl 431, Cl–Cl 242, entre otras. Si el enunciado da otros valores, añádelos después del número de enlaces.</p>
+<h2>Ejemplo</h2>
+<p>En la combustión del metano, CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O, se rompen 4 enlaces C–H y 2 O=O: 4 × 413 + 2 × 495 = 2.642 kJ. Se forman 2 enlaces C=O y 4 O–H: 2 × 799 + 4 × 463 = 3.450 kJ. La entalpía es 2.642 − 3.450 = <strong>−808 kJ/mol</strong>: exotérmica. El valor real con agua en vapor es de unos −802 kJ/mol.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si sale negativo, los enlaces de los productos son más fuertes que los de los reactivos y la reacción desprende calor. El resultado es una aproximación: la energía real de un enlace cambia según la molécula, y el método solo vale para sustancias en estado gaseoso. Para un valor exacto se usan las entalpías de formación con la ley de Hess.</p>
+""",
+        "faq": [
+            ("¿Por qué se restan los enlaces formados?", "Porque formar un enlace libera energía. La entalpía es lo que cuesta romper los enlaces de los reactivos menos lo que se recupera al formar los de los productos."),
+            ("¿Por qué no coincide con la entalpía de los libros?", "Porque las energías de enlace son medias de muchas moléculas. El resultado suele desviarse unos pocos kJ/mol, o más si hay líquidos o sólidos."),
+            ("¿Qué energía tiene el doble enlace C=O?", "De media, unos 799 kJ/mol, el valor que se usa para el CO2. En aldehídos y cetonas es algo menor, unos 745 kJ/mol."),
+        ],
+        "relacionadas": ["ley-de-hess-entalpia", "energia-libre-gibbs-espontaneidad", "ecuacion-nernst-potencial", "fem-pila-potenciales-estandar"],
+    },
+    {
+        "slug": "fem-pila-potenciales-estandar",
+        "titulo": "Calculadora de la fem de una pila con potenciales estándar",
+        "titulo_seo": "FEM de una pila: potencial estándar con el cátodo y el ánodo, energía de Gibbs y constante de equilibrio",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza electromotriz estándar de una pila con los potenciales de reducción del cátodo y del ánodo, si es espontánea, ΔG° y la constante K.",
+        "palabras": ["fem de una pila", "potencial estandar de una pila", "calcular fem pila", "potenciales de reduccion", "e pila catodo menos anodo", "pila daniell fem", "fuerza electromotriz pila"],
+        "intro": "Elige el electrodo donde se produce la reducción (cátodo) y donde se produce la oxidación (ánodo). Los potenciales son los estándar de reducción a 25 °C.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cátodo (se reduce)", "tipo": "opciones", "valor": "Cu", "opciones": [["Li", "Li⁺/Li (−3,04 V)"], ["K", "K⁺/K (−2,93 V)"], ["Ca", "Ca²⁺/Ca (−2,87 V)"], ["Na", "Na⁺/Na (−2,71 V)"], ["Mg", "Mg²⁺/Mg (−2,37 V)"], ["Al", "Al³⁺/Al (−1,66 V)"], ["Zn", "Zn²⁺/Zn (−0,76 V)"], ["Cr", "Cr³⁺/Cr (−0,74 V)"], ["Fe", "Fe²⁺/Fe (−0,44 V)"], ["Cd", "Cd²⁺/Cd (−0,40 V)"], ["Co", "Co²⁺/Co (−0,28 V)"], ["Ni", "Ni²⁺/Ni (−0,25 V)"], ["Sn", "Sn²⁺/Sn (−0,14 V)"], ["Pb", "Pb²⁺/Pb (−0,13 V)"], ["H", "2H⁺/H₂ (0,00 V, electrodo de hidrógeno)"], ["Cu", "Cu²⁺/Cu (+0,34 V)"], ["I", "I₂/I⁻ (+0,54 V)"], ["Fe3", "Fe³⁺/Fe²⁺ (+0,77 V)"], ["Ag", "Ag⁺/Ag (+0,80 V)"], ["Br", "Br₂/Br⁻ (+1,07 V)"], ["O", "O₂/H₂O en medio ácido (+1,23 V)"], ["Cl", "Cl₂/Cl⁻ (+1,36 V)"], ["Au", "Au³⁺/Au (+1,50 V)"], ["Mn", "MnO₄⁻/Mn²⁺ en medio ácido (+1,51 V)"], ["F", "F₂/F⁻ (+2,87 V)"]]},
+            {"id": "a", "etiqueta": "Ánodo (se oxida)", "tipo": "opciones", "valor": "Zn", "opciones": [["Li", "Li⁺/Li (−3,04 V)"], ["K", "K⁺/K (−2,93 V)"], ["Ca", "Ca²⁺/Ca (−2,87 V)"], ["Na", "Na⁺/Na (−2,71 V)"], ["Mg", "Mg²⁺/Mg (−2,37 V)"], ["Al", "Al³⁺/Al (−1,66 V)"], ["Zn", "Zn²⁺/Zn (−0,76 V)"], ["Cr", "Cr³⁺/Cr (−0,74 V)"], ["Fe", "Fe²⁺/Fe (−0,44 V)"], ["Cd", "Cd²⁺/Cd (−0,40 V)"], ["Co", "Co²⁺/Co (−0,28 V)"], ["Ni", "Ni²⁺/Ni (−0,25 V)"], ["Sn", "Sn²⁺/Sn (−0,14 V)"], ["Pb", "Pb²⁺/Pb (−0,13 V)"], ["H", "2H⁺/H₂ (0,00 V, electrodo de hidrógeno)"], ["Cu", "Cu²⁺/Cu (+0,34 V)"], ["I", "I₂/I⁻ (+0,54 V)"], ["Fe3", "Fe³⁺/Fe²⁺ (+0,77 V)"], ["Ag", "Ag⁺/Ag (+0,80 V)"], ["Br", "Br₂/Br⁻ (+1,07 V)"], ["O", "O₂/H₂O en medio ácido (+1,23 V)"], ["Cl", "Cl₂/Cl⁻ (+1,36 V)"], ["Au", "Au³⁺/Au (+1,50 V)"], ["Mn", "MnO₄⁻/Mn²⁺ en medio ácido (+1,51 V)"], ["F", "F₂/F⁻ (+2,87 V)"]]},
+        ],
+        "calculo": r"""
+var P = {Li: [-3.04, 1], K: [-2.93, 1], Ca: [-2.87, 2], Na: [-2.71, 1], Mg: [-2.37, 2], Al: [-1.66, 3], Zn: [-0.76, 2], Cr: [-0.74, 3], Fe: [-0.44, 2], Cd: [-0.40, 2],
+  Co: [-0.28, 2], Ni: [-0.25, 2], Sn: [-0.14, 2], Pb: [-0.13, 2], H: [0, 2], Cu: [0.34, 2], I: [0.54, 2], Fe3: [0.77, 1], Ag: [0.80, 1], Br: [1.07, 2],
+  O: [1.23, 4], Cl: [1.36, 2], Au: [1.50, 3], Mn: [1.51, 5], F: [2.87, 2]};
+var c = P[v.c], a = P[v.a];
+if (!c || !a) return "Elige el cátodo y el ánodo.";
+if (v.c === v.a) return "El cátodo y el ánodo tienen que ser distintos.";
+function mcd(x, y) { return y ? mcd(y, x % y) : x; }
+var e = c[0] - a[0], n = c[1] * a[1] / mcd(c[1], a[1]), F = 96485, R = 8.314, T = 298.15;
+var dg = -n * F * e / 1000, lk = n * F * e / (R * T) / Math.LN10;
+var k = Math.abs(lk) < 4 ? Math.pow(10, lk).toPrecision(3).replace(".", ",") : (Math.pow(10, lk - Math.floor(lk))).toFixed(2).replace(".", ",") + " × 10^" + Math.floor(lk);
+return [["FEM estándar de la pila (V)", e, "num"], ["¿Es espontánea?", e > 0 ? "Sí: funciona como pila tal como está montada" : e < 0 ? "No: funcionaría al revés (intercambia cátodo y ánodo)" : "Está en equilibrio", "texto"],
+  ["Potencial del cátodo (V)", c[0], "num"], ["Potencial del ánodo (V)", a[0], "num"], ["Electrones intercambiados (n)", n, "int"],
+  ["Energía de Gibbs estándar ΔG° (kJ/mol)", dg, "num"], ["Constante de equilibrio K a 25 °C", k, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">E°pila = E°cátodo − E°ánodo<br>ΔG° = −n × F × E°pila<br>K = e<sup>n × F × E° ÷ (R × T)</sup></code>
+<p>Los dos potenciales son de reducción, tal como aparecen en las tablas: en el cátodo se produce la reducción y en el ánodo la oxidación. F = 96.485 C/mol es la constante de Faraday, R = 8,314 J/(mol·K) y T = 298,15 K. n es el número de electrones de la reacción ajustada: el mínimo común múltiplo de los de las dos semirreacciones. Los potenciales estándar a 25 °C son los que dan las tablas de referencia (CRC Handbook of Chemistry and Physics), redondeados a dos decimales.</p>
+<h2>Ejemplo</h2>
+<p>En la pila Daniell, el cobre se reduce (Cu²⁺/Cu, +0,34 V) y el cinc se oxida (Zn²⁺/Zn, −0,76 V): E° = 0,34 − (−0,76) = <strong>1,10 V</strong>. Con n = 2, ΔG° = −2 × 96.485 × 1,10 = −212,3 kJ/mol, y la constante de equilibrio es enorme, unos 1,5 × 10<sup>37</sup>: la reacción va prácticamente completa.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la fem sale positiva, la pila funciona espontáneamente; si sale negativa, la reacción va al revés y habría que intercambiar los electrodos (o aplicar corriente, como en una electrólisis). Los valores son en condiciones estándar: disoluciones 1 M, gases a 1 bar y 25 °C. Con otras concentraciones, el potencial real se calcula con la ecuación de Nernst.</p>
+""",
+        "faq": [
+            ("¿Cómo sé cuál es el cátodo?", "En una pila que funciona, el cátodo es el electrodo con el potencial de reducción más alto y el ánodo, el más bajo. Así la fem sale positiva."),
+            ("¿Hay que multiplicar el potencial si ajusto la reacción?", "No. El potencial es una propiedad intensiva: no cambia aunque multipliques la semirreacción para igualar los electrones. Lo que sí cambia con n es ΔG°."),
+            ("¿Qué pasa si las concentraciones no son 1 M?", "Entonces la fem cambia y se calcula con la ecuación de Nernst, que corrige el potencial estándar según el cociente de reacción."),
+        ],
+        "relacionadas": ["ecuacion-nernst-potencial", "energia-libre-gibbs-espontaneidad", "constante-equilibrio-quimico-kc", "entalpia-reaccion-energias-enlace"],
+    },
 ]

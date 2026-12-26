@@ -27,14 +27,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] produccion-remolacha-rabanos-kilos — kilos de remolachas o rábanos por metro cuadrado y cuánta semilla sembrar (jardin-y-campo)
-- [ ] tiempo-aquabike — tiempo total de un aquabike (natación y bici) con las distancias de World Triathlon (deporte-y-entrenamiento)
-- [ ] tiempo-cuadriatlon — tiempo total de un cuadriatlón con natación, kayak, bici y carrera (deporte-y-entrenamiento)
-- [ ] entalpia-reaccion-energias-enlace — entalpía de una reacción a partir de las energías de enlace medias (ciencia)
-- [ ] fem-pila-potenciales-estandar — fem de una pila con los potenciales estándar de reducción de los dos electrodos (ciencia)
+- [ ] indicador-vortex-vi — indicador Vortex (VI+ y VI−) con máximos, mínimos y cierres y sus cruces (ahorro-e-inversion)
+- [ ] chande-momentum-oscillator-cmo — oscilador de momento de Chande (CMO) con sobrecompra y sobreventa (ahorro-e-inversion)
+- [ ] ulcer-index-indicador — Ulcer Index: profundidad y duración de las caídas desde máximos (ahorro-e-inversion)
+- [ ] mass-index-dorsey — Mass Index de Donald Dorsey con el rango de las sesiones y la señal de giro (ahorro-e-inversion)
+- [ ] oscilador-precio-sin-tendencia-dpo — oscilador de precio sin tendencia (DPO) para ver ciclos (ahorro-e-inversion)
+- [ ] kst-know-sure-thing — indicador KST (Know Sure Thing) de Martin Pring con cuatro ROC suavizadas (ahorro-e-inversion)
+- [ ] ppo-oscilador-porcentual-precios — oscilador porcentual de precios (PPO): el MACD en porcentaje (ahorro-e-inversion)
+- [ ] tsi-true-strength-index — True Strength Index (TSI) con doble suavizado del momento (ahorro-e-inversion)
+- [ ] coste-luz-deshidratador-fruta — cuánto cuesta en luz deshidratar fruta en el deshidratador y el precio por kilo (cocina-y-recetas)
+- [ ] coste-luz-sous-vide-receta — cuánto cuesta en luz una cocción a baja temperatura (sous vide) según las horas (cocina-y-recetas)
+- [ ] coste-luz-maquina-helados — cuánto cuesta en luz e ingredientes un litro de helado en la heladera (cocina-y-recetas)
+- [ ] produccion-calabaza-kilos — kilos de calabaza por planta y por metro cuadrado y cuántas plantas poner (jardin-y-campo)
+- [ ] produccion-maiz-dulce-mazorcas — mazorcas de maíz dulce por metro cuadrado y cuántas semillas sembrar (jardin-y-campo)
+- [ ] produccion-alcachofa-kilos — kilos de alcachofas por planta y por metro cuadrado y cuántas plantas poner (jardin-y-campo)
+- [ ] tiempo-triatlon-cros — tiempo de un triatlón cros con natación, BTT y trail según los ritmos (deporte-y-entrenamiento)
 
 ## Hechas
 
+- [x] fem-pila-potenciales-estandar — publicada el 2026-12-26
+- [x] entalpia-reaccion-energias-enlace — publicada el 2026-12-26
+- [x] tiempo-cuadriatlon — publicada el 2026-12-26
+- [x] tiempo-aquabike — publicada el 2026-12-26
+- [x] produccion-remolacha-rabanos-kilos — publicada el 2026-12-26
 - [x] produccion-col-repollo-kilos — publicada el 2026-12-26
 - [x] produccion-brocoli-coliflor-kilos — publicada el 2026-12-26
 - [x] coste-luz-yogurtera-yogur — publicada el 2026-12-26

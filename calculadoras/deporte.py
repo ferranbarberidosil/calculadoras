@@ -6201,4 +6201,115 @@ return r;
         ],
         "relacionadas": ["tiempo-acuatlon", "tiempo-triatlon", "tiempo-natacion-aguas-abiertas", "ritmo-natacion"],
     },
+    {
+        "slug": "tiempo-aquabike",
+        "titulo": "Calculadora de tiempo de aquabike",
+        "titulo_seo": "Calculadora de aquabike: tiempo total con la natación, la bici y la transición",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu tiempo en un aquabike (natación y bici) estándar, de media o de larga distancia según tu ritmo nadando, tu velocidad en bici y la transición.",
+        "palabras": ["calculadora aquabike", "tiempo aquabike", "aquabike distancias", "aquabike que es", "aquabike estandar", "aquabike larga distancia", "nadar y bici competicion"],
+        "intro": "Elige la distancia y pon tu ritmo nadando, tu velocidad media en bici y lo que tardas en la transición.",
+        "campos": [
+            {"id": "dist", "etiqueta": "Distancia", "tipo": "opciones", "valor": "estandar", "opciones": [["estandar", "Estándar (1.500 m / 40 km)"], ["media", "Media distancia (1.900 m / 90 km)"], ["larga", "Larga distancia (3.000 m / 120 km)"], ["otra", "Otra: pongo las distancias"]]},
+            {"id": "dn", "etiqueta": "Distancia nadando", "valor": 1500, "paso": "any", "min": 0, "unidad": "m", "segun": {"dist": {"estandar": None, "media": None, "larga": None}}},
+            {"id": "db", "etiqueta": "Distancia en bici", "valor": 40, "paso": "any", "min": 0, "unidad": "km", "segun": {"dist": {"estandar": None, "media": None, "larga": None}}},
+            {"id": "mn", "etiqueta": "Ritmo nadando: minutos por 100 m", "valor": 2, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "sn", "etiqueta": "Ritmo nadando: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "vb", "etiqueta": "Velocidad media en bici", "valor": 30, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "t1", "etiqueta": "Transición (agua a bici)", "valor": 3, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var D = { estandar: [1500, 40], media: [1900, 90], larga: [3000, 120] };
+var d = v.dist === "otra" ? [+v.dn, +v.db] : D[v.dist];
+if (!d) return "Elige la distancia.";
+if (!(d[0] >= 0 && d[1] >= 0) || d[0] + d[1] <= 0) return "Pon las distancias.";
+var rn = v.mn * 60 + +v.sn, vb = +v.vb, t1 = +v.t1 || 0;
+if (d[0] > 0 && !(rn > 0)) return "Pon tu ritmo nadando.";
+if (d[1] > 0 && !(vb > 0)) return "Pon tu velocidad en bici.";
+if (t1 < 0) return "La transición no puede ser negativa.";
+
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; };
+
+var sn = d[0] / 100 * rn, sb = d[1] > 0 ? d[1] / vb * 3600 : 0, st = d[0] > 0 && d[1] > 0 ? t1 * 60 : 0, tot = sn + sb + st;
+return [["Tiempo total", hms(tot), "texto"], ["Natación", hms(sn), "texto"], ["Bici", hms(sb), "texto"], ["Transición", hms(st), "texto"],
+  ["Peso de la natación en el tiempo total", sn / tot * 100, "pct"], ["Peso de la bici en el tiempo total", sb / tot * 100, "pct"],
+  ["Velocidad media de toda la prueba (km/h)", (d[0] / 1000 + d[1]) / (tot / 3600), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">natación = metros ÷ 100 × ritmo por 100 m<br>bici = km ÷ velocidad media (km/h)<br>total = natación + transición + bici</code>
+<p>El aquabike es un triatlón sin la carrera a pie: se nada, se pasa a la bici y la meta está al bajarse de ella. Según el reglamento de competición de World Triathlon (anexo A), la distancia estándar es de 1.500 m nadando y 40 km en bici; la media, de 1.900 a 3.000 m y de 80 a 90 km, y la larga, de 3.000 a 4.000 m y de 90 a 200 km. Aquí se toman 1.900 m y 90 km para la media y 3.000 m y 120 km para la larga; si tu prueba es distinta, elige «Otra».</p>
+<h2>Ejemplo</h2>
+<p>En un aquabike estándar a 2:00 los 100 m nadando, 30 km/h en bici y 3 minutos de transición: 30:00 + 3:00 + 1:20:00 = <strong>1:53:00</strong>. La bici es el 71 % del tiempo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Al no haber carrera a pie, se puede ir algo más fuerte en la bici que en un triatlón de la misma distancia, porque no hay que guardar piernas para correr. La velocidad en bici depende mucho del desnivel y del viento: usa la de entrenamientos parecidos al recorrido. Nada en aguas abiertas suele ser algo más lento que en piscina, salvo con neopreno.</p>
+""",
+        "faq": [
+            ("¿Qué es un aquabike?", "Una prueba de natación seguida de ciclismo, como un triatlón sin la carrera a pie. World Triathlon la reconoce como modalidad propia y organiza campeonatos del mundo."),
+            ("¿Qué distancias tiene un aquabike?", "Según World Triathlon, la estándar es de 1.500 m nadando y 40 km en bici; la media, de 1.900 a 3.000 m y de 80 a 90 km; y la larga, de 3.000 a 4.000 m y de 90 a 200 km."),
+            ("¿Hay segunda transición en el aquabike?", "No. La meta está al final del tramo de bici, aunque en algunas pruebas hay que entrar en la zona de transición y dejar la bici antes de cruzarla."),
+        ],
+        "relacionadas": ["tiempo-triatlon", "tiempo-acuatlon", "ritmo-natacion", "tiempo-natacion-aguas-abiertas"],
+    },
+    {
+        "slug": "tiempo-cuadriatlon",
+        "titulo": "Calculadora de tiempo de cuadriatlón",
+        "titulo_seo": "Calculadora de cuadriatlón: tiempo total con natación, kayak, bici, carrera y transiciones",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu tiempo en un cuadriatlón sprint, medio o largo con natación, kayak, bici y carrera según tus ritmos y las transiciones.",
+        "palabras": ["calculadora cuadriatlon", "tiempo cuadriatlon", "cuadriatlon distancias", "cuadriatlon sprint", "quadrathlon", "cuadriatlon kayak", "que es un cuadriatlon"],
+        "intro": "Elige la distancia y pon tus ritmos en cada tramo. Las tres transiciones se suman al final.",
+        "campos": [
+            {"id": "dist", "etiqueta": "Distancia", "tipo": "opciones", "valor": "sprint", "opciones": [["sprint", "Sprint (750 m / 4 km / 20 km / 5 km)"], ["media", "Media (1.500 m / 8 km / 40 km / 10 km)"], ["larga", "Larga (4.000 m / 20 km / 100 km / 21 km)"], ["otra", "Otra: pongo las distancias"]]},
+            {"id": "dn", "etiqueta": "Distancia nadando", "valor": 750, "paso": "any", "min": 0, "unidad": "m", "segun": {"dist": {"sprint": None, "media": None, "larga": None}}},
+            {"id": "dk", "etiqueta": "Distancia en kayak", "valor": 4, "paso": "any", "min": 0, "unidad": "km", "segun": {"dist": {"sprint": None, "media": None, "larga": None}}},
+            {"id": "db", "etiqueta": "Distancia en bici", "valor": 20, "paso": "any", "min": 0, "unidad": "km", "segun": {"dist": {"sprint": None, "media": None, "larga": None}}},
+            {"id": "dc", "etiqueta": "Distancia corriendo", "valor": 5, "paso": "any", "min": 0, "unidad": "km", "segun": {"dist": {"sprint": None, "media": None, "larga": None}}},
+            {"id": "mn", "etiqueta": "Ritmo nadando: minutos por 100 m", "valor": 2, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "sn", "etiqueta": "Ritmo nadando: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "vk", "etiqueta": "Velocidad media en kayak", "valor": 8, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "vb", "etiqueta": "Velocidad media en bici", "valor": 30, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "mc", "etiqueta": "Ritmo corriendo: minutos por km", "valor": 5, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "sc", "etiqueta": "Ritmo corriendo: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "tt", "etiqueta": "Tiempo de cada transición", "valor": 2, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var D = { sprint: [750, 4, 20, 5], media: [1500, 8, 40, 10], larga: [4000, 20, 100, 21] };
+var d = v.dist === "otra" ? [+v.dn, +v.dk, +v.db, +v.dc] : D[v.dist];
+if (!d) return "Elige la distancia.";
+if (d.some(function (x) { return !(x >= 0); }) || d[0] + d[1] + d[2] + d[3] <= 0) return "Pon las distancias.";
+var rn = v.mn * 60 + +v.sn, vk = +v.vk, vb = +v.vb, rc = v.mc * 60 + +v.sc, tt = +v.tt || 0;
+if (d[0] > 0 && !(rn > 0)) return "Pon tu ritmo nadando.";
+if (d[1] > 0 && !(vk > 0)) return "Pon tu velocidad en kayak.";
+if (d[2] > 0 && !(vb > 0)) return "Pon tu velocidad en bici.";
+if (d[3] > 0 && !(rc > 0)) return "Pon tu ritmo corriendo.";
+if (tt < 0) return "Las transiciones no pueden ser negativas.";
+
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; };
+
+var t = [d[0] / 100 * rn, d[1] > 0 ? d[1] / vk * 3600 : 0, d[2] > 0 ? d[2] / vb * 3600 : 0, d[3] * rc];
+var tramos = d.filter(function (x) { return x > 0; }).length, st = Math.max(0, tramos - 1) * tt * 60, tot = t[0] + t[1] + t[2] + t[3] + st;
+var r = [["Tiempo total", hms(tot), "texto"], ["Natación", hms(t[0]), "texto"], ["Kayak", hms(t[1]), "texto"], ["Bici", hms(t[2]), "texto"], ["Carrera", hms(t[3]), "texto"],
+  ["Transiciones", hms(st), "texto"]];
+var nom = ["la natación", "el kayak", "la bici", "la carrera"], mx = 0;
+for (var i = 1; i < 4; i++) if (t[i] > t[mx]) mx = i;
+r.push(["Tramo más largo", nom[mx].charAt(0).toUpperCase() + nom[mx].slice(1) + " (" + (t[mx] / tot * 100).toFixed(0) + " % del total)", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">natación = metros ÷ 100 × ritmo por 100 m<br>kayak = km ÷ velocidad en kayak<br>bici = km ÷ velocidad en bici<br>carrera = km × ritmo por km<br>total = los cuatro tramos + 3 transiciones</code>
+<p>El cuadriatlón es un triatlón con un tramo de kayak (o piragua) después de la natación. Las distancias son las de la tabla de la Federación Mundial de Cuadriatlón (WQF): sprint, 750 m nadando, 4 km en kayak, 20 km en bici y 5 km corriendo; media, 1.500 m, 8 km, 40 km y 10 km; y larga, 4.000 m, 20 km, 100 km y 21 km. Cada prueba puede cambiar las distancias o el orden: si la tuya es distinta, elige «Otra».</p>
+<h2>Ejemplo</h2>
+<p>En un cuadriatlón sprint a 2:00 los 100 m nadando, 8 km/h en kayak, 30 km/h en bici, 5:00 el km corriendo y 2 minutos en cada transición: 15:00 + 30:00 + 40:00 + 25:00 + 6:00 = <strong>1:56:00</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El kayak suele ser el tramo que más diferencia marca entre participantes: un palista entrenado va a 10-12 km/h, mientras que alguien que rema poco se queda en 6-8 km/h. Además, cansa los brazos y la espalda justo después de nadar, así que conviene entrenar las dos cosas seguidas. En la primera transición hay que quitarse el neopreno (si se lleva), ponerse el chaleco y llevar el kayak al agua, y suele ser más lenta que las demás.</p>
+""",
+        "faq": [
+            ("¿Qué es un cuadriatlón?", "Una prueba de cuatro disciplinas seguidas: natación, kayak, ciclismo y carrera a pie, normalmente en ese orden."),
+            ("¿Qué distancias tiene un cuadriatlón sprint?", "Según la Federación Mundial de Cuadriatlón, 750 m nadando, 4 km en kayak, 20 km en bici y 5 km corriendo."),
+            ("¿Qué velocidad se lleva en kayak en un cuadriatlón?", "Depende mucho del tipo de embarcación y de la técnica: entre 6 y 8 km/h si se rema poco y de 10 a 12 km/h para palistas entrenados."),
+        ],
+        "relacionadas": ["tiempo-triatlon", "tiempo-aquabike", "calorias-remo-kayak", "ritmo-natacion"],
+    },
 ]
