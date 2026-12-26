@@ -8635,4 +8635,170 @@ return r;
         ],
         "relacionadas": ["media-movil", "momentum-tasa-cambio-roc", "macd-indicador-calcular", "bandas-bollinger-calcular"],
     },
+    {
+        "slug": "kst-know-sure-thing",
+        "titulo": "Calculadora del indicador KST (Know Sure Thing)",
+        "titulo_seo": "Calculadora del KST (Know Sure Thing) de Martin Pring con cuatro ROC suavizadas y su señal",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el KST de Martin Pring: cuatro tasas de cambio (10, 15, 20 y 30 sesiones) suavizadas y ponderadas, con su línea de señal de 9.",
+        "palabras": ["kst", "know sure thing", "indicador kst", "calcular kst", "kst martin pring", "kst trading", "kst señal"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con los periodos diarios de Pring hacen falta al menos 45 cierres, y 53 para la línea de señal.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "100.17 101.08 101.57 102.61 103.72 103.47 103.11 104.72 104.94 105.1 107.09 107.82 109.43 110.17 111.3 111.26 112.39 114.07 114.93 116.31 117.52 117.27 118.69 119.71 120.03 119.71 121.38 122.12 123.44 125.15 126.47 128.28 128.83 130.35 131.01 132.86 134.57 134.4 132.63 131.05 131.27 130.21 129.62 128.24 127.36 126.18 124.93 124.23 123.53 123.6 123.14 123.27 123.22 123.5 123.01 121.31 121.27 121.49 121.56 120.82", "ejemplo": "Por ejemplo: 100.17 101.08 101.57 ..."},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe los cierres separados por espacios; tienen que ser mayores que cero.";
+var N = xs.length, R = [10, 15, 20, 30], M = [10, 10, 10, 15], P = [1, 2, 3, 4], i, k;
+if (N < 45) return "Hacen falta al menos 45 cierres; has puesto " + N + ".";
+function rcma(k, fin) { var s = 0; for (var j = fin - M[k] + 1; j <= fin; j++) s += (xs[j] / xs[j - R[k]] - 1) * 100; return s / M[k]; }
+var K = [];
+for (i = 44; i < N; i++) { var s = 0; for (k = 0; k < 4; k++) s += P[k] * rcma(k, i); K[i] = s; }
+var u = N - 1, x = K[u];
+var r = [["KST", x, "num"]];
+if (N >= 53) { var sg = function (fin) { var t = 0; for (var j = fin - 8; j <= fin; j++) t += K[j]; return t / 9; };
+  var g = sg(u); r.push(["Línea de señal (media de 9)", g, "num"]);
+  if (N >= 54) { var g0 = sg(u - 1), x0 = K[u - 1];
+    if (x0 <= g0 && x > g) r.push(["Cruce", "Cruce alcista: el KST pasa por encima de la señal", "texto"]);
+    else if (x0 >= g0 && x < g) r.push(["Cruce", "Cruce bajista: el KST pasa por debajo de la señal", "texto"]); }
+  r.push(["KST frente a la señal", x > g ? "Por encima: momento alcista" : x < g ? "Por debajo: momento bajista" : "Igual", "texto"]); }
+if (N >= 46) r.push(["KST de la sesión anterior", K[u - 1], "num"]);
+for (k = 0; k < 4; k++) r.push(["ROC de " + R[k] + " sesiones suavizada (media de " + M[k] + ")", rcma(k, u), "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Martin Pring creó el KST («Know Sure Thing») para juntar en una sola línea el momento del precio a corto, medio y largo plazo. Con los periodos que propuso para gráficos diarios:</p>
+<code class="formula">ROC de n = (cierre de hoy ÷ cierre de hace n sesiones − 1) × 100<br>RCMA1 = media simple de 10 de la ROC de 10<br>RCMA2 = media simple de 10 de la ROC de 15<br>RCMA3 = media simple de 10 de la ROC de 20<br>RCMA4 = media simple de 15 de la ROC de 30<br>KST = RCMA1 × 1 + RCMA2 × 2 + RCMA3 × 3 + RCMA4 × 4<br>señal = media simple de 9 del KST</code>
+<p>Las ROC más largas pesan más porque marcan la tendencia de fondo.</p>
+<h2>Ejemplo</h2>
+<p>Con los 60 cierres del ejemplo, el precio sube hasta 134,57 y luego cae hasta 120,82. Las ROC suavizadas de 10, 15 y 20 sesiones ya son negativas (−3,6 %, −6,8 % y −6,7 %), mientras que la de 30 sigue en +4,2 %. Ponderándolas, el KST es −3,6 × 1 − 6,8 × 2 − 6,7 × 3 + 4,2 × 4 ≈ <strong>−20,6</strong>, muy por debajo de su señal (14,4): el momento se ha vuelto bajista.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un KST por encima de cero indica momento alcista y por debajo, bajista. Pring usaba sobre todo el cruce con la línea de señal: el KST cruzando por encima es una señal de compra y por debajo, de venta. Las señales más fiables llegan cuando el cruce coincide con la tendencia del precio o con un giro desde valores extremos. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodos usa el KST?", "Para gráficos diarios, Pring propuso ROC de 10, 15, 20 y 30 sesiones suavizadas con medias de 10, 10, 10 y 15, y una señal de 9. Para gráficos mensuales usaba otros periodos más largos."),
+            ("¿Por qué hacen falta tantos cierres?", "Porque la ROC de 30 sesiones se suaviza con una media de 15: el primer KST sale con 45 cierres y la señal necesita 8 más."),
+            ("¿Qué diferencia hay entre el KST y la ROC?", "La ROC mide el cambio en un solo plazo. El KST suma cuatro plazos suavizados, así que da menos señales falsas que una ROC sola."),
+        ],
+        "relacionadas": ["momentum-tasa-cambio-roc", "macd-indicador-calcular", "curva-coppock-indicador", "trix-indicador-triple-ema"],
+    },
+    {
+        "slug": "ppo-oscilador-porcentual-precios",
+        "titulo": "Calculadora del oscilador porcentual de precios (PPO)",
+        "titulo_seo": "Calculadora del PPO (Percentage Price Oscillator): el MACD en porcentaje, con señal e histograma",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el oscilador porcentual de precios (PPO): diferencia entre la EMA de 12 y la de 26 en porcentaje, su señal de 9 y el histograma.",
+        "palabras": ["ppo", "percentage price oscillator", "oscilador porcentual de precios", "calcular ppo", "ppo indicador", "macd porcentaje", "ppo 12 26 9"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con 12, 26 y 9 sesiones hacen falta al menos 26 cierres, y 34 para la señal.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "100.17 101.08 101.57 102.61 103.72 103.47 103.11 104.72 104.94 105.1 107.09 107.82 109.43 110.17 111.3 111.26 112.39 114.07 114.93 116.31 117.52 117.27 118.69 119.71 120.03 119.71 121.38 122.12 123.44 125.15 126.47 128.28 128.83 130.35 131.01 132.86 134.57 134.4 132.63 131.05 131.27 130.21 129.62 128.24 127.36 126.18 124.93 124.23 123.53 123.6", "ejemplo": "Por ejemplo: 100.17 101.08 101.57 ..."},
+            {"id": "a", "etiqueta": "EMA rápida", "valor": 12, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "b", "etiqueta": "EMA lenta", "valor": 26, "unidad": "sesiones", "min": 2, "paso": 1},
+            {"id": "c", "etiqueta": "Línea de señal", "valor": 9, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe los cierres separados por espacios; tienen que ser mayores que cero.";
+var a = Math.round(+v.a), b = Math.round(+v.b), c = Math.round(+v.c), N = xs.length, i;
+if (!(a >= 1 && c >= 1 && b > a)) return "La EMA rápida tiene que tener menos sesiones que la lenta.";
+if (N < b) return "Con la EMA lenta de " + b + " sesiones hacen falta al menos " + b + " cierres; has puesto " + N + ".";
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], s = 0, j;
+  for (j = ini; j < ini + n; j++) s += xs[j];
+  out[ini + n - 1] = s / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+var Ea = emaSerie(xs, a, 0), Eb = emaSerie(xs, b, 0), P = [];
+for (i = b - 1; i < N; i++) P[i] = (Ea[i] - Eb[i]) / Eb[i] * 100;
+var u = N - 1, x = P[u];
+var r = [["PPO", x, "pct"], ["EMA de " + a, Ea[u], "num"], ["EMA de " + b, Eb[u], "num"]];
+if (N >= b + c - 1) { var S = emaSerie(P, c, b - 1), h = x - S[u];
+  r.push(["Línea de señal (EMA de " + c + " del PPO)", S[u], "pct"], ["Histograma", h, "pct"]);
+  if (N >= b + c) { var h0 = P[u - 1] - S[u - 1];
+    if (h0 <= 0 && h > 0) r.push(["Cruce", "Cruce alcista: el PPO pasa por encima de la señal", "texto"]);
+    else if (h0 >= 0 && h < 0) r.push(["Cruce", "Cruce bajista: el PPO pasa por debajo de la señal", "texto"]);
+    r.push(["Histograma de la sesión anterior", h0, "pct"]); } }
+r.push(["Lectura", x > 0 ? "EMA rápida por encima de la lenta: tendencia alcista" : x < 0 ? "EMA rápida por debajo de la lenta: tendencia bajista" : "Las dos medias coinciden", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El PPO es el MACD expresado en porcentaje del precio. Así se pueden comparar acciones de precios muy distintos o la misma acción en épocas en que valía mucho más o mucho menos:</p>
+<code class="formula">PPO = (EMA de 12 − EMA de 26) ÷ EMA de 26 × 100<br>señal = EMA de 9 del PPO<br>histograma = PPO − señal</code>
+<p>Cada EMA arranca con la media simple de sus primeros cierres y luego usa k = 2 ÷ (n + 1).</p>
+<h2>Ejemplo</h2>
+<p>Con los 50 cierres del ejemplo, la EMA de 12 es 126,43 y la de 26, 124,84. El PPO es (126,43 − 124,84) ÷ 124,84 × 100 = <strong>1,28 %</strong>: la tendencia aún es alcista. Pero la señal está en 2,73 % y el histograma, en −1,45 %: el momento se está frenando desde hace unas sesiones.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Se lee igual que el MACD: un PPO positivo indica que la media rápida va por encima de la lenta (tendencia alcista) y uno negativo, lo contrario. Los cruces con la línea de señal y el cambio de signo del histograma marcan cambios de momento. La ventaja es que un PPO del 2 % significa lo mismo en una acción de 5 € que en una de 500 €. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre el PPO y el MACD?", "El MACD resta las dos medias y da un valor en euros (o en la moneda del precio). El PPO divide esa diferencia entre la media lenta y la da en porcentaje. Los cruces salen en los mismos días."),
+            ("¿Cuándo es mejor usar el PPO?", "Cuando quieres comparar varias acciones entre sí o ver un gráfico de muchos años en el que el precio ha cambiado mucho."),
+            ("¿Qué parámetros se usan?", "Los mismos que en el MACD: EMA de 12 y de 26 sesiones y señal de 9."),
+        ],
+        "relacionadas": ["macd-indicador-calcular", "media-movil-exponencial-ema-trading", "kst-know-sure-thing", "trix-indicador-triple-ema"],
+    },
+    {
+        "slug": "tsi-true-strength-index",
+        "titulo": "Calculadora del True Strength Index (TSI)",
+        "titulo_seo": "Calculadora del True Strength Index (TSI): momento con doble suavizado de 25 y 13 y su señal",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el True Strength Index (TSI) de William Blau con doble suavizado exponencial (25 y 13 sesiones) del momento y su línea de señal.",
+        "palabras": ["tsi", "true strength index", "indice de fuerza verdadera", "calcular tsi", "tsi indicador", "tsi william blau", "tsi 25 13"],
+        "intro": "Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con 25 y 13 sesiones hacen falta al menos 38 cierres, y unos cuantos más para la señal.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Precios de cierre (del más antiguo al más reciente)", "tipo": "texto", "valor": "100.17 101.08 101.57 102.61 103.72 103.47 103.11 104.72 104.94 105.1 107.09 107.82 109.43 110.17 111.3 111.26 112.39 114.07 114.93 116.31 117.52 117.27 118.69 119.71 120.03 119.71 121.38 122.12 123.44 125.15 126.47 128.28 128.83 130.35 131.01 132.86 134.57 134.4 132.63 131.05 131.27 130.21 129.62 128.24 127.36 126.18 124.93 124.23 123.53 123.6 123.14 123.27 123.22 123.5 123.01 121.31 121.27 121.49 121.56 120.82", "ejemplo": "Por ejemplo: 100.17 101.08 101.57 ..."},
+            {"id": "a", "etiqueta": "Primer suavizado", "valor": 25, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "b", "etiqueta": "Segundo suavizado", "valor": 13, "unidad": "sesiones", "min": 1, "paso": 1},
+            {"id": "c", "etiqueta": "Línea de señal", "valor": 7, "unidad": "sesiones", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+var a = Math.round(+v.a), b = Math.round(+v.b), c = Math.round(+v.c), N = xs.length, i;
+if (!(a >= 1 && b >= 1 && c >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+var need = a + b;
+if (N < need) return "Con estos periodos hacen falta al menos " + need + " cierres; has puesto " + N + ".";
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], s = 0, j;
+  for (j = ini; j < ini + n; j++) s += xs[j];
+  out[ini + n - 1] = s / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+var m = [], am = [];
+for (i = 1; i < N; i++) { m[i] = xs[i] - xs[i - 1]; am[i] = Math.abs(m[i]); }
+var m1 = emaSerie(m, a, 1), a1 = emaSerie(am, a, 1), m2 = emaSerie(m1, b, a), a2 = emaSerie(a1, b, a), T = [], ini = a + b - 1;
+for (i = ini; i < N; i++) T[i] = a2[i] > 0 ? 100 * m2[i] / a2[i] : 0;
+var u = N - 1, x = T[u];
+var r = [["TSI", x, "num"]];
+if (N >= ini + c) { var S = emaSerie(T, c, ini), d = x - S[u];
+  r.push(["Línea de señal (EMA de " + c + ")", S[u], "num"]);
+  if (N >= ini + c + 1) { var d0 = T[u - 1] - S[u - 1];
+    if (d0 <= 0 && d > 0) r.push(["Cruce", "Cruce alcista: el TSI pasa por encima de la señal", "texto"]);
+    else if (d0 >= 0 && d < 0) r.push(["Cruce", "Cruce bajista: el TSI pasa por debajo de la señal", "texto"]); }
+  r.push(["TSI frente a la señal", d > 0 ? "Por encima" : d < 0 ? "Por debajo" : "Igual", "texto"]); }
+if (N >= need + 1) r.push(["TSI de la sesión anterior", T[u - 1], "num"]);
+r.push(["Lectura", x >= 25 ? "Momento alcista fuerte" : x <= -25 ? "Momento bajista fuerte" : x > 0 ? "Momento alcista" : x < 0 ? "Momento bajista" : "Neutro", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>William Blau presentó el TSI en 1991. Suaviza dos veces el cambio diario del precio y lo divide entre el cambio en valor absoluto suavizado igual, así que el resultado va de −100 a +100:</p>
+<code class="formula">momento = cierre de hoy − cierre de ayer<br>doble suavizado = EMA de 13 de la EMA de 25<br>TSI = 100 × doble suavizado del momento ÷ doble suavizado del momento en valor absoluto<br>señal = EMA de 7 del TSI</code>
+<p>Cada EMA arranca con la media simple de sus primeros valores. Hay quien usa una señal de 13 sesiones en lugar de 7.</p>
+<h2>Ejemplo</h2>
+<p>Con los 60 cierres del ejemplo, el precio sube durante 37 sesiones y luego cae. El TSI sale <strong>−11,3</strong>, por debajo de su señal (−1,7) y de la sesión anterior (−8,5): el momento se ha vuelto bajista y se acentúa.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un TSI positivo indica que dominan las subidas y uno negativo, las bajadas. Las señales más usadas son el cruce con la línea de señal, el cruce de la línea cero y las divergencias con el precio. Muchos toman valores por encima de +25 como momento alcista fuerte y por debajo de −25 como bajista fuerte, aunque los extremos dependen de cada activo. Gracias al doble suavizado tiene poco ruido, pero reacciona con algo de retraso. Esto no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Qué periodos usa el TSI?", "Los habituales son 25 sesiones para el primer suavizado y 13 para el segundo, con una señal de 7 a 13 sesiones."),
+            ("¿Qué diferencia hay entre el TSI y el RSI?", "Los dos miden el equilibrio entre subidas y bajadas. El TSI usa un doble suavizado exponencial y va de −100 a +100, así que tiene menos ruido y deja ver mejor la línea cero."),
+            ("¿Qué niveles indican sobrecompra en el TSI?", "No hay unos fijos. Se suelen mirar los máximos y mínimos que ha marcado antes el propio activo; hay quien usa +25 y −25."),
+        ],
+        "relacionadas": ["rsi-indice-fuerza-relativa", "chande-momentum-oscillator-cmo", "macd-indicador-calcular", "momentum-tasa-cambio-roc"],
+    },
 ]

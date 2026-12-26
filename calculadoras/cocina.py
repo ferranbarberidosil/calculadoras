@@ -7784,4 +7784,98 @@ return r;
         ],
         "relacionadas": ["coste-luz-panificadora-pan", "coste-luz-olla-lenta-receta", "coste-receta-racion", "coste-luz-por-receta-horno"],
     },
+    {
+        "slug": "coste-luz-deshidratador-fruta",
+        "titulo": "Cuánto cuesta deshidratar fruta en el deshidratador",
+        "titulo_seo": "Deshidratador de fruta: cuánto gasta en luz y el precio por kilo de fruta seca",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto gasta en luz el deshidratador, cuántos kilos de fruta seca salen y el precio por kilo frente a comprarla hecha.",
+        "palabras": ["cuanto gasta un deshidratador", "deshidratador consumo luz", "coste deshidratar fruta", "precio fruta deshidratada casera", "sale a cuenta deshidratador", "deshidratador kwh", "fruta seca casera coste"],
+        "intro": "Pon la potencia del deshidratador, las horas, la fruta fresca que metes y lo que pesa una vez seca. El resultado es el coste por kilo de fruta seca.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia del deshidratador", "valor": 400, "paso": "any", "min": 0, "unidad": "W", "ayuda": "La pone la etiqueta; los de bandejas suelen tener de 250 a 600 W."},
+            {"id": "uso", "etiqueta": "Parte del tiempo que calienta la resistencia", "valor": 70, "paso": "any", "min": 0, "max": 100, "unidad": "%", "ayuda": "El termostato apaga y enciende la resistencia. Si no lo sabes, deja 70 %; pon 100 % para el caso más caro."},
+            {"id": "hh", "etiqueta": "Horas de secado", "valor": 10, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "kg", "etiqueta": "Fruta fresca, ya pelada y cortada", "valor": 2, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "pf", "etiqueta": "Precio de la fruta fresca", "valor": 2, "paso": "any", "min": 0, "unidad": "€/kg"},
+            {"id": "rd", "etiqueta": "Peso que queda después de secar", "valor": 15, "paso": "any", "min": 1, "max": 100, "unidad": "%", "ayuda": "Pesa la fruta antes y después. Si no lo sabes: manzana o pera, 12-15 %; plátano, 20-25 %; tomate, 6-10 %."},
+            {"id": "pc", "etiqueta": "Precio de la fruta seca comprada", "valor": 25, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+var w = +v.w, uso = +v.uso, hh = +v.hh, p = +v.p, kg = +v.kg, pf = +v.pf, rd = +v.rd, pc = +v.pc;
+if (!(w >= 0) || !(hh >= 0) || !(p >= 0)) return "La potencia, las horas y el precio de la luz no pueden ser negativos.";
+if (!(uso >= 0 && uso <= 100)) return "La parte del tiempo que calienta tiene que estar entre 0 y 100 %.";
+if (!(kg > 0) || !(pf >= 0)) return "Pon los kilos de fruta fresca y su precio.";
+if (!(rd > 0 && rd <= 100)) return "El peso que queda tiene que estar entre 1 y 100 %.";
+if (!(pc >= 0)) return "Pon el precio de la fruta seca comprada.";
+var kwh = w / 1000 * hh * uso / 100, luz = kwh * p, seca = kg * rd / 100, t = luz + kg * pf, pk = t / seca, d = pc - pk;
+return [["Precio por kilo de fruta seca casera", pk, "eur"], ["Fruta seca que sale (gramos)", seca * 1000, "int"], ["Coste de la luz", luz, "eur"], ["Consumo (kWh)", kwh, "num"],
+  ["Coste de la fruta fresca", kg * pf, "eur"], ["Coste total de la tanda", t, "eur"], ["Luz por kilo de fruta seca", luz / seca, "eur"],
+  [d >= 0 ? "Ahorro por kilo frente a comprarla" : "Sobrecoste por kilo frente a comprarla", Math.abs(d), "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">kWh = potencia ÷ 1.000 × horas × parte del tiempo que calienta<br>fruta seca = kilos frescos × peso que queda ÷ 100<br>precio por kilo seco = (kWh × precio de la luz + kilos frescos × precio de la fruta) ÷ kilos secos</code>
+<p>El ventilador del deshidratador consume muy poco: casi todo el gasto es la resistencia, que el termostato enciende y apaga para mantener la temperatura.</p>
+<h2>Ejemplo</h2>
+<p>Un deshidratador de 400 W que calienta el 70 % del tiempo durante 10 horas gasta 400 ÷ 1.000 × 10 × 0,7 = 2,8 kWh: <strong>0,42 €</strong> con la luz a 0,15 €/kWh. Con 2 kg de manzana a 2 €/kg que se quedan en el 15 % de su peso salen 300 g de fruta seca. La tanda cuesta 4,42 €: <strong>14,73 € por kilo</strong>, unos 10 € menos que comprarla a 25 €/kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Al deshidratar, la fruta pierde casi toda el agua: de 1 kg de manzana quedan unos 120-150 g. Por eso el precio por kilo de fruta seca es muchas veces el de la fresca, y la luz suele pesar bastante menos que la fruta. Sale más a cuenta con fruta de temporada barata, del huerto o a punto de estropearse, y llenando todas las bandejas en cada tanda. Para saber el consumo real, enchufa el deshidratador a un medidor de consumo.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta un deshidratador?", "Uno de 400 W que calienta el 70 % del tiempo gasta unos 0,28 kWh por hora: con 10 horas, 2,8 kWh, unos 42 céntimos con la luz a 0,15 €/kWh."),
+            ("¿Cuánto pesa la fruta después de deshidratarla?", "Depende de su agua: la manzana y la pera se quedan en un 12-15 % de su peso, el plátano en un 20-25 % y el tomate en menos del 10 %. Lo más fiable es pesarla antes y después."),
+            ("¿Cuántas horas se tarda en deshidratar fruta?", "Entre 6 y 12 horas a unos 55-60 °C para la mayoría de frutas en láminas finas; las piezas gruesas o muy jugosas tardan más."),
+        ],
+        "relacionadas": ["coste-luz-yogurtera-yogur", "coste-luz-olla-lenta-receta", "coste-luz-por-receta-horno", "coste-receta-racion"],
+    },
+    {
+        "slug": "coste-luz-sous-vide-receta",
+        "titulo": "Cuánto cuesta en luz cocinar a baja temperatura (sous vide)",
+        "titulo_seo": "Sous vide: cuánto gasta en luz el roner según los litros, la temperatura y las horas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta luz gasta una cocción sous vide con roner: la energía para calentar el agua y la de mantenerla durante las horas de cocción.",
+        "palabras": ["cuanto gasta un roner", "sous vide consumo luz", "coste luz baja temperatura", "roner kwh", "gasto sous vide", "cocina baja temperatura consumo", "termocirculador consumo"],
+        "intro": "Pon los litros de agua del recipiente, a qué temperatura está el agua al empezar y a cuál cocinas, las horas de cocción y si el recipiente está tapado.",
+        "campos": [
+            {"id": "l", "etiqueta": "Agua del recipiente", "valor": 8, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "t0", "etiqueta": "Temperatura del agua al empezar", "valor": 15, "paso": "any", "unidad": "°C", "ayuda": "La del grifo: unos 10-20 °C según la época."},
+            {"id": "tc", "etiqueta": "Temperatura de cocción", "valor": 60, "paso": "any", "unidad": "°C"},
+            {"id": "hh", "etiqueta": "Horas de cocción", "valor": 4, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "tapa", "etiqueta": "Recipiente", "tipo": "opciones", "valor": "film", "opciones": [["abierto", "Sin tapar"], ["film", "Tapado con tapa o film"], ["aislado", "Aislado (nevera de camping o funda)"]]},
+            {"id": "pm", "etiqueta": "Pérdida de calor mientras mantiene", "valor": 0, "paso": "any", "min": 0, "unidad": "W", "ayuda": "Déjalo en 0 para usar una estimación según el recipiente. Si has medido el consumo del roner ya caliente, pon aquí los vatios."},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var l = +v.l, t0 = +v.t0, tc = +v.tc, hh = +v.hh, p = +v.p, pm = +v.pm || 0;
+if (!(l > 0)) return "Pon los litros de agua del recipiente.";
+if (!isFinite(t0) || !isFinite(tc)) return "Pon las dos temperaturas.";
+if (!(tc > t0)) return "La temperatura de cocción tiene que ser mayor que la del agua al empezar.";
+if (tc > 95) return "La cocción sous vide se hace por debajo de 95 °C.";
+if (!(hh >= 0) || !(p >= 0) || pm < 0) return "Las horas, la pérdida de calor y el precio de la luz no pueden ser negativos.";
+var f = {abierto: 1, film: 0.4, aislado: 0.15}[v.tapa] || 0.4;
+var base = 60 * Math.pow(l, 2 / 3) * (tc - 20) / 40;
+var wm = pm > 0 ? pm : Math.max(0, base * f);
+var kc = l * 4.186 * (tc - t0) / 3600, km = wm * hh / 1000, kt = kc + km;
+return [["Coste de la luz", kt * p, "eur"], ["Consumo total (kWh)", kt, "num"], ["Para calentar el agua (kWh)", kc, "num"], ["Para mantener la temperatura (kWh)", km, "num"],
+  ["Potencia media para mantener (W)", wm, "int"], ["Coste por hora de cocción", hh > 0 ? km * p / hh : 0, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El roner gasta en dos fases: primero calienta el agua hasta la temperatura de cocción y después solo repone el calor que se escapa.</p>
+<code class="formula">calentar (kWh) = litros × 4,186 × (temperatura de cocción − temperatura inicial) ÷ 3.600<br>mantener (kWh) = pérdida de calor en vatios × horas ÷ 1.000<br>coste = (calentar + mantener) × precio de la luz</code>
+<p>Si no la has medido, la pérdida de calor se estima con el tamaño del recipiente: un recipiente sin tapar de unos 8 litros a 60 °C pierde unos 240 W, sobre todo por la evaporación; tapado con tapa o film, unos 95 W, y aislado, unos 35 W. Las cifras crecen con el tamaño del recipiente y con la diferencia de temperatura con la cocina. Son aproximadas: la forma del recipiente, las corrientes de aire y la humedad cambian mucho el resultado.</p>
+<h2>Ejemplo</h2>
+<p>Calentar 8 litros de 15 a 60 °C cuesta 8 × 4,186 × 45 ÷ 3.600 = 0,42 kWh. Con el recipiente tapado, mantener el agua 4 horas son unos 96 W × 4 h = 0,38 kWh. En total, 0,80 kWh: <strong>12 céntimos</strong> con la luz a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En una cocción corta casi todo el gasto es calentar el agua; en las largas (de 24 a 72 horas) manda lo que se pierde manteniéndola. Tapar el recipiente es lo que más ahorra: además de la luz, evita que se evapore el agua y deje la bolsa al aire. Empezar con agua caliente del grifo solo ahorra si el agua caliente te sale más barata que calentarla con el roner. Para saber el consumo real, enchufa el roner a un medidor de consumo.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta un roner?", "Su potencia (800 a 1.200 W) solo la usa al calentar el agua. Después, para mantenerla, gasta de media unos 30 a 250 W según el tamaño del recipiente y si está tapado, así que una cocción de 4 horas suele costar menos de 30 céntimos."),
+            ("¿Es caro cocinar 48 horas a baja temperatura?", "Depende del recipiente. Tapado, con 8 litros a 60 °C, son unos 5 kWh en 48 horas: unos 75 céntimos con la luz a 0,15 €/kWh. Sin tapar, puede llegar a más del doble."),
+            ("¿Cómo gasto menos con el sous vide?", "Tapando el recipiente o cubriendo el agua con bolitas aislantes, usando el recipiente más pequeño que permita que circule el agua y aislándolo con una funda o una nevera de camping."),
+        ],
+        "relacionadas": ["sous-vide-tiempo", "coste-luz-olla-lenta-receta", "coste-luz-por-receta-horno", "coste-luz-yogurtera-yogur"],
+    },
 ]

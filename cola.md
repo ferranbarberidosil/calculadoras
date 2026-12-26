@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] kst-know-sure-thing — indicador KST (Know Sure Thing) de Martin Pring con cuatro ROC suavizadas (ahorro-e-inversion)
-- [ ] ppo-oscilador-porcentual-precios — oscilador porcentual de precios (PPO): el MACD en porcentaje (ahorro-e-inversion)
-- [ ] tsi-true-strength-index — True Strength Index (TSI) con doble suavizado del momento (ahorro-e-inversion)
-- [ ] coste-luz-deshidratador-fruta — cuánto cuesta en luz deshidratar fruta en el deshidratador y el precio por kilo (cocina-y-recetas)
-- [ ] coste-luz-sous-vide-receta — cuánto cuesta en luz una cocción a baja temperatura (sous vide) según las horas (cocina-y-recetas)
 - [ ] coste-luz-maquina-helados — cuánto cuesta en luz e ingredientes un litro de helado en la heladera (cocina-y-recetas)
 - [ ] produccion-calabaza-kilos — kilos de calabaza por planta y por metro cuadrado y cuántas plantas poner (jardin-y-campo)
 - [ ] produccion-maiz-dulce-mazorcas — mazorcas de maíz dulce por metro cuadrado y cuántas semillas sembrar (jardin-y-campo)
@@ -40,6 +35,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] coste-luz-sous-vide-receta — publicada el 2026-12-26
+- [x] coste-luz-deshidratador-fruta — publicada el 2026-12-26
+- [x] tsi-true-strength-index — publicada el 2026-12-26
+- [x] ppo-oscilador-porcentual-precios — publicada el 2026-12-26
+- [x] kst-know-sure-thing — publicada el 2026-12-26
 - [x] oscilador-precio-sin-tendencia-dpo — publicada el 2026-12-26
 - [x] mass-index-dorsey — publicada el 2026-12-26
 - [x] ulcer-index-indicador — publicada el 2026-12-26

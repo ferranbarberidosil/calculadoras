@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del PPO (Percentage Price Oscillator): el MACD en porcentaje, con señal e histograma | TodoCalcula</title>
+<meta name="description" content="Calcula el oscilador porcentual de precios (PPO): diferencia entre la EMA de 12 y la de 26 en porcentaje, su señal de 9 y el histograma.">
+<link rel="canonical" href="https://todocalcula.es/ppo-oscilador-porcentual-precios/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del PPO (Percentage Price Oscillator): el MACD en porcentaje, con señal e histograma | TodoCalcula">
+<meta property="og:description" content="Calcula el oscilador porcentual de precios (PPO): diferencia entre la EMA de 12 y la de 26 en porcentaje, su señal de 9 y el histograma.">
+<meta property="og:url" content="https://todocalcula.es/ppo-oscilador-porcentual-precios/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del oscilador porcentual de precios (PPO)", "url": "https://todocalcula.es/ppo-oscilador-porcentual-precios/", "description": "Calcula el oscilador porcentual de precios (PPO): diferencia entre la EMA de 12 y la de 26 en porcentaje, su señal de 9 y el histograma.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre el PPO y el MACD?", "acceptedAnswer": {"@type": "Answer", "text": "El MACD resta las dos medias y da un valor en euros (o en la moneda del precio). El PPO divide esa diferencia entre la media lenta y la da en porcentaje. Los cruces salen en los mismos días."}}, {"@type": "Question", "name": "¿Cuándo es mejor usar el PPO?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando quieres comparar varias acciones entre sí o ver un gráfico de muchos años en el que el precio ha cambiado mucho."}}, {"@type": "Question", "name": "¿Qué parámetros se usan?", "acceptedAnswer": {"@type": "Answer", "text": "Los mismos que en el MACD: EMA de 12 y de 26 sesiones y señal de 9."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del oscilador porcentual de precios (PPO)", "item": "https://todocalcula.es/ppo-oscilador-porcentual-precios/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del oscilador porcentual de precios (PPO)</span></nav>
+  <h1>Calculadora del oscilador porcentual de precios (PPO)</h1>
+  <p class="intro">Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con 12, 26 y 9 sesiones hacen falta al menos 26 cierres, y 34 para la señal.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Precios de cierre (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="100.17 101.08 101.57 102.61 103.72 103.47 103.11 104.72 104.94 105.1 107.09 107.82 109.43 110.17 111.3 111.26 112.39 114.07 114.93 116.31 117.52 117.27 118.69 119.71 120.03 119.71 121.38 122.12 123.44 125.15 126.47 128.28 128.83 130.35 131.01 132.86 134.57 134.4 132.63 131.05 131.27 130.21 129.62 128.24 127.36 126.18 124.93 124.23 123.53 123.6" placeholder="Por ejemplo: 100.17 101.08 101.57 ..."></label><label class="campo" for="a"><span class="et">EMA rápida</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="a" name="a" value="12"><span>sesiones</span></div></label><label class="campo" for="b"><span class="et">EMA lenta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="2" id="b" name="b" value="26"><span>sesiones</span></div></label><label class="campo" for="c"><span class="et">Línea de señal</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="c" name="c" value="9"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El PPO es el MACD expresado en porcentaje del precio. Así se pueden comparar acciones de precios muy distintos o la misma acción en épocas en que valía mucho más o mucho menos:</p>
+<code class="formula">PPO = (EMA de 12 − EMA de 26) ÷ EMA de 26 × 100<br>señal = EMA de 9 del PPO<br>histograma = PPO − señal</code>
+<p>Cada EMA arranca con la media simple de sus primeros cierres y luego usa k = 2 ÷ (n + 1).</p>
+<h2>Ejemplo</h2>
+<p>Con los 50 cierres del ejemplo, la EMA de 12 es 126,43 y la de 26, 124,84. El PPO es (126,43 − 124,84) ÷ 124,84 × 100 = <strong>1,28 %</strong>: la tendencia aún es alcista. Pero la señal está en 2,73 % y el histograma, en −1,45 %: el momento se está frenando desde hace unas sesiones.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Se lee igual que el MACD: un PPO positivo indica que la media rápida va por encima de la lenta (tendencia alcista) y uno negativo, lo contrario. Los cruces con la línea de señal y el cambio de signo del histograma marcan cambios de momento. La ventaja es que un PPO del 2 % significa lo mismo en una acción de 5 € que en una de 500 €. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre el PPO y el MACD?</summary><p>El MACD resta las dos medias y da un valor en euros (o en la moneda del precio). El PPO divide esa diferencia entre la media lenta y la da en porcentaje. Los cruces salen en los mismos días.</p></details><details><summary>¿Cuándo es mejor usar el PPO?</summary><p>Cuando quieres comparar varias acciones entre sí o ver un gráfico de muchos años en el que el precio ha cambiado mucho.</p></details><details><summary>¿Qué parámetros se usan?</summary><p>Los mismos que en el MACD: EMA de 12 y de 26 sesiones y señal de 9.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../media-movil-exponencial-ema-trading/"><strong>Calculadora de la media móvil exponencial (EMA)</strong><span>Calcula la media móvil exponencial (EMA) de una lista de cierres, la compara con la media simple y te dice si el precio o las medias se han cruzado.</span></a><a class="tarjeta" href="../kst-know-sure-thing/"><strong>Calculadora del indicador KST (Know Sure Thing)</strong><span>Calcula el KST de Martin Pring: cuatro tasas de cambio (10, 15, 20 y 30 sesiones) suavizadas y ponderadas, con su línea de señal de 9.</span></a><a class="tarjeta" href="../trix-indicador-triple-ema/"><strong>Calculadora del TRIX</strong><span>Calcula el TRIX (variación porcentual de una triple EMA) y su línea de señal a partir de una lista de cierres, y te dice si hay cruce alcista o bajista.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x) || x <= 0; })) return "Escribe los cierres separados por espacios; tienen que ser mayores que cero.";
+var a = Math.round(+v.a), b = Math.round(+v.b), c = Math.round(+v.c), N = xs.length, i;
+if (!(a >= 1 && c >= 1 && b > a)) return "La EMA rápida tiene que tener menos sesiones que la lenta.";
+if (N < b) return "Con la EMA lenta de " + b + " sesiones hacen falta al menos " + b + " cierres; has puesto " + N + ".";
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], s = 0, j;
+  for (j = ini; j < ini + n; j++) s += xs[j];
+  out[ini + n - 1] = s / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+var Ea = emaSerie(xs, a, 0), Eb = emaSerie(xs, b, 0), P = [];
+for (i = b - 1; i < N; i++) P[i] = (Ea[i] - Eb[i]) / Eb[i] * 100;
+var u = N - 1, x = P[u];
+var r = [["PPO", x, "pct"], ["EMA de " + a, Ea[u], "num"], ["EMA de " + b, Eb[u], "num"]];
+if (N >= b + c - 1) { var S = emaSerie(P, c, b - 1), h = x - S[u];
+  r.push(["Línea de señal (EMA de " + c + " del PPO)", S[u], "pct"], ["Histograma", h, "pct"]);
+  if (N >= b + c) { var h0 = P[u - 1] - S[u - 1];
+    if (h0 <= 0 && h > 0) r.push(["Cruce", "Cruce alcista: el PPO pasa por encima de la señal", "texto"]);
+    else if (h0 >= 0 && h < 0) r.push(["Cruce", "Cruce bajista: el PPO pasa por debajo de la señal", "texto"]);
+    r.push(["Histograma de la sesión anterior", h0, "pct"]); } }
+r.push(["Lectura", x > 0 ? "EMA rápida por encima de la lenta: tendencia alcista" : x < 0 ? "EMA rápida por debajo de la lenta: tendencia bajista" : "Las dos medias coinciden", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

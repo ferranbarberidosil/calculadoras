@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del True Strength Index (TSI): momento con doble suavizado de 25 y 13 y su señal | TodoCalcula</title>
+<meta name="description" content="Calcula el True Strength Index (TSI) de William Blau con doble suavizado exponencial (25 y 13 sesiones) del momento y su línea de señal.">
+<link rel="canonical" href="https://todocalcula.es/tsi-true-strength-index/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del True Strength Index (TSI): momento con doble suavizado de 25 y 13 y su señal | TodoCalcula">
+<meta property="og:description" content="Calcula el True Strength Index (TSI) de William Blau con doble suavizado exponencial (25 y 13 sesiones) del momento y su línea de señal.">
+<meta property="og:url" content="https://todocalcula.es/tsi-true-strength-index/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del True Strength Index (TSI)", "url": "https://todocalcula.es/tsi-true-strength-index/", "description": "Calcula el True Strength Index (TSI) de William Blau con doble suavizado exponencial (25 y 13 sesiones) del momento y su línea de señal.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué periodos usa el TSI?", "acceptedAnswer": {"@type": "Answer", "text": "Los habituales son 25 sesiones para el primer suavizado y 13 para el segundo, con una señal de 7 a 13 sesiones."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre el TSI y el RSI?", "acceptedAnswer": {"@type": "Answer", "text": "Los dos miden el equilibrio entre subidas y bajadas. El TSI usa un doble suavizado exponencial y va de −100 a +100, así que tiene menos ruido y deja ver mejor la línea cero."}}, {"@type": "Question", "name": "¿Qué niveles indican sobrecompra en el TSI?", "acceptedAnswer": {"@type": "Answer", "text": "No hay unos fijos. Se suelen mirar los máximos y mínimos que ha marcado antes el propio activo; hay quien usa +25 y −25."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del True Strength Index (TSI)", "item": "https://todocalcula.es/tsi-true-strength-index/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del True Strength Index (TSI)</span></nav>
+  <h1>Calculadora del True Strength Index (TSI)</h1>
+  <p class="intro">Pega los precios de cierre del más antiguo al más reciente, separados por espacios. Con 25 y 13 sesiones hacen falta al menos 38 cierres, y unos cuantos más para la señal.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Precios de cierre (del más antiguo al más reciente)</span><input type="text" autocomplete="off" id="xs" name="xs" value="100.17 101.08 101.57 102.61 103.72 103.47 103.11 104.72 104.94 105.1 107.09 107.82 109.43 110.17 111.3 111.26 112.39 114.07 114.93 116.31 117.52 117.27 118.69 119.71 120.03 119.71 121.38 122.12 123.44 125.15 126.47 128.28 128.83 130.35 131.01 132.86 134.57 134.4 132.63 131.05 131.27 130.21 129.62 128.24 127.36 126.18 124.93 124.23 123.53 123.6 123.14 123.27 123.22 123.5 123.01 121.31 121.27 121.49 121.56 120.82" placeholder="Por ejemplo: 100.17 101.08 101.57 ..."></label><label class="campo" for="a"><span class="et">Primer suavizado</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="a" name="a" value="25"><span>sesiones</span></div></label><label class="campo" for="b"><span class="et">Segundo suavizado</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="b" name="b" value="13"><span>sesiones</span></div></label><label class="campo" for="c"><span class="et">Línea de señal</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="c" name="c" value="7"><span>sesiones</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>William Blau presentó el TSI en 1991. Suaviza dos veces el cambio diario del precio y lo divide entre el cambio en valor absoluto suavizado igual, así que el resultado va de −100 a +100:</p>
+<code class="formula">momento = cierre de hoy − cierre de ayer<br>doble suavizado = EMA de 13 de la EMA de 25<br>TSI = 100 × doble suavizado del momento ÷ doble suavizado del momento en valor absoluto<br>señal = EMA de 7 del TSI</code>
+<p>Cada EMA arranca con la media simple de sus primeros valores. Hay quien usa una señal de 13 sesiones en lugar de 7.</p>
+<h2>Ejemplo</h2>
+<p>Con los 60 cierres del ejemplo, el precio sube durante 37 sesiones y luego cae. El TSI sale <strong>−11,3</strong>, por debajo de su señal (−1,7) y de la sesión anterior (−8,5): el momento se ha vuelto bajista y se acentúa.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un TSI positivo indica que dominan las subidas y uno negativo, las bajadas. Las señales más usadas son el cruce con la línea de señal, el cruce de la línea cero y las divergencias con el precio. Muchos toman valores por encima de +25 como momento alcista fuerte y por debajo de −25 como bajista fuerte, aunque los extremos dependen de cada activo. Gracias al doble suavizado tiene poco ruido, pero reacciona con algo de retraso. Esto no es una recomendación de inversión.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué periodos usa el TSI?</summary><p>Los habituales son 25 sesiones para el primer suavizado y 13 para el segundo, con una señal de 7 a 13 sesiones.</p></details><details><summary>¿Qué diferencia hay entre el TSI y el RSI?</summary><p>Los dos miden el equilibrio entre subidas y bajadas. El TSI usa un doble suavizado exponencial y va de −100 a +100, así que tiene menos ruido y deja ver mejor la línea cero.</p></details><details><summary>¿Qué niveles indican sobrecompra en el TSI?</summary><p>No hay unos fijos. Se suelen mirar los máximos y mínimos que ha marcado antes el propio activo; hay quien usa +25 y −25.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rsi-indice-fuerza-relativa/"><strong>Calculadora del RSI (índice de fuerza relativa)</strong><span>Calcula el RSI (índice de fuerza relativa) de una lista de cierres con el suavizado de Wilder y dice si hay sobrecompra (más de 70) o sobreventa (menos de 30).</span></a><a class="tarjeta" href="../chande-momentum-oscillator-cmo/"><strong>Calculadora del oscilador de momento de Chande (CMO)</strong><span>Calcula el oscilador de momento de Chande (CMO) con los cierres: suma de subidas y bajadas, valor entre −100 y +100 y si hay sobrecompra.</span></a><a class="tarjeta" href="../macd-indicador-calcular/"><strong>Calculadora del MACD (12, 26, 9)</strong><span>Calcula el MACD de una lista de cierres: línea MACD, línea de señal, histograma y si hay un cruce alcista o bajista en la última sesión.</span></a><a class="tarjeta" href="../momentum-tasa-cambio-roc/"><strong>Calculadora del momentum y la tasa de cambio (ROC)</strong><span>Calcula el momentum (diferencia de precio) y la tasa de cambio ROC en porcentaje respecto a hace n sesiones, a partir de una lista de cierres.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var xs = String(v.xs || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; }).map(function (t) { return parseFloat(t.replace(",", ".")); });
+if (!xs.length || xs.some(function (x) { return !isFinite(x); })) return "Escribe los cierres separados por espacios.";
+var a = Math.round(+v.a), b = Math.round(+v.b), c = Math.round(+v.c), N = xs.length, i;
+if (!(a >= 1 && b >= 1 && c >= 1)) return "Los periodos tienen que ser de al menos 1 sesión.";
+var need = a + b;
+if (N < need) return "Con estos periodos hacen falta al menos " + need + " cierres; has puesto " + N + ".";
+
+function emaSerie(xs, n, ini) { var k = 2 / (n + 1), out = [], s = 0, j;
+  for (j = ini; j < ini + n; j++) s += xs[j];
+  out[ini + n - 1] = s / n;
+  for (j = ini + n; j < xs.length; j++) out[j] = xs[j] * k + out[j - 1] * (1 - k);
+  return out; }
+
+var m = [], am = [];
+for (i = 1; i < N; i++) { m[i] = xs[i] - xs[i - 1]; am[i] = Math.abs(m[i]); }
+var m1 = emaSerie(m, a, 1), a1 = emaSerie(am, a, 1), m2 = emaSerie(m1, b, a), a2 = emaSerie(a1, b, a), T = [], ini = a + b - 1;
+for (i = ini; i < N; i++) T[i] = a2[i] > 0 ? 100 * m2[i] / a2[i] : 0;
+var u = N - 1, x = T[u];
+var r = [["TSI", x, "num"]];
+if (N >= ini + c) { var S = emaSerie(T, c, ini), d = x - S[u];
+  r.push(["Línea de señal (EMA de " + c + ")", S[u], "num"]);
+  if (N >= ini + c + 1) { var d0 = T[u - 1] - S[u - 1];
+    if (d0 <= 0 && d > 0) r.push(["Cruce", "Cruce alcista: el TSI pasa por encima de la señal", "texto"]);
+    else if (d0 >= 0 && d < 0) r.push(["Cruce", "Cruce bajista: el TSI pasa por debajo de la señal", "texto"]); }
+  r.push(["TSI frente a la señal", d > 0 ? "Por encima" : d < 0 ? "Por debajo" : "Igual", "texto"]); }
+if (N >= need + 1) r.push(["TSI de la sesión anterior", T[u - 1], "num"]);
+r.push(["Lectura", x >= 25 ? "Momento alcista fuerte" : x <= -25 ? "Momento bajista fuerte" : x > 0 ? "Momento alcista" : x < 0 ? "Momento bajista" : "Neutro", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
