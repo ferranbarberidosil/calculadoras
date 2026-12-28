@@ -38,18 +38,18 @@ ADS_TXT = "google.com, pub-5716834931644496, DIRECT, f08c47fec0942fa0"
 
 # Categorías: clave -> (nombre visible, descripción)
 CATEGORIAS = {
-    "ahorro-e-inversion": ("Ahorro e inversión", "Calcula cuánto crecerá tu dinero, cuánto ahorrar y la rentabilidad de tus inversiones."),
-    "prestamos-e-hipotecas": ("Préstamos e hipotecas", "Cuotas, intereses, TAE y amortizaciones de hipotecas, préstamos y tarjetas."),
-    "trabajo-y-sueldo": ("Trabajo y sueldo", "Sueldo por hora, pagas, horas extra, vacaciones y subidas salariales."),
-    "compras-y-negocio": ("Compras y negocio", "IVA, descuentos, porcentajes, márgenes y punto de equilibrio."),
-    "dia-a-dia": ("Día a día", "Gasolina, electricidad, fechas, edad, propinas y otras cuentas cotidianas."),
-    "matematicas": ("Matemáticas", "Regla de tres, fracciones, ecuaciones, áreas, volúmenes y notas medias."),
-    "conversores": ("Conversores", "Convierte temperaturas, distancias, pesos, pulgadas y tamaños de archivo."),
-    "ciencia": ("Ciencia", "Física y química: movimiento, fuerzas, gases, disoluciones, calor y ondas."),
-    "tecnologia-e-informatica": ("Tecnología e informática", "Redes, almacenamiento, pantallas, consumo de equipos y herramientas para programadores."),
-    "cocina-y-recetas": ("Cocina y recetas", "Adapta recetas, moldes y raciones, tiempos de cocción, panadería y conservación."),
-    "deporte-y-entrenamiento": ("Deporte y entrenamiento", "Fuerza, running, ciclismo, natación, montaña y marcadores deportivos."),
-    "jardin-y-campo": ("Jardín y campo", "Riego, abono, huerto, césped, leña, animales de granja y trabajos en la finca."),
+    "ahorro-e-inversion": ("Ahorro e inversión", "Calculadoras gratis de ahorro e inversión: interés compuesto, cuánto ahorrar al mes, rentabilidad, inflación, fondos, dividendos e indicadores de bolsa."),
+    "prestamos-e-hipotecas": ("Préstamos e hipotecas", "Calculadoras gratis de hipotecas y préstamos: cuota mensual, intereses, TAE, tabla de amortización, amortizar anticipadamente y tarjetas de crédito."),
+    "trabajo-y-sueldo": ("Trabajo y sueldo", "Calculadoras gratis de trabajo y sueldo: sueldo por hora, pagas extra, horas extra, vacaciones, subidas salariales y coste de un empleado."),
+    "compras-y-negocio": ("Compras y negocio", "Calculadoras gratis para compras y negocio: IVA, descuentos, porcentajes, márgenes, precio de venta, punto de equilibrio y métricas de clientes."),
+    "dia-a-dia": ("Día a día", "Calculadoras gratis para el día a día: gasolina, electricidad, días entre fechas, edad, propinas, alquiler, mudanzas y otras cuentas de casa."),
+    "matematicas": ("Matemáticas", "Calculadoras de matemáticas gratis, con la fórmula: regla de tres, porcentajes, fracciones, ecuaciones, áreas, volúmenes, estadística y notas medias."),
+    "conversores": ("Conversores", "Conversores de unidades gratis: temperatura, distancia, peso, volumen, velocidad, pulgadas, tamaños de archivo y medidas antiguas, al instante."),
+    "ciencia": ("Ciencia", "Calculadoras de física y química gratis: movimiento, fuerzas, energía, gases, disoluciones, calor, ondas y electricidad, con la fórmula explicada."),
+    "tecnologia-e-informatica": ("Tecnología e informática", "Calculadoras de tecnología gratis: redes y subredes, almacenamiento, tiempos de descarga, pantallas, consumo de equipos y utilidades para programar."),
+    "cocina-y-recetas": ("Cocina y recetas", "Calculadoras de cocina gratis: adapta recetas y moldes, raciones por persona, tiempos de cocción, panadería, conversión de medidas y conservación."),
+    "deporte-y-entrenamiento": ("Deporte y entrenamiento", "Calculadoras de deporte gratis: ritmo de carrera, fuerza y 1RM, ciclismo, natación, calorías quemadas, montaña y marcadores deportivos."),
+    "jardin-y-campo": ("Jardín y campo", "Calculadoras de jardín y campo gratis: riego, abono, huerto, césped, siembra, leña, animales de granja y trabajos en la finca, con medidas reales."),
 }
 
 # Panel de la fábrica (docs/fabrica/)

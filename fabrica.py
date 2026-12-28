@@ -173,8 +173,13 @@ def pagina_calculadora(c, todas, borrador=False):
     prefijo = "../../" if borrador else "../"
     url = f"{config.BASE_URL}/{c['slug']}/"
     cat_nombre = config.CATEGORIAS[c["categoria"]][0]
-    titulo_seo = c.get("titulo_seo") or f"{c['titulo']} online y gratis"
-    titulo_pag = f"{titulo_seo} | {config.SITE_NAME}"
+    # Google muestra unos 60 caracteres: el "online y gratis" y el nombre de la web
+    # solo se añaden si caben, para que el título no quede cortado.
+    titulo_seo = c.get("titulo_seo") or c["titulo"]
+    if not c.get("titulo_seo") and len(titulo_seo) <= 43:
+        titulo_seo += " online y gratis"
+    sufijo = f" | {config.SITE_NAME}"
+    titulo_pag = titulo_seo + sufijo if len(titulo_seo + sufijo) <= 65 else titulo_seo
 
     faq_ld = {
         "@context": "https://schema.org",

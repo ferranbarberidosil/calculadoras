@@ -363,3 +363,4 @@
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión: QStick de Chande, Balance of Power, Ease of Movement, Relative Vigor Index y volatilidad de Chaikin) | 1756 |
 | 2026-12-26 | 5 (publicadas directamente, Ahorro e inversión y Cocina: oscilador de Klinger, Schaff Trend Cycle, Supertrend, coste de luz de la plancha eléctrica y de cada café de la cafetera espresso o de cápsulas) | 1761 |
 | 2026-12-26 | 0 (fin de la tanda: 10 publicadas en total; parada a petición de Ferran) | 1761 |
+| 2026-12-28 | 0 nuevas (SEO sin datos de Search Console, aún pendiente de verificar: títulos de la plantilla acortados para que quepan en Google —el «online y gratis» y «| TodoCalcula» solo se añaden si caben—, metadescripciones de las 12 categorías alargadas, y mejores título, descripción y FAQ en regla del 72, actualización del alquiler (IPC/IRAV), Celsius a Fahrenheit y payback) | 1761 |

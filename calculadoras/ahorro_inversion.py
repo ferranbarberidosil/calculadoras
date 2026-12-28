@@ -116,9 +116,10 @@ return [
     {
         "slug": "regla-del-72",
         "titulo": "Calculadora de la regla del 72",
+        "titulo_seo": "Regla del 72: en cuántos años se duplica tu dinero",
         "categoria": "ahorro-e-inversion",
-        "descripcion": "Calcula en cuántos años se duplica tu dinero según la rentabilidad anual con la regla del 72 y con el cálculo exacto.",
-        "palabras": ["duplicar dinero", "regla 72"],
+        "descripcion": "Regla del 72: calcula en cuántos años se duplica (o triplica) tu dinero con una rentabilidad anual, con el atajo y con el cálculo exacto. Ejemplos.",
+        "palabras": ["duplicar dinero", "regla 72", "regla del 70", "regla del 115", "cuanto tarda en duplicarse"],
         "intro": "Introduce una rentabilidad anual y descubre cuánto tarda tu dinero en duplicarse.",
         "campos": [
             {"id": "interes", "etiqueta": "Rentabilidad anual", "valor": 7, "unidad": "%", "min": 0.01, "paso": 0.1},
@@ -136,6 +137,8 @@ return [["Años para duplicar (exacto)", exacto, "anios"], ["Según la regla del
 """,
         "faq": [
             ("¿Sirve también para la inflación?", "Sí. Con una inflación del 3 %, los precios se duplican en unos 24 años, es decir, tu dinero pierde la mitad de su poder de compra."),
+            ("¿Qué son la regla del 70 y la del 115?", "Son variantes del mismo atajo. Dividir 70 entre la rentabilidad se acerca más al resultado exacto con rentabilidades bajas (del 1 % al 4 %), y dividir 115 entre la rentabilidad da los años que tarda el dinero en triplicarse."),
+            ("¿Cuánto tarda en duplicarse el dinero al 5 %?", "Según la regla del 72, unos 14,4 años (72 / 5). El cálculo exacto da 14,2 años: ln(2) / ln(1,05)."),
         ],
         "relacionadas": ["interes-compuesto", "inflacion"],
     },
@@ -805,7 +808,7 @@ return [
         "titulo": "Periodo de recuperación de una inversión (payback)",
         "titulo_seo": "Calculadora de payback: en cuántos años recupero una inversión",
         "categoria": "ahorro-e-inversion",
-        "descripcion": "Calcula en cuántos años y meses recuperas una inversión con sus flujos de caja: payback simple y payback descontado.",
+        "descripcion": "Calcula el periodo de recuperación (payback) de una inversión: en cuántos años y meses la recuperas con sus flujos de caja, simple y descontado.",
         "palabras": ["payback", "periodo de recuperacion", "plazo de recuperacion", "recuperar inversion", "payback descontado", "cuanto tardo en recuperar", "amortizar inversion"],
         "intro": "Escribe lo que inviertes al principio y lo que te devuelve la inversión cada año. Si cada año es igual, basta con un número. Añade un tipo de descuento si quieres el payback descontado.",
         "campos": [

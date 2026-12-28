@@ -4,7 +4,7 @@ CALCULADORAS = [
         "titulo": "Conversor de grados Celsius a Fahrenheit",
         "titulo_seo": "Convertir grados Celsius a Fahrenheit (y al revés)",
         "categoria": "conversores",
-        "descripcion": "Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.",
+        "descripcion": "Pasa grados Celsius a Fahrenheit y Fahrenheit a Celsius al instante, con la fórmula (°F = °C × 1,8 + 32), Kelvin incluido y ejemplos de temperaturas.",
         "palabras": ["temperatura", "grados", "fahrenheit", "celsius", "kelvin"],
         "intro": "Escribe la temperatura y elige en qué escala está.",
         "campos": [

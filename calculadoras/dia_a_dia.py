@@ -267,9 +267,10 @@ return [["Velocidad media", kmh.toLocaleString("es-ES", { maximumFractionDigits:
     {
         "slug": "actualizacion-alquiler",
         "titulo": "Calculadora de actualización del alquiler",
+        "titulo_seo": "Actualizar el alquiler con el IPC o el IRAV: calculadora",
         "categoria": "dia-a-dia",
-        "descripcion": "Calcula cuánto sube tu alquiler al aplicar el IPC u otro porcentaje de actualización, al mes y al año.",
-        "palabras": ["subida alquiler", "ipc alquiler", "renta", "actualizar alquiler"],
+        "descripcion": "Calcula la subida de tu alquiler con el IPC, el índice de referencia del INE (IRAV) u otro porcentaje: nueva renta, subida al mes y al año.",
+        "palabras": ["subida alquiler", "ipc alquiler", "renta", "actualizar alquiler", "irav", "indice de referencia alquiler", "subir alquiler ipc"],
         "intro": "Pon lo que pagas ahora y el porcentaje de actualización que marca tu contrato (normalmente el IPC o un índice oficial).",
         "campos": [
             {"id": "renta", "etiqueta": "Alquiler mensual actual", "valor": 800, "unidad": "€", "min": 0, "paso": 10},
@@ -287,6 +288,8 @@ return [["Nuevo alquiler mensual", nueva, "eur"], ["Subida al mes", nueva - v.re
 """,
         "faq": [
             ("¿Cuándo se puede actualizar el alquiler?", "Normalmente una vez al año, en la fecha en que se cumple cada anualidad del contrato, y solo si el contrato lo prevé."),
+            ("¿Qué es el IRAV?", "Es el Índice de Referencia de Arrendamientos de Vivienda, que el INE publica cada mes desde enero de 2025 junto con el IPC. La Ley 12/2023, por el derecho a la vivienda, lo fija como límite de referencia para actualizar la renta (artículo 18 de la Ley de Arrendamientos Urbanos). Consulta el valor del mes que te toca en ine.es y escríbelo aquí como porcentaje."),
+            ("¿Qué porcentaje tengo que poner?", "El que diga tu contrato: la variación anual del IPC, el IRAV del INE o una cifra fija. Si el contrato no dice otra cosa, se usa la variación anual del último dato publicado en la fecha de la actualización."),
         ],
         "relacionadas": ["inflacion", "rentabilidad-alquiler"],
     },
