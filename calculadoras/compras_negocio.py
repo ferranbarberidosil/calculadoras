@@ -23,10 +23,20 @@ return [[v.modo === "quitar" ? "Precio sin IVA" : "Precio con IVA", v.modo === "
 <p><strong>Añadir IVA:</strong> multiplica la base por 1 más el tipo. Con el 21 %: base × 1,21.</p>
 <p><strong>Quitar IVA:</strong> divide el precio final entre 1 más el tipo. Con el 21 %: precio ÷ 1,21. Un error frecuente es restar el 21 % del precio final, lo que da una base demasiado baja.</p>
 <code class="formula">Total = Base · (1 + IVA) · Base = Total / (1 + IVA)</code>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Caso</th><th>Cálculo</th><th>Resultado</th></tr>
+<tr><td>Añadir el 21 % a 100 €</td><td>100 × 1,21</td><td>121 € (IVA: 21 €)</td></tr>
+<tr><td>Quitar el 21 % a 121 €</td><td>121 ÷ 1,21</td><td>Base de 100 € (IVA: 21 €)</td></tr>
+<tr><td>Quitar el 21 % a 59,90 €</td><td>59,90 ÷ 1,21</td><td>Base de 49,50 € (IVA: 10,40 €)</td></tr>
+<tr><td>Añadir el 10 % a 50 €</td><td>50 × 1,10</td><td>55 € (IVA: 5 €)</td></tr>
+</table>
+<p>Fíjate en el tercer caso: si restaras el 21 % a 59,90 € te saldría una base de 47,32 €, casi 2,20 € menos de la real.</p>
 """,
         "faq": [
             ("¿Por qué no se resta simplemente el 21 %?", "Porque el 21 % se calcula sobre la base, no sobre el total. Si el total es 121 €, la base es 100 € y el IVA 21 €; restar el 21 % de 121 daría 95,59 €, que es incorrecto."),
             ("¿Qué productos llevan IVA reducido?", "Depende de la normativa vigente. En general, alimentos básicos, libros y medicamentos llevan tipos reducidos. Consulta la web de la Agencia Tributaria para tu caso."),
+            ('¿El IVA se calcula antes o después del descuento?', 'Después. Si en la factura se aplica un descuento, el IVA se calcula sobre el importe ya rebajado, que es la base imponible.'),
+            ('¿Cómo se calcula el IVA de una factura con productos a distintos tipos?', 'Se suman por separado las bases de cada tipo (por ejemplo, todo lo que va al 21 % y todo lo que va al 10 %), se aplica a cada suma su tipo y al final se suman las cuotas de IVA y las bases.'),
         ],
         "relacionadas": ["descuento", "margen-beneficio", "porcentaje"],
     },
@@ -50,9 +60,18 @@ return [["Precio final", final, "eur"], ["Te ahorras", v.precio - final, "eur"],
 <h2>Cómo se aplica un descuento</h2>
 <p>El precio final es el precio original por (1 − descuento). Cuando hay dos descuentos seguidos, el segundo se aplica sobre el precio ya rebajado, no sobre el original. Por eso un 20 % + 10 % no es un 30 %, sino un 28 %.</p>
 <code class="formula">Precio final = Precio · (1 − d1) · (1 − d2)</code>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Caso</th><th>Cálculo</th><th>Resultado</th></tr>
+<tr><td>80 € con un 25 % de descuento</td><td>80 × 0,75</td><td>60 € (ahorras 20 €)</td></tr>
+<tr><td>Precio original si pagas 80 € tras un 20 %</td><td>80 ÷ 0,80</td><td>100 €</td></tr>
+<tr><td>Descuento aplicado si 50 € se quedan en 35 €</td><td>(1 − 35 ÷ 50) × 100</td><td>30 %</td></tr>
+</table>
 """,
         "faq": [
             ("¿Un 50 % + 20 % es un 70 %?", "No: es un 60 %. Tras el 50 % el producto vale la mitad, y el 20 % se aplica sobre esa mitad."),
+            ('¿Cómo sé el precio original si solo conozco el precio rebajado?', 'Divide el precio rebajado entre (1 − descuento). Si pagas 80 € con un 20 % de descuento, el precio original era 80 ÷ 0,80 = 100 €.'),
+            ('¿Qué es mejor, un 3x2 o un 30 % de descuento?', 'Si de verdad necesitas las tres unidades, el 3x2 equivale a un 33,3 % de descuento y es algo mejor. Si solo querías una o dos, el 30 % sale más barato.'),
+            ('¿Cómo calculo qué porcentaje me han descontado?', 'Divide el precio final entre el original, réstale ese número a 1 y multiplica por 100. De 50 € a 35 € hay un 30 % de descuento.'),
         ],
         "relacionadas": ["porcentaje", "iva"],
     },
@@ -75,9 +94,16 @@ return [["El A % de B es", v.a / 100 * v.b, "num"], ["A es este % de B", v.b !==
 <p><strong>El A % de B:</strong> A ÷ 100 × B. Por ejemplo, el 15 % de 200 es 30.</p>
 <p><strong>Qué porcentaje es A de B:</strong> A ÷ B × 100. Por ejemplo, 15 es el 7,5 % de 200.</p>
 <p><strong>Sumar o restar un porcentaje:</strong> B × (1 ± A ÷ 100).</p>
+<h2>Más ejemplos útiles</h2>
+<p><strong>Variación porcentual:</strong> (nuevo − anterior) ÷ anterior × 100. Si algo pasa de 50 € a 60 €, sube un 20 %; si baja de 60 € a 50 €, baja un 16,67 %, porque la base es distinta.</p>
+<p><strong>Subidas y bajadas seguidas:</strong> subir un 20 % y luego bajar un 20 % no deja el precio igual: 100 → 120 → 96.</p>
+<code class="formula">Variación = (nuevo − anterior) / anterior × 100</code>
 """,
         "faq": [
             ("¿Cómo calculo un porcentaje de cabeza?", "Calcula el 10 % moviendo la coma un lugar a la izquierda y ajusta desde ahí: el 15 % es el 10 % más la mitad del 10 %."),
+            ('¿Qué diferencia hay entre puntos porcentuales y porcentaje?', 'Si un tipo pasa del 5 % al 7 %, ha subido 2 puntos porcentuales, pero en porcentaje ha subido un 40 % (2 ÷ 5 × 100).'),
+            ('¿Cómo calculo el aumento porcentual entre dos cantidades?', 'Resta la cantidad anterior a la nueva, divide el resultado entre la anterior y multiplica por 100. De 80 a 100 hay un aumento del 25 %.'),
+            ('¿Cómo saco el total si sé una parte y su porcentaje?', 'Divide la parte entre el porcentaje y multiplica por 100. Si 30 es el 15 % de algo, el total es 30 ÷ 15 × 100 = 200.'),
         ],
         "relacionadas": ["variacion-porcentual", "descuento"],
     },

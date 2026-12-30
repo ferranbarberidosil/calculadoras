@@ -183,9 +183,18 @@ return [["TAE", tae, "pct"], ["Diferencia con el TIN", tae - v.tin, "pct"]];
 <h2>TIN y TAE</h2>
 <p>El TIN es el tipo de interés nominal. La TAE expresa lo que realmente se paga o se cobra en un año teniendo en cuenta que los intereses se liquidan varias veces. Esta calculadora no incluye comisiones, que en una TAE oficial también se suman.</p>
 <code class="formula">TAE = (1 + TIN / f)<sup>f</sup> − 1</code>
+<h2>Ejemplos</h2>
+<table><tr><th>TIN</th><th>Liquidación</th><th>TAE</th></tr>
+<tr><td>3 %</td><td>Mensual (12 veces)</td><td>3,04 %</td></tr>
+<tr><td>4 %</td><td>Trimestral (4 veces)</td><td>4,06 %</td></tr>
+<tr><td>5 %</td><td>Mensual (12 veces)</td><td>5,12 %</td></tr>
+</table>
+<p>Cuantas más veces al año se liquidan los intereses, más se separa la TAE del TIN, porque los intereses empiezan antes a generar intereses.</p>
 """,
         "faq": [
             ("¿Por qué la TAE es mayor que el TIN?", "Porque al liquidar intereses varias veces al año, cada liquidación se acumula sobre la anterior."),
+            ('¿Qué TAE me conviene?', 'En un préstamo o una hipoteca, cuanto más baja mejor, porque es lo que pagas. En una cuenta o un depósito, cuanto más alta mejor, porque es lo que cobras.'),
+            ('¿Por qué la TAE de un préstamo puede ser mucho mayor que su TIN?', 'Porque la TAE de un préstamo también suma las comisiones y algunos gastos obligatorios. Esta calculadora solo convierte el TIN, sin comisiones, así que sirve para comparar tipos de interés.'),
         ],
         "relacionadas": ["prestamo-personal", "interes-compuesto"],
     },

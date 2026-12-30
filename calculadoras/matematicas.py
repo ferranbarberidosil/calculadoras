@@ -29,10 +29,15 @@ return [["X", v.a * v.b / v.c, "num"], ["Operación", "X = A · B / C", "texto"]
 <h2>Regla de tres inversa</h2>
 <p>Se usa cuando una magnitud crece y la otra disminuye. Si 3 pintores tardan 6 días, 5 pintores tardarán 3 · 6 / 5 = 3,6 días.</p>
 <code class="formula">X = A · B / C</code>
+<h2>Ejemplo de regla de tres compuesta</h2>
+<p>Si 2 grifos llenan 400 litros en 4 horas, ¿cuántos litros llenarán 3 grifos en 6 horas? Más grifos y más horas dan más litros (las dos son directas), así que se multiplica por las dos proporciones:</p>
+<code class="formula">X = 400 · (3 / 2) · (6 / 4) = 900 litros</code>
 """,
         "faq": [
             ("¿Cómo sé si es directa o inversa?", "Pregúntate: si duplico un valor, ¿el otro se duplica (directa) o se reduce a la mitad (inversa)?"),
             ("¿Qué es una regla de tres compuesta?", "La que relaciona más de dos magnitudes. Se resuelve encadenando varias reglas de tres simples."),
+            ('¿Cómo hago una regla de tres con porcentajes?', 'Pon el total como 100. Si has acertado 45 preguntas de 60, el porcentaje es 45 · 100 / 60 = 75 %.'),
+            ('¿Qué pasa si una de las cantidades es cero?', 'En la directa no se puede dividir entre la primera cantidad si es cero, y en la inversa tampoco entre la tercera. Revisa los datos: normalmente indica que el problema está mal planteado.'),
         ],
         "relacionadas": ["porcentaje", "fracciones"],
     },
@@ -72,10 +77,14 @@ return [["Resultado simplificado", res, "texto"], ["En decimal", n / m, "num"], 
 <p><strong>Multiplicar:</strong> numerador por numerador y denominador por denominador.</p>
 <p><strong>Dividir:</strong> se multiplica por la fracción invertida: a/b ÷ c/d = (a·d) / (b·c).</p>
 <p>Al final se simplifica dividiendo numerador y denominador entre su máximo común divisor.</p>
+<h2>Ejemplo resuelto</h2>
+<p>2/3 + 3/4 = (2·4 + 3·3) / (3·4) = 17/12, que como número mixto es 1 y 5/12 y en decimal 1,4167.</p>
 """,
         "faq": [
             ("¿Qué es simplificar una fracción?", "Dividir el numerador y el denominador entre el mismo número hasta que no tengan divisores comunes. 6/8 se simplifica a 3/4."),
             ("¿Qué es un número mixto?", "Una forma de escribir una fracción mayor que 1 como entero más fracción: 7/3 es 2 y 1/3."),
+            ('¿Cómo paso una fracción a decimal?', 'Divide el numerador entre el denominador. Por ejemplo, 3/8 = 3 ÷ 8 = 0,375.'),
+            ('¿Cómo sé qué fracción es mayor?', 'Multiplica en cruz: para comparar 3/5 y 5/8, calcula 3·8 = 24 y 5·5 = 25. Como 25 es mayor, 5/8 es mayor que 3/5.'),
         ],
         "relacionadas": ["mcd-mcm", "regla-de-tres"],
     },

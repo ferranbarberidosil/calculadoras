@@ -51,6 +51,9 @@ h2 { font-size: 1.35rem; margin-top: 32px; }
 .texto { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 8px 24px 24px; max-width: 820px; }
 .texto code, .formula { background: var(--fondo); border: 1px solid var(--borde); border-radius: 6px; padding: 2px 6px; font-size: .92em; }
 .formula { display: block; padding: 12px 14px; overflow-x: auto; white-space: nowrap; }
+.texto table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .95em; display: block; overflow-x: auto; }
+.texto th, .texto td { border: 1px solid var(--borde); padding: 8px 10px; text-align: left; }
+.texto th { background: var(--fondo); }
 .faq details { border-bottom: 1px solid var(--borde); padding: 10px 0; }
 .faq summary { cursor: pointer; font-weight: 600; }
 .faq p { margin: 8px 0 0; color: #374151; }

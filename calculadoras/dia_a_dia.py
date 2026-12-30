@@ -138,9 +138,13 @@ return [["Edad", y + " años", "texto"], ["Edad exacta", y + " años, " + m + " 
         "explicacion": """
 <h2>Cómo se calcula la edad exacta</h2>
 <p>Se cuentan los años completos desde la fecha de nacimiento y, después, los meses y días que sobran. También te mostramos los días totales vividos y cuánto falta para el próximo cumpleaños.</p>
+<h2>Ejemplo</h2>
+<p>Una persona nacida el 15 de marzo de 1990 tiene, el 30 de diciembre de 2026, 36 años, 9 meses y 15 días: cumplió 36 el 15 de marzo de 2026, nueve meses después llegó al 15 de diciembre y desde entonces han pasado 15 días.</p>
 """,
         "faq": [
             ("¿Y si nací un 29 de febrero?", "En los años no bisiestos, la calculadora toma el 1 de marzo como fecha del cumpleaños."),
+            ('¿Cómo calculo la edad en Excel?', 'Con la función SIFECHA (DATEDIF en inglés): =SIFECHA(A1;HOY();"Y") da los años cumplidos si la fecha de nacimiento está en A1. Con "YM" obtienes los meses que sobran y con "MD" los días.'),
+            ('¿Puedo calcular la edad que tendré en una fecha futura?', 'Sí. Cambia la fecha de referencia por la que quieras, por ejemplo el día de una oposición o de un viaje, y verás la edad exacta en ese momento.'),
         ],
         "relacionadas": ["dias-entre-fechas"],
     },
@@ -169,9 +173,14 @@ return [["Días", dias * signo, "int"], ["Semanas", dias / 7 * signo, "num"], ["
 <h2>Cómo contamos los días</h2>
 <p>Restamos las dos fechas. Por defecto no contamos el último día (de lunes a martes es 1 día); si lo necesitas, por ejemplo para la duración de un contrato, marca «Sí».</p>
 <p>Los días laborables son los de lunes a viernes. No se descuentan los festivos, porque cambian según la comunidad y el municipio.</p>
+<h2>Ejemplos</h2>
+<p>Del 1 de enero al 30 de diciembre de 2026 hay 363 días (364 si cuentas también el último). Para pasarlo a semanas, divide entre 7: 51 semanas y 6 días.</p>
+<p>Un año normal tiene 365 días y uno bisiesto 366. El próximo bisiesto es 2028.</p>
 """,
         "faq": [
             ("¿Los días hábiles incluyen el sábado?", "Para plazos administrativos en España, los sábados no son hábiles. Esta calculadora cuenta de lunes a viernes sin descontar festivos."),
+            ('¿Cuántas semanas hay entre dos fechas?', 'Divide los días entre 7. La parte entera son las semanas completas y el resto, los días que sobran.'),
+            ('¿Se cuentan los años bisiestos?', 'Sí. La calculadora usa el calendario real, así que el 29 de febrero se cuenta cuando cae dentro del periodo.'),
         ],
         "relacionadas": ["edad", "vacaciones-proporcionales"],
     },
@@ -198,9 +207,13 @@ return [["IMC", imc, "num"], ["Rango según la OMS", cat, "texto"], ["Peso norma
 <p>El índice de masa corporal relaciona el peso con la altura. La OMS lo usa como indicador general en adultos: por debajo de 18,5 se considera bajo peso, de 18,5 a 24,9 normal, de 25 a 29,9 sobrepeso y a partir de 30 obesidad.</p>
 <code class="formula">IMC = peso (kg) / altura (m)<sup>2</sup></code>
 <p>Es solo una referencia: no distingue entre músculo y grasa, y no sirve igual para niños, embarazadas o deportistas. Para una valoración personal, consulta con un profesional sanitario.</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que mide 1,75 m tiene un IMC de 70 ÷ (1,75 × 1,75) = 22,9, dentro del rango normal. Con esa altura, el rango normal va aproximadamente de 56,7 a 76,3 kg.</p>
 """,
         "faq": [
             ("¿El IMC vale para niños?", "No directamente. En menores se usan tablas de percentiles según la edad y el sexo."),
+            ('¿Cuál es el rango de peso normal para mi altura?', 'Multiplica tu altura en metros al cuadrado por 18,5 y por 24,9. Con 1,75 m sale de unos 56,7 a 76,3 kg.'),
+            ('¿Qué son la obesidad de grado I, II y III?', 'La OMS divide la obesidad en tres clases según el IMC: de 30 a 34,9 (clase I), de 35 a 39,9 (clase II) y 40 o más (clase III).'),
         ],
         "relacionadas": ["edad"],
     },

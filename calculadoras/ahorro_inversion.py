@@ -192,9 +192,13 @@ return [["Valor real dentro de " + v.anios + " años", v.cantidad / f, "eur"], [
 <p><strong>Valor real</strong>: lo que podrás comprar en el futuro con el dinero de hoy, expresado en euros de hoy. <strong>Lo que costará lo mismo</strong>: el precio futuro de algo que hoy vale la cantidad introducida.</p>
 <code class="formula">Valor real = Cantidad / (1 + inflación)<sup>años</sup></code>
 <p>El objetivo del Banco Central Europeo es una inflación cercana al 2 % anual, aunque en algunos años ha sido bastante mayor.</p>
+<h2>Ejemplo</h2>
+<p>Con una inflación media del 3 % anual, 10.000 € de hoy equivalen dentro de 10 años a unos 7.441 € actuales: 10.000 ÷ 1,03<sup>10</sup>. Dicho al revés, lo que hoy cuesta 10.000 € costará unos 13.439 €.</p>
 """,
         "faq": [
             ("¿Qué inflación pongo?", "Para el largo plazo, un 2-3 % es una estimación razonable en la zona euro. Para el pasado, usa el IPC publicado por el INE."),
+            ('¿Dónde consulto la inflación de España?', 'El INE publica cada mes el IPC con su tasa anual. Para mirar muchos años hacia delante suele usarse una media, por ejemplo el objetivo del 2 % del BCE.'),
+            ('¿Cómo sé si mi dinero gana o pierde frente a la inflación?', 'Compara la rentabilidad que te da con la inflación. Si la rentabilidad es menor, tu dinero pierde poder de compra aunque la cifra en euros crezca.'),
         ],
         "relacionadas": ["interes-compuesto", "subida-salarial", "regla-del-72"],
     },
