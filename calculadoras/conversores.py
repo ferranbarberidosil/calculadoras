@@ -32,6 +32,7 @@ return v.de === "c"
     {
         "slug": "km-millas",
         "titulo": "Conversor de kilómetros a millas",
+        "titulo_seo": "Kilómetros a millas (km a mi) y millas a km",
         "categoria": "conversores",
         "descripcion": "Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.",
         "palabras": ["millas", "kilometros", "mph", "km/h", "distancia"],
@@ -50,16 +51,28 @@ return v.de === "km"
 <h2>Equivalencia</h2>
 <p>Una milla terrestre equivale exactamente a 1,609344 kilómetros, y un kilómetro son unas 0,621 millas.</p>
 <code class="formula">millas = km / 1,609344 · km = millas × 1,609344</code>
+<h2>Tabla de equivalencias</h2>
+<table><tr><th>Kilómetros</th><th>Millas</th><th></th><th>Millas (o mph)</th><th>Kilómetros (o km/h)</th></tr>
+<tr><td>5 km</td><td>3,11 mi</td><td></td><td>1 mi</td><td>1,61 km</td></tr>
+<tr><td>10 km</td><td>6,21 mi</td><td></td><td>50 mph</td><td>80,47 km/h</td></tr>
+<tr><td>21,0975 km (media maratón)</td><td>13,11 mi</td><td></td><td>60 mph</td><td>96,56 km/h</td></tr>
+<tr><td>42,195 km (maratón)</td><td>26,22 mi</td><td></td><td>65 mph</td><td>104,61 km/h</td></tr>
+<tr><td>100 km</td><td>62,14 mi</td><td></td><td>70 mph</td><td>112,65 km/h</td></tr>
+<tr><td>120 km/h</td><td>74,56 mph</td><td></td><td></td><td></td></tr>
+</table>
+<p>Para hacerlo de cabeza: de millas a kilómetros, multiplica por 1,6 (60 mph ≈ 96 km/h); de kilómetros a millas, multiplica por 0,6 o divide entre 1,6 (10 km ≈ 6,2 millas).</p>
 """,
         "faq": [
             ("¿Cuántos km son una maratón en millas?", "Una maratón son 42,195 km, es decir, unas 26,2 millas."),
             ("¿Es igual la milla náutica?", "No. La milla náutica mide 1,852 km y se usa en navegación marítima y aérea."),
+            ("¿A cuántos km/h equivalen 70 mph?", "70 × 1,609344 = 112,65 km/h. Es el límite habitual de las autopistas del Reino Unido."),
         ],
         "relacionadas": ["velocidad-media", "celsius-fahrenheit"],
     },
     {
         "slug": "kg-libras",
         "titulo": "Conversor de kilos a libras",
+        "titulo_seo": "Kilos a libras (kg a lb) y libras a kilos",
         "categoria": "conversores",
         "descripcion": "Convierte kilogramos a libras y libras a kilogramos, con onzas incluidas. Rápido y exacto.",
         "palabras": ["libras", "kilos", "lb", "onzas", "peso"],
@@ -78,15 +91,28 @@ return v.de === "kg"
 <h2>Equivalencia</h2>
 <p>Una libra equivale exactamente a 0,45359237 kg, y un kilo son unas 2,2046 libras. Una libra tiene 16 onzas.</p>
 <code class="formula">libras = kg / 0,45359237</code>
+<h2>Tabla de equivalencias</h2>
+<table><tr><th>Kilos</th><th>Libras</th><th></th><th>Libras</th><th>Kilos</th></tr>
+<tr><td>1 kg</td><td>2,20 lb</td><td></td><td>1 lb</td><td>0,45 kg</td></tr>
+<tr><td>5 kg</td><td>11,02 lb</td><td></td><td>10 lb</td><td>4,54 kg</td></tr>
+<tr><td>60 kg</td><td>132,28 lb</td><td></td><td>50 lb</td><td>22,68 kg</td></tr>
+<tr><td>70 kg</td><td>154,32 lb</td><td></td><td>150 lb</td><td>68,04 kg</td></tr>
+<tr><td>80 kg</td><td>176,37 lb</td><td></td><td>200 lb</td><td>90,72 kg</td></tr>
+<tr><td>100 kg</td><td>220,46 lb</td><td></td><td></td><td></td></tr>
+</table>
+<p>Truco para calcularlo de cabeza: para pasar de kilos a libras, multiplica por 2 y súmale un 10 % (70 kg → 140 + 14 = 154 lb). Para pasar de libras a kilos, divide entre 2 y réstale un 10 % (150 lb → 75 − 7,5 = 67,5 kg; el valor exacto es 68,04 kg).</p>
 """,
         "faq": [
             ("¿Cuántos kilos son 100 libras?", "Unos 45,36 kg."),
+            ("¿Cuántas libras pesa una persona de 70 kilos?", "70 / 0,45359237 = 154,32 libras."),
+            ("¿Qué significa lb?", "Es la abreviatura de la libra, del latín «libra pondo». Se usa en Estados Unidos y en Reino Unido junto con la onza (oz): una libra tiene 16 onzas."),
         ],
         "relacionadas": ["km-millas", "cm-pulgadas"],
     },
     {
         "slug": "cm-pulgadas",
         "titulo": "Conversor de centímetros a pulgadas",
+        "titulo_seo": "Centímetros a pulgadas (cm a in) y pulgadas a cm",
         "categoria": "conversores",
         "descripcion": "Convierte centímetros a pulgadas y pulgadas a centímetros. También en pies, útil para alturas y medidas.",
         "palabras": ["pulgadas", "centimetros", "pies", "inch", "altura"],
@@ -104,9 +130,26 @@ return [["En centímetros", cm, "num"], ["En pulgadas", pulg, "num"], ["En pies"
 <h2>Equivalencias</h2>
 <p>Una pulgada mide exactamente 2,54 cm, y un pie tiene 12 pulgadas (30,48 cm).</p>
 <code class="formula">pulgadas = cm / 2,54 · cm = pulgadas × 2,54</code>
+<h2>Tabla de equivalencias</h2>
+<table><tr><th>Centímetros</th><th>Pulgadas</th><th>Pies y pulgadas</th></tr>
+<tr><td>10 cm</td><td>3,94 in</td><td>0 ft 3,9 in</td></tr>
+<tr><td>30 cm</td><td>11,81 in</td><td>0 ft 11,8 in</td></tr>
+<tr><td>100 cm</td><td>39,37 in</td><td>3 ft 3,4 in</td></tr>
+<tr><td>170 cm</td><td>66,93 in</td><td>5 ft 6,9 in</td></tr>
+<tr><td>180 cm</td><td>70,87 in</td><td>5 ft 10,9 in</td></tr>
+</table>
+<h2>Ejemplos resueltos</h2>
+<ul>
+<li>Un móvil de 6,1 pulgadas: 6,1 × 2,54 = 15,49 cm de diagonal.</li>
+<li>Un portátil de 15,6 pulgadas: 15,6 × 2,54 = 39,62 cm de diagonal.</li>
+<li>Una altura de 5 pies y 7 pulgadas: (5 × 12 + 7) × 2,54 = 67 × 2,54 = 170,18 cm.</li>
+<li>Una altura de 180 cm: 180 / 2,54 = 70,87 pulgadas, es decir, 5 pies y 10,9 pulgadas.</li>
+</ul>
 """,
         "faq": [
             ("¿Cuánto mide 5 pies y 10 pulgadas en cm?", "70 pulgadas × 2,54 = 177,8 cm."),
+            ("¿Cuántos centímetros son 6 pies?", "6 pies son 72 pulgadas: 72 × 2,54 = 182,88 cm."),
+            ("¿Las pulgadas de una pantalla son el ancho?", "No: son la diagonal, de una esquina a la opuesta. Un televisor de 55 pulgadas mide 139,7 cm en diagonal; el ancho depende de la proporción de la pantalla."),
         ],
         "relacionadas": ["pulgadas-pantalla", "kg-libras"],
     },

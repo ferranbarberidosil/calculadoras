@@ -2,6 +2,7 @@ CALCULADORAS = [
     {
         "slug": "sueldo-por-hora",
         "titulo": "Calculadora de sueldo por hora",
+        "titulo_seo": "Sueldo por hora: pasa tu salario anual a euros por hora",
         "categoria": "trabajo-y-sueldo",
         "descripcion": "Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.",
         "palabras": ["precio hora", "salario hora", "cuanto gano por hora"],
@@ -9,7 +10,7 @@ CALCULADORAS = [
         "campos": [
             {"id": "anual", "etiqueta": "Sueldo bruto anual", "valor": 24000, "unidad": "€", "min": 0, "paso": 500},
             {"id": "horas", "etiqueta": "Horas a la semana", "valor": 40, "unidad": "h", "min": 1, "paso": 0.5},
-            {"id": "semanas", "etiqueta": "Semanas trabajadas al año", "valor": 46, "unidad": "semanas", "min": 1, "max": 52, "paso": 1, "ayuda": "52 menos vacaciones y festivos. Con 30 días de vacaciones y 14 festivos salen unas 46."},
+            {"id": "semanas", "etiqueta": "Semanas trabajadas al año", "valor": 46, "unidad": "semanas", "min": 1, "max": 52, "paso": 1, "ayuda": "52 menos vacaciones y festivos. Con 30 días naturales de vacaciones (22 laborables) y 14 festivos entre semana salen unas 45."},
         ],
         "calculo": r"""
 var horasAnio = v.horas * v.semanas;
@@ -20,10 +21,20 @@ return [["Sueldo bruto por hora", v.anual / horasAnio, "eur"], ["Horas trabajada
 <h2>Cómo se calcula</h2>
 <p>Dividimos el sueldo bruto anual entre las horas que trabajas de verdad en un año: horas semanales por semanas trabajadas. Si no descuentas vacaciones y festivos, el precio por hora sale más bajo de lo real.</p>
 <code class="formula">Sueldo por hora = Sueldo anual / (horas semanales · semanas trabajadas)</code>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Sueldo bruto anual</th><th>Jornada</th><th>Semanas trabajadas</th><th>Horas al año</th><th>Por hora</th></tr>
+<tr><td>18.000 €</td><td>30 h/semana</td><td>46</td><td>1.380 h</td><td>13,04 €</td></tr>
+<tr><td>24.000 €</td><td>40 h/semana</td><td>46</td><td>1.840 h</td><td>13,04 €</td></tr>
+<tr><td>30.000 €</td><td>40 h/semana</td><td>46</td><td>1.840 h</td><td>16,30 €</td></tr>
+<tr><td>40.000 €</td><td>37,5 h/semana</td><td>47</td><td>1.762,5 h</td><td>22,70 €</td></tr>
+</table>
+<p>Fíjate en los dos primeros: 18.000 € con una jornada de 30 horas semanales dan lo mismo por hora que 24.000 € a jornada completa. Para comparar ofertas con horarios distintos, el precio por hora es más justo que el sueldo anual.</p>
 """,
         "faq": [
             ("¿Es bruto o neto?", "Bruto. Para el neto, introduce tu sueldo neto anual en lugar del bruto."),
             ("¿Sirve para autónomos?", "Sí: pon tus ingresos anuales y las horas que facturas o trabajas."),
+            ("¿Cuántas semanas trabajo al año?", "Resta a las 52 semanas tus vacaciones y los festivos, contando cada 5 días laborables libres como una semana. Por ejemplo, con 22 días laborables de vacaciones (4,4 semanas) y 10 festivos entre semana (2 semanas) quedan 45,6 semanas."),
+            ("¿Cómo comparo una oferta por horas con un sueldo fijo?", "Calcula aquí el precio por hora del sueldo fijo con su jornada real y compáralo con la tarifa por hora. Ten en cuenta si la oferta por horas paga o no las vacaciones y los festivos."),
         ],
         "relacionadas": ["sueldo-pagas", "horas-extra"],
     },
@@ -1262,7 +1273,7 @@ return [
             {"id": "db", "etiqueta": "Oferta B: días de oficina por semana", "valor": 2, "unidad": "días", "min": 0, "max": 7, "paso": 1},
             {"id": "mb", "etiqueta": "Oferta B: minutos de trayecto (solo ida)", "valor": 20, "unidad": "min", "min": 0, "paso": 5},
             {"id": "tb", "etiqueta": "Oferta B: gasto mensual en transporte", "valor": 20, "unidad": "€", "min": 0, "paso": 5},
-            {"id": "sem", "etiqueta": "Semanas trabajadas al año", "valor": 46, "unidad": "semanas", "min": 1, "max": 52, "paso": 1, "ayuda": "52 menos vacaciones y festivos. Con 30 días de vacaciones y 14 festivos salen unas 46."},
+            {"id": "sem", "etiqueta": "Semanas trabajadas al año", "valor": 46, "unidad": "semanas", "min": 1, "max": 52, "paso": 1, "ayuda": "52 menos vacaciones y festivos. Con 30 días naturales de vacaciones (22 laborables) y 14 festivos entre semana salen unas 45."},
         ],
         "calculo": r"""
 var W = Number(v.sem);

@@ -34,17 +34,31 @@ return [
 <p><strong>P</strong> es el importe prestado, <strong>i</strong> el TIN anual entre 12 y <strong>n</strong> el número de cuotas.</p>
 <h2>Lo que no incluye</h2>
 <p>Los bancos suelen financiar como máximo el 80 % del valor de tasación. Además del 20 % de entrada, cuenta con los impuestos y gastos de compra, que pueden sumar un 10-12 % más del precio según la comunidad. Tampoco incluye seguros vinculados.</p>
+<h2>Ejemplos resueltos</h2>
+<p>Cuota de una hipoteca de 160.000 € (una vivienda de 200.000 € con 40.000 € de entrada) según el plazo y el tipo de interés:</p>
+<table><tr><th>Plazo y TIN</th><th>Cuota mensual</th><th>Intereses totales</th><th>Total a devolver</th></tr>
+<tr><td>30 años al 3 %</td><td>674,57 €</td><td>82.843,92 €</td><td>242.843,92 €</td></tr>
+<tr><td>25 años al 3 %</td><td>758,74 €</td><td>67.621,43 €</td><td>227.621,43 €</td></tr>
+<tr><td>20 años al 3 %</td><td>887,36 €</td><td>52.965,48 €</td><td>212.965,48 €</td></tr>
+<tr><td>30 años al 2 %</td><td>591,39 €</td><td>52.900,82 €</td><td>212.900,82 €</td></tr>
+<tr><td>30 años al 4 %</td><td>763,86 €</td><td>114.991,21 €</td><td>274.991,21 €</td></tr>
+</table>
+<p>Pasar de 30 a 20 años sube la cuota en unos 213 € al mes, pero ahorra casi 30.000 € de intereses. Y un punto más de interés a 30 años (del 3 % al 4 %) encarece la hipoteca en más de 32.000 €.</p>
+<p>En la primera cuota del ejemplo a 30 años al 3 %, 400 € son intereses (160.000 × 0,03 / 12) y solo 274,57 € amortizan capital. Con los años la proporción se invierte.</p>
 """,
         "faq": [
             ("¿Cuánto tengo que tener ahorrado para comprar un piso?", "Normalmente alrededor del 30 % del precio: un 20 % de entrada y un 10 % de impuestos y gastos."),
             ("¿Qué diferencia hay entre TIN y TAE?", "El TIN es el interés puro del préstamo. La TAE incluye además comisiones y la frecuencia de pago, y sirve para comparar ofertas."),
             ("¿Vale para hipotecas variables?", "Sirve para calcular la cuota con el tipo actual (euríbor más diferencial). Si el euríbor cambia, la cuota cambiará en la siguiente revisión."),
+            ("¿Qué me conviene más, bajar el plazo o la cuota al amortizar?", "Si puedes seguir pagando la misma cuota, reducir el plazo ahorra más intereses, porque el capital pendiente baja antes. Reducir la cuota da más margen cada mes, pero el ahorro total es menor."),
+            ("¿Por qué al principio pago tantos intereses?", "Porque los intereses de cada mes se calculan sobre lo que aún debes, y al principio debes casi todo. A medida que devuelves capital, la parte de intereses de cada cuota va bajando."),
         ],
         "relacionadas": ["cuanta-hipoteca-puedo-pagar", "amortizacion-anticipada", "tae"],
     },
     {
         "slug": "cuanta-hipoteca-puedo-pagar",
         "titulo": "Calculadora de cuánta hipoteca puedo pagar",
+        "titulo_seo": "Cuánta hipoteca puedo pagar según mis ingresos",
         "categoria": "prestamos-e-hipotecas",
         "descripcion": "Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.",
         "palabras": ["cuanto me prestan", "hipoteca maxima", "endeudamiento"],
@@ -77,16 +91,28 @@ return [
 <h2>Cómo lo calculamos</h2>
 <p>Primero calculamos la cuota máxima: tus ingresos netos por el porcentaje de endeudamiento, menos lo que ya pagas en otros préstamos. Con esa cuota, el tipo y el plazo obtenemos el préstamo máximo.</p>
 <p>Después tenemos en cuenta que el banco suele financiar el 80 % del precio y que necesitas en torno a un 30 % en ahorro (20 % de entrada y 10 % de gastos). El precio máximo es el menor de los dos límites.</p>
+<h2>Ejemplos resueltos</h2>
+<p>Con un tipo del 3 % y un endeudamiento máximo del 35 %:</p>
+<table><tr><th>Situación</th><th>Cuota máxima</th><th>Hipoteca máxima</th><th>Precio máximo</th><th>Lo que limita</th></tr>
+<tr><td>3.000 €/mes netos, sin deudas, 50.000 € ahorrados, 30 años</td><td>1.050 €</td><td>249.049 €</td><td>166.667 €</td><td>El ahorro</td></tr>
+<tr><td>3.000 €/mes netos, 300 €/mes de otro préstamo, 50.000 € ahorrados, 30 años</td><td>750 €</td><td>177.892 €</td><td>166.667 €</td><td>El ahorro</td></tr>
+<tr><td>2.000 €/mes netos, sin deudas, 40.000 € ahorrados, 30 años</td><td>700 €</td><td>166.033 €</td><td>133.333 €</td><td>El ahorro</td></tr>
+<tr><td>4.000 €/mes netos, sin deudas, 90.000 € ahorrados, 25 años</td><td>1.400 €</td><td>295.227 €</td><td>300.000 €</td><td>El ahorro</td></tr>
+</table>
+<p>En la mayoría de casos el límite real es el ahorro: por cada 10.000 € ahorrados puedes optar a unos 33.300 € más de precio, porque hay que cubrir el 20 % de entrada y alrededor de un 10 % de gastos. Con 50.000 € ahorrados, el tope ronda los 166.667 € aunque tus ingresos permitirían una hipoteca mayor.</p>
 """,
         "faq": [
             ("¿Por qué el 35 %?", "Es el límite que aplican muchas entidades para considerar que la cuota es asumible. Algunas aceptan hasta el 40 % con ingresos altos."),
             ("¿Cuentan las pagas extra?", "Muchos bancos usan los ingresos netos anuales divididos entre 12, así que las pagas extra sí suelen contar."),
+            ("¿Qué pasa si tengo menos del 30 % ahorrado?", "Algunas entidades financian más del 80 % con avales o en casos concretos, pero lo habitual es pedir ese 20 % de entrada más los gastos. Con menos ahorro el precio que puedes pagar baja, como muestra el resultado «Tu ahorro»."),
+            ("¿Cuentan las deudas que ya tengo?", "Sí. Las cuotas de otros préstamos o tarjetas se restan de la cuota máxima, así que reducen la hipoteca que te pueden dar. Liquidar un préstamo pequeño antes de pedir la hipoteca puede subir bastante la cantidad."),
         ],
         "relacionadas": ["hipoteca", "ahorro-objetivo"],
     },
     {
         "slug": "prestamo-personal",
         "titulo": "Calculadora de préstamo personal",
+        "titulo_seo": "Calculadora de préstamo personal: cuota e intereses",
         "categoria": "prestamos-e-hipotecas",
         "descripcion": "Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.",
         "palabras": ["credito", "prestamo coche", "financiacion"],
@@ -115,10 +141,21 @@ return [
 <p>Además de los intereses, muchos préstamos cobran una comisión de apertura al principio. Sumando las dos cosas ves cuánto te cuesta de verdad pedir el dinero.</p>
 <code class="formula">Cuota = P · i / (1 − (1 + i)<sup>−n</sup>)</code>
 <p>Cuanto más largo es el plazo, menor es la cuota pero más intereses pagas en total.</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Préstamo</th><th>Cuota mensual</th><th>Intereses</th><th>Comisión</th><th>Coste total</th></tr>
+<tr><td>12.000 € a 36 meses, 7 %, 1 % de comisión</td><td>370,53 €</td><td>1.338,91 €</td><td>120 €</td><td>1.458,91 €</td></tr>
+<tr><td>12.000 € a 60 meses, 7 %, 1 % de comisión</td><td>237,61 €</td><td>2.256,86 €</td><td>120 €</td><td>2.376,86 €</td></tr>
+<tr><td>12.000 € a 84 meses, 7 %, 1 % de comisión</td><td>181,11 €</td><td>3.213,42 €</td><td>120 €</td><td>3.333,42 €</td></tr>
+<tr><td>6.000 € a 24 meses, 9 %, sin comisión</td><td>274,11 €</td><td>578,60 €</td><td>0 €</td><td>578,60 €</td></tr>
+<tr><td>20.000 € a 96 meses, 6 %, 2 % de comisión</td><td>262,83 €</td><td>5.231,55 €</td><td>400 €</td><td>5.631,55 €</td></tr>
+</table>
+<p>Con los mismos 12.000 € al 7 %, alargar el plazo de 3 a 7 años baja la cuota casi a la mitad, pero los intereses se multiplican por 2,4.</p>
 """,
         "faq": [
             ("¿Es mejor un plazo corto o largo?", "Un plazo corto ahorra intereses; uno largo deja más margen cada mes. Elige la cuota más alta que puedas pagar con comodidad."),
             ("¿Qué es la comisión de apertura?", "Un pago único que cobra la entidad al conceder el préstamo, normalmente entre el 0 % y el 3 % del importe."),
+            ("¿Cómo comparo dos préstamos con distinto tipo y comisión?", "Mira el coste total (intereses más comisiones) con el mismo importe y plazo, o la TAE de cada oferta, que ya incluye las comisiones. El que tenga el coste total más bajo es el más barato."),
+            ("¿La cuota cambia si es a tipo fijo?", "No. Con un tipo fijo y el sistema francés, la cuota es la misma todos los meses hasta el final; solo cambia el reparto entre intereses y capital."),
         ],
         "relacionadas": ["tae", "deuda-tarjeta", "hipoteca"],
     },

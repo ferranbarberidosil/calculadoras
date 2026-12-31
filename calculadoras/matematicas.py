@@ -180,9 +180,19 @@ return [["Área", v.a * v.b, "num"], ["Perímetro", 2 * (v.a + v.b), "num"], ["D
 <h2>Fórmulas de áreas</h2>
 <p><strong>Rectángulo:</strong> largo × ancho. <strong>Cuadrado:</strong> lado². <strong>Círculo:</strong> π × radio². <strong>Triángulo:</strong> base × altura / 2.</p>
 <p>El resultado está en las mismas unidades que las medidas, pero al cuadrado: si mides en metros, obtienes m²; si mides en centímetros, cm².</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Figura</th><th>Medidas</th><th>Área</th><th>Perímetro</th></tr>
+<tr><td>Rectángulo</td><td>5 m × 4 m</td><td>20 m²</td><td>18 m (diagonal: 6,40 m)</td></tr>
+<tr><td>Cuadrado</td><td>3 m de lado</td><td>9 m²</td><td>12 m</td></tr>
+<tr><td>Círculo</td><td>radio 3 m</td><td>28,27 m²</td><td>18,85 m</td></tr>
+<tr><td>Triángulo</td><td>base 8 m, altura 5 m</td><td>20 m²</td><td>—</td></tr>
+</table>
+<p>Una habitación en forma de L se divide en dos rectángulos: por ejemplo, uno de 4 × 3 m (12 m²) y otro de 2 × 2,5 m (5 m²) suman 17 m². Una mesa redonda de 1,2 m de diámetro tiene un radio de 0,6 m y un área de π × 0,6² = 1,13 m².</p>
 """,
         "faq": [
             ("¿Cómo calculo los metros cuadrados de una habitación?", "Mide el largo y el ancho en metros y multiplícalos. Si la habitación tiene forma de L, divídela en dos rectángulos y suma sus áreas."),
+            ("¿Cómo saco el área de un círculo si solo sé el diámetro?", "Divide el diámetro entre dos para tener el radio y aplica π × radio². Con un diámetro de 6 m, el radio es 3 m y el área 28,27 m²."),
+            ("¿Por qué el triángulo no da el perímetro?", "Porque con la base y la altura no se conocen los otros dos lados, salvo en casos concretos. Si sabes los tres lados, súmalos para tener el perímetro."),
         ],
         "relacionadas": ["volumen", "pulgadas-pantalla"],
     },
@@ -228,6 +238,7 @@ return [["Caben", f(litros) + " litros", "texto"], ["Volumen", f(V) + (v.u === "
     {
         "slug": "nota-media",
         "titulo": "Calculadora de nota media ponderada",
+        "titulo_seo": "Nota media ponderada: calcula tu media con porcentajes",
         "categoria": "matematicas",
         "descripcion": "Calcula tu nota media ponderada a partir de hasta cuatro notas y el peso de cada una (exámenes, trabajos, prácticas).",
         "palabras": ["nota media", "media ponderada", "notas", "examen", "promedio"],
@@ -254,9 +265,20 @@ return [["Nota media", media, "num"], ["Suma de pesos", sp, "pct"], ["Aviso", sp
 <p>Cada nota se multiplica por su peso, se suman los resultados y se divide entre la suma de los pesos.</p>
 <code class="formula">Media = (n₁·p₁ + n₂·p₂ + …) / (p₁ + p₂ + …)</code>
 <p>Si un examen vale el 40 % y otro el 60 %, el segundo cuenta más en la nota final.</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Notas y pesos</th><th>Cálculo</th><th>Nota media</th></tr>
+<tr><td>7 (40 %), 5,5 (40 %), 9 (20 %)</td><td>(7·40 + 5,5·40 + 9·20) / 100</td><td>6,8</td></tr>
+<tr><td>6 (30 %), 8 (70 %)</td><td>(6·30 + 8·70) / 100</td><td>7,4</td></tr>
+<tr><td>4 (50 %), 7 (30 %), 8 (20 %)</td><td>(4·50 + 7·30 + 8·20) / 100</td><td>5,7</td></tr>
+</table>
+<h2>Qué nota necesito en el examen que me falta</h2>
+<code class="formula">Nota necesaria = (nota objetivo − media actual · peso hecho) / peso que falta</code>
+<p>Si llevas un 6 en lo que vale el 60 % y el examen final vale el 40 %, para llegar a un 5 necesitas (5 − 6 · 0,6) / 0,4 = 3,5. Si llevas un 4 en el 70 % y falta un 30 %, necesitas (5 − 4 · 0,7) / 0,3 = 7,33.</p>
 """,
         "faq": [
             ("¿Qué nota necesito en el último examen para aprobar?", "Prueba a cambiar la nota del último examen hasta que la media llegue a 5."),
+            ("¿Qué pasa si los pesos no suman 100 %?", "La calculadora divide entre la suma de los pesos, así que el resultado sigue siendo una media correcta en proporción. Si te falta alguna nota por saber, la media es la de lo que llevas hecho hasta ahora."),
+            ("¿Cuál es la diferencia con la media normal?", "En la media normal (aritmética) todas las notas pesan lo mismo. Es una media ponderada en la que todos los pesos son iguales: 7, 5,5 y 9 dan 7,17, mientras que con pesos 40-40-20 dan 6,8."),
         ],
         "relacionadas": ["porcentaje", "regla-de-tres"],
     },

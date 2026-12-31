@@ -67,10 +67,21 @@ return [["Intereses", intereses, "eur"], ["Capital final", v.capital + intereses
 <p>En el interés simple los intereses se calculan siempre sobre el capital inicial y no se suman al capital. Es habitual en depósitos a plazo que pagan los intereses al vencimiento y en algunos préstamos entre particulares.</p>
 <code class="formula">Intereses = Capital · (interés / 100) · tiempo en años</code>
 <p>Si el plazo está en meses, se divide entre 12; si está en días, entre 365.</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Capital</th><th>Interés anual</th><th>Tiempo</th><th>Intereses</th><th>Capital final</th></tr>
+<tr><td>5.000 €</td><td>3 %</td><td>2 años</td><td>300 €</td><td>5.300 €</td></tr>
+<tr><td>10.000 €</td><td>2,5 %</td><td>18 meses</td><td>375 €</td><td>10.375 €</td></tr>
+<tr><td>3.000 €</td><td>4 %</td><td>90 días</td><td>29,59 €</td><td>3.029,59 €</td></tr>
+<tr><td>20.000 €</td><td>1,5 %</td><td>5 años</td><td>1.500 €</td><td>21.500 €</td></tr>
+</table>
+<p>Por ejemplo, 10.000 € al 2,5 % durante 18 meses: 10.000 × 0,025 × 18/12 = 375 €.</p>
+<p>Comparado con el compuesto: 10.000 € al 3 % durante 10 años dan 3.000 € de interés simple, y 3.439,16 € si los intereses se reinvierten cada año. La diferencia crece con el tiempo.</p>
 """,
         "faq": [
             ("¿Cuándo se usa el interés simple?", "En operaciones a corto plazo, depósitos que pagan al vencimiento y cálculos rápidos. Para plazos largos con reinversión se usa el interés compuesto."),
             ("¿Por qué el compuesto da más dinero?", "Porque en el compuesto los intereses de cada periodo pasan a formar parte del capital y también generan intereses."),
+            ("¿Los intereses de un depósito son netos?", "No. Esta calculadora da los intereses brutos. El banco retiene una parte a cuenta de impuestos al pagarlos, así que lo que llega a tu cuenta es algo menos."),
+            ("¿Cómo calculo el tipo de interés si sé los intereses?", "Despeja la fórmula: interés = intereses / (capital × años) × 100. Por ejemplo, 300 € sobre 5.000 € en 2 años son un 3 % anual."),
         ],
         "relacionadas": ["interes-compuesto", "tae"],
     },
