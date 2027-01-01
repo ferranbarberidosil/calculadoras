@@ -35,6 +35,7 @@ return [["Coste total", total, "eur"], ["Por persona", total / p, "eur"], ["Litr
     {
         "slug": "consumo-combustible",
         "titulo": "Calculadora de consumo real del coche",
+        "titulo_seo": "Consumo del coche en litros a los 100 km: calculadora",
         "categoria": "dia-a-dia",
         "descripcion": "Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.",
         "palabras": ["litros 100 km", "consumo medio", "gasto coche"],
@@ -53,9 +54,20 @@ return [["Consumo real", v.litros / v.km * 100, "num"], ["Coste por 100 km", v.l
 <p>Es la forma más fiable de saber cuánto gasta tu coche: llena el depósito, pon el cuentakilómetros parcial a cero y, en el siguiente repostaje, vuelve a llenarlo del todo. Los litros que entran son los que has consumido.</p>
 <code class="formula">Consumo (l/100 km) = litros / km · 100</code>
 <p>El primer resultado es el consumo en litros cada 100 km.</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Km recorridos</th><th>Litros repostados</th><th>Precio del litro</th><th>Consumo</th><th>Coste cada 100 km</th><th>Km por litro</th></tr>
+<tr><td>650 km</td><td>42 l</td><td>1,60 €</td><td>6,46 l/100 km</td><td>10,34 €</td><td>15,48</td></tr>
+<tr><td>500 km</td><td>30 l</td><td>1,55 €</td><td>6,00 l/100 km</td><td>9,30 €</td><td>16,67</td></tr>
+<tr><td>820 km</td><td>60 l</td><td>1,50 €</td><td>7,32 l/100 km</td><td>10,98 €</td><td>13,67</td></tr>
+<tr><td>400 km</td><td>32 l</td><td>1,65 €</td><td>8,00 l/100 km</td><td>13,20 €</td><td>12,50</td></tr>
+</table>
+<p>Primer ejemplo paso a paso: 42 / 650 × 100 = 6,46 litros cada 100 km. Multiplicado por 1,60 €/l, cada 100 km cuestan 10,34 €, es decir, algo más de 10 céntimos por kilómetro.</p>
+<p>Para un dato fiable, repite la medida en dos o tres repostajes y haz la media: un solo depósito puede salir alto o bajo según el tráfico, el aire acondicionado o los viajes por autopista.</p>
 """,
         "faq": [
             ("¿Por qué no coincide con el ordenador de a bordo?", "Los ordenadores suelen marcar algo menos de lo real. El método del depósito lleno es más exacto."),
+            ("¿Cómo paso de km por litro a litros cada 100 km?", "Divide 100 entre los km por litro. Por ejemplo, 16,67 km/l son 100 / 16,67 = 6 l/100 km. Y al revés: 100 / 6 l = 16,67 km/l."),
+            ("¿Cuánto me cuesta un viaje?", "Multiplica los km del viaje por el coste por km. Con 0,1034 €/km, un viaje de 300 km cuesta unos 31 € de combustible. Para repartirlo entre varios, usa la calculadora de coste del viaje en coche."),
         ],
         "relacionadas": ["coste-viaje-coche"],
     },
@@ -252,8 +264,9 @@ return [["Ritmo", mmss(ritmo) + " min/km", "texto"], ["Velocidad media", v.km / 
     {
         "slug": "velocidad-media",
         "titulo": "Calculadora de velocidad media",
+        "titulo_seo": "Velocidad media: calcular km/h con distancia y tiempo",
         "categoria": "dia-a-dia",
-        "descripcion": "Calcula la velocidad media en km/h y m/s a partir de la distancia y el tiempo de un trayecto.",
+        "descripcion": "Calcula la velocidad media en km/h, m/s y mph a partir de la distancia y el tiempo de un trayecto, con ejemplos de coche, carrera y maratón.",
         "palabras": ["velocidad", "km/h", "m/s", "distancia tiempo"],
         "intro": "Pon la distancia recorrida y el tiempo empleado.",
         "campos": [
@@ -271,9 +284,20 @@ return [["Velocidad media", kmh.toLocaleString("es-ES", { maximumFractionDigits:
 <h2>Fórmula</h2>
 <code class="formula">Velocidad media = distancia / tiempo</code>
 <p>Para pasar de km/h a m/s se divide entre 3,6. La velocidad media incluye las paradas y los tramos lentos, así que suele ser más baja que la velocidad a la que vas la mayor parte del tiempo.</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Trayecto</th><th>Distancia</th><th>Tiempo</th><th>Velocidad media</th><th>En m/s</th></tr>
+<tr><td>Viaje en coche</td><td>120 km</td><td>1 h 30 min</td><td>80 km/h</td><td>22,22 m/s</td></tr>
+<tr><td>Viaje largo con paradas</td><td>300 km</td><td>3 h 20 min</td><td>90 km/h</td><td>25 m/s</td></tr>
+<tr><td>Carrera de 10 km</td><td>10 km</td><td>50 min</td><td>12 km/h</td><td>3,33 m/s</td></tr>
+<tr><td>Maratón</td><td>42,195 km</td><td>3 h 30 min</td><td>12,06 km/h</td><td>3,35 m/s</td></tr>
+</table>
+<p>Paso a paso con el segundo ejemplo: 3 h 20 min son 3 + 20/60 = 3,333 horas. 300 / 3,333 = 90 km/h, y 90 / 3,6 = 25 m/s.</p>
+<p>Un error frecuente es hacer la media de las velocidades. Si vas 100 km a 50 km/h y vuelves a 100 km/h, la media no es 75 km/h: tardas 2 h + 1 h = 3 h en 200 km, así que la velocidad media es 66,67 km/h.</p>
 """,
         "faq": [
             ("¿Cuánto tardo en hacer 300 km a 100 km/h de media?", "3 horas. Para calcular el tiempo, divide la distancia entre la velocidad."),
+            ("¿Cómo calculo la distancia si sé la velocidad y el tiempo?", "Multiplica: distancia = velocidad × tiempo. A 90 km/h durante 2 h 30 min (2,5 h) recorres 225 km."),
+            ("¿Cómo paso m/s a km/h?", "Multiplica por 3,6. Por ejemplo, 10 m/s son 36 km/h. Para pasar de km/h a m/s, divide entre 3,6."),
         ],
         "relacionadas": ["ritmo-carrera", "coste-viaje-coche"],
     },
@@ -680,11 +704,21 @@ return [["Resultado", txt, "texto"], ["En horas decimales", t / 60, "horas"], ["
 <p>Las horas no son decimales: una hora tiene 60 minutos. Por eso la calculadora pasa los dos tiempos a minutos, los suma o los resta y vuelve a convertir el resultado en horas y minutos.</p>
 <code class="formula">minutos totales = horas × 60 + minutos · horas decimales = minutos totales / 60</code>
 <p>Las <strong>horas decimales</strong> sirven para multiplicar por un precio por hora: 7 h 30 min son 7,5 horas. Si el resultado de una resta es negativo, el segundo tiempo era mayor que el primero.</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Operación</th><th>Resultado</th><th>Horas decimales</th><th>Minutos</th></tr>
+<tr><td>7 h 45 min + 2 h 30 min</td><td>10 h 15 min</td><td>10,25 h</td><td>615</td></tr>
+<tr><td>9 h 00 min − 1 h 45 min</td><td>7 h 15 min</td><td>7,25 h</td><td>435</td></tr>
+<tr><td>38 h 20 min + 4 h 50 min</td><td>43 h 10 min</td><td>43,17 h</td><td>2.590</td></tr>
+<tr><td>2 h 15 min − 3 h 00 min</td><td>−0 h 45 min</td><td>−0,75 h</td><td>−45</td></tr>
+</table>
+<p>Primer ejemplo: 7 h 45 min son 465 minutos y 2 h 30 min son 150. La suma da 615 minutos, y 615 / 60 = 10 horas y 15 minutos sobrantes.</p>
+<p>Para sumar las horas de toda una semana, ve sumando de dos en dos: suma el lunes y el martes, y al resultado súmale el miércoles, y así sucesivamente.</p>
 """,
         "faq": [
             ("¿Cuánto son 7 h 45 min más 2 h 30 min?", "10 h 15 min (615 minutos, o 10,25 horas decimales)."),
             ("¿Cómo paso 1 h 20 min a horas decimales?", "Divide los minutos entre 60: 20 / 60 = 0,33. Son 1,33 horas."),
             ("¿Puedo poner más de 59 minutos?", "Sí. La calculadora los convierte: 90 minutos cuentan como 1 h 30 min."),
+            ("¿Cómo calculo las horas trabajadas en un día?", "Resta la hora de entrada a la de salida y después resta el descanso. De 8:00 a 17:30 son 9 h 30 min; con 1 h para comer, quedan 8 h 30 min (8,5 horas)."),
         ],
         "relacionadas": ["sueldo-por-hora", "horas-extra", "dias-entre-fechas"],
     },

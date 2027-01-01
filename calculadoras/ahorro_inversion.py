@@ -35,11 +35,23 @@ return [
 <p>Donde <strong>C</strong> es el capital inicial, <strong>A</strong> la aportación mensual, <strong>i</strong> la rentabilidad anual dividida entre 12 y <strong>n</strong> el número de meses.</p>
 <h2>Consejos para interpretar el resultado</h2>
 <p>La rentabilidad real de una inversión varía cada año, así que el resultado es una estimación. Tampoco descuenta comisiones, impuestos ni inflación: si quieres ver el valor en dinero de hoy, usa la calculadora de inflación con el resultado.</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Capital inicial</th><th>Aportación al mes</th><th>Rentabilidad</th><th>Plazo</th><th>Capital final</th><th>De intereses</th></tr>
+<tr><td>10.000 €</td><td>0 €</td><td>5 %</td><td>10 años</td><td>16.470,09 €</td><td>6.470,09 €</td></tr>
+<tr><td>0 €</td><td>100 €</td><td>6 %</td><td>20 años</td><td>46.204,09 €</td><td>22.204,09 €</td></tr>
+<tr><td>0 €</td><td>100 €</td><td>6 %</td><td>30 años</td><td>100.451,50 €</td><td>64.451,50 €</td></tr>
+<tr><td>10.000 €</td><td>200 €</td><td>6 %</td><td>20 años</td><td>125.510,22 €</td><td>67.510,22 €</td></tr>
+<tr><td>5.000 €</td><td>300 €</td><td>4 %</td><td>15 años</td><td>82.928,65 €</td><td>23.928,65 €</td></tr>
+</table>
+<p>Fíjate en la segunda y la tercera fila: con los mismos 100 € al mes, pasar de 20 a 30 años no suma un 50 % más, sino que más que duplica el resultado (de 46.204 € a 100.452 €). Esos 10 años extra solo añaden 12.000 € de aportaciones; el resto son intereses sobre intereses.</p>
+<p>Con interés simple, 10.000 € al 5 % durante 10 años darían 5.000 € de intereses; con el compuesto mensual son 6.470,09 €.</p>
 """,
         "faq": [
             ("¿Qué rentabilidad anual pongo?", "Depende del producto. Una cuenta remunerada puede dar entre un 1 % y un 3 %, mientras que la bolsa mundial ha dado históricamente alrededor de un 6-7 % anual a largo plazo, con años malos y buenos."),
             ("¿Incluye impuestos y comisiones?", "No. Para una estimación más realista, resta las comisiones anuales a la rentabilidad que introduces."),
             ("¿Qué diferencia hay con el interés simple?", "En el interés simple los intereses no se reinvierten, así que solo el capital inicial genera rendimiento. Con el compuesto, los intereses también generan intereses."),
+            ("¿Cuánto tarda en duplicarse mi dinero?", "Una regla rápida es dividir 72 entre la rentabilidad anual: al 6 % se duplica en unos 12 años. Tienes el cálculo exacto en la calculadora de la regla del 72."),
+            ("¿Es mejor empezar antes con poco o más tarde con más?", "Casi siempre, empezar antes. 100 € al mes al 6 % durante 30 años dan unos 100.000 €; para llegar a lo mismo en 20 años harían falta unos 217 € al mes."),
         ],
         "relacionadas": ["interes-simple", "ahorro-objetivo", "inflacion", "regla-del-72"],
     },
@@ -88,6 +100,7 @@ return [["Intereses", intereses, "eur"], ["Capital final", v.capital + intereses
     {
         "slug": "ahorro-objetivo",
         "titulo": "Calculadora de ahorro mensual para un objetivo",
+        "titulo_seo": "Cuánto ahorrar al mes para llegar a tu objetivo",
         "categoria": "ahorro-e-inversion",
         "descripcion": "Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.",
         "palabras": ["ahorrar", "meta", "objetivo de ahorro", "entrada piso"],
@@ -117,10 +130,22 @@ return [
 <p>La calculadora tiene en cuenta que lo que ya tienes ahorrado también crece con la rentabilidad que indiques. Luego calcula la aportación mensual fija que, sumada a esos intereses, te lleva exactamente a tu objetivo.</p>
 <code class="formula">Cuota = (Objetivo − Ahorro actual · (1 + i)<sup>n</sup>) · i / ((1 + i)<sup>n</sup> − 1)</code>
 <p>Si el resultado es 0 €, significa que con lo que ya tienes y la rentabilidad indicada llegarás al objetivo sin aportar más.</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Objetivo</th><th>Ya ahorrado</th><th>Plazo</th><th>Rentabilidad</th><th>Ahorro al mes</th><th>Intereses ganados</th></tr>
+<tr><td>6.000 € (un viaje o un coche usado)</td><td>0 €</td><td>2 años</td><td>0 %</td><td>250,00 €</td><td>0 €</td></tr>
+<tr><td>10.000 € (fondo de emergencia)</td><td>2.000 €</td><td>3 años</td><td>1,5 %</td><td>214,90 €</td><td>263,65 €</td></tr>
+<tr><td>20.000 €</td><td>0 €</td><td>4 años</td><td>3 %</td><td>392,69 €</td><td>1.151,05 €</td></tr>
+<tr><td>30.000 € (entrada de un piso)</td><td>5.000 €</td><td>5 años</td><td>0 %</td><td>416,67 €</td><td>0 €</td></tr>
+<tr><td>30.000 € (entrada de un piso)</td><td>5.000 €</td><td>5 años</td><td>2 %</td><td>388,19 €</td><td>1.708,36 €</td></tr>
+</table>
+<p>Las dos últimas filas muestran lo que aporta una rentabilidad modesta: con un 2 % anual te ahorras unos 28 € al mes durante 5 años, porque los intereses ponen 1.708,36 € del objetivo.</p>
+<p>Sin intereses el cálculo es una simple división: (30.000 − 5.000) / 60 meses = 416,67 € al mes.</p>
 """,
         "faq": [
             ("¿Qué pasa si no tengo nada ahorrado?", "Pon 0 en lo que ya tienes ahorrado y la calculadora repartirá todo el objetivo en cuotas mensuales."),
             ("¿Conviene poner rentabilidad?", "Solo si el dinero va a estar en un producto que la dé. Para objetivos de menos de 3 años es prudente poner 0 o una cifra baja."),
+            ("¿Y si no llego a la cuota mensual?", "Alarga el plazo o baja el objetivo y vuelve a calcular. Por ejemplo, 25.000 € en 7 años en vez de 5 bajan la cuota sin intereses de 416,67 € a unos 297,62 € al mes."),
+            ("¿Tengo en cuenta la inflación?", "Si el objetivo está lejos, sí: el precio de lo que quieres comprar probablemente subirá. Puedes estimar el precio futuro con la calculadora de inflación y poner esa cifra como objetivo."),
         ],
         "relacionadas": ["interes-compuesto", "independencia-financiera"],
     },

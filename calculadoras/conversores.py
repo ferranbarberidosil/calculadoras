@@ -22,10 +22,29 @@ return v.de === "c"
 <h2>Fórmulas de conversión</h2>
 <code class="formula">°F = °C × 9/5 + 32 · °C = (°F − 32) × 5/9 · K = °C + 273,15</code>
 <p>Algunas referencias: el agua se congela a 0 °C (32 °F) y hierve a 100 °C (212 °F). La temperatura del cuerpo es de unos 37 °C (98,6 °F).</p>
+<h2>Tabla de equivalencias</h2>
+<table><tr><th>Celsius</th><th>Fahrenheit</th><th>Referencia</th></tr>
+<tr><td>−18 °C</td><td>−0,4 °F</td><td>Congelador</td></tr>
+<tr><td>0 °C</td><td>32 °F</td><td>El agua se congela</td></tr>
+<tr><td>20 °C</td><td>68 °F</td><td>Temperatura ambiente</td></tr>
+<tr><td>25 °C</td><td>77 °F</td><td>Día templado</td></tr>
+<tr><td>30 °C</td><td>86 °F</td><td>Día caluroso</td></tr>
+<tr><td>37 °C</td><td>98,6 °F</td><td>Temperatura corporal</td></tr>
+<tr><td>40 °C</td><td>104 °F</td><td>Ola de calor</td></tr>
+<tr><td>100 °C</td><td>212 °F</td><td>El agua hierve (a nivel del mar)</td></tr>
+<tr><td>180 °C</td><td>356 °F</td><td>Horno para bizcochos</td></tr>
+<tr><td>200 °C</td><td>392 °F</td><td>Horno para asados</td></tr>
+</table>
+<h2>Ejemplos resueltos</h2>
+<p><strong>25 °C a Fahrenheit:</strong> 25 × 9/5 = 45, y 45 + 32 = 77 °F.</p>
+<p><strong>350 °F a Celsius</strong> (una temperatura de horno muy común en recetas de Estados Unidos): 350 − 32 = 318, y 318 × 5/9 = 176,67 °C, así que equivale a poner el horno a unos 175-180 °C.</p>
+<p><strong>Truco mental:</strong> para una cifra aproximada, dobla los grados Celsius y suma 30. 20 °C dan 70 °F (el valor exacto es 68 °F). Funciona bien con temperaturas del tiempo, pero se desvía con las del horno.</p>
 """,
         "faq": [
             ("¿Cuántos grados Celsius son 100 °F?", "Unos 37,8 °C."),
             ("¿A qué temperatura coinciden las dos escalas?", "A −40: −40 °C son exactamente −40 °F."),
+            ("¿A cuántos grados Celsius pongo el horno si la receta dice 400 °F?", "400 °F son 204,44 °C, así que unos 200-205 °C. 450 °F son unos 232 °C."),
+            ("¿Qué países usan grados Fahrenheit?", "Sobre todo Estados Unidos y unos pocos países y territorios pequeños, como Belice, Bahamas o las Islas Caimán. Casi todo el resto del mundo usa grados Celsius."),
         ],
         "relacionadas": ["km-millas", "kg-libras"],
     },
@@ -362,11 +381,25 @@ return [["En metros", f(m) + " m", "texto"], ["En pies", f(pies) + " ft", "texto
 <p>Desde el acuerdo internacional de 1959, un pie mide exactamente <strong>0,3048 metros</strong> (30,48 cm). Un pie tiene 12 pulgadas y una yarda, 3 pies (0,9144 m).</p>
 <code class="formula">pies = metros / 0,3048 · metros = pies × 0,3048</code>
 <p>Para superficies, un pie cuadrado son 0,09290304 m², así que 1 m² equivale a unos 10,76 ft². Es útil para entender anuncios de pisos en Estados Unidos o las alturas de vuelo de los aviones, que se dan en pies.</p>
+<h2>Tabla de alturas en pies y metros</h2>
+<table><tr><th>Metros</th><th>Pies</th><th>Pies y pulgadas</th></tr>
+<tr><td>1,70 m</td><td>5,577 ft</td><td>5 ft 6,9 in</td></tr>
+<tr><td>1,75 m</td><td>5,741 ft</td><td>5 ft 8,9 in</td></tr>
+<tr><td>1,80 m</td><td>5,906 ft</td><td>5 ft 10,9 in</td></tr>
+<tr><td>2 m</td><td>6,562 ft</td><td>6 ft 6,7 in</td></tr>
+<tr><td>3 m</td><td>9,843 ft</td><td>9 ft 10,1 in</td></tr>
+<tr><td>10 m</td><td>32,808 ft</td><td>32 ft 9,7 in</td></tr>
+</table>
+<h2>Ejemplos resueltos</h2>
+<p><strong>Una altura de 5 pies y 10 pulgadas en metros:</strong> 5 × 0,3048 = 1,524 m y 10 × 0,0254 = 0,254 m. En total, 1,778 m, es decir, unos 1,78 m.</p>
+<p><strong>1,75 m en pies y pulgadas:</strong> 1,75 / 0,3048 = 5,741 pies. Son 5 pies enteros, y los 0,741 pies restantes por 12 dan 8,9 pulgadas: 5 ft 8,9 in.</p>
+<p><strong>Un piso de 80 m² en pies cuadrados:</strong> 80 / 0,09290304 = 861,11 ft². Y al revés, un apartamento anunciado con 1.000 ft² tiene 92,9 m².</p>
 """,
         "faq": [
             ("¿Cuántos pies son 1 metro?", "Unos 3,281 pies (3 pies y 3,4 pulgadas)."),
             ("¿Cuánto es 6 pies en metros?", "1,8288 m, es decir, casi 1,83 m."),
             ("¿Cuántos metros son 30.000 pies de altura?", "9.144 m. Es una altura de crucero típica de un avión comercial."),
+            ("¿Hay un truco para pasar pies a metros de cabeza?", "Multiplica los pies por 0,3 (o divide entre 3,3). Por ejemplo, 20 pies son unos 6 m; el valor exacto es 6,096 m. El error es de menos del 2 %."),
         ],
         "relacionadas": ["cm-pulgadas", "km-millas", "area-figuras"],
     },
@@ -840,7 +873,7 @@ return [["En litros", f(l) + " L", "texto"], ["En metros cúbicos", f(l / 1000) 
     {
         "slug": "minutos-a-horas",
         "titulo": "Conversor de minutos a horas (y horas decimales)",
-        "titulo_seo": "Minutos a horas: pasar minutos a horas y minutos o a horas decimales",
+        "titulo_seo": "Minutos a horas y horas decimales: conversor con tabla",
         "categoria": "conversores",
         "descripcion": "Convierte minutos a horas y minutos, a horas decimales (para nóminas y facturas) y a segundos, o pasa horas decimales a horas y minutos.",
         "palabras": ["minutos a horas", "horas decimales", "horas a minutos", "convertir minutos", "1,5 horas", "nomina", "fichaje", "segundos"],
@@ -864,11 +897,29 @@ return [["Horas y minutos", hh + " h " + mm + " min" + (ss ? " " + ss + " s" : "
 </ul>
 <code class="formula">horas decimales = minutos / 60 · minutos = horas decimales × 60</code>
 <p>Cuidado con un error frecuente: 2,25 horas no son 2 h 25 min, sino 2 h 15 min (0,25 × 60 = 15). Del mismo modo, 7 h 45 min son 7,75 horas, y media hora es 0,5.</p>
+<h2>Tabla de minutos a horas decimales</h2>
+<table><tr><th>Minutos</th><th>Horas y minutos</th><th>Horas decimales</th></tr>
+<tr><td>15</td><td>0 h 15 min</td><td>0,25 h</td></tr>
+<tr><td>20</td><td>0 h 20 min</td><td>0,33 h</td></tr>
+<tr><td>30</td><td>0 h 30 min</td><td>0,5 h</td></tr>
+<tr><td>40</td><td>0 h 40 min</td><td>0,67 h</td></tr>
+<tr><td>45</td><td>0 h 45 min</td><td>0,75 h</td></tr>
+<tr><td>50</td><td>0 h 50 min</td><td>0,83 h</td></tr>
+<tr><td>75</td><td>1 h 15 min</td><td>1,25 h</td></tr>
+<tr><td>90</td><td>1 h 30 min</td><td>1,5 h</td></tr>
+<tr><td>100</td><td>1 h 40 min</td><td>1,67 h</td></tr>
+<tr><td>150</td><td>2 h 30 min</td><td>2,5 h</td></tr>
+<tr><td>200</td><td>3 h 20 min</td><td>3,33 h</td></tr>
+<tr><td>480</td><td>8 h 00 min</td><td>8 h</td></tr>
+</table>
+<h2>Ejemplo resuelto: cobrar por horas</h2>
+<p>Si has trabajado 3 h 20 min a 18 € la hora, no multipliques 3,20 × 18. Primero pasa los minutos a horas decimales: 20 / 60 = 0,333, así que son 3,333 horas. 3,333 × 18 = 60 €. Con el error de poner 3,20 horas saldrían 57,60 €.</p>
 """,
         "faq": [
             ("¿Cuántas horas son 90 minutos?", "1,5 horas, es decir, 1 h 30 min."),
             ("¿Cómo paso 1,75 horas a minutos?", "Multiplica por 60: 105 minutos, que son 1 h 45 min."),
             ("¿Cuánto es 0,1 horas en minutos?", "6 minutos."),
+            ("¿Cuántos minutos tiene un día?", "1.440 minutos (24 × 60), que son 86.400 segundos."),
         ],
         "relacionadas": ["calculadora-horas", "horas-trabajadas-semana", "sueldo-por-hora", "horas-extra"],
     },

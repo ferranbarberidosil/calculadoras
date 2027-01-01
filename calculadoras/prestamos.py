@@ -162,6 +162,7 @@ return [
     {
         "slug": "amortizacion-anticipada",
         "titulo": "Calculadora de amortización anticipada",
+        "titulo_seo": "Amortizar hipoteca: ¿reducir cuota o plazo? Calculadora",
         "categoria": "prestamos-e-hipotecas",
         "descripcion": "Compara si te conviene más reducir cuota o reducir plazo al adelantar dinero de tu hipoteca o préstamo, y cuánto ahorras.",
         "palabras": ["amortizar", "adelantar hipoteca", "reducir plazo", "reducir cuota"],
@@ -194,9 +195,20 @@ return [
 <h2>¿Reducir cuota o reducir plazo?</h2>
 <p><strong>Reducir plazo</strong> mantiene la cuota y acorta los años: es la opción que más intereses ahorra. <strong>Reducir cuota</strong> mantiene los años y baja lo que pagas cada mes: ahorras menos, pero ganas margen mensual.</p>
 <p>Ten en cuenta que algunos préstamos cobran una comisión por amortización anticipada; réstala del ahorro.</p>
+<h2>Ejemplos resueltos</h2>
+<table><tr><th>Capital pendiente</th><th>Interés</th><th>Años que quedan</th><th>Adelantas</th><th>Ahorro reduciendo plazo</th><th>Ahorro reduciendo cuota</th><th>Nueva cuota</th></tr>
+<tr><td>150.000 €</td><td>3 %</td><td>25</td><td>10.000 €</td><td>10.426,50 € (28,7 meses menos)</td><td>4.226,34 €</td><td>663,90 € (antes 711,32 €)</td></tr>
+<tr><td>100.000 €</td><td>2,5 %</td><td>20</td><td>5.000 €</td><td>3.117,13 € (15,3 meses menos)</td><td>1.358,83 €</td><td>503,41 € (antes 529,90 €)</td></tr>
+<tr><td>200.000 €</td><td>3,5 %</td><td>28</td><td>20.000 €</td><td>29.301,84 € (52,8 meses menos)</td><td>11.402,55 €</td><td>841,14 € (antes 934,60 €)</td></tr>
+<tr><td>60.000 €</td><td>4 %</td><td>10</td><td>6.000 €</td><td>2.746,95 € (14,4 meses menos)</td><td>1.289,65 €</td><td>546,72 € (antes 607,47 €)</td></tr>
+</table>
+<p>En todos los casos reducir plazo ahorra más del doble de intereses que reducir cuota. La diferencia es mayor cuanto más alto es el interés y más años quedan, porque el dinero adelantado deja de generar intereses durante más tiempo.</p>
+<p>Reducir cuota puede compensar si necesitas liquidez cada mes o si crees que vas a invertir esa diferencia con una rentabilidad mayor que el interés del préstamo.</p>
 """,
         "faq": [
             ("¿Siempre conviene amortizar?", "No siempre. Si tienes otras deudas más caras o no tienes un fondo de emergencia, suele ser mejor resolver eso primero."),
+            ("¿Por qué reducir plazo ahorra más?", "Porque mantienes la cuota alta y el capital baja más deprisa: dejas de pagar intereses de los últimos años del préstamo. Al reducir cuota, pagas menos cada mes pero durante los mismos años."),
+            ("¿Cuándo es mejor amortizar, al principio o al final?", "Cuanto antes, más ahorras. Al principio del préstamo la mayor parte de cada cuota son intereses, así que cada euro adelantado evita más intereses futuros."),
         ],
         "relacionadas": ["hipoteca", "prestamo-personal"],
     },
